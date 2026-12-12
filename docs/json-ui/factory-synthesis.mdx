@@ -29,7 +29,7 @@ sources:
 
 ### 팩토리의 두 모양
 
-```json
+```jsonc
 // (가) 팩토리 컨트롤: type 이 factory. 컨트롤 이름이 곧 팩토리 이름이다
 "server_form_factory": { "type": "factory",
   "control_ids": { "long_form": "@server_form.long_form", "custom_form": "@server_form.custom_form" } },
@@ -99,7 +99,7 @@ sources:
 - `#collection_length`를 `property_bag`에만 적고 바인딩하지 않으면 아무것도 만들지 않는다 [COL-22].
 - **사전 조회 라우팅**: `property_bag`에 배열을 두고 이름을 식으로 조립해 고른다. 실측으로 동작했다 [COL-22][COL-23][COL-39].
 
-```json
+```jsonc
 "apple_factory": { "type": "collection_panel",
   "factory": { "name": "empty",
     "control_ids": { "form_1": "server_form.form_1", "form_2": "server_form.form_2" } },
