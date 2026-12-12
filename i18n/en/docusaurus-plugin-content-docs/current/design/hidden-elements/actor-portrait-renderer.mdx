@@ -210,13 +210,16 @@ This compares the other renderers that draw entities or characters. The keys and
 
 1. Open the file to import it (on mobile, tap the file and open it with Minecraft). In a new single player world, turn on the behavior pack starting with `[bedrock-research]actor-portrait-bp`. The resource pack comes along as a dependency and no experiment toggles are needed.
 2. Take "Actor Portrait" (spyglass) from the end of the items category in the creative inventory, or use `/give @s bwiki:actor_portrait_test`.
-3. While it is held, four portraits appear at the top left of the HUD. Still stays as is, Auto keeps turning, Back shows the back at half size and Tilt leans forward. They disappear when you put it away.
+3. While it is held, an "Actor Portrait" window with four portraits appears at the top left of the HUD. Still stays as is, Auto keeps turning, Back shows the back at half size and Tilt leans forward. They disappear when you put it away.
 
 - v1.1.0 uses the candidate method of section 4.4. The script sends your `entity.id` as the subtitle of the title `apt`, and each cell picks with `requires` the value equal to the subtitle among 32 candidates `-k x 2^32 + 1` (k = 1 to 32) and puts it in `actor_id`. If your id is not among the candidates, the portraits are empty and the action bar says so.
 - When you put the item away, the `title @s clear` command clears the title. Whether it was shown is kept in a player dynamic property, so it is cleared even after the script reloads. v1.0.0 called `clearTitle`, which Script API 2.0.0 does not have, so it errored and the title stayed.
 - The `apt` text in the middle and the id below it are the vanilla title and subtitle. They are not hidden so that other HUD examples can run alongside.
 - v1.1.0 has not been run in game yet. Picking candidates with `requires` and the way of clearing the title were each confirmed with probe packs (sections 4.3 and 9).
+- v1.2.0 changes only the look, to Ore UI. The 193x94 window has a light gray (`#D0D1D5`) title bar at the top with the dark title "Actor Portrait" in the MinecraftTen font, and the body is `#313233`. In each cell the portrait area sits in a well (border `#1E1E1F`, fill `#313233`, a 2 px inner shadow `#242425` along the top), and the name below it is light gray (`#D0D1D4`) without a shadow. The cells have 3 px gaps between them. The cell size (44x72), the portrait renderer's size and position, the `property_bag`, the candidate picking and the script are the same as v1.1.0. This look was checked only by writing the JSON and running `npm run check`, not in game `{needs measurement}`.
 - The on-screen text is in English.
+
+The picture below is the v1.0.0 look (half-transparent black cells).
 
 ![The example add-on v1.0.0 HUD. At the top left are four cells: Still (front), Auto (turning, seen from the side), Back (half size, back) and Tilt (leaning forward so the top of the head shows), and the action bar reads Actor Portrait v1.0.0 portraits show you](/img/design/actor-portrait.png)
 
