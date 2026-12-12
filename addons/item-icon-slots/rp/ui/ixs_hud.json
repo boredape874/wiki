@@ -2,11 +2,26 @@
   "namespace": "ixs_hud",
 
   "frame": {
-    "type": "image", "texture": "textures/ui/hud_tip_text_background", "alpha": 0.7, "size": [ "100%c + 8px", "100%c + 8px" ],
+    "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%c + 2px", "100%c + 2px" ],
     "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [ 0, 40 ],
     "bindings": [
       { "binding_type": "global", "binding_name": "#hud_title_text_string" },
       { "binding_type": "view", "source_property_name": "$box_rule", "target_property_name": "#visible" }
+    ],
+    "controls": [
+      {
+        "rim": {
+          "type": "image", "texture": "textures/ui/White", "color": [ 0.427, 0.427, 0.431 ], "size": [ "100%c + 2px", "100%c + 2px" ], "layer": 1,
+          "controls": [
+            {
+              "fill": {
+                "type": "image", "texture": "textures/ui/White", "color": [ 0.282, 0.286, 0.29 ], "size": [ "100%c + 6px", "100%c + 6px" ], "layer": 1,
+                "controls": [ { "column@$frame_content": { "layer": 1 } } ]
+              }
+            }
+          ]
+        }
+      }
     ]
   },
 
@@ -14,7 +29,14 @@
     "type": "label", "localize": false, "size": [ "default", 10 ], "color": [ 1, 1, 1 ], "font_scale_factor": 0.7, "text": "$caption"
   },
 
-  "cell_bg": { "type": "image", "texture": "textures/ui/cell_image", "size": [ 18, 18 ], "layer": 1 },
+  "cell_bg": {
+    "type": "panel", "size": [ 18, 18 ], "layer": 1,
+    "controls": [
+      { "edge": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.122 ], "size": [ 18, 18 ], "layer": 1 } },
+      { "body": { "type": "image", "texture": "textures/ui/White", "color": [ 0.192, 0.196, 0.2 ], "size": [ 16, 16 ], "layer": 2 } },
+      { "inset": { "type": "image", "texture": "textures/ui/White", "color": [ 0.141, 0.141, 0.145 ], "size": [ 16, 2 ], "offset": [ 0, 1 ], "anchor_from": "top_middle", "anchor_to": "top_middle", "layer": 3 } }
+    ]
+  },
 
   "live": {
     "type": "panel", "size": [ 18, 18 ], "collection_index": "$slot",
@@ -22,7 +44,7 @@
       { "bg@ixs_hud.cell_bg": {} },
       {
         "icon": {
-          "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 2,
+          "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 5,
           "property_bag": { "#item_id_aux": 0 },
           "bindings": [ { "binding_type": "collection", "binding_collection_name": "hotbar_items", "binding_name": "#item_id_aux", "binding_condition": "always" } ]
         }
@@ -45,7 +67,7 @@
       },
       {
         "icon": {
-          "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 2,
+          "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 5,
           "property_bag": { "#item_id_aux": 0 },
           "bindings": [
             { "binding_type": "view", "source_control_name": "data", "resolve_sibling_scope": true, "source_property_name": "#item_id_aux", "target_property_name": "#item_id_aux" },
@@ -75,7 +97,7 @@
       },
       {
         "icon": {
-          "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 2,
+          "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 5,
           "property_bag": { "#item_id_aux": 0 },
           "bindings": [
             { "binding_type": "view", "source_control_name": "data", "resolve_sibling_scope": true, "source_property_name": "#item_id_aux", "target_property_name": "#item_id_aux" },
@@ -96,7 +118,7 @@
       { "bg@ixs_hud.cell_bg": {} },
       {
         "icon": {
-          "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 2,
+          "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 5,
           "property_bag": { "#item_id_aux": 0 },
           "bindings": [ { "binding_type": "collection", "binding_collection_name": "hotbar_items", "binding_name": "#item_id_aux", "binding_condition": "visibility_changed" } ]
         }
@@ -116,32 +138,54 @@
     ]
   },
 
+  "backup_column": {
+    "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
+    "controls": [
+      { "caption@ixs_hud.caption": { "$caption": "Slots 9-14, live (restored after 5 s)" } },
+      { "row@ixs_hud.six_row": { "$cell": "ixs_hud.live" } }
+    ]
+  },
+
   "backup_box@ixs_hud.frame": {
     "$box_rule": "(('%.4s' * #hud_title_text_string) = 'ixb:')",
+    "$frame_content": "ixs_hud.backup_column"
+  },
+
+  "lock_column": {
+    "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
     "controls": [
-      {
-        "column": {
-          "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
-          "controls": [
-            { "caption@ixs_hud.caption": { "$caption": "Slots 9-14, live (restored after 5 s)" } },
-            { "row@ixs_hud.six_row": { "$cell": "ixs_hud.live" } }
-          ]
-        }
-      }
+      { "caption1@ixs_hud.caption": { "$caption": "Frozen" } },
+      { "frozen@ixs_hud.six_row": { "$cell": "ixs_hud.locked" } },
+      { "caption2@ixs_hud.caption": { "$caption": "Live" } },
+      { "live@ixs_hud.six_row": { "$cell": "ixs_hud.live" } }
     ]
   },
 
   "lock_box@ixs_hud.frame": {
     "$box_rule": "(('%.4s' * #hud_title_text_string) = 'ixl:')",
+    "$frame_content": "ixs_hud.lock_column"
+  },
+
+  "counted_column": {
+    "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
     "controls": [
+      { "caption@ixs_hud.caption": { "$caption": "Slot 17, frozen when the count matches" } },
       {
-        "column": {
-          "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
+        "row": {
+          "type": "stack_panel", "orientation": "horizontal", "size": [ "100%c", 18 ], "collection_name": "hotbar_items",
           "controls": [
-            { "caption1@ixs_hud.caption": { "$caption": "Frozen" } },
-            { "frozen@ixs_hud.six_row": { "$cell": "ixs_hud.locked" } },
-            { "caption2@ixs_hud.caption": { "$caption": "Live" } },
-            { "live@ixs_hud.six_row": { "$cell": "ixs_hud.live" } }
+            { "c0@ixs_hud.counted": { "$show": "(('%.5s' * #hud_title_text_string) = 'ixc:a')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 2)" } },
+            { "c1@ixs_hud.counted": { "$show": "(('%.6s' * #hud_title_text_string) = 'ixc:aa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 3)" } },
+            { "c2@ixs_hud.counted": { "$show": "(('%.7s' * #hud_title_text_string) = 'ixc:aaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 4)" } },
+            { "c3@ixs_hud.counted": { "$show": "(('%.8s' * #hud_title_text_string) = 'ixc:aaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 5)" } },
+            { "c4@ixs_hud.counted": { "$show": "(('%.9s' * #hud_title_text_string) = 'ixc:aaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 6)" } },
+            { "c5@ixs_hud.counted": { "$show": "(('%.10s' * #hud_title_text_string) = 'ixc:aaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 7)" } },
+            { "c6@ixs_hud.counted": { "$show": "(('%.11s' * #hud_title_text_string) = 'ixc:aaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 8)" } },
+            { "c7@ixs_hud.counted": { "$show": "(('%.12s' * #hud_title_text_string) = 'ixc:aaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 9)" } },
+            { "c8@ixs_hud.counted": { "$show": "(('%.13s' * #hud_title_text_string) = 'ixc:aaaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 10)" } },
+            { "c9@ixs_hud.counted": { "$show": "(('%.14s' * #hud_title_text_string) = 'ixc:aaaaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 11)" } },
+            { "c10@ixs_hud.counted": { "$show": "(('%.15s' * #hud_title_text_string) = 'ixc:aaaaaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 12)" } },
+            { "c11@ixs_hud.counted": { "$show": "(('%.16s' * #hud_title_text_string) = 'ixc:aaaaaaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 13)" } }
           ]
         }
       }
@@ -150,31 +194,29 @@
 
   "counted_box@ixs_hud.frame": {
     "$box_rule": "(('%.4s' * #hud_title_text_string) = 'ixc:')",
+    "$frame_content": "ixs_hud.counted_column"
+  },
+
+  "unchecked_column": {
+    "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
     "controls": [
+      { "caption@ixs_hud.caption": { "$caption": "Slot 17, frozen without a check" } },
       {
-        "column": {
-          "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
+        "row": {
+          "type": "stack_panel", "orientation": "horizontal", "size": [ "100%c", 18 ], "collection_name": "hotbar_items",
           "controls": [
-            { "caption@ixs_hud.caption": { "$caption": "Slot 17, frozen when the count matches" } },
-            {
-              "row": {
-                "type": "stack_panel", "orientation": "horizontal", "size": [ "100%c", 18 ], "collection_name": "hotbar_items",
-                "controls": [
-                  { "c0@ixs_hud.counted": { "$show": "(('%.5s' * #hud_title_text_string) = 'ixc:a')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 2)" } },
-                  { "c1@ixs_hud.counted": { "$show": "(('%.6s' * #hud_title_text_string) = 'ixc:aa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 3)" } },
-                  { "c2@ixs_hud.counted": { "$show": "(('%.7s' * #hud_title_text_string) = 'ixc:aaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 4)" } },
-                  { "c3@ixs_hud.counted": { "$show": "(('%.8s' * #hud_title_text_string) = 'ixc:aaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 5)" } },
-                  { "c4@ixs_hud.counted": { "$show": "(('%.9s' * #hud_title_text_string) = 'ixc:aaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 6)" } },
-                  { "c5@ixs_hud.counted": { "$show": "(('%.10s' * #hud_title_text_string) = 'ixc:aaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 7)" } },
-                  { "c6@ixs_hud.counted": { "$show": "(('%.11s' * #hud_title_text_string) = 'ixc:aaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 8)" } },
-                  { "c7@ixs_hud.counted": { "$show": "(('%.12s' * #hud_title_text_string) = 'ixc:aaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 9)" } },
-                  { "c8@ixs_hud.counted": { "$show": "(('%.13s' * #hud_title_text_string) = 'ixc:aaaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 10)" } },
-                  { "c9@ixs_hud.counted": { "$show": "(('%.14s' * #hud_title_text_string) = 'ixc:aaaaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 11)" } },
-                  { "c10@ixs_hud.counted": { "$show": "(('%.15s' * #hud_title_text_string) = 'ixc:aaaaaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 12)" } },
-                  { "c11@ixs_hud.counted": { "$show": "(('%.16s' * #hud_title_text_string) = 'ixc:aaaaaaaaaaaa')", "$count_ok": "(((#inventory_stack_count - '§r') - '§f') = 13)" } }
-                ]
-              }
-            }
+            { "c0@ixs_hud.unchecked": { "$show": "(('%.5s' * #hud_title_text_string) = 'ixn:a')" } },
+            { "c1@ixs_hud.unchecked": { "$show": "(('%.6s' * #hud_title_text_string) = 'ixn:aa')" } },
+            { "c2@ixs_hud.unchecked": { "$show": "(('%.7s' * #hud_title_text_string) = 'ixn:aaa')" } },
+            { "c3@ixs_hud.unchecked": { "$show": "(('%.8s' * #hud_title_text_string) = 'ixn:aaaa')" } },
+            { "c4@ixs_hud.unchecked": { "$show": "(('%.9s' * #hud_title_text_string) = 'ixn:aaaaa')" } },
+            { "c5@ixs_hud.unchecked": { "$show": "(('%.10s' * #hud_title_text_string) = 'ixn:aaaaaa')" } },
+            { "c6@ixs_hud.unchecked": { "$show": "(('%.11s' * #hud_title_text_string) = 'ixn:aaaaaaa')" } },
+            { "c7@ixs_hud.unchecked": { "$show": "(('%.12s' * #hud_title_text_string) = 'ixn:aaaaaaaa')" } },
+            { "c8@ixs_hud.unchecked": { "$show": "(('%.13s' * #hud_title_text_string) = 'ixn:aaaaaaaaa')" } },
+            { "c9@ixs_hud.unchecked": { "$show": "(('%.14s' * #hud_title_text_string) = 'ixn:aaaaaaaaaa')" } },
+            { "c10@ixs_hud.unchecked": { "$show": "(('%.15s' * #hud_title_text_string) = 'ixn:aaaaaaaaaaa')" } },
+            { "c11@ixs_hud.unchecked": { "$show": "(('%.16s' * #hud_title_text_string) = 'ixn:aaaaaaaaaaaa')" } }
           ]
         }
       }
@@ -183,29 +225,36 @@
 
   "unchecked_box@ixs_hud.frame": {
     "$box_rule": "(('%.4s' * #hud_title_text_string) = 'ixn:')",
+    "$frame_content": "ixs_hud.unchecked_column"
+  },
+
+  "bundle_column": {
+    "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
     "controls": [
+      { "caption@ixs_hud.caption": { "$caption": "Hotbar slot 9: item, bundle data, stored amount" } },
       {
-        "column": {
-          "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
+        "row": {
+          "type": "stack_panel", "orientation": "horizontal", "size": [ "100%c", 18 ], "collection_name": "hotbar_items",
           "controls": [
-            { "caption@ixs_hud.caption": { "$caption": "Slot 17, frozen without a check" } },
+            { "item@ixs_hud.live": { "$slot": 8 } },
             {
-              "row": {
-                "type": "stack_panel", "orientation": "horizontal", "size": [ "100%c", 18 ], "collection_name": "hotbar_items",
+              "bundle_data": {
+                "type": "panel", "size": [ 18, 18 ], "collection_index": 8,
                 "controls": [
-                  { "c0@ixs_hud.unchecked": { "$show": "(('%.5s' * #hud_title_text_string) = 'ixn:a')" } },
-                  { "c1@ixs_hud.unchecked": { "$show": "(('%.6s' * #hud_title_text_string) = 'ixn:aa')" } },
-                  { "c2@ixs_hud.unchecked": { "$show": "(('%.7s' * #hud_title_text_string) = 'ixn:aaa')" } },
-                  { "c3@ixs_hud.unchecked": { "$show": "(('%.8s' * #hud_title_text_string) = 'ixn:aaaa')" } },
-                  { "c4@ixs_hud.unchecked": { "$show": "(('%.9s' * #hud_title_text_string) = 'ixn:aaaaa')" } },
-                  { "c5@ixs_hud.unchecked": { "$show": "(('%.10s' * #hud_title_text_string) = 'ixn:aaaaaa')" } },
-                  { "c6@ixs_hud.unchecked": { "$show": "(('%.11s' * #hud_title_text_string) = 'ixn:aaaaaaa')" } },
-                  { "c7@ixs_hud.unchecked": { "$show": "(('%.12s' * #hud_title_text_string) = 'ixn:aaaaaaaa')" } },
-                  { "c8@ixs_hud.unchecked": { "$show": "(('%.13s' * #hud_title_text_string) = 'ixn:aaaaaaaaa')" } },
-                  { "c9@ixs_hud.unchecked": { "$show": "(('%.14s' * #hud_title_text_string) = 'ixn:aaaaaaaaaa')" } },
-                  { "c10@ixs_hud.unchecked": { "$show": "(('%.15s' * #hud_title_text_string) = 'ixn:aaaaaaaaaaa')" } },
-                  { "c11@ixs_hud.unchecked": { "$show": "(('%.16s' * #hud_title_text_string) = 'ixn:aaaaaaaaaaaa')" } }
+                  { "bg@ixs_hud.cell_bg": {} },
+                  {
+                    "icon": {
+                      "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 5,
+                      "bindings": [ { "binding_type": "collection", "binding_collection_name": "hotbar_items", "binding_name": "#bundle_item_renderer_data", "binding_condition": "always" } ]
+                    }
+                  }
                 ]
+              }
+            },
+            {
+              "amount": {
+                "type": "label", "localize": false, "size": [ 30, 10 ], "collection_index": 8, "color": [ 0.851, 0.686, 0.306 ], "text": "#text",
+                "bindings": [ { "binding_type": "collection", "binding_collection_name": "hotbar_items", "binding_name": "#item_storage_current_amount", "binding_name_override": "#text", "binding_condition": "always" } ]
               }
             }
           ]
@@ -216,44 +265,7 @@
 
   "bundle_box@ixs_hud.frame": {
     "$box_rule": "(('%.4s' * #hud_title_text_string) = 'ixu:')",
-    "controls": [
-      {
-        "column": {
-          "type": "stack_panel", "orientation": "vertical", "size": [ "100%c", "100%c" ],
-          "controls": [
-            { "caption@ixs_hud.caption": { "$caption": "Hotbar slot 9: item, bundle data, stored amount" } },
-            {
-              "row": {
-                "type": "stack_panel", "orientation": "horizontal", "size": [ "100%c", 18 ], "collection_name": "hotbar_items",
-                "controls": [
-                  { "item@ixs_hud.live": { "$slot": 8 } },
-                  {
-                    "bundle_data": {
-                      "type": "panel", "size": [ 18, 18 ], "collection_index": 8,
-                      "controls": [
-                        { "bg@ixs_hud.cell_bg": {} },
-                        {
-                          "icon": {
-                            "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 2,
-                            "bindings": [ { "binding_type": "collection", "binding_collection_name": "hotbar_items", "binding_name": "#bundle_item_renderer_data", "binding_condition": "always" } ]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "amount": {
-                      "type": "label", "localize": false, "size": [ 30, 10 ], "collection_index": 8, "color": [ 1, 1, 0 ], "text": "#text",
-                      "bindings": [ { "binding_type": "collection", "binding_collection_name": "hotbar_items", "binding_name": "#item_storage_current_amount", "binding_name_override": "#text", "binding_condition": "always" } ]
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      }
-    ]
+    "$frame_content": "ixs_hud.bundle_column"
   },
 
   "root": {

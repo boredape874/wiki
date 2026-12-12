@@ -163,7 +163,7 @@ What does not work:
     },
     {
       "icon": {
-        "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 2,
+        "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 5,
         "property_bag": { "#item_id_aux": 0 },
         "bindings": [
           { "binding_type": "view", "source_control_name": "data", "resolve_sibling_scope": true, "source_property_name": "#item_id_aux", "target_property_name": "#item_id_aux" },
@@ -219,6 +219,13 @@ The methods of section 4 and the attempts that do not work are collected in one 
 - The server form part can be turned on in the same world as the other server form examples. Its form titles are `§b§wis:slot` and `§b§wis:ent`, and its `server_form.json` differs only in the router line ([JSON UI optimization section 9](./json-ui-performance/index.mdx#9-the-shared-server_formjson-of-the-server-form-examples), measured).
 - The HUD part hides every HUD title that starts with `ix`, whichever pack sent it (`hud_screen.json`). Do not turn it on together with other packs that use HUD titles starting with `ix`.
 - The text on screen is English.
+
+From v1.2.0 the screens use the Ore UI look. Everything is an image of `textures/ui/White` tinted with a color from `addons/_shared/palette.json`.
+
+- The HUD boxes are cards with an outer border `#1E1E1F`, an inner border `#6D6D6E` and the fill `#48494A`. They are opaque instead of the half-transparent tip background, and still fit their content (the three card layers are nested `"100%c + Npx"` images, so no child has a `%` size on the same axis, LAY-46). Each box puts its content stack inside the card through the `$frame_content` variable. The stored amount text of the bundle menu is `#D9AF4E` instead of yellow.
+- The slot background is a well (border `#1E1E1F`, fill `#313233`, a 2 px inner shadow `#242425` along the top) instead of `cell_image`. The well is three images, so the `layer` of the icons and renderers went from 2 to 5. That is the `"layer": 5` in the section 4.1 code above.
+- Both form windows have a `#1E1E1F` border, a light gray (`#D0D1D5`) title bar and a `#313233` body. The title bar shows "Read inventory slot 17" or "Entities holding items" in the MinecraftTen font and has a close button with an X pixel icon at its right end (it maps the press to `button.menu_exit`). The row names are light gray (`#D0D1D4`). The title bar moves the content down 4 px and makes the windows 4 px taller.
+- The collections, `collection_index` values, bindings and their conditions, renderer sizes and the script are the same as v1.1.0. This look was checked only by writing the JSON and running `npm run check`, not in game `{needs measurement}`.
 
 ## 5. Probe add-on
 
