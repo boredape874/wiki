@@ -533,6 +533,14 @@ All of these are measured. Forcing a layout pass with a label whose width change
 
 It can be turned on in the same world as the other entity inventory examples (Entity Menu Lab, the research screen) (section 2.2.3, measured).
 
+From v1.2.0 the window has the Ore UI look of [InvUI DDUI overview section 3.1](./ddui/index.mdx#31-ore-ui-look).
+
+- The background is #313233 with a #1E1E1F outline. A light title bar (#D0D1D5 with a #B1B2B6 shadow below) has a MinecraftTen "2048" on the left and the score and a close button on the right. A 1 px line sets off the close button.
+- The board is a well. A #242425 strip runs along the top of a #313233 base, and the 16 cells are #242425 pits inside a #1E1E1F outline.
+- Tiles are square-cornered, like Ore UI buttons: an outline, a shine on the top and left, a lighter right and bottom edge and a 2 px shadow below. From 2 upward they are #D0D1D5 (general face), #8C8D90, #BD6429, #FFB98A, #CE2727, #FF8A8A, #E1B922, #387E24, #9DDF77, #2E6BE5, #D9AF4E (2048), #4D26BD and #C42B9B, with dark digits on light faces. `tools/gen-tiles.mjs` draws them.
+- The direction buttons are general buttons with pixel chevrons, and New is a green colored button. The direction pads sit at the middle of each side of the board, New at the bottom right, and the status text centered below the board.
+- Slots, buttons and the script are the same as v1.1.0. This look was checked only by generating the JSON and has not been seen in game yet `{needs measurement}`. The clip below shows the earlier look.
+
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-2048-addon.mp4').default} />
 
 ## 9. Example: matchmaking queue

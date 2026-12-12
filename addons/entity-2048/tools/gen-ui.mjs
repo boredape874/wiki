@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ORE, KIND, rect, heading, bevel, bevelLabel, pixels, ICON } from "../../_shared/ore-ui.mjs";
 
 const NS = "e2048";
 const TEXTURES = `textures/ui/${NS}`;
@@ -117,19 +118,19 @@ function board(mode) {
   };
 }
 
-const one = (name, size, offset, index, child) => ({
+const one = (name, size, offset, index, child, extra = {}) => ({
   [name]: {
     type: "stack_panel", orientation: "vertical", collection_name: "container_items", size, offset,
     anchor_from: "top_left", anchor_to: "top_left", layer: 3,
-    controls: [{ [`slot@${NS}.${child}`]: { collection_index: index, size } }],
+    controls: [{ [`slot@${NS}.${child}`]: { collection_index: index, size, ...extra } }],
   },
 });
 
-function face(bg, content) {
-  return { type: "panel", size: ["100%", "100%"], controls: [{ bg: { type: "image", texture: bg, size: ["100%", "100%"] } }, content] };
+function faces(kind, content) {
+  return ["default", "hover", "pressed"].map((state) => ({ [state]: bevel(kind, state, content) }));
 }
 
-function quickButton(name, index, content, size) {
+function quickButton(name, index, kind, content, size) {
   return {
     [name]: {
       type: "button",
@@ -147,23 +148,28 @@ function quickButton(name, index, content, size) {
         { from_button_id: "button.menu_select", to_button_id: "button.container_auto_place", mapping_type: "pressed", consume_event: false },
         { from_button_id: "button.menu_ok", to_button_id: "button.container_auto_place", mapping_type: "focused", consume_event: false },
       ],
-      controls: [
-        { default: face("textures/ui/button_borderless_light", content) },
-        { hover: face("textures/ui/button_borderless_lighthover", content) },
-        { pressed: face("textures/ui/button_borderless_lightpressed", content) },
-      ],
+      controls: faces(kind, content),
     },
   };
 }
 
-const arrow = (texture) => ({ arrow: { type: "image", layer: 2, texture, size: [14, 14] } });
+// A pixel icon from the shared set drawn at 2x, centered on the button face and moved with it.
+const arrow = (name) => ({ color, offset }) => {
+  const rows = ICON[name];
+  return [{
+    arrow: {
+      type: "panel", size: [rows[0].length * 2, rows.length * 2], offset, anchor_from: "center", anchor_to: "center", layer: 6,
+      controls: pixels(rows, color, { scale: 2 }),
+    },
+  }];
+};
 
-function slotButton(name, index, content, size, anchor) {
+function slotButton(name, index, kind, content, size, anchor) {
   return {
     [name]: {
       type: "stack_panel", orientation: "vertical", size, collection_name: "container_items",
       anchor_from: anchor, anchor_to: anchor,
-      controls: [quickButton("b", index, content, size)],
+      controls: [quickButton("b", index, kind, content, size)],
     },
   };
 }
@@ -175,32 +181,80 @@ function dpad() {
     type: "panel",
     size: [PAD * 3, PAD * 3],
     controls: [
-      slotButton("up", b, arrow("textures/ui/gameTipArrow_up"), size, "top_middle"),
-      slotButton("down", b + 1, arrow("textures/ui/gameTipArrow_down"), size, "bottom_middle"),
-      slotButton("left", b + 2, arrow("textures/ui/gameTipArrow_left"), size, "left_middle"),
-      slotButton("right", b + 3, arrow("textures/ui/gameTipArrow_right"), size, "right_middle"),
+      slotButton("up", b, "general", arrow("chevronUp"), size, "top_middle"),
+      slotButton("down", b + 1, "general", arrow("chevronDown"), size, "bottom_middle"),
+      slotButton("left", b + 2, "general", arrow("chevronLeft"), size, "left_middle"),
+      slotButton("right", b + 3, "general", arrow("chevronRight"), size, "right_middle"),
     ],
   };
 }
 
-const newButton = () =>
-  slotButton("new", SLOT.buttons + 4, { text: { type: "label", layer: 2, text: "New", localize: false, color: [0.2, 0.2, 0.2] } }, [PAD * 3, 20], "bottom_right");
+const NEW = [PAD * 3, 20];
+const newButton = () => slotButton("new", SLOT.buttons + 4, "colored", bevelLabel("New", { scale: 0.8 }), NEW, "top_left");
+
+// Title bar after the InvUI DDUI add-ons: a light general-tone bar with a MinecraftTen title,
+// the score on the right and a bar-style close button split off by a 1 px line.
+const TITLE_BAR = { height: 19, shadow: 2, button: 21 };
+const WINDOW = [WINDOW_W, BOARD + 56];
+const BOARD_Y = 28;
+const PAD_Y = BOARD_Y + (BOARD - PAD * 3) / 2;
+
+function barFace(state) {
+  const pressed = state === "pressed";
+  const face = state === "default" ? KIND.general.face : KIND.general.hover;
+  return {
+    type: "panel", size: ["100%", "100%"],
+    controls: [
+      { face: rect(face, ["100%", "100% - 2px"], [0, pressed ? 2 : 0], { layer: 1 }) },
+      ...(pressed ? [] : [{ shadow: rect(KIND.general.hover, ["100%", 2], [0, 0], { layer: 1, anchor_from: "bottom_left", anchor_to: "bottom_left" }) }]),
+      { icon: { type: "panel", size: [7, 7], offset: [0, pressed ? 1 : -1], anchor_from: "center", anchor_to: "center", layer: 2, controls: pixels(ICON.close, ORE.textDark) } },
+    ],
+  };
+}
+
+function closeButton(x) {
+  return {
+    close: {
+      type: "button", size: [TITLE_BAR.button, TITLE_BAR.height + TITLE_BAR.shadow], offset: [x, 1], anchor_from: "top_left", anchor_to: "top_left", layer: 4,
+      default_control: "default", hover_control: "hover", pressed_control: "pressed",
+      sound_name: "random.click", sound_volume: 1.0, sound_pitch: 1.0,
+      button_mappings: [
+        { from_button_id: "button.menu_select", to_button_id: "button.menu_exit", mapping_type: "pressed" },
+        { from_button_id: "button.menu_ok", to_button_id: "button.menu_exit", mapping_type: "focused" },
+      ],
+      controls: ["default", "hover", "pressed"].map((state) => ({ [state]: barFace(state) })),
+    },
+  };
+}
+
+function titleBar() {
+  const close = WINDOW[0] - 1 - TITLE_BAR.button;
+  return [
+    { bar: rect(KIND.general.face, [WINDOW[0] - 2, TITLE_BAR.height], [1, 1], { layer: 2 }) },
+    { bar_shadow: rect(KIND.general.hover, [WINDOW[0] - 2, TITLE_BAR.shadow], [1, 1 + TITLE_BAR.height], { layer: 2 }) },
+    { title: heading("2048", [8, 6], { color: ORE.textDark }) },
+    one("score", [120, 10], [close - 8 - 120, 7], SLOT.score, "slot_label", { color: ORE.textDark, text_alignment: "right" }),
+    { close_edge: rect(ORE.outline, [1, TITLE_BAR.height + TITLE_BAR.shadow], [close - 1, 1], { layer: 3 }) },
+    closeButton(close),
+  ];
+}
 
 function window(mode) {
+  const side = (WINDOW[0] - BOARD) / 2;
+  const padX = (side - PAD * 3) / 2;
   return {
-    type: "image",
-    texture: "textures/ui/dialog_background_opaque",
-    size: [WINDOW_W, BOARD + 52],
+    type: "panel",
+    size: WINDOW,
     layer: 2,
     controls: [
-      { title: { type: "label", layer: 3, localize: false, color: [0.25, 0.25, 0.25], text: "2048", anchor_from: "top_left", anchor_to: "top_left", offset: [8, 7] } },
-      one("score", [120, 10], [40, 7], SLOT.score, "slot_label"),
-      one("status", [200, 10], [(WINDOW_W - 200) / 2, BOARD + 30], SLOT.status, "slot_label"),
-      { "close@common.close_button": {} },
-      { [`board@${NS}.${mode}_board`]: { layer: 2, anchor_from: "top_middle", anchor_to: "top_middle", offset: [0, 22] } },
-      { [`pad_left@${NS}.dpad`]: { layer: 2, anchor_from: "left_middle", anchor_to: "left_middle", offset: [8, -8] } },
-      { [`pad_right@${NS}.dpad`]: { layer: 2, anchor_from: "right_middle", anchor_to: "right_middle", offset: [-8, -8] } },
-      { new: { type: "panel", size: [PAD * 3, 20], anchor_from: "bottom_right", anchor_to: "bottom_right", offset: [-8, -6], layer: 2, controls: [newButton()] } },
+      { outline: rect(ORE.outline, WINDOW, [0, 0], { layer: 1 }) },
+      { body: rect(ORE.surface, [WINDOW[0] - 2, WINDOW[1] - 24], [1, 23], { layer: 1 }) },
+      ...titleBar(),
+      { [`board@${NS}.${mode}_board`]: { layer: 2, anchor_from: "top_middle", anchor_to: "top_middle", offset: [0, BOARD_Y] } },
+      { [`pad_left@${NS}.dpad`]: { layer: 2, anchor_from: "top_left", anchor_to: "top_left", offset: [padX, PAD_Y] } },
+      { [`pad_right@${NS}.dpad`]: { layer: 2, anchor_from: "top_right", anchor_to: "top_right", offset: [-padX, PAD_Y] } },
+      one("status", [BOARD, 10], [(WINDOW[0] - BOARD) / 2, BOARD_Y + BOARD + 7], SLOT.status, "slot_label", { color: ORE.textInput, text_alignment: "center" }),
+      { new: { type: "panel", size: NEW, anchor_from: "bottom_right", anchor_to: "bottom_right", offset: [-padX, -7], layer: 2, controls: [newButton()] } },
     ],
   };
 }
@@ -254,7 +308,7 @@ const ui = {
   ...movers.defs,
   ...finals.defs,
   slot_label: {
-    type: "label", localize: false, text: "#text", color: [0.25, 0.25, 0.25], font_scale_factor: 0.8,
+    type: "label", localize: false, text: "#text", color: ORE.text, font_scale_factor: 0.8,
     bindings: [slotText, { binding_type: "view", source_property_name: CLEAN, target_property_name: "#text" }],
   },
   empty_cell: { type: "panel", size: [18, 18] },
