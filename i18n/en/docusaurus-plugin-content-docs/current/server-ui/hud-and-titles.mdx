@@ -369,3 +369,15 @@ How the rules map to the code:
 - The label text is a literal, so it has `"localize": false` (TXT-01). `#body` is a string with the prefix removed, so the numeric drawing problem (TXT-06) does not occur. To show a number, join it to a string.
 
 Values picked without a basis in the wiki: the label's position and size, and the animation times. Hanging `anims` on a factory-created panel worked in this setup `{measured}`. Recipe 8 has the same shape with `destroy_at_end` destroying the control and is `{working pack}`.
+
+### 10.1 Download and try it
+
+An add-on that holds the resource pack files above unchanged, plus a behavior pack. Using the test item "HUD Quickstart" makes the script run `/title @s title hudlabel_demo:Welcome`. Using it while sneaking sends a title without the prefix, `Plain title`, so you can compare it with the vanilla title.
+
+<AddonDownload id="hud-quickstart" />
+
+1. Open the file to import it, and in a new world (cheats on) turn on the behavior pack `[bedrock-research]hud-quickstart-bp`. The resource pack comes along as a dependency. No experimental toggles are needed.
+2. Take "HUD Quickstart" (`bwiki:hud_quickstart_test`) from the items category of the creative inventory and use it. `/give @s bwiki:hud_quickstart_test` also works.
+3. If `Welcome` appears at the top center of the screen and then disappears, it works.
+
+The UI files are exactly what was measured above, but the packaged form (manifest names and UUIDs, the behavior pack, the test item) and the path through the `/title` command have not been turned on in game `{needs measurement}`. The command's title goes to the same title channel, so the result is expected to match `setTitle` `{inferred}`. The resource pack manifest uses `format_version` 2 like the other example add-ons, and its UUIDs differ from the example above.
