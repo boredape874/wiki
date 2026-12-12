@@ -399,12 +399,12 @@ The entity has 243 slots (HOST-16).
 | Pages and starting | Form buttons. The form closes and opens again | Quick move buttons. The screen stays open and only slots change |
 | Material and reward counts | Button text | The slot item amount, drawn with `#inventory_stack_count` |
 
-Picking goes through the server, but the delay before the details changed was barely noticeable. The selection mark (yellow border) checks the cell item's lore for `SELECTED`.
+Picking goes through the server, but the delay before the details changed was barely noticeable. The selection mark (from v1.3.0 a selected card with a gold border) checks the cell item's lore for `SELECTED`.
 
 ### 7.3 Decisions
 
 - **Keep pick buttons in slots apart from the icon slots.** Quick-moving the icon slot item emptied the slot for a moment, the empty-cell rule hid it, and the row shrank and grew back. Each cell gets its own hidden pick slot, and the cell keeps its size even when empty.
-- **Pass the start button state through the button slot item.** Every half second the script counts the materials and adds or removes `READY` in the button item's lore. With `READY` the button draws a green `Start research`, without it a grey `Not enough materials`.
+- **Pass the start button state through the button slot item.** Every half second the script counts the materials and adds or removes `READY` in the button item's lore. With `READY` the button draws a green `Start research`, without it a grey `Not enough materials` (from v1.3.0 the green one is a colored button and the grey one a disabled button).
 - **Show the first tab's content when the screen opens.** The first tab's content is visible while the second tab toggle is off (`(not #toggle_state)`), and the first tab toggle has `toggle_default_state: true`.
 
 ### 7.4 Example add-on
@@ -416,9 +416,18 @@ Picking goes through the server, but the delay before the details changed was ba
 3. Hold the item and tap the middle of the screen to open the research screen.
 4. Sneak and use the item to reset the research and get 64 of each of the 10 materials.
 
+The v1.3.0 window has the Ore UI look of [InvUI-based DDUI imitation section 3.1](./ddui/index.mdx#31-ore-ui-look). The colors are the values of `addons/_shared/palette.json` in the wiki repository, applied to `textures/ui/White` images, and the UI file `ui/ers_box.json` is written by hand.
+
+- Window: a #313233 body inside a #1E1E1F outline. At the top is a light title bar (#D0D1D5 with a 2 px #B1B2B6 shadow below) with a MinecraftTen `Research` in the middle and a close button (X icon) on the right, set off by a 1 px line. The window is 326x190.
+- Tabs: they sit on top of the title bar. The selected tab runs into the bar in the same light color with dark text. Unselected tabs are card color #48494A with white text, #585959 on hover.
+- The cell area on the left and the details on the right are wells (#313233, 2 px #242425 along the inner top). Cells, the detail icon and the material and reward cells are cards (outline #6D6D6E, face #48494A), and the picked cell is a selected card (face #6D6D6E, outline #B1B2B5) with a 1 px gold (#D9AF4E) border.
+- The page arrows are general buttons (face #D0D1D5) with pixel arrows. The start button is a colored button (green #387E24, white text) when `READY` and a disabled button (face #B1B2B6, text #595A5C) otherwise. The `Researched` note is light green text (#9DDF77) in a well.
+- Text is white, the description and the `Materials` and `Rewards` headers are #D0D1D4, the `Pick a research.` hint is #B1B2B5 and the message at the bottom is #FF8A8A.
+- Slots, buttons, bindings and the script are the same as v1.2.0; only the look changed. The look was checked only by inspecting the JSON and has not been seen in game yet `{needs measurement}`. The screenshot above and the video below show the look before v1.3.0.
+
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-research-screen-addon.mp4').default} />
 
-Example add-on measurement video (mobile 1.26.63, 2026-11-15).
+Example add-on measurement video (mobile 1.26.63, 2026-11-15, look before v1.3.0).
 
 ## 8. 2048 test: animation replay and flicker
 
