@@ -15,4 +15,5 @@ Docusaurus는 `docs/`만 빌드하므로 이 폴더는 사이트에 나오지 �
 | [block-item-definition-nbt.md](./block-item-definition-nbt.md) | `docs/server/custom-items-and-blocks.mdx` "블록·아이템 정의 NBT에서 실측한 것" |
 | [structure-renderer.md](./structure-renderer.md) | `docs/design/structure-renderer.mdx` "2. 속성 전체" |
 | [client-1-26-65-findings.md](./client-1-26-65-findings.md) | `docs/json-ui/files-and-definitions.mdx` 1.11절, `docs/ore-ui/overview.mdx`, `docs/scripting/versions-and-beta.mdx`, `docs/basics/manifest.mdx`, `docs/content/functions-and-commands.mdx` 7절, `docs/rendering/` 머티리얼과 Molang 절 |
+| [client-1-26-70-findings.md](./client-1-26-70-findings.md) | `docs/content/entities.mdx` 기본값 차이 표, 커스텀 블록 위 스폰, 엔더 드래곤, damage_sensor, trail, `docs/json-ui/input-buttons-toggles.mdx` 상자 칸과 폼 슬라이더, `docs/server/server-software.mdx` |
 | [pack-access-strategies.md](./pack-access-strategies.md) | `docs/basics/pack-delivery-and-encryption.mdx`, `docs/ore-ui/modifying-pages.mdx`, ALT-11 |

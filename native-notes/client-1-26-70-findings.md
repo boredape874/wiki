@@ -1,0 +1,108 @@
+# Windows 1.26.70.3 클라이언트 분석과 실측 조건
+
+짝이 되는 사이트 페이지는 절마다 적었다. 코드 절의 분석 대상은 Windows 1.26.70.3 `Minecraft.Windows.exe`(이미지 베이스 `0x140000000`)이고 주소는 이 판의 VA다. 판 번호가 바뀌면 주소도 바뀐다. 실측 절은 사이트 페이지에 실은 결론의 환경, 팩 구성, 관찰값이다. JSON UI 엔진 분석은 `native-binary/json-ui-1.26.70.3/`에 있다.
+
+## 엔티티 컴포넌트 엔진 기본값
+
+짝: `docs/content/entities.mdx` "인게임 문서와 MS Learn 레퍼런스의 기본값 차이".
+
+기본값이 정해지는 경로는 셋이다.
+
+- 스키마 등록 함수: `SharedTypes` 정의를 쓰는 goal이다. 필드를 등록할 때 `definition::DEFAULT_*` 상수를 기본값 인자로 넘긴다(등록 도우미 `0x14452dae0`, `0x14453b480` 등). drop_item_for, explore_outskirts, fire_at_target, offer_flower, play, ranged_attack이 이 경로다.
+- 공용 goal 파서: `0x149af1310`이 공용 정의 생성자 `0x1444f8c40`을 부른 뒤 파서 `0x1444f9730`을 부른다. 파서는 모든 goal 키를 한 함수에서 차례로 읽고, 키마다 없을 때 쓸 값을 인자로 넘긴다. 인자가 기존 멤버 값이면 생성자 값이 남는다. float_wander, follow_mob, follow_owner, move_to_village, stroll_towards_village, pickup_items, share_items, random_look_around, random_look_around_and_sit, roll이 이 경로다.
+- 일반 컴포넌트 스키마: 필드 설명자에 멤버 오프셋과 기본값을 함께 적는다. boostable, looked_at이 이 경로다.
+
+| 컴포넌트 | 필드 | 엔진 기본값 | 근거 |
+| --- | --- | --- | --- |
+| `behavior.drop_item_for` | `cooldown` | 0.25 | `DEFAULT_TOTAL_COOLDOWN_SECONDS` (`0x14f4b2740`) |
+| `behavior.explore_outskirts` | `min_dist_from_target` | 2.25 | `DEFAULT_MINIMUM_DISTANCE_FROM_TARGET` (`0x14f4ca9e0`) |
+| `behavior.fire_at_target` | `attack_range` | 2 ~ 16 | 등록할 때 (2.0, 16.0)을 함께 넘김 (`0x14f4d7020`). 키가 없을 때 쓰는 값이라는 것은 추정 |
+| `behavior.float_wander` | `surface_xz_dist`, `surface_y_dist` | 8, 8 | 공용 파서 기본값, 생성자도 8, 8 |
+| `behavior.float_wander` | `use_home_position_restriction` | true | 공용 파서, 멤버 `+0x798` |
+| `behavior.follow_mob` | `use_home_position_restriction` | false | 공용 파서, 멤버 `+0x88`. 키 순서로 짝지은 추정 |
+| `behavior.follow_owner` | `ignore_vibration` | true | 공용 파서 |
+| `behavior.follow_owner` | `post_teleport_distance` | -1 | 공용 파서. goal이 -1을 어떻게 바꾸는지는 따라가지 않았다 |
+| `behavior.offer_flower` | `chance_to_start` | 0.000125 | `DEFAULT_CHANCE_TO_START` (`0x14453d1f0`) |
+| `behavior.play` | `chance_to_start` | 0.0025 | `DEFAULT_CHANCE_TO_START` (`0x14f5577f0`) |
+| `behavior.pickup_items`, `behavior.share_items` | `max_dist` | 1.0 | 공용 파서, 멤버 `+0x3c` |
+| `behavior.random_look_around`, `behavior.random_look_around_and_sit` | `min_look_time`, `max_look_time` | 20, 40 | 공용 파서, 멤버 `+0x1a8`, `+0x1ac`. `look_time`(없으면 2, 4)도 같은 두 멤버에 먼저 쓰인다 |
+| `behavior.random_look_around`, `behavior.random_look_around_and_sit` | `min_angle_of_view_horizontal`, `max_angle_of_view_horizontal` | -180, 180 | 공용 파서, 멤버 `+0x1b4`, `+0x1b8` |
+| `behavior.roll` | `probability` | 0.02 | 공용 파서 |
+| `boostable` | `speed_multiplier` | 1.35 | 필드 설명자. 같은 곳에서 `duration`은 3.0 (`0x14417dd80`) |
+
+- `follow_owner`의 `post_teleport_distance`에 키가 없으면 1을 넣는 업그레이드 함수 `0x1440ccac0`도 있다. 언제 불리는지는 확인하지 않았다.
+- `move_to_village`, `stroll_towards_village`: 공용 파서에 같은 이름 키가 여럿이라 어느 멤버를 읽는지 짝짓지 못했다. `cooldown_time`은 세 곳 모두 0.0, `goal_radius`는 한 곳뿐이고 0.5, `start_chance`는 한 곳이 0.1(`random_sitting` 묶음), 다른 한 곳이 생성자 값 1.0(`goal_radius`와 같은 묶음)이다. 두 goal의 JSON 스키마 `0x14f60fa20`, `0x14f615ba0`은 기본값을 넘기지 않는다.
+- `ranged_attack`의 `attack_interval`: 스키마 `0x14f56def0`이 기본값 인자 없이 등록한다. 기본값을 넣는 생성자는 찾지 못했다.
+- `looked_at`의 `set_target`: 스키마 `0x14505e1e0`이 전용 파서 `0x145063d80`으로 읽고 정의 `+0x140`에 쓴다(`never` 0, `once_and_stop_scanning` 1). 옛 불리언 값을 바꾸는 업그레이드 함수는 `0x1440ccc70`이다. 키가 없을 때 남는 생성자 값은 찾지 못했다.
+
+## minecraft:trail의 26.70 스키마
+
+짝: `docs/content/entities.mdx`의 `minecraft:trail` 행.
+
+- 스키마 등록 함수는 `0x14b562690`이다. `TrailComponentDefinition`(타입 해시 `0x493528b7`)의 26.70 멤버를 `placement_filter`, `block_type`, `offset`, `placement_conditions`, `shape`, `extent`, `placement_checks`, `place_only_on_block_position_change` 순서로 등록한다.
+- `placement_conditions` 항목 타입은 `SharedTypes::v1_26_70::TrailComponentDefinition::PlacementCondition`(`0xed20bfc3`)이고 멤버는 `y_offset`(`0x4b95f515`)과 `block_types`(`0xccf7ed9d`) 둘이다.
+- 열거형은 `TrailShape`(`corners`, `square`, `circle`)와 `TrailPlacementChecks`(`none`, `block`, `standard`)다.
+
+## 엔더 드래곤 타입과 원거리 렌더
+
+짝: `docs/content/entities.mdx` "ender dragon 런타임 ID".
+
+엔더 드래곤의 ActorType 값은 `0xb35`다. 이 상수를 직접 비교하거나 넘기는 곳을 모두 찾아 함수의 역할을 읽었고, 시야 절두체, 거리 컬링, 렌더 거리를 다루는 함수는 없었다. 드래곤의 C++ 클래스가 가상 함수를 재정의해서 생기는 차이는 확인하지 않았다.
+
+| 함수 | 역할 |
+| --- | --- |
+| `0x141324a30` | Realms Story 이벤트 보고 |
+| `0x14307bae0`, `0x145f52510` | 죽을 때 몸을 눕히는 회전을 드래곤과 위더만 건너뜀 |
+| `0x143fed890` | 피해 출처가 드래곤이면 무적으로 판정 |
+| `0x14404a380`, `0x144060b80` | 오래된 엔티티 정의를 올릴 때 드래곤과 위더에 `minecraft:boss` 등을 추가 |
+| `0x143067560` | 드래곤 렌더러에 `entity_beam` 렌더 파트를 붙임 |
+| `0x14868a5a0` 외 7개 | 드래곤 전용 goal의 타입 검사 |
+| `0x148025d90` 외 3개, `0x149cf0070` | 드래곤 타입 액터 조회 |
+| `0x143733800`, `0x144275830` | 액터 타입 등록표 |
+| `0x145c88890` | 음악 선택(추정) |
+
+실측(2026-12-10)은 같은 12 px 상자 지오메트리, scale 6, 중력과 AI 없음인 두 엔티티를 나란히 두고 20블록씩 멀어지며 보았다.
+
+## server-wakeup-frequency 기본값 (프리뷰 Windows BDS 1.26.70.26)
+
+짝: `docs/server/server-software.mdx`의 `server-wakeup-frequency`. 이 절의 주소는 `bedrock_server.exe`의 VA다.
+
+- 문자열 `0x14dcfca81`을 읽는 곳은 `server.properties` 파서 `0x1407f8880` 하나다. 값을 정수로 바꿔 설정 구조체 `+0x100`에 쓴다. `server-performance-warning-threshold-ms`는 `+0x104`다.
+- 설정 구조체 생성자 `0x1407c9d40`이 `+0xf8`부터 16바이트를 상수 `0x14d9361d0`(정수 `32, 30, 200, 125`)으로 채운다. 키가 없으면 파서가 이 필드를 건드리지 않는다.
+
+## 커스텀 블록 위 자연 스폰 (2026-12-10)
+
+짝: `docs/content/entities.mdx` 스폰 절의 "커스텀 블록 위 스폰".
+
+평지 오버월드, 정오, 낮 주기 끔, 난이도 보통에서 플레이어 둘레 y -61에 97블록 길이의 띠를 깔았다. 스폰된 몹은 2틱 뒤에 지우고 발밑 블록별로 세었다. 약 5분 동안의 수다.
+
+| 블록 | 띠 폭 | animal 규칙 몹 | `brightness_filter` 없는 monster 규칙 몹 |
+| --- | --- | --- | --- |
+| 잔디 | 32 | 16 | 16 |
+| `geometry.full_block`과 `material_instances`, render method 기본값 | 16 | 7 | 해당 없음 |
+| 같은 구성에 `render_method: opaque` | 16 | 5 | 해당 없음 |
+| 컴포넌트 없음 | 16 | 0 | 해당 없음 |
+| `render_method: alpha_test` | 16 | 0 | 해당 없음 |
+
+animal 규칙은 `spawns_on_surface`와 다섯 블록을 모두 적은 `spawns_on_block_filter`를 썼다. monster 규칙은 잔디만 걸렀다.
+
+## 상자 칸과 폼 슬라이더 입력 (2026-12-10)
+
+짝: `docs/json-ui/input-buttons-toggles.mdx`의 마커 칸, `focus_enabled: false`, Q만 막기, 폼 슬라이더 손잡이 항목.
+
+- 입력은 실제 마우스와 키보드다. 약 100 ms보다 짧은 클릭은 상자 클릭으로 처리되지 않아 누름마다 150 ms를 유지했다.
+- 작은 상자 grid의 칸 버튼에 `focus_enabled: false`를, 큰 상자 grid의 칸 버튼에 drop 매핑 두 항목을 뺀 `button_mappings`를 주었다. 행동 팩은 `minecraft:item` 엔티티 스폰을 모두 채팅으로 알렸다.
+- drop 매핑을 뺀 칸: Q를 두 번 눌러도 10개 그대로였고 아이템 엔티티가 없었다. 같은 화면의 바닐라 칸은 Q 한 번에 16개에서 15개가 됐다.
+- 슬라이더는 0에서 100까지 하나뿐인 `ModalFormData`다. 40x40 손잡이의 위쪽 가장자리를 끌어 80에서 45로, 왼쪽 위 모서리를 끌어 45에서 76으로, 가운데를 끌어 50에서 80으로 움직였다.
+
+## damage_sensor의 deals_damage 형식 (BDS 1.26.70.3 Linux, 2026-12-10)
+
+짝: `docs/content/entities.mdx` "damage_sensor".
+
+format 1.21.40, 1.21.50, 1.26.30, 1.26.70 엔티티에 값을 하나씩 주고 `applyDamage(5)`를 entityAttack과 fall로 한 번씩 불렀다. 시작 체력은 20이다.
+
+| 값 | 로그 | `applyDamage` | 체력 |
+| --- | --- | --- | --- |
+| `false`, `true` | `unknown child schema option type. Allowed types: 'string'` | 피해를 받음 | 15 |
+| `"no"`, 배열이 아닌 객체 안의 `"no"` | 없음 | false | 20 |
+| `"no_but_side_effects_apply"` | 없음 | true, `entityHurt` 없음 | 20 |

@@ -931,6 +931,23 @@ TXT-11 의 "bare 번역 키는 번역되지 않음" 은 이 label 경로에서�
 - `button_mappings` 에 `insert_back` 한 `global` 매핑(`button.menu_inventory_drop` 에서 `button.menu_exit`)으로 Q 가 폼을 닫았다(MOD-03).
 - 두 팩의 `replace`(MOD-13): `chat_screen_content` 의 `new_messages_button` 을 둘 다 같은 이름으로 바꾸면 위 팩 것이 남고 두 팩의 `insert_back` 은 모두 들어갔다. `pause_screen_content` 의 `skin_panel` 을 아래 팩이 다른 이름으로 바꾸면 위 팩의 `replace` 와 `insert_back` 이 모두 빠졌고 content log 에는 줄이 없었다.
 
+## 팩 없는 입력 폼의 자리 (2026-12-13)
+
+`ModalFormData` 에 `textField` 하나와 `submitButton` 을 두고 리소스 팩 없이 연 화면의 `ui_tree` 사각형이다. 큰 창은 클라이언트 1920x1080, GUI 480x270, 배율 4다. 작은 창은 클라이언트 474x264, GUI 476x264, 배율 1이다. 값은 클라이언트 px 이고 `위치 크기` 순서다.
+
+| 컨트롤 | 큰 창 | 작은 창 |
+| --- | --- | --- |
+| `popup_dialog` | 510,140 900x800 | 125,32 224x200 |
+| `close` | 1318,148 84x84 | 326,34 21x21 |
+| `title_label` | 540,176 840x40 | 132,41 209x10 |
+| `panel_indent` | 542,232 836x676 | 133,55 208x169 |
+| `scrolling_view_port` | 550,232 820x668 | 135,55 204x167 |
+| `option_label` | 558,232 804x40 | 137,55 200x10 |
+| `option_text_edit_control` | 558,280 804x120 | 137,67 200x30 |
+| `submit_button` | 558,416 804x128 | 137,101 200x32 |
+
+작은 창의 폭이 1 작은 것은 클라이언트 폭 474가 GUI 폭 476보다 작아 줄어든 값이다.
+
 ## HUD 마우스 입력 jui70-kn-7, kn-7b (2026-12-12)
 
 - `hud_screen` 에 `always_accepts_input: true` 를 준 kn-7 과 주지 않은 kn-7b 의 결과가 같았다. HUD 가 맨 위일 때 포인터를 버튼에 두면 `hover_control`, 누르고 있어도 `hover_control` 이었다(INP-16).
