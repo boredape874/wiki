@@ -2,7 +2,7 @@
 title: Server form API and form types
 description: "How to use ActionFormData, MessageFormData and ModalFormData of @minecraft/server-ui, response handling, raw form JSON sent by server software, and the structure of the vanilla server form screen"
 sidebar_position: 2
-sources: [ms-learn, bedrock-wiki, bedrock-samples, repo-multiselect, private-research, minecraft-changelog-26-70]
+sources: [ms-learn, bedrock-wiki, bedrock-samples, repo-multiselect, private-research, minecraft-changelog-26-70, npm-minecraft-server]
 ---
 
 A server form is a feature where the server opens one window for a player and receives the response. There are three kinds of form, and the server decides only the kinds and order of text, buttons and input fields. The shape is drawn by the client's vanilla UI (`server_form.json`). This page covers how to make forms with the Script API, how to read responses, the shape of forms when server software (Dragonfly and others) sends them directly as JSON, and the structure of the vanilla screen. How to change the shape of a form is in [Reskinning server forms](./reskinning-server-forms.mdx), and the checkbox list row is in [multiselect](./multiselect.mdx).
