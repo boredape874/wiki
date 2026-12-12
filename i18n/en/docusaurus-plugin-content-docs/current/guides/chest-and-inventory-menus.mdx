@@ -29,7 +29,7 @@ The two methods differ as follows.
 
 ## Minimal example
 
-A menu with nine hotbar swap buttons on one entity chest slot. A player whose 36 inventory slots are all full can still press them. It comes from the example add-on `hotbar-swap-buttons` v1.0.0 (measured in a Windows 1.26.65.1 local world). The entity and UI files are the add-on's as they are, without the comparison drop button and the launcher item, and `main.js` keeps only the swap button part of the add-on script. Use the add-on's manifests (the behavior pack depends on the resource pack uuid and `@minecraft/server` 2.0.0, and `scripts/main.js` is the entry).
+A menu with nine hotbar swap buttons on one entity chest slot. A player whose 36 inventory slots are all full can still press them. It comes from the example add-on `hotbar-swap-buttons`. The press behavior was measured with v1.0.0 in a Windows 1.26.65.1 local world. The UI file is from v1.1.0, which turns the buttons into Ore UI buttons (a light #D0D1D5 face inside a #1E1E1F outline, light on the top and left, a shadow below, a dark number, and a drop when pressed); this look has not been seen in game yet `{needs measurement}`. The entity and UI files are the add-on's as they are, without the comparison drop button and the launcher item, and `main.js` keeps only the swap button part of the add-on script. Use the add-on's manifests (the behavior pack depends on the resource pack uuid and `@minecraft/server` 2.0.0, and `scripts/main.js` is the entry).
 
 <AddonDownload id="hotbar-swap-buttons" />
 
@@ -207,30 +207,66 @@ system.afterEvents.scriptEventReceive.subscribe((event) => {
 {
   "namespace": "hsb_box",
 
-  "face": {
-    "type": "image", "texture": "textures/ui/White", "size": [ "100%", "100%" ], "layer": 40, "color": "$face_color", "alpha": 0.85,
+  "rect": { "type": "image", "texture": "textures/ui/White", "anchor_from": "top_left", "anchor_to": "top_left" },
+
+  "raised": {
+    "type": "panel", "size": [ "100%", "100%" ],
     "controls": [
-      { "n": { "type": "label", "layer": 41, "localize": false, "color": [ 1, 1, 1 ], "text": "$n", "font_scale_factor": 0.8 } }
+      { "container@hsb_box.rect": { "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%", "100%" ], "offset": [ 0, 0 ], "layer": 1 } },
+      { "face@hsb_box.rect": { "color": "$face_color", "size": [ "100% - 2px", "100% - 4px" ], "offset": [ 1, 1 ], "layer": 2 } },
+      { "shadow@hsb_box.rect": { "color": "$shadow_color", "size": [ "100% - 2px", 2 ], "offset": [ 1, -1 ], "layer": 2, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } },
+      { "shine_top@hsb_box.rect": { "color": [ 1, 1, 1 ], "alpha": "$shine_alpha", "size": [ "100% - 3px", 1 ], "offset": [ 1, 1 ], "layer": 3 } },
+      { "shine_left@hsb_box.rect": { "color": [ 1, 1, 1 ], "alpha": "$shine_alpha", "size": [ 1, "100% - 6px" ], "offset": [ 1, 2 ], "layer": 3 } },
+      { "edge_right@hsb_box.rect": { "color": "$edge_color", "size": [ 1, "100% - 4px" ], "offset": [ -1, 1 ], "layer": 3, "anchor_from": "top_right", "anchor_to": "top_right" } },
+      { "edge_bottom@hsb_box.rect": { "color": "$edge_color", "size": [ "100% - 3px", 1 ], "offset": [ 1, -3 ], "layer": 3, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } }
+    ]
+  },
+
+  "pressed": {
+    "type": "panel", "size": [ "100%", "100%" ],
+    "controls": [
+      { "container@hsb_box.rect": { "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%", "100% - 3px" ], "offset": [ 0, 0 ], "layer": 1, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } },
+      { "face@hsb_box.rect": { "color": "$face_color", "size": [ "100% - 2px", "100% - 5px" ], "offset": [ 1, -1 ], "layer": 2, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } },
+      { "shine_top@hsb_box.rect": { "color": [ 1, 1, 1 ], "alpha": "$shine_alpha", "size": [ "100% - 3px", 1 ], "offset": [ 1, 4 ], "layer": 3 } },
+      { "shine_left@hsb_box.rect": { "color": [ 1, 1, 1 ], "alpha": "$shine_alpha", "size": [ 1, "100% - 7px" ], "offset": [ 1, 5 ], "layer": 3 } },
+      { "edge_right@hsb_box.rect": { "color": "$edge_color", "size": [ 1, "100% - 5px" ], "offset": [ -1, -1 ], "layer": 3, "anchor_from": "bottom_right", "anchor_to": "bottom_right" } },
+      { "edge_bottom@hsb_box.rect": { "color": "$edge_color", "size": [ "100% - 3px", 1 ], "offset": [ 1, -1 ], "layer": 3, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } }
+    ]
+  },
+
+  "face": {
+    "type": "panel", "size": [ "100%", "100%" ], "layer": 40,
+    "controls": [
+      { "parts@$parts": {} },
+      { "n": { "type": "label", "layer": 6, "localize": false, "color": "$ink", "text": "$n", "font_scale_factor": 0.8, "offset": "$ink_offset" } }
     ]
   },
 
   "slot_button": {
     "type": "button", "size": [ 18, 18 ], "anchor_from": "top_left", "anchor_to": "top_left", "focus_enabled": false,
     "default_control": "default", "hover_control": "hover", "pressed_control": "pressed",
+    "$face_default|default": [ 0.816, 0.82, 0.835 ],
+    "$face_hover|default": [ 0.694, 0.698, 0.714 ],
+    "$face_pressed|default": [ 0.694, 0.698, 0.714 ],
+    "$edge_default|default": [ 0.89, 0.89, 0.898 ],
+    "$edge_hover|default": [ 0.89, 0.89, 0.898 ],
+    "$shadow_color|default": [ 0.349, 0.349, 0.357 ],
+    "$shine_hover|default": 0.2,
+    "$ink|default": [ 0.118, 0.118, 0.125 ],
     "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "container_items" } ],
     "button_mappings": [
       { "from_button_id": "button.menu_select", "to_button_id": "$to", "mapping_type": "pressed", "consume_event": false },
       { "to_button_id": "button.container_slot_hovered", "mapping_type": "pressed" }
     ],
     "controls": [
-      { "default@hsb_box.face": { "$face_color": [ 0.2, 0.25, 0.55 ] } },
-      { "hover@hsb_box.face": { "$face_color": [ 0.3, 0.45, 0.85 ] } },
-      { "pressed@hsb_box.face": { "$face_color": [ 0.2, 0.7, 0.3 ] } }
+      { "default@hsb_box.face": { "$parts": "hsb_box.raised", "$face_color": "$face_default", "$edge_color": "$edge_default", "$shine_alpha": 0.2, "$ink_offset": [ 0, -1 ] } },
+      { "hover@hsb_box.face": { "$parts": "hsb_box.raised", "$face_color": "$face_hover", "$edge_color": "$edge_hover", "$shine_alpha": "$shine_hover", "$ink_offset": [ 0, -1 ] } },
+      { "pressed@hsb_box.face": { "$parts": "hsb_box.pressed", "$face_color": "$face_pressed", "$edge_color": "$edge_hover", "$shine_alpha": "$shine_hover", "$ink_offset": [ 0, 2 ] } }
     ]
   },
 
   "slot_name": {
-    "type": "label", "size": [ 160, 10 ], "layer": 40, "localize": false, "color": [ 0.1, 0.1, 0.1 ], "text": "#text",
+    "type": "label", "size": [ 160, 10 ], "layer": 40, "localize": false, "color": [ 0.118, 0.118, 0.125 ], "text": "#text",
     "anchor_from": "top_left", "anchor_to": "top_left",
     "bindings": [
       { "binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text", "binding_condition": "always" },
