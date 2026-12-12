@@ -1,6 +1,6 @@
 import { world } from "@minecraft/server";
 
-const PACK_VERSION = "v1.0.0";
+const PACK_VERSION = "v1.1.0";
 const LAUNCHER = "bwiki:hud_quickstart_test";
 const PREFIXED = "title @s title hudlabel_demo:Welcome";
 const PLAIN = "title @s title Plain title";

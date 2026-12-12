@@ -2,21 +2,38 @@
   "namespace": "hudlabel",
   "label_box": {
     "type": "panel",
-    "size": [ 160, 16 ],
+    "size": [ 160, 18 ],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
     "offset": [ 0, 24 ],
     "anims": [ "@hudlabel.stay" ],
     "controls": [
       {
-        "text": {
-          "type": "label",
-          "text": "#body",
-          "localize": false,
+        "card": {
+          "type": "panel",
+          "size": [ "100%", "100%" ],
           "bindings": [
             { "binding_type": "global", "binding_name": "#hud_title_text_string", "binding_name_override": "#raw" },
-            { "binding_type": "view", "source_property_name": "(('%.14s' * #raw) = 'hudlabel_demo:')", "target_property_name": "#visible" },
-            { "binding_type": "view", "source_property_name": "(#raw - 'hudlabel_demo:')", "target_property_name": "#body" }
+            { "binding_type": "view", "source_property_name": "(('%.14s' * #raw) = 'hudlabel_demo:')", "target_property_name": "#visible" }
+          ],
+          "controls": [
+            { "edge": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%", "100%" ], "layer": 1 } },
+            { "rim": { "type": "image", "texture": "textures/ui/White", "color": [ 0.427, 0.427, 0.431 ], "size": [ "100% - 2px", "100% - 2px" ], "layer": 2 } },
+            { "fill": { "type": "image", "texture": "textures/ui/White", "color": [ 0.282, 0.286, 0.29 ], "size": [ "100% - 4px", "100% - 4px" ], "layer": 3 } },
+            { "shade": { "type": "image", "texture": "textures/ui/White", "color": [ 0, 0, 0 ], "alpha": 0.5, "size": [ "100% - 4px", 1 ], "anchor_from": "bottom_middle", "anchor_to": "bottom_middle", "offset": [ 0, -2 ], "layer": 4 } },
+            {
+              "text": {
+                "type": "label",
+                "text": "#body",
+                "localize": false,
+                "color": [ 1, 1, 1 ],
+                "layer": 5,
+                "bindings": [
+                  { "binding_type": "global", "binding_name": "#hud_title_text_string", "binding_name_override": "#raw" },
+                  { "binding_type": "view", "source_property_name": "(#raw - 'hudlabel_demo:')", "target_property_name": "#body" }
+                ]
+              }
+            }
           ]
         }
       }

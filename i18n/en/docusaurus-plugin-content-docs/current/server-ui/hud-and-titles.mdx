@@ -236,7 +236,7 @@ When carrying item runtime ID x 65536 in the title's subtitle to draw an icon, t
 
 ## 10. Example: showing a HUD label only when the prefix matches
 
-This is a minimal resource pack that shows one HUD label only while the title the server sends starts with a fixed prefix, and draws the text after the prefix in the label. The example worked in game with the code below as is `{measured}` ([example measurement record](../design/content-rendering-claims.mdx#11-wiki-example-measurements), 2026-11-27 Windows 1.26.65). It is Recipe 8 of [Pattern recipes (2)](../json-ui/recipes-toast-and-widgets.mdx) trimmed to fit the rules below.
+This is a minimal resource pack that shows one HUD label only while the title the server sends starts with a fixed prefix, and draws the text after the prefix in the label. The bindings, factory and animation worked in game with the first code, which had only the label `{measured}` ([example measurement record](../design/content-rendering-claims.mdx#11-wiki-example-measurements), 2026-11-27 Windows 1.26.65). The code below later added an Ore UI card behind the label, and the look with the card has not been turned on in game `{needs measurement}`. It is Recipe 8 of [Pattern recipes (2)](../json-ui/recipes-toast-and-widgets.mdx) trimmed to fit the rules below.
 
 Rules it relies on: FILE-01, MOD-02, MOD-04, HOST-15, HOST-27, TXT-01, TXT-06, BND-05, BND-09. The rule text is in [Screen hosts and data channels](../json-ui/screen-hosts-and-data.mdx) (HOST-15, HOST-27), [Modifying vanilla screens](../json-ui/modifying-vanilla.mdx) (MOD-02, MOD-04) and [Files and definitions](../json-ui/files-and-definitions.mdx) (FILE-01). The measurement record is section 6.2 of [Claim measurements](../design/json-ui-claims.mdx#62-hud-title).
 
@@ -280,26 +280,45 @@ hud_label_example/
 
 `ui/hudlabel.json` holds the label and animation definitions. The prefix `hudlabel_demo:` is 14 ASCII bytes, so it is cut with `'%.14s'`. The prefix must be long and unique so it does not collide with another add-on's titles (HOST-15).
 
+The label is drawn in white inside an Ore UI card. The card is four images of `textures/ui/White` tinted with a color: a 1 px outer border `#1E1E1F`, a 1 px inner border `#6D6D6E`, the fill `#48494A`, and a 1 px half-transparent black shadow along the bottom (the colors are `outline`, `cardOutline` and `card` in `addons/_shared/palette.json`). The hide binding is on the card panel `card`, not on the label, so a title without the prefix shows no empty card either. The outer panel `label_box`, which carries the animation, stays always visible as in the first code. The label cannot read the card panel's properties, so it has its own binding that makes `#body`.
+
 ```json
 {
   "namespace": "hudlabel",
   "label_box": {
     "type": "panel",
-    "size": [ 160, 16 ],
+    "size": [ 160, 18 ],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
     "offset": [ 0, 24 ],
     "anims": [ "@hudlabel.stay" ],
     "controls": [
       {
-        "text": {
-          "type": "label",
-          "text": "#body",
-          "localize": false,
+        "card": {
+          "type": "panel",
+          "size": [ "100%", "100%" ],
           "bindings": [
             { "binding_type": "global", "binding_name": "#hud_title_text_string", "binding_name_override": "#raw" },
-            { "binding_type": "view", "source_property_name": "(('%.14s' * #raw) = 'hudlabel_demo:')", "target_property_name": "#visible" },
-            { "binding_type": "view", "source_property_name": "(#raw - 'hudlabel_demo:')", "target_property_name": "#body" }
+            { "binding_type": "view", "source_property_name": "(('%.14s' * #raw) = 'hudlabel_demo:')", "target_property_name": "#visible" }
+          ],
+          "controls": [
+            { "edge": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%", "100%" ], "layer": 1 } },
+            { "rim": { "type": "image", "texture": "textures/ui/White", "color": [ 0.427, 0.427, 0.431 ], "size": [ "100% - 2px", "100% - 2px" ], "layer": 2 } },
+            { "fill": { "type": "image", "texture": "textures/ui/White", "color": [ 0.282, 0.286, 0.29 ], "size": [ "100% - 4px", "100% - 4px" ], "layer": 3 } },
+            { "shade": { "type": "image", "texture": "textures/ui/White", "color": [ 0, 0, 0 ], "alpha": 0.5, "size": [ "100% - 4px", 1 ], "anchor_from": "bottom_middle", "anchor_to": "bottom_middle", "offset": [ 0, -2 ], "layer": 4 } },
+            {
+              "text": {
+                "type": "label",
+                "text": "#body",
+                "localize": false,
+                "color": [ 1, 1, 1 ],
+                "layer": 5,
+                "bindings": [
+                  { "binding_type": "global", "binding_name": "#hud_title_text_string", "binding_name_override": "#raw" },
+                  { "binding_type": "view", "source_property_name": "(#raw - 'hudlabel_demo:')", "target_property_name": "#body" }
+                ]
+              }
+            }
           ]
         }
       }
@@ -360,26 +379,26 @@ hud_label_example/
 }
 ```
 
-The server sends the text after the prefix, for example `player.onScreenDisplay.setTitle("hudlabel_demo:Welcome")`. `Welcome` showed at the top center of the screen and disappeared within about 4 seconds, and the factory-created control was gone after that. The vanilla title did not appear for this prefix. A title without the prefix appeared as in vanilla and the label stayed hidden `{measured}`. The 0.5-second upward slide was not caught on screenshots.
+The server sends the text after the prefix, for example `player.onScreenDisplay.setTitle("hudlabel_demo:Welcome")`. The following is the result of the code before the card was added. `Welcome` showed at the top center of the screen and disappeared within about 4 seconds, and the factory-created control was gone after that. The vanilla title did not appear for this prefix. A title without the prefix appeared as in vanilla and the label stayed hidden `{measured}`. The 0.5-second upward slide was not caught on screenshots. Whether the code with the card shows `Welcome` inside a dark gray card, and shows no empty card without the prefix, was checked only by writing the JSON and running `npm run check` `{needs measurement}`.
 
 How the rules map to the code:
 
 - Vanilla `hud_title_text` has no `bindings` to begin with, so `insert_back` is safe (MOD-04). The hiding binding goes on the whole `hud_title_text`, not on `title_frame` (HOST-27).
 - The label is created by a `hud_title_text_factory` in my own layer. One prefix decides both hiding the vanilla title and turning on the label (HOST-15, HOST-27).
 - A control the factory creates stays after the title ends unless an animation removes it. `destroy_at_end` must equal the `control_ids` key `hud_title_text` (measurement in 6.2). The 3 second wait and 0.5 second move are example values, and their relation to the title's `stay` time was not measured.
-- Every expression contains a `#property` (BND-05). The default of `#visible` is true, so if an expression fails the label is always visible. If hiding does not work, suspect the expression first (BND-09).
+- Every expression contains a `#property` (BND-05). The default of `#visible` is true, so if an expression fails the card and label are always visible. If hiding does not work, suspect the expression first (BND-09).
 - The label text is a literal, so it has `"localize": false` (TXT-01). `#body` is a string with the prefix removed, so the numeric drawing problem (TXT-06) does not occur. To show a number, join it to a string.
 
-Values picked without a basis in the wiki: the label's position and size, and the animation times. Hanging `anims` on a factory-created panel worked in this setup `{measured}`. Recipe 8 has the same shape with `destroy_at_end` destroying the control and is `{working pack}`.
+Values picked without a basis in the wiki: the label's position and size (a 160x18 card), and the animation times. Hanging `anims` on a factory-created panel worked in this setup `{measured}`. Recipe 8 has the same shape with `destroy_at_end` destroying the control and is `{working pack}`.
 
 ### 10.1 Download and try it
 
-An add-on that holds the resource pack files above unchanged, plus a behavior pack. Using the test item "HUD Quickstart" makes the script run `/title @s title hudlabel_demo:Welcome`. Using it while sneaking sends a title without the prefix, `Plain title`, so you can compare it with the vanilla title.
+An add-on that holds the resource pack files above (the code with the card) unchanged, plus a behavior pack. Using the test item "HUD Quickstart" makes the script run `/title @s title hudlabel_demo:Welcome`. Using it while sneaking sends a title without the prefix, `Plain title`, so you can compare it with the vanilla title.
 
 <AddonDownload id="hud-quickstart" />
 
 1. Open the file to import it, and in a new world (cheats on) turn on the behavior pack `[bedrock-research]hud-quickstart-bp`. The resource pack comes along as a dependency. No experimental toggles are needed.
 2. Take "HUD Quickstart" (`bwiki:hud_quickstart_test`) from the items category of the creative inventory and use it. `/give @s bwiki:hud_quickstart_test` also works.
-3. If `Welcome` appears at the top center of the screen and then disappears, it works.
+3. If `Welcome` appears in a dark gray card at the top center of the screen and then disappears, it works.
 
-The UI files are exactly what was measured above, but the packaged form (manifest names and UUIDs, the behavior pack, the test item) and the path through the `/title` command have not been turned on in game `{needs measurement}`. The command's title goes to the same title channel, so the result is expected to match `setTitle` `{inferred}`. The resource pack manifest uses `format_version` 2 like the other example add-ons, and its UUIDs differ from the example above.
+The UI files are the code above as is (v1.1.0). The bindings and animation are what was measured above, but the Ore UI card look, the packaged form (manifest names and UUIDs, the behavior pack, the test item) and the path through the `/title` command have not been turned on in game `{needs measurement}`. The command's title goes to the same title channel, so the result is expected to match `setTitle` `{inferred}`. The resource pack manifest uses `format_version` 2 like the other example add-ons, and its UUIDs differ from the example above.
