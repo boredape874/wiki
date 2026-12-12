@@ -80,6 +80,35 @@ The module type enum in the Windows 1.26.65.1 client has 8 values: `invalid`, `r
 
 `data` and `resources` cannot be placed together in one pack. The module fields are `type`, `uuid`, `version`, `description` (a memo), `language` (only `"javascript"`) and `entry`.
 
+### Minimal resource pack manifest
+
+The least a single resource pack needs. Make new values for the two UUIDs (`header.uuid` and the module `uuid`). Copying example values makes the pack collide with other packs that copied the same example ([UUID](#uuid)). To write it in `format_version` 2, change `version` and `min_engine_version` to arrays (`[1, 0, 0]`).
+
+```jsonc
+{
+  "format_version": 3,
+  "header": {
+    "name": "My RP",
+    "description": "My first resource pack",
+    "uuid": "9943a234-59f6-4747-8e81-6df22d4cf6d4",   // make a new one, do not copy this value
+    "version": "1.0.0",
+    "min_engine_version": "1.26.40"
+  },
+  "modules": [
+    { "type": "resources", "uuid": "6d73316d-93f5-4f44-88b1-9aa27979cca7", "version": "1.0.0" }   // make a new one here too
+  ],
+  "metadata": { "authors": ["Your Name"] }   // effectively required in format 3
+}
+```
+
+### Full behavior pack example
+
+A larger example of a behavior pack that uses scripts.
+
+:::warning[Use your own resource pack's UUID in the dependency]
+The first `dependencies` entry `66c6e9a8-…` is not your resource pack's UUID. Left as it is, it points to some other pack instead of yours, so replace it with the `header.uuid` and `header.version` from your resource pack's `manifest.json`. Make new values for every other UUID in this example too.
+:::
+
 ```json
 {
   "format_version": 3,
