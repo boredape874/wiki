@@ -113,6 +113,8 @@ To show the matching picture when the title is `1` to `5`, merge five controls i
 }
 ```
 
+The original example converted to a number with `(#hud_title_text_string * 1)`. `* 1` on a string gives an empty string, not a number (EXP-31), so this wiki writes `- 0` instead (EXP-16). When an old pack applies `* 1` to a string, read it as `- 0`.
+
 ### 3.2 Updating only when a keyword is present and preserving the value (Preserve Title Texts)
 
 The title changes every time a command arrives, so you need a component that makes an element react only to text containing a specific keyword and ignore the rest. The component below uses `property_bag` so each instance has its own "memory" (`#preserved_text`), so using it several times on the same screen does not conflict (Source: bedrock-wiki, CC BY 4.0).
