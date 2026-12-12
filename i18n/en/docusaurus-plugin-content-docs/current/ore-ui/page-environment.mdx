@@ -77,7 +77,7 @@ The test screen receives, in the `document` capture phase, mouse (`mousedown`, `
 - While Alt is held, `keydown key= code=Alt keyCode=18 repeat=true` keeps arriving. `key` is empty. Some page implementations still assume a held key's repeats may not carry `repeat` and throttle held keys themselves to one press per 120 ms. Which devices behave that way is not verified `{code}`.
 - Wheel, focus, text input and IME composition, and gamepad were pushed out by the Alt repeat lines and left no results (not verified).
 - A touch device sends `mousedown` on a tap but does not send `mousemove` while the finger moves. Scrollbar dragging and screen dragging also receive `touchstart` and `touchmove` and read coordinates from `touches[0]` `{record}`.
-- The `touches` list of a touch event may hold only the finger that changed. A second finger that lands later is not seen together with the first, so two-finger zoom worked only when both fingers landed together `{measured, 2026-10-29}`. Collecting fingers by `identifier` from every `touchstart`, `touchmove` and `touchend` of the page, in listeners registered before any other, lets any two fingers zoom.
+- The `touches` list of a touch event may hold only the finger that changed. A second finger that lands later is not seen together with the first, so two-finger zoom worked only when both fingers landed together `{measured}` (2026-10-29). Collecting fingers by `identifier` from every `touchstart`, `touchmove` and `touchend` of the page, in listeners registered before any other, lets any two fingers zoom.
 - On touch devices the order of a tap's `touchstart` and the `mousedown` that follows it is not the same on every device. So the page waits a moment before deciding a press `{code}`.
 - While the screen was open, the client kept sending `ServerBoundDiagnostics` (157). No `ScriptMessage` arrived.
 - The phone back button did not arrive on the page as a key. Android `KEYCODE_BACK` 4, browser back 166, `GoBack` and `BrowserBack` are all set to be received as close.
@@ -91,7 +91,7 @@ The test screen receives, in the `document` capture phase, mouse (`mousedown`, `
 - Summary: the routes from the page to the server are the data store (`ServerBoundDataStore`) and closing the DDUI screen (`ServerBoundDataDrivenScreenClosed`).
 - When a screen is swapped and reopened, the client reports the previous form's close after the new form opens. Use a new `FormID` per form and treat a close packet as a close only when its `FormID` equals the current form. The data instance (`custom_form_data_1`) can be shared by all forms `{record}`.
 
-## 4. Engine features the page can use `{measured, Windows 1.26.60.5}`
+## 4. Engine features the page can use `{measured}` (Windows 1.26.60.5)
 
 These are results of calling them from server-sent JS. All examples below are in the form called from the page's global scope.
 
@@ -148,7 +148,7 @@ The game bundle and the vanilla pack have 18 container DDUI screens (`minecraft:
   - A marker takes width, so it is not put in fixed-width cells (list row names, slot counts).
 - The `§` colors in server text are based on a dark background, so text on a window is changed to the dark variant color ([UI style](./style.mdx)).
 
-## 10. Media `{measured, Windows 1.26.52, 2026-10-24}`
+## 10. Media `{measured}` (Windows 1.26.52, 2026-10-24)
 
 The "Media" tab of the DDUI test screen loads `<img>`, `<video>` and `<audio>` from the internet (https, http) and from the pack (`/hbui/media/`) and shows element events per cell.
 
@@ -160,8 +160,8 @@ The "Media" tab of the DDUI test screen loads `<img>`, `<video>` and `<audio>` f
 
 - Gameface counts an element's border (`border`) in `scrollHeight`. A scrolling box with a border reports overflow even when its content fits, and a hand-drawn scrollbar appears. Put the border and shadow on a box wrapping the scrolling box `{code}`.
 - Gameface lays the page out once a frame. An element measured right after its text changes still has the size from before (zero, or the previous tooltip's size). A tooltip is placed invisible in a corner and measured and positioned two frames later `{code}`. The `<style>` in section 1 is not measured right after attaching for the same reason.
-- Text in an overlay panel with no text color is drawn in the engine's default color, black `{measured, 2026-10-29}`.
-- If a button's hover and pressed images are not loaded in advance, the button border flashes in the text color (white) while the image loads. Keeping those images loaded and making the border color transparent stops the flash `{measured, 2026-10-29}`.
+- Text in an overlay panel with no text color is drawn in the engine's default color, black `{measured}` (2026-10-29).
+- If a button's hover and pressed images are not loaded in advance, the button border flashes in the text color (white) while the image loads. Keeping those images loaded and making the border color transparent stops the flash `{measured}` (2026-10-29).
 
 ## 12. Community notes
 

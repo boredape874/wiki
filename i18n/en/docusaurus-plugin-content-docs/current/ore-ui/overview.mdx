@@ -53,7 +53,7 @@ The detailed list is in [Page environment](./page-environment.mdx) and [UI style
 2. **`pack://` textures**: a texture that Ore UI requested as `pack://textures/...png` was resolved even from an untrusted server pack `{measured}`.
 3. **The DDUI layouts `ddui/root` and `ddui/composition`**: layout JSON is read from the resource pack folder. The engine filters so that only the game's built-in packs are read, so user packs are currently blocked `{code}`. The frontend is ready to handle "layouts whose source pack is not vanilla" `{code}`.
 
-An Ore UI file request (`ui://...`) searches the pack stack first before going to the install folder. But it looks at **trusted packs only** `{code}`. A `hbui/*.css` put in a plaintext server pack was not applied, and when the same pack was sent encrypted it was applied `{measured, 1.26.52}`. The trust decision for encrypted packs is covered in [Loading paths](./loading-paths.mdx). From 26.64 an encrypted pack no longer changes Ore UI files either.
+An Ore UI file request (`ui://...`) searches the pack stack first before going to the install folder. But it looks at **trusted packs only** `{code}`. A `hbui/*.css` put in a plaintext server pack was not applied, and when the same pack was sent encrypted it was applied `{measured}` (1.26.52). The trust decision for encrypted packs is covered in [Loading paths](./loading-paths.mdx). From 26.64 an encrypted pack no longer changes Ore UI files either.
 
 ## Empty `content.zipe` (up to 26.63)
 

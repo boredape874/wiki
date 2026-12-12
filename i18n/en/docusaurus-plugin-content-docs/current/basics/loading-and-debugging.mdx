@@ -63,5 +63,5 @@ This compares the Windows 1.26.65.1 client code with two real `options.txt` file
 | `switch_coin_debug` | off | A settings UI toggle exists. Where the value is read was not found |
 
 - Keys without `dev` in the name are also in the file and serve development and validation (`gfx_debug_trace`, `gpu_validation_enabled`, `load_renderdocdll`, `deep_dark_debug_render`, `game_tips_enabled_for_debug`, `frame_pacing_enabled`, `startup_statistics`, `content_log_file` and others). Their effects are read from the names `{inferred}`.
-- The vanilla `ui/settings_sections/general_section.json` has a developer settings panel, and its entry button appears only when `$debug_settings` is true. That variable is injected by the engine and its source was not read `{code, JSON}`.
+- The vanilla `ui/settings_sections/general_section.json` has a developer settings panel, and its entry button appears only when `$debug_settings` is true. That variable is injected by the engine and its source was not read `{code}` (JSON).
 - The 60 feature toggles in the debug section (`dev_expose_hidden_commands`, `ore_ui_debugging`, `enable_packet_profile` and others) are a separate registration from the option enumeration. Whether they are saved to `feature_options.txt` and how a user turns them on were not confirmed, and that file did not exist on this machine `{code}`.

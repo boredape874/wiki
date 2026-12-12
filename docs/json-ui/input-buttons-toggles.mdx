@@ -343,11 +343,11 @@ checked_locked_hover_control  unchecked_locked_hover_control
 
 StarLibV2(`jb-starlibv2`, GPL-3.0)는 입력창 글자로 서버 폼 버튼을 걸러 내는 방법을 쓴다. 기법만 다시 적었다.
 
-#### SLB 6. 클라이언트 검색 필터 [확인(구조), 미검증(동작)]
+#### SLB 6. 클라이언트 검색 필터 `{확인, 미검증}`(구조는 확인, 동작은 미검증)
 
 - 검색창: 바닐라 `common.text_edit_box`를 상속하고 `$text_box_name`과 `$text_edit_text_control`을 같은 이름(기본 `search_field`)으로 준다. 입력 글자는 입력창이 아니라 이름이 `$text_edit_text_control`인 라벨의 `#item_name`에 들어가므로(INP-25), 다른 컨트롤이 `search_field`로 읽는 것은 이 라벨이다. 템플릿 `property_bag`의 `"#property_field": "#item_name"`(바닐라 11회, 예: `ui_common.json:1416`)은 placeholder를 보이고 숨기는 데만 쓰인다.
 - 버튼 쪽: view 바인딩 `source_control_name: "search_field"`, `source_property_name: "#item_name"`을 `#search`로. `(#search = '')`이거나 `#form_button_text`(또는 5장 범위 조각)가 `#search`를 포함하면 보인다.
-- 초기값: `property_bag`에 `#default_search`를 두고 `binding_condition: "once"` view로 `#search`에 한 번 복사한다. 그러면 처음에는 그 기본 단어를 가진 버튼만 보이고, 사용자가 입력하면 입력어로 바뀐다 [추론].
+- 초기값: `property_bag`에 `#default_search`를 두고 `binding_condition: "once"` view로 `#search`에 한 번 복사한다. 그러면 처음에는 그 기본 단어를 가진 버튼만 보이고, 사용자가 입력하면 입력어로 바뀐다 `{추론}`.
 - 숨은 항목은 세로 스택에서 공간을 내주므로(LAY-04) 목록이 실제로 줄어든다. 그리드 템플릿을 쓰면 빈칸이 남는다(LAY-31).
 
 

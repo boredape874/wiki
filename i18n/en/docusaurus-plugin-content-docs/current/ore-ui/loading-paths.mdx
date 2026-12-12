@@ -76,7 +76,7 @@ The trust decision and the writable decision were checked for each access strate
 - When the user cross-checked separately, the magenta screen also appeared only with the encrypted pack.
 - After disconnecting from the server, magenta once remained on the menu screen too. The menu `index.html` also loads `gameplay-theme-*.css`, and the server pack appears to stay in the pack stack for a while after connecting `{measured, inferred}`.
 
-### Local pack (`content.zipe`) `{measured, 2026-10-27}`
+### Local pack (`content.zipe`) `{measured}` (2026-10-27)
 
 Up to 26.63, adding `content.zipe` to a plaintext pack folder made it open with the encrypted folder pack strategy even without a key, be trusted and change Ore UI files. The engine only checked whether this file existed. A plaintext pack sent by a server with an empty `content.zipe` also had its in-game Ore UI page used `{measured}` ([Resource pack delivery](../server/resource-pack-delivery.mdx)). From 26.64 this is blocked. The detailed test results are in the local test section of [Modifying Ore UI pages](./modifying-pages.mdx).
 

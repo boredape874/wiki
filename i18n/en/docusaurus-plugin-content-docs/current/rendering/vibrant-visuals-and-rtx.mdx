@@ -24,7 +24,7 @@ On top of the color texture, PBR gives maps with per-pixel metalness, emission, 
 }
 ```
 
-`capabilities` must be at the top level, alongside `format_version`, `header` and `modules`, not inside `header`. MS Learn (Vibrant Visuals Resource Packs) says to set `min_engine_version` to `[1, 21, 120]` or higher, and since RTX assets are a subset of VV assets, a pack with the `"raytraced"` capability also activates VV, but it recommends using `"pbr"` for VV packs (VV is cross-platform). The new capability is not backward compatible with the RTX pipeline. The manifest `format_version` seems to work as both 1 (the example in that document) and 2 (community reports) `{needs measuring}`.
+`capabilities` must be at the top level, alongside `format_version`, `header` and `modules`, not inside `header`. MS Learn (Vibrant Visuals Resource Packs) says to set `min_engine_version` to `[1, 21, 120]` or higher, and since RTX assets are a subset of VV assets, a pack with the `"raytraced"` capability also activates VV, but it recommends using `"pbr"` for VV packs (VV is cross-platform). The new capability is not backward compatible with the RTX pipeline. The manifest `format_version` seems to work as both 1 (the example in that document) and 2 (community reports) `{needs measurement}`.
 
 ## Activation and pack compatibility
 

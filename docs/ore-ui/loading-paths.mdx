@@ -76,7 +76,7 @@ body { background-color: rgba(255, 0, 255, 0.6) !important; }
 - 사용자가 따로 교차 검증했을 때도 자홍 화면은 암호화 팩일 때만 나왔다.
 - 서버 접속을 끊은 뒤 메뉴 화면에도 자홍이 남은 적이 있다. 메뉴 `index.html`도 `gameplay-theme-*.css`를 불러오고, 서버 팩이 접속 뒤에도 잠시 팩 스택에 남는 것으로 보인다 `{실측, 추론}`.
 
-### 로컬 팩(`content.zipe`) `{실측, 2026-10-27}`
+### 로컬 팩(`content.zipe`) `{실측}`(2026-10-27)
 
 26.63까지는 평문 팩 폴더에 `content.zipe`를 더하면 키 없이도 암호화한 폴더 팩 전략으로 열리고, 신뢰되어 Ore UI 파일을 바꿨다. 엔진은 이 파일이 있는지만 보았다. 서버가 보낸 평문 팩에 빈 `content.zipe`를 넣어도 게임 중 Ore UI 페이지가 쓰였다 `{실측}`([리소스팩 전달](../server/resource-pack-delivery.mdx)). 26.64부터는 막혔다. 자세한 시험 결과는 [Ore UI 페이지 바꾸기](./modifying-pages.mdx)의 로컬 시험 절에 있다.
 
