@@ -560,7 +560,7 @@ A matchmaking mockup for a server with several minigames. Each game has its own 
 | Match found | "Match found!", seconds left, a bar that drains over 10 seconds, green checks on the slots of players who accepted | Accept, Decline |
 | Starting | "Match starting", a 4 second count | None |
 
-- The list on the left is Sky Duels (2 players), Bed Rush (8), Parkour Race (6) and Hide and Seek (10). Tapping a row chooses it. The game cannot be switched while queued. The chosen row has a blue frame, and the queued row has a green frame and a blinking dot. The "N playing" numbers drift a little every 3 seconds.
+- The list on the left is Sky Duels (2 players), Bed Rush (8), Parkour Race (6) and Hide and Seek (10). Tapping a row chooses it. The game cannot be switched while queued. The chosen row has a white frame, and the queued row has a light green frame and a blinking dot (from v2.1.0; before that a blue frame and a green frame). The "N playing" numbers drift a little every 3 seconds.
 - The queue continues after the screen is closed, and the action bar shows the game, the time in queue and the player count. When a match is found, a sound plays and the action bar says how to accept.
 - If anyone declines, the ready check fails at once. Whoever declined leaves the queue, and the others go back to the queue with their queue time kept. Anyone who does not answer within 10 seconds is removed. When everyone accepts, the screen goes back to the start after 4 seconds. No game is played.
 
@@ -583,7 +583,7 @@ The entity has `inventory_size: 243` and the name `§b§w§m§m` (section 2.2.1)
 - Player slots, row frames and the ready bar are built like the 2048 tiles: a `stack_panel` factory looks up `property_bag` with the slot name as the key and builds one control (COL-22). When the key changes the control is built again, so the grow animation plays each time a slot fills (ANI-37).
 - The ready bar drains over 10 seconds with a single `size` animation. The script does not send the time left; it switches the key between `Ta` and `Tb` for each ready check so the bar is built again.
 - Buttons reach the script through quick move of a slot (section 2.5). The main and second buttons hide when their own slot is empty, through `#visible`. Button labels are read from other slots and drawn over the buttons.
-- Text that starts with a digit gets a color code in front (`§1` for the clock, `§8` for the player count). Otherwise the expression reads it as a number and `0 / 8 accepted` becomes `0` (EXP-30, EXP-44, jsonui-tester).
+- Text that starts with a digit gets a color code in front (`§e` for the clock, `§7` for the player count). Otherwise the expression reads it as a number and `0 / 8 accepted` becomes `0` (EXP-30, EXP-44, jsonui-tester). So the text color cannot be changed in an expression, and when the window turned dark in v2.1.0 the script's color codes moved to brighter ones (`§8` to `§7`, `§1` to `§e`, `§2` in headers to `§a`). The `§2` and `§4` of button labels stay, since they sit on light buttons.
 
 ### 9.4 Random values
 
@@ -607,9 +607,17 @@ In a Node run with a stand-in for `@minecraft/server`, accepting automatically f
 2. Take "Matchmaking" (compass) from the end of the items category of the creative inventory, or use `/give @s bwiki:entity_matchmaking`.
 3. Hold the item and tap the middle of the screen to open the matchmaking screen.
 
+From v2.1.0 the window has the Ore UI look of [InvUI DDUI overview section 3.1](./ddui/index.mdx#31-ore-ui-look).
+
+- The background is #313233 with a #1E1E1F outline. A light title bar (#D0D1D5 with a #B1B2B6 shadow below) has a MinecraftTen "Minigames" on the left and a close button on the right, set off by a 1 px line. The footer (notice or version) moved below a divider at the bottom.
+- Game rows are Ore UI cards (#48494A, outline #6D6D6E) and take the selected card look while pressed. The chosen row and the queued row add a 1 px white or light green (#9DDF77) line just inside the card outline. An upright divider separates the list from the right side.
+- The game name and the clock on the right are in MinecraftTen. Player slots are square buttons: others in the general face (#D0D1D5), you in yellow (#E1B922), accepted in green (#387E24) and declined in red (#C93636), with a small well for an empty slot. The ready bar is a green bar in a #242425 groove.
+- The main and second buttons are general buttons, and their labels keep the colors the script gives (green for Play and Accept, red for Cancel and Decline).
+- Slots, buttons and script behavior are the same as v2.0.0, and the script only changed the color codes above (section 9.3). This look was checked only by generating the JSON and has not been seen in game yet `{needs measurement}`.
+
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-matchmaking-addon.mp4').default} />
 
-Measurement video (mobile, 2026-11-15). The video and the screenshots above come from the test pack v1.0.0 that this example was built from. The screen and the script behavior are the same as the example add-on; only the names, identifiers, vanilla hiding (section 2.2.2) and layers (section 2.2.3) differ. No problems were seen with the test pack (measured).
+Measurement video (mobile, 2026-11-15). The video and the screenshots above come from the test pack v1.0.0 that this example was built from. The screen and the script behavior are the same as the example add-on; only the names, identifiers, vanilla hiding (section 2.2.2) and layers (section 2.2.3) differ. No problems were seen with the test pack (measured). The v2.1.0 Ore UI look above differs from the look in the video and screenshots.
 
 ## 10. Example: figure lobby
 
