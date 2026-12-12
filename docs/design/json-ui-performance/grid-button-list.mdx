@@ -24,11 +24,11 @@ sources:
 | --- | --- | --- |
 | 1 | `server_form.json`의 `main_screen_content` | `modifications`로 라우터를 `server_form_factory` 옆에 넣는다. 제목이 `§b§w`로 시작하면 바닐라 `long_form`을 숨긴다 |
 | 2 | 라우터 `screen_router` (`collection_panel`) | 제목 앞 10바이트로 `property_bag`의 `#§b§wjp:J`를 조회해 `#collection_length`에 넣는다. 이 제목이면 창 하나, 아니면 0개를 만든다(HOST-06, COL-22, COL-23) |
-| 3 | 창 `list_window` | 배경, 제목 줄, 닫기 버튼, 스크롤 영역. 스크롤 영역은 창 안에 둔다. 창 밖에 늘 두면 다른 폼의 터치를 가져갔다(LAY-57) |
+| 3 | 창 `list_window` | 배경, 제목 줄, 닫기 버튼(`jup.close_button`), 스크롤 영역. 스크롤 영역은 창 안에 둔다. 창 밖에 늘 두면 다른 폼의 터치를 가져갔다(LAY-57) |
 | 4 | 스크롤 영역 `common.scrolling_panel` | `$scrolling_content`로 grid를 감싼 패널을 받는다 |
 | 5 | grid `list_grid` | `collection_name: "form_buttons"`, `grid_item_template`로 칸을 만든다. 칸 수는 `#form_button_length`를 `#maximum_grid_items`에 넣어 정한다 |
 | 6 | 칸 `list_cell` (`common.button`) | `collection_details`로 자기 버튼 번호를 받는다. 누르면 `button.form_button_click`이 그 번호로 나간다 |
-| 7 | 칸 모양 `list_face` | default, hover, pressed 세 상태가 같은 정의를 쓰고 배경 텍스처만 다르다 |
+| 7 | 칸 모양 `list_face` | default, hover, pressed 세 상태가 같은 정의를 쓰고 배경 색(`$bg_color`)만 다르다 |
 
 게이트 팩토리가 만든 창 안에서 액션 폼 버튼 데이터는 grid + `collection_name`의 칸에만 닿았다. 고정 `collection_index` 칸과 안쪽 팩토리는 비었다(COL-40). 그래서 목록은 grid로 짠다. 화면 맨 위 라우터가 만든 창에서는 고정 칸과 스택 팩토리도 바인딩을 `always`로 두면 채워졌다(COL-47).
 
@@ -38,7 +38,7 @@ sources:
 "name": {
   "type": "label", "layer": 3, "size": [ 76, 10 ], "offset": [ 22, 3 ],
   "anchor_from": "top_left", "anchor_to": "top_left",
-  "color": [ 0.1, 0.1, 0.1 ], "localize": false, "text": "#text",
+  "color": [ 1, 1, 1 ], "localize": false, "text": "#text",
   "bindings": [
     { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
     { "binding_type": "view", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
@@ -52,8 +52,8 @@ sources:
   "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
   "controls": [
     { "default@jup.list_face": {} },
-    { "hover@jup.list_face": { "$bg_texture": "textures/ui/button_borderless_lighthover" } },
-    { "pressed@jup.list_face": { "$bg_texture": "textures/ui/button_borderless_lightpressed" } }
+    { "hover@jup.list_face": { "$bg_color": [ 0.184, 0.184, 0.184 ] } },
+    { "pressed@jup.list_face": { "$bg_color": [ 0.427, 0.427, 0.431 ] } }
   ]
 },
 
@@ -113,6 +113,13 @@ sources:
 - 애드온의 버전은 팩 이름, 설명, 파일 이름에 붙는다. 고친 판이 나오면 위 링크가 새 파일로 바뀌므로 이전 판은 지우고 새 판을 가져온다.
 - 메뉴와 화면의 글은 영어다. 게임 언어나 글꼴과 상관없이 같은 화면이 나오게 하려는 것이다.
 
+v1.5.0부터 창과 칸은 Ore UI 모양이다. 모두 `textures/ui/White`에 `addons/_shared/palette.json`의 색을 입힌 이미지다.
+
+- 창: 1 px 테두리 `#1E1E1F`, 위쪽에 밝은 회색(`#D0D1D5`, 아래 그림자 `#B1B2B6`) 제목 줄과 MinecraftTen 글꼴의 진한 제목, 몸통 `#313233`. 닫기 버튼은 `common.close_button` 대신 같은 제목 줄 색의 사각 버튼에 X 픽셀 아이콘을 그린 `jup.close_button`이고, 누르면 `button.menu_exit`로 바뀌는 것은 같다.
+- 칸: 배경이 텍스처 대신 단색이다. default `#48494A`, hover `#2F2F2F`, pressed `#6D6D6E`이고, 칸 사이 2 px 틈으로 창 몸통이 보인다. 이름은 흰색, 설명은 `#D0D1D4`, 진행 막대는 바탕 `#242425`에 채운 부분 초록 `#387E24`이다.
+- 성능 비교의 대상인 구조는 바꾸지 않았다. 칸 하나의 컨트롤은 세 상태마다 배경, 아이콘, 이름, 설명, 막대 바탕, 막대 6개로 v1.4.0과 같고, 바인딩, 칸 크기, grid, 스크롤 영역, 라우터도 같다. 바뀐 것은 이미지의 텍스처와 색, 라벨 색뿐이다. 창에는 칸 수와 상관없는 이미지 4개(몸통, 제목 줄, 그 그림자, 닫기 버튼 앞 구분선)와 닫기 버튼이 더해졌고, 창 위에 그리도록 스크롤 영역에 `layer: 2`를 두었다. 스크롤 막대는 바닐라 그대로다.
+- 이 모양은 JSON을 쓰고 `npm run check`로만 확인했고 게임에서 보지 않았다 `{실측 필요}`. 위 영상과 그림은 v1.2.0의 바닐라 모양이다.
+
 ### 판 기록
 
 | 판 | 바꾼 것 | 실측 |
@@ -121,6 +128,7 @@ sources:
 | v1.3.0 | 진행 막대 식이 `((... * 1) / 100)` | Windows 1.26.65: 목록을 열면 클라이언트가 멈췄다. 문자열을 숫자로 나누는 식이었다(EXP-49, 2026-11-18) |
 | v1.3.1 | `* 1`을 `- 0`으로 | Windows 1.26.65: 버튼 100개 목록이 정상으로 열렸다. 진행 막대의 채워진 부분은 보이지 않았다(2026-11-18) |
 | v1.4.0 | 이름, 설명 라벨의 바인딩에서 `always`를 뺌 | 같은 칸 구성의 시험 팩으로 잼: 첫 화면이 채워졌고 fps가 약 284에서 약 290으로 올랐다([always 없이 첫 화면 채우기](./collection-view-order.mdx), Windows 1.26.65, 2026-11-18). v1.4.0 팩 자체는 게임에서 다시 열어 보지 않았다 |
+| v1.5.0 | 창과 칸을 Ore UI 모양으로(칸의 컨트롤 수, 바인딩, 구조는 그대로) | 게임에서 열어 보지 않았다 `{실측 필요}` |
 
 ## 6. 남은 일
 
