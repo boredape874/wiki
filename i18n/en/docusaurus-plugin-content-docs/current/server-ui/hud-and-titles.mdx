@@ -236,7 +236,7 @@ When carrying item runtime ID x 65536 in the title's subtitle to draw an icon, t
 
 ## 10. Example: showing a HUD label only when the prefix matches
 
-This is a minimal resource pack that shows one HUD label only while the title the server sends starts with a fixed prefix, and draws the text after the prefix in the label. The bindings, factory and animation worked in game with the first code, which had only the label `{measured}` ([example measurement record](../design/content-rendering-claims.mdx#11-wiki-example-measurements), 2026-11-27 Windows 1.26.65). The code below later added an Ore UI card behind the label, and the look with the card has not been turned on in game `{needs measurement}`. It is Recipe 8 of [Pattern recipes (2)](../json-ui/recipes-toast-and-widgets.mdx) trimmed to fit the rules below.
+This is a minimal resource pack that shows one HUD label only while the title the server sends starts with a fixed prefix, and draws the text after the prefix in the label. The bindings, factory and animation worked in game with the first code, which had only the label `{measured}` ([example measurement record](../design/content-rendering-claims.mdx#11-wiki-example-measurements), 2026-11-27 Windows 1.26.65). The code below adds an Ore UI card behind the label, and it worked on Windows 1.26.70.3 `{measured}` (section 10.1, 2026-12-13). It is Recipe 8 of [Pattern recipes (2)](../json-ui/recipes-toast-and-widgets.mdx) trimmed to fit the rules below.
 
 Rules it relies on: FILE-01, MOD-02, MOD-04, HOST-15, HOST-27, TXT-01, TXT-06, BND-05, BND-09. The rule text is in [Screen hosts and data channels](../json-ui/screen-hosts-and-data.mdx) (HOST-15, HOST-27), [Modifying vanilla screens](../json-ui/modifying-vanilla.mdx) (MOD-02, MOD-04) and [Files and definitions](../json-ui/files-and-definitions.mdx) (FILE-01). The measurement record is section 6.2 of [Claim measurements](../design/json-ui-claims.mdx#62-hud-title).
 
@@ -379,7 +379,7 @@ The label is drawn in white inside an Ore UI card. The card is four images of `t
 }
 ```
 
-The server sends the text after the prefix, for example `player.onScreenDisplay.setTitle("hudlabel_demo:Welcome")`. The following is the result of the code before the card was added. `Welcome` showed at the top center of the screen and disappeared within about 4 seconds, and the factory-created control was gone after that. The vanilla title did not appear for this prefix. A title without the prefix appeared as in vanilla and the label stayed hidden `{measured}`. The 0.5-second upward slide was not caught on screenshots. Whether the code with the card shows `Welcome` inside a dark gray card, and shows no empty card without the prefix, was checked only by writing the JSON and running `npm run check` `{needs measurement}`.
+The server sends the text after the prefix, for example `player.onScreenDisplay.setTitle("hudlabel_demo:Welcome")`. The following is the result of the code before the card was added. `Welcome` showed at the top center of the screen and disappeared within about 4 seconds, and the factory-created control was gone after that. The vanilla title did not appear for this prefix. A title without the prefix appeared as in vanilla and the label stayed hidden `{measured}`. With the code above, which has the card, `Welcome` stayed in a dark gray card for 3 seconds and then slid up and faded together with the card, and no empty card showed without the prefix `{measured}` (Windows 1.26.70.3, 2026-12-13).
 
 How the rules map to the code:
 
@@ -401,4 +401,8 @@ An add-on that holds the resource pack files above (the code with the card) unch
 2. Take "HUD Quickstart" (`bwiki:hud_quickstart_test`) from the items category of the creative inventory and use it. `/give @s bwiki:hud_quickstart_test` also works.
 3. If `Welcome` appears in a dark gray card at the top center of the screen and then disappears, it works.
 
-The UI files are the code above as is (v1.1.0). The bindings and animation are what was measured above, but the Ore UI card look, the packaged form (manifest names and UUIDs, the behavior pack, the test item) and the path through the `/title` command have not been turned on in game `{needs measurement}`. The command's title goes to the same title channel, so the result is expected to match `setTitle` `{inferred}`. The resource pack manifest uses `format_version` 2 like the other example add-ons, and its UUIDs differ from the example above.
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/hud-quickstart/ore-ui.mp4').default} />
+
+v1.1.0 measurement video (Windows 1.26.70.3, 2026-12-13). Using the item shows only the card, not the vanilla title. Using it while sneaking shows only the vanilla title `Plain title` `{measured}`. Typing `/title @s title hudlabel_demo:Welcome` in chat showed the card too.
+
+The UI files are the code above as is (v1.1.0). The resource pack manifest uses `format_version` 2 like the other example add-ons, and its UUIDs differ from the example above.

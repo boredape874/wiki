@@ -146,7 +146,7 @@ Apart from sliders, the DragLab page tested whether the server can learn which c
 | Sending a drag value with Apply | Yes | IIP v1.0.0, v1.3.0, measured | Only the matching Apply is visible. Needs one more press |
 | Release sends the value through a hidden global step button | Yes | IUC v1.4.2, v1.4.4, measured | A global mapping presses the visible step buttons wherever the finger lifts |
 | Sending when released on the slider, vanilla drag mapping (A) | No | IUC v1.4.2, v1.5.0, measured | The drag mapping likely takes the release first (*inference*) |
-| Sending when released on the slider, `consume_event: false` drag mapping (C) | Expected to work | IUC v1.4.4 (the C row sent values, but the record does not separate release positions), to be checked in IUC v1.5.1 | The release is passed on, so it should reach the global step button (*inference*). The tap cell below is pressed too, so the server filters it |
+| Sending when released on the slider, `consume_event: false` drag mapping (C) | No with a mouse. Touch was not measured per release position | Example add-on v1.1.0, Windows 1.26.70.3, 2026-12-13, measured. Touch: IUC v1.4.4 (the C row sent values, but the record does not separate release positions) | With a mouse, nothing is sent wherever you release, on the slider or off it, and the value goes at the next press anywhere on the screen. With a mouse the global mapping seems to press the step button on the press, not on the release (*inference*) |
 | Touch start detection | No | IUC v1.3.0, measured | A slot button reaches the server only after the tap ends |
 | Dragging across tap cells | No | IUC v1.4.0, measured | Only taps that press and release on the same cell register |
 | Buttons layered over the slider | Buttons get it, slider does not move | IUC v1.4.1, measured | The control on top takes the touch |
@@ -169,7 +169,7 @@ Apart from sliders, the DragLab page tested whether the server can learn which c
 A slider has two parts.
 
 1. An on-screen slider. While dragging, the thumb, the fill and the value text are drawn on screen from `#slider_value` (section 2.3).
-2. One hidden slot button per step. Its mapping is a global mapping from `button.menu_select` to `button.container_auto_place`, and the button is visible only when `(#slider_value = k)`. On release the one visible button is pressed and the current value goes to the server.
+2. One hidden slot button per step. Its mapping is a global mapping from `button.menu_select` to `button.container_auto_place`, and the button is visible only when `(#slider_value = k)`. With touch, the one visible button is pressed on release and the current value goes to the server. With a mouse, the value does not go on release but at the next press (section 5, measured on Windows 1.26.70.3).
 
 The drag mapping gets `consume_event: false` (SliderLab C). With the vanilla mapping (A), releasing on the slider sent nothing (section 2.10). C also presses the tap cell under the released finger, but so did A (section 2.10), so the server filter (section 2.11) goes with either. A mixed least when several sliders shared the screen (section 2.8); several C sliders on one screen still need checking.
 
@@ -262,7 +262,7 @@ press: (state, slot) => {
 ```
 
 - The server's first drag value equals the slider's first value (`#slider_value` 0). Otherwise the first release after opening the screen makes the step button send 0, which counts as a value change, and a first tap in the same tick is dropped (*inference*, it follows from the rule).
-- Several of these sliders on one screen may mix values as in section 2.8. The TwoHandleSlider page of the example has two. In the measurement of example v1.0.0, whose drag mapping was still vanilla, Low 70 and High 30 reached the server separately (section 5). Whether they mix with the `consume_event: false` mapping (from v1.0.1) is unverified `{unverified}`.
+- Several of these sliders on one screen may mix values as in section 2.8. The TwoHandleSlider page of the example has two. In the measurement of example v1.0.0, whose drag mapping was still vanilla, Low 70 and High 30 reached the server separately (section 5). With v1.1.0, which has the `consume_event: false` mapping, Low 80 and High 40 also arrived separately without mixing with a Windows mouse (measured, 1.26.70.3). Touch with this mapping is `{unverified}`.
 
 ## 5. Example add-on
 
@@ -273,7 +273,11 @@ press: (state, slot) => {
 3. Hold the item and tap the middle of the screen to open the slider screen.
 4. Change pages with `<` `>` or the picker button on the left of the title bar. The left of the bottom row shows what the server handled last.
 
-The window and sliders have the Ore UI look of [overview section 3.1](./index.mdx#31-ore-ui-look) (v1.1.0). A slider bar is 6 px high with a green filled part, and the handle is a square in the general button look. The XYSlider grid sits in a well, and its handle is a 10x10 button. This look was seen only in the tester, and the clips below show the v1.0.0 look.
+The window and sliders have the Ore UI look of [overview section 3.1](./index.mdx#31-ore-ui-look) (v1.1.0). A slider bar is 6 px high with a green filled part, and the handle is a square in the general button look. The XYSlider grid sits in a well, and its handle is a 10x10 button. The clips per page below show the v1.0.0 look.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/inventory-ui-slider/ore-ui.mp4').default} />
+
+The Slider page of v1.1.0 (Windows 1.26.70.3, mouse, 2026-12-13). The tap slider sent 100 and 0 to the server as soon as it was pressed. On the lower slider the handle and the fill follow the drag at once, but "Server value" stays the same on release and changes at the next press. Nothing was sent within 3 seconds after a release on the slider, and a release off the slider gave the same result. "swapped" on TwoHandleSlider and X 55 Y 35 on XYSlider were right too.
 
 | Page | Content |
 | --- | --- |
@@ -282,7 +286,7 @@ The window and sliders have the Ore UI look of [overview section 3.1](./index.md
 | TwoHandleSlider | A tap bar that moves the nearer handle, and two sliders with the final design (Low, High). If the two values cross, the server sorts them and adds "swapped" |
 | XYSlider | A 10x10 tap grid. The pressed cell is the X, Y value |
 
-Below are the clips and results per page from running example add-on v1.0.0 in game. The drag mapping of v1.0.0 is vanilla (SliderLab A). The `consume_event: false` mapping in section 4 is in v1.0.1 and later, which were not measured. The clips do not show whether each release was on the slider or just below it.
+Below are the clips and results per page from running example add-on v1.0.0 in game. The drag mapping of v1.0.0 is vanilla (SliderLab A). The `consume_event: false` mapping in section 4 is in v1.0.1 and later, which were not measured with touch. The clips do not show whether each release was on the slider or just below it.
 
 The Slider page.
 

@@ -99,7 +99,7 @@ From v1.6.0 (texture version v1.5.0) the window has the Ore UI look of the Figma
 - The name and description text of the details is white, and the "Materials" and "Rewards" headers and the hint text of the empty details are #D0D1D4. The format codes the server sends (name `§c`, status `§a`/`§c`) are kept.
 - The scroll bar of the detail description is the vanilla `common.scrolling_panel` one.
 
-This look was only checked by generating the JSON and has not been seen in the game yet `{needs measurement}`. The pictures and videos on this page show the vanilla look from before the change (up to v1.5.0, texture version v1.4.0).
+Both versions showed this look on Windows 1.26.70.3 (2026-12-13, the first video and picture of section 8). The other pictures and videos on this page show the vanilla look from before the change (up to v1.5.0, texture version v1.4.0).
 
 ## 2. Button order
 
@@ -263,7 +263,7 @@ The proceed button is a button that has `$pressed_button_name: "button.form_butt
 | The buttons and the close button of menu forms cannot be pressed and only scroll | A whole-screen scroll area is always present in every form | Create the scroll area only in that form | LAY-57 |
 | The first opened tab was empty | That tab was made with a `#toggle_state` length factory | Create the first tab in advance | Section 3 D |
 | The research name and description were empty | A `'*'` inside an expression, a string converted to a number, a `collection_index` given directly to a label | A plain label, a character marker, an index in a reference definition | EXP-36, EXP-15, COL-02 |
-| All page number cells disappeared | Page numbers were sent as digits only (`"1"`), which broke the hiding expression that subtracts the empty marker | Start page numbers with a format code too, like `§f1` | EXP-15 |
+| All page number cells disappeared | Page numbers were sent as digits only (`"1"`), which broke the hiding expression that subtracts the empty marker | Start page numbers with a format code too, like `§r1` (`§f` makes white text that cannot be read on the light general button) | EXP-15 |
 | On first open the current page number had no selection mark, the look differed before and after a press, and a hidden empty number appeared after a press | A `#visible` binding on each state face of the toggle (`on`, `off`, the hover face) fought with the toggle turning its state faces on and off | Put the hiding binding on a slot panel around the toggle, and keep bindings off the state faces | Section 8 |
 | All item cells show the same icon | The cell parent is a `panel` | Row stacks | COL-38, COL-50 |
 | The research screen layout was drawn in other forms too | The title gate used an `or` expression or `always` | The router uses a `property_bag` dictionary lookup, and the top gate of the screen uses the default condition | COL-39 |
@@ -294,7 +294,8 @@ A mode that draws only a button list was placed in the same pack to see behavior
 - The open time and tab switching time of methods A to F were not measured.
 - Whether the radio toggles inside cells made by a grid or a factory are exclusive was not examined in this test (INP-35).
 - The configuration that also changes pages on the client ("Client pages" in section 8) was checked on mobile, but its opening time and page switching time were not measured.
-- See the Ore UI look of v1.6.0 (texture version v1.5.0) in the game (section 1.2).
+- Each time a form opens, the content log shows `JSON UI parse failure: The # sign cannot be used without quotes around it` (Windows 1.26.70.3). There were more lines with more server form router add-ons turned on together. The screens work and the cause is unknown.
+- When Client pages opens, the content log has lines saying names such as `frsg_p0_1` and `frsg_p1_1` were not found (`JSON UI control name could not be resolved`, Windows 1.26.70.3). The page numbers work.
 - There is no numeric item ID table for 1.26.63. The apple of the item renderer version (section 8.1) shows as another item, so the numbers of the range from ID 852 need to be checked again in the game.
 
 ## 8. Example add-on
@@ -310,7 +311,7 @@ Two add-ons are provided that differ only in how icons are drawn. The rest of th
 
 <AddonDownload id="server-form-research-screen-texture" />
 
-These add-ons hold only the final configuration of this page. Tabs and item selection are handled on the client, and each detail is built when its cell is first picked (F in section 4). The other modes of the FFR final test pack used for the measurements are removed. The window has the Ore UI look of section 1.2 (v1.6.0, texture version v1.5.0, not seen in the game yet `{needs measurement}`). The videos and pictures below are from earlier versions.
+These add-ons hold only the final configuration of this page. Tabs and item selection are handled on the client, and each detail is built when its cell is first picked (F in section 4). The other modes of the FFR final test pack used for the measurements are removed. The window has the Ore UI look of section 1.2 (v1.6.0, texture version v1.5.0).
 
 1. Open the file to import it (on mobile, tap the file and open it with Minecraft). In a new world, turn on the behavior pack whose name starts with `[bedrock-research]server-form-research-screen-bp` (for the texture version, `[bedrock-research]server-form-research-screen-texture-bp`). The resource pack turns on with it as a dependency, and no experimental toggle is needed.
 2. Take "Research Screen Test" (for the texture version, "Research Screen Texture Test") from the end of the Items category of the creative inventory. You can also type the name in the search box or run `/give @s` with the item ID from the table above.
@@ -321,6 +322,12 @@ These add-ons hold only the final configuration of this page. Tabs and item sele
 | --- | --- |
 | Server pages | The final configuration of this page. Page arrows are form buttons, so pressing one makes the server send the form again with the next page. 2022 buttons |
 | Client pages | Pages change on the client like tabs. The cells and details of up to 3 pages per tab are all sent in one form (6056 buttons), and page number radio toggles under the cells switch pages. The first page is built up front, and the other pages are built by a factory when their number is first pressed (the same method as D in section 3). Numbers of pages that do not exist are hidden with the empty marker. The number of the page on screen gets the same yellow border as the picked item cell. After "Start research", the form opens again on the first page of the same tab |
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/server-form-research-screen/ore-ui.mp4').default} />
+
+Client pages of v1.6.0 (Windows 1.26.70.3, 2026-12-13). It picks cells and moves to page numbers 2 and 3 and to page 2 of the Done tab. The form does not close.
+
+![Client pages of the texture version v1.5.0. The icons are flat pictures, and page number 3 of the To do tab has a gold border](/img/addons/server-form-research-screen-texture/client-page3.jpg)
 
 <video controls preload="metadata" width="100%" src={require('@site/static/video/server-form-research-screen-addon.mp4').default} />
 

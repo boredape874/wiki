@@ -423,7 +423,12 @@ The v1.3.0 window has the Ore UI look of [InvUI-based DDUI imitation section 3.1
 - The cell area on the left and the details on the right are wells (#313233, 2 px #242425 along the inner top). Cells, the detail icon and the material and reward cells are cards (outline #6D6D6E, face #48494A), and the picked cell is a selected card (face #6D6D6E, outline #B1B2B5) with a 1 px gold (#D9AF4E) border.
 - The page arrows are general buttons (face #D0D1D5) with pixel arrows. The start button is a colored button (green #387E24, white text) when `READY` and a disabled button (face #B1B2B6, text #595A5C) otherwise. The `Researched` note is light green text (#9DDF77) in a well.
 - Text is white, the description and the `Materials` and `Rewards` headers are #D0D1D4, the `Pick a research.` hint is #B1B2B5 and the message at the bottom is #FF8A8A.
-- Slots, buttons, bindings and the script are the same as v1.2.0; only the look changed. The look was checked only by inspecting the JSON and has not been seen in game yet `{needs measurement}`. The screenshot above and the video below show the look before v1.3.0.
+- Slots, buttons and bindings are the same as v1.2.0. The screenshot above and the second video below show the look before v1.3.0.
+- While you sneak, the box entity moves behind you. In front of you, a sneaking use also opens the box, so `itemUse` does not fire and the reset does not run (measured, Windows 1.26.70.3).
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-research-screen/ore-ui.mp4').default} />
+
+v1.3.0 measurement video (Windows 1.26.70.3, 2026-12-13). Tabs, picking a cell (gold border), page turns, the tab counts 79 and 41 after a research with the green button, and the `Researched` note all appeared as described above. The gray button and `Missing 5 Emerald` when materials are short are not in the video but were checked too. The success text `Researched Item 5.` is drawn in the same #FF8A8A. A cell does not change on hover.
 
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-research-screen-addon.mp4').default} />
 
@@ -548,7 +553,11 @@ From v1.2.0 the window has the Ore UI look of [InvUI DDUI overview section 3.1](
 - The board is a well. A #242425 strip runs along the top of a #313233 base, and the 16 cells are #242425 pits inside a #1E1E1F outline.
 - Tiles are square-cornered, like Ore UI buttons: an outline, a shine on the top and left, a lighter right and bottom edge and a 2 px shadow below. From 2 upward they are #D0D1D5 (general face), #8C8D90, #BD6429, #FFB98A, #CE2727, #FF8A8A, #E1B922, #387E24, #9DDF77, #2E6BE5, #D9AF4E (2048), #4D26BD and #C42B9B, with dark digits on light faces. `tools/gen-tiles.mjs` draws them.
 - The direction buttons are general buttons with pixel chevrons, and New is a green colored button. The direction pads sit at the middle of each side of the board, New at the bottom right, and the status text centered below the board.
-- Slots, buttons and the script are the same as v1.1.0. This look was checked only by generating the JSON and has not been seen in game yet `{needs measurement}`. The clip below shows the earlier look.
+- Slots, buttons and the script are the same as v1.1.0. The second clip below shows the earlier look.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-2048/ore-ui.mp4').default} />
+
+v1.2.0 measurement video (Windows 1.26.70.3, 2026-12-13). Sliding and merging tiles, the score, New, and the hovered and pressed buttons appeared as described above. `You made 2048!` and `Game over` were checked with a copy whose board was filled in advance.
 
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-2048-addon.mp4').default} />
 
@@ -622,7 +631,11 @@ From v2.1.0 the window has the Ore UI look of [InvUI DDUI overview section 3.1](
 - Game rows are Ore UI cards (#48494A, outline #6D6D6E) and take the selected card look while pressed. The chosen row and the queued row add a 1 px white or light green (#9DDF77) line just inside the card outline. An upright divider separates the list from the right side.
 - The game name and the clock on the right are in MinecraftTen. Player slots are square buttons: others in the general face (#D0D1D5), you in yellow (#E1B922), accepted in green (#387E24) and declined in red (#C93636), with a small well for an empty slot. The ready bar is a green bar in a #242425 groove.
 - The main and second buttons are general buttons, and their labels keep the colors the script gives (green for Play and Accept, red for Cancel and Decline).
-- Slots, buttons and script behavior are the same as v2.0.0, and the script only changed the color codes above (section 9.3). This look was checked only by generating the JSON and has not been seen in game yet `{needs measurement}`.
+- Slots, buttons and script behavior are the same as v2.0.0, and the script only changed the color codes above (section 9.3).
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-matchmaking/ore-ui.mp4').default} />
+
+v2.1.0 measurement video (Windows 1.26.70.3, 2026-12-13). Picking a game, waiting, and the ready check with Accept appeared as described above. The notices after a missed ready check and when the game starts were seen too.
 
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-matchmaking-addon.mp4').default} />
 
@@ -693,14 +706,18 @@ The entity has `inventory_size: 243` and the name `§b§w§m§f` (section 2.2.1)
 2. Take "Minigame Lobby" from the end of the items category of the creative inventory, or use `/give @s bwiki:entity_matchmaking_figures`.
 3. Hold the item and tap the middle of the screen to open the lobby. Pick a game and press Play to fill the figure cells.
 
-The measurements (mobile, 2026-11-15) used the test packs v1.0.0 to v1.3.0 that this example was built from. The screen and the script behavior are the same as the example add-on; only the names, identifiers and layers differ (section 2.2.3; the test packs used 50 and 100). The example add-on itself has not been run in game yet `{unverified}`.
+The measurements (mobile, 2026-11-15) used the test packs v1.0.0 to v1.3.0 that this example was built from. The screen and the script behavior are the same as the example add-on; only the names, identifiers and layers differ (section 2.2.3; the test packs used 50 and 100). The example add-on v1.1.0 was run on Windows 1.26.70.3 (video below).
 
 From v1.1.0 the window has the same Ore UI look as section 9.5 (title "Minigame Lobby", card game rows, an upright divider, the footer at the bottom, general main and second buttons, and the bright color codes of section 9.3). Only the figure places differ.
 
 - An empty place is a well (#313233 base with a #242425 strip along the top), another member is an Ore UI card (#48494A, outline #6D6D6E), and you are a card with a #D9AF4E ring and a little of that color mixed in. A 1 px gap around each place separates it from its neighbours.
 - The accepted and declined marks are square buttons in green (#387E24) and red (#C93636). Your name is `§e` and other names are `§7`.
 - The four emote buttons are small general buttons with a 1 px gap.
-- Slots, buttons and script behavior are the same as v1.0.1, and the script only changed its color codes. This look was checked only by generating the JSON and has not been seen in game yet `{needs measurement}`.
+- Slots, buttons and script behavior are the same as v1.0.1, and the script only changed its color codes.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-matchmaking-figures/ore-ui.mp4').default} />
+
+v1.1.0 measurement video (Windows 1.26.70.3, 2026-12-13). Pressing the four emotes (Hi, Clap, Jump, Nod) moves your figure and shows a text such as `You wave`. The bot figures emote too. The figures stay inside their cells, and the names are small but readable.
 
 ## Related rules
 

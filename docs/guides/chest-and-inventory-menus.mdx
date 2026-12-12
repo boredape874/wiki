@@ -29,7 +29,7 @@ sources: [repo-guide, private-research, repo-chest-ui, chest-ui, bedrock-wiki, b
 
 ## 최소 예제
 
-엔티티 상자 칸 하나에 핫바 교환 버튼 9개를 단 메뉴다. 인벤토리 36칸이 가득 찬 플레이어도 누를 수 있다. 예제 애드온 `hotbar-swap-buttons`에서 왔다. 누름 동작은 v1.0.0을 Windows 1.26.65.1 로컬 월드에서 실측했다. UI 파일은 버튼을 Ore UI 버튼 모양(#1E1E1F 테두리 안 밝은 면 #D0D1D5, 위와 왼쪽 빛, 아래 그림자, 어두운 숫자, 눌리면 내려감)으로 바꾼 v1.1.0의 것이고, 이 모양은 게임에서 아직 보지 않았다 `{실측 필요}`. 엔티티와 UI 파일은 애드온 그대로이고, 비교용 버리기 버튼과 실행 아이템은 뺐으며, `main.js`는 애드온 스크립트에서 교환 버튼 부분만 남겼다. manifest는 애드온 파일을 쓴다(행동 팩은 리소스 팩 uuid와 `@minecraft/server` 2.0.0에 의존하고 `scripts/main.js`가 진입점이다).
+엔티티 상자 칸 하나에 핫바 교환 버튼 9개를 단 메뉴다. 인벤토리 36칸이 가득 찬 플레이어도 누를 수 있다. 예제 애드온 `hotbar-swap-buttons`에서 왔다. 누름 동작은 v1.0.0을 Windows 1.26.65.1 로컬 월드에서 실측했다. UI 파일은 버튼을 Ore UI 버튼 모양(#1E1E1F 테두리 안 밝은 면 #D0D1D5, 위와 왼쪽 빛, 아래 그림자, 어두운 숫자, 눌리면 내려감)으로 바꾼 v1.1.0의 것이고, 이 모양은 Windows 1.26.70.3에서 보았다([실측 영상](../design/invui/hotbar-swap-buttons.mdx#5-예제-애드온), 2026-12-13). 엔티티와 UI 파일은 애드온 그대로이고, 비교용 버리기 버튼과 실행 아이템은 뺐으며, `main.js`는 애드온 스크립트에서 교환 버튼 부분만 남겼다. manifest는 애드온 파일을 쓴다(행동 팩은 리소스 팩 uuid와 `@minecraft/server` 2.0.0에 의존하고 `scripts/main.js`가 진입점이다).
 
 <AddonDownload id="hotbar-swap-buttons" />
 

@@ -213,11 +213,16 @@ This compares the other renderers that draw entities or characters. The keys and
 3. While it is held, an "Actor Portrait" window with four portraits appears at the top left of the HUD. Still stays as is, Auto keeps turning, Back shows the back at half size and Tilt leans forward. They disappear when you put it away.
 
 - v1.1.0 uses the candidate method of section 4.4. The script sends your `entity.id` as the subtitle of the title `apt`, and each cell picks with `requires` the value equal to the subtitle among 32 candidates `-k x 2^32 + 1` (k = 1 to 32) and puts it in `actor_id`. If your id is not among the candidates, the portraits are empty and the action bar says so.
-- When you put the item away, the `title @s clear` command clears the title. Whether it was shown is kept in a player dynamic property, so it is cleared even after the script reloads. v1.0.0 called `clearTitle`, which Script API 2.0.0 does not have, so it errored and the title stayed.
+- When you put the item away, `title @s clear` clears the title and `title @s reset` returns the display times to their defaults. With `clear` alone, the 72000 tick stay time set by this add-on remained, and a later `/title` did not disappear for an hour (measured, Windows 1.26.70.3). Whether it was shown is kept in a player dynamic property, so it is cleared even after the script reloads. v1.0.0 called `clearTitle`, which Script API 2.0.0 does not have, so it errored and the title stayed.
 - The `apt` text in the middle and the id below it are the vanilla title and subtitle. They are not hidden so that other HUD examples can run alongside.
-- v1.1.0 has not been run in game yet. Picking candidates with `requires` and the way of clearing the title were each confirmed with probe packs (sections 4.3 and 9).
-- v1.2.0 changes only the look, to Ore UI. The 193x94 window has a light gray (`#D0D1D5`) title bar at the top with the dark title "Actor Portrait" in the MinecraftTen font, and the body is `#313233`. In each cell the portrait area sits in a well (border `#1E1E1F`, fill `#313233`, a 2 px inner shadow `#242425` along the top), and the name below it is light gray (`#D0D1D4`) without a shadow. The cells have 3 px gaps between them. The cell size (44x72), the portrait renderer's size and position, the `property_bag`, the candidate picking and the script are the same as v1.1.0. This look was checked only by writing the JSON and running `npm run check`, not in game `{needs measurement}`.
+- v1.2.0 changes the look to Ore UI. The 193x94 window has a light gray (`#D0D1D5`) title bar at the top with the dark title "Actor Portrait" in the MinecraftTen font, and the body is `#313233`. In each cell the portrait area sits in a well (border `#1E1E1F`, fill `#313233`, a 2 px inner shadow `#242425` along the top), and the name below it is light gray (`#D0D1D4`) without a shadow. The cells have 3 px gaps between them. The cell size (44x72), the portrait renderer's size, the `property_bag` and the candidate picking are the same as v1.1.0. The portraits are moved up 12 px (`offset` [0, -12]) so the legs do not leave the well and cover the names.
 - The on-screen text is in English.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/actor-portrait/ore-ui.mp4').default} />
+
+v1.2.0 measurement video (Windows 1.26.70.3, 2026-12-13). Holding the item shows you in all four cells with Auto turning all the time, and putting it away removes the window and the title.
+
+![The example add-on v1.2.0 HUD. The window at the top left has a light title bar above four wells, Still, Auto, Back and Tilt, and the figures stay inside the wells down to the feet](/img/addons/actor-portrait/ore-ui.jpg)
 
 The picture below is the v1.0.0 look (half-transparent black cells).
 

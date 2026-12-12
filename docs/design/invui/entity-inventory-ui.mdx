@@ -423,7 +423,12 @@ v1.3.0의 창은 [InvUI 기반 DDUI 모방 구현 3.1절](./ddui/index.mdx#31-or
 - 왼쪽 칸 영역과 오른쪽 상세는 우물(#313233, 안쪽 위 #242425 2 px)이다. 칸과 상세 아이콘, 재료와 보상 칸은 카드(테두리 #6D6D6E, 면 #48494A) 모양이고, 고른 칸은 고른 카드(면 #6D6D6E, 테두리 #B1B2B5)에 금색(#D9AF4E) 1 px 테두리를 두른다.
 - 페이지 화살표는 general 버튼(면 #D0D1D5)에 픽셀 화살표, 진행 버튼은 `READY`일 때 colored 버튼(초록 #387E24, 흰 글), 아닐 때 비활성 버튼(면 #B1B2B6, 글 #595A5C)이다. 완료 표시 `Researched`는 우물 안 연두 글(#9DDF77)이다.
 - 글은 흰색, 설명과 `Materials`, `Rewards` 머리는 #D0D1D4, 안내 `Pick a research.`는 #B1B2B5, 아래 메시지는 #FF8A8A다.
-- 칸 배정, 버튼, 바인딩, 스크립트는 v1.2.0과 같고 모양만 바꿨다. 이 모양은 JSON을 검사해서만 확인했고 게임에서는 아직 보지 않았다 `{실측 필요}`. 위 스크린샷과 아래 영상은 v1.3.0 전 모양이다.
+- 칸 배정, 버튼, 바인딩은 v1.2.0과 같다. 위 스크린샷과 아래 두 번째 영상은 v1.3.0 전 모양이다.
+- 웅크리고 있을 때는 상자 엔티티를 플레이어 뒤로 옮긴다. 앞에 두면 웅크리고 쓴 입력도 상자를 열어 `itemUse`가 오지 않고, 처음 상태로 돌리기가 실행되지 않는다(실측, Windows 1.26.70.3).
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-research-screen/ore-ui.mp4').default} />
+
+v1.3.0 실측 영상(Windows 1.26.70.3, 2026-12-13). 탭, 칸 고르기(금색 테두리), 페이지 넘기기, 초록 버튼으로 연구한 뒤의 탭 숫자 79와 41, `Researched` 표시가 위 설명대로 나왔다. 영상에는 없지만 재료가 모자랄 때의 회색 버튼과 `Missing 5 Emerald`도 확인했다. 연구에 성공한 글 `Researched Item 5.`도 같은 #FF8A8A로 나온다. 칸은 올려도 모양이 바뀌지 않는다.
 
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-research-screen-addon.mp4').default} />
 
@@ -548,7 +553,11 @@ v1.2.0부터 창은 [InvUI DDUI 개요 3.1절](./ddui/index.mdx#31-ore-ui-모양
 - 판은 우물 모양이다. #313233 바탕 위끝에 #242425 띠를 두고, 칸 16개는 #1E1E1F 테두리 안의 #242425 빈칸이다.
 - 타일은 Ore UI 버튼처럼 테두리, 위와 왼쪽 빛, 오른쪽과 아래 밝은 가장자리, 아래 2 px 그림자를 둔 직각 사각형이다. 2부터 차례로 #D0D1D5(general 면), #8C8D90, #BD6429, #FFB98A, #CE2727, #FF8A8A, #E1B922, #387E24, #9DDF77, #2E6BE5, #D9AF4E(2048), #4D26BD, #C42B9B이고, 밝은 면에는 어두운 숫자를 쓴다. `tools/gen-tiles.mjs`가 그린다.
 - 방향 버튼은 general 버튼에 픽셀 꺾쇠, New는 초록 colored 버튼이다. 방향 패드는 판 양옆 가운데에, New는 오른쪽 아래에, 상태 글은 판 아래 가운데에 있다.
-- 칸 배치, 버튼, 스크립트는 v1.1.0과 같다. 이 모양은 생성한 JSON으로만 확인했고 게임에서는 아직 보지 않았다 `{실측 필요}`. 아래 영상은 이전 모양이다.
+- 칸 배치, 버튼, 스크립트는 v1.1.0과 같다. 아래 두 번째 영상은 이전 모양이다.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-2048/ore-ui.mp4').default} />
+
+v1.2.0 실측 영상(Windows 1.26.70.3, 2026-12-13). 타일 밀기와 합치기, 점수, New, 버튼을 올리고 누른 모양이 위 설명대로 나왔다. `You made 2048!`과 `Game over`는 판을 미리 채운 사본으로 확인했다.
 
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-2048-addon.mp4').default} />
 
@@ -622,7 +631,11 @@ v2.1.0부터 창은 [InvUI DDUI 개요 3.1절](./ddui/index.mdx#31-ore-ui-모양
 - 게임 줄은 Ore UI 카드(#48494A, 테두리 #6D6D6E)이고, 누르는 동안은 고른 카드 모양이다. 고른 줄과 대기 중인 줄은 카드 테두리 안쪽에 1 px 흰 선과 연초록(#9DDF77) 선을 겹친다. 목록과 오른쪽 사이는 세운 구분선이다.
 - 오른쪽의 게임 이름과 시계는 MinecraftTen이다. 인원 칸은 직각 버튼 모양이다. 다른 사람은 general 면(#D0D1D5), 나는 노랑(#E1B922), 수락은 초록(#387E24), 거절은 빨강(#C93636)이고, 빈 칸은 작은 우물이다. 준비 막대는 #242425 홈 안의 초록 막대다.
 - 주 버튼과 보조 버튼은 general 버튼이고, 버튼 글은 스크립트가 준 색(Play, Accept는 초록, Cancel, Decline은 빨강)으로 그린다.
-- 칸 배치, 버튼, 스크립트 동작은 v2.0.0과 같고 스크립트는 위 색 코드만 바꿨다(9.3절). 이 모양은 생성한 JSON으로만 확인했고 게임에서는 아직 보지 않았다 `{실측 필요}`.
+- 칸 배치, 버튼, 스크립트 동작은 v2.0.0과 같고 스크립트는 위 색 코드만 바꿨다(9.3절).
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-matchmaking/ore-ui.mp4').default} />
+
+v2.1.0 실측 영상(Windows 1.26.70.3, 2026-12-13). 게임 고르기, 대기, 준비 확인과 수락이 위 설명대로 나왔다. 준비를 놓쳤을 때와 게임이 시작될 때의 알림도 보았다.
 
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-matchmaking-addon.mp4').default} />
 
@@ -693,14 +706,18 @@ v2.1.0부터 창은 [InvUI DDUI 개요 3.1절](./ddui/index.mdx#31-ore-ui-모양
 2. 크리에이티브 인벤토리 아이템 분류의 맨 뒤에서 "Minigame Lobby"를 꺼낸다. `/give @s bwiki:entity_matchmaking_figures`를 써도 된다.
 3. 아이템을 든 채 화면 가운데를 누르면 로비 화면이 열린다. 게임을 고르고 Play를 누르면 인형 칸이 차오른다.
 
-실측(모바일, 2026-11-15)은 이 예제를 만든 시험 팩(v1.0.0~v1.3.0)으로 했다. 예제 애드온과 화면, 스크립트 동작은 같고 이름, 식별자, 레이어(2.2.3절, 시험 팩은 50과 100)만 다르다. 예제 애드온 자체는 아직 게임에서 돌려 보지 않았다 `{미검증}`.
+실측(모바일, 2026-11-15)은 이 예제를 만든 시험 팩(v1.0.0~v1.3.0)으로 했다. 예제 애드온과 화면, 스크립트 동작은 같고 이름, 식별자, 레이어(2.2.3절, 시험 팩은 50과 100)만 다르다. 예제 애드온 v1.1.0은 Windows 1.26.70.3에서 돌렸다(아래 영상).
 
 v1.1.0부터 창은 9.5절과 같은 Ore UI 모양이다(제목 "Minigame Lobby", 카드 게임 줄, 세운 구분선, 맨 아래 바닥 글, general 주·보조 버튼, 9.3절의 밝은 색 코드). 인형 칸만 다르다.
 
 - 빈 자리는 우물(#313233 바탕, 위끝 #242425 띠), 다른 사람은 Ore UI 카드(#48494A, 테두리 #6D6D6E), 나는 #D9AF4E 테두리에 그 색을 조금 섞은 카드다. 칸 둘레에 1 px 틈을 두어 이웃 칸과 떨어진다.
 - 수락과 거절 표시는 초록(#387E24)과 빨강(#C93636)의 직각 버튼 모양이다. 내 이름은 `§e`, 다른 사람 이름은 `§7`이다.
 - 감정 표현 버튼 넷은 1 px 틈을 둔 작은 general 버튼이다.
-- 칸 배치, 버튼, 스크립트 동작은 v1.0.1과 같고 스크립트는 색 코드만 바꿨다. 이 모양은 생성한 JSON으로만 확인했고 게임에서는 아직 보지 않았다 `{실측 필요}`.
+- 칸 배치, 버튼, 스크립트 동작은 v1.0.1과 같고 스크립트는 색 코드만 바꿨다.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-matchmaking-figures/ore-ui.mp4').default} />
+
+v1.1.0 실측 영상(Windows 1.26.70.3, 2026-12-13). 감정 표현 넷(Hi, Clap, Jump, Nod)을 누르면 내 인형이 움직이고 `You wave` 같은 글이 나온다. 봇 인형도 감정 표현을 한다. 인형은 칸 안에 들어가고 이름은 작지만 읽힌다.
 
 ## 관련 규칙
 

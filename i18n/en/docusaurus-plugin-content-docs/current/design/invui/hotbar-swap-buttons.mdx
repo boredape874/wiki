@@ -95,14 +95,18 @@ The v1.1.0 buttons have the Ore UI button look of [InvUI-based DDUI imitation se
 - Buttons 1 to 9: general buttons. A #D0D1D5 face inside a #1E1E1F outline, 20% white light on the top and left, a #E3E3E5 edge on the right and bottom, a 2 px #59595B shadow below and a #1E1E20 number. On hover the face turns #B1B2B6, and when pressed the button drops 3 px and loses its shadow.
 - Q button: a destructive button. Face #C93636, edge #D04A4B, shadow #AD1D1D and white text, #C02D2D on hover and #AD1D1D when pressed.
 - The slot name label is #1E1E20. The 18x18 button size, the 6 px gap, the positions and the mappings are the same as v1.0.0.
-- The look was checked only by inspecting the JSON and has not been seen in game yet `{needs measurement}`. The screenshot in section 4 shows the v1.0.0 look.
+- The screenshot in section 4 shows the v1.0.0 look.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/hotbar-swap-buttons/ore-ui.mp4').default} />
+
+v1.1.0 measurement video (Windows 1.26.70.3, 2026-12-13, cursor moved by an automation tool). The hovered and pressed looks of buttons 1 to 9 and Q and the changing slot name label appeared as described above. There is no window background, so the `slot:` part of the label is hard to read over grass, and a long name is cut like `slot_1...`.
 
 ### Version history
 
 | Version | Change | Measured |
 | --- | --- | --- |
 | v1.0.0 | Nine hotbar swap buttons on one slot (6 pixel gap) and a drop button | Windows 1.26.65.1 local world, full inventory: all 36 real mouse presses went to the right hotbar slot (2026-12-01) |
-| v1.1.0 | Buttons restyled with the Ore UI look (1 to 9 general, Q destructive). Slots, mappings and the script are the same | Not seen in game `{needs measurement}` |
+| v1.1.0 | Buttons restyled with the Ore UI look (1 to 9 general, Q destructive). Slots, mappings and the script are the same | Windows 1.26.70.3 local world, full inventory: 35 of 36 presses made by an automation tool that moved the cursor in small steps arrived, all at the right hotbar slot (one press of button 3 was missing). Jumping the cursor from button to button in one step lost more presses. Not measured again with a real mouse (2026-12-13) |
 
 ## 6. Open items
 
