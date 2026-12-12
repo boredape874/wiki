@@ -276,6 +276,7 @@ Basis: FILE-16, FILE-19, ANI-06
 
 - `ignored` cannot see its own `$` declarations and values received at the reference point, so attach it to a **child** of the control that receives the variable (FILE-34).
 - Numeric item IDs partly shift depending on the number of custom items, so use a texture path when possible (ANI-06, C-33).
+- Numeric IDs differ by version, so state which version's table you use. The complete file below is based on the 26.50 table (the same table as `ITEM_IDS_VERSION` of the `server-form-research-screen` test add-on).
 
 ### Complete files and the order of execution
 
@@ -294,7 +295,7 @@ Basis: FILE-16, FILE-19, ANI-06
     "type": "stack_panel", "orientation": "horizontal", "size": [ "100%c", 16 ],
     "controls": [
       { "stick@myui.icon_slot": { "$icon": "textures/items/stick" } },        // Texture path
-      { "apple@myui.icon_slot": { "$icon": 17301504 } } ]                   // Numeric item ID (for example 264 x 65536)
+      { "diamond@myui.icon_slot": { "$icon": 20054016 } } ]                 // Numeric item ID (diamond 306 x 65536, 26.50 table)
   }
 }
 ```
@@ -302,8 +303,9 @@ Basis: FILE-16, FILE-19, ANI-06
 Step explanation
 1. One variable `$icon` receives a string (path) or a number (item aux). The string `'textures/…'` is greater than `'a'`, so `> 'a'` is true and the image is created. A number makes `> 0` true so the item renderer is created.
 2. `ignored` cannot see the control's own `$` declarations, so attach it to a **child** of the slot that receives the variable (FILE-34).
-3. Item aux is `numeric item ID x 65536`. Some IDs shift when custom items are registered, so use a texture path when possible (ANI-06, C-33).
-4. To choose by a runtime string (a form entry), split the `#visible` of the two controls by the result of comparing whether the first 9 bytes are `textures/` (PAT-11).
+3. Item aux is `numeric item ID x 65536`. Some IDs shift when custom items are registered, so use a texture path when possible (ANI-06, C-33). The diamond 306 in the example is from the 26.50 table. 306 is outside the shifting group (852~883 in the 26.50 table, 853 and up in 1.26.63), so it does not depend on the number of custom items, and it is before the range whose numbers grew by 1 when 1.26.60 inserted `frostbite_spawn_egg` at 791, so it keeps the same number in 1.26.6x `{inferred}` ([Item numeric IDs](../design/item-aux-id.mdx#21-vanilla)). The value goes in through the `$icon` variable, so the `#item_id_aux` in the definition source is not a number and does not get the processing that reads numeric constants of 257 and up as old numeric IDs (ANI-51) `{inferred}`.
+4. Before the fix, this example wrote the apple as `264 x 65536` (17301504). That value is the old numeric ID that vanilla `beacon_screen.json` uses for the diamond, and in the Chest-UI 26.40 runtime table 264 is cod ([Chest UI](../server-ui/chest-ui.mdx#25-difference-from-vanilla-constants)). The apple is 882 in the 26.50 table (`apple: 882` in `server-form-research-screen`) and 883 in 1.26.63, and it is in the shifting group, so the custom item count C of all packs is added (882 + C in 26.50). So the constant example uses the diamond, which does not shift.
+5. To choose by a runtime string (a form entry), split the `#visible` of the two controls by the result of comparing whether the first 9 bytes are `textures/` (PAT-11).
 
 ---
 

@@ -262,7 +262,7 @@ Basis: COL-10, COL-11, BND-07, EXP-19
 ```jsonc
 "settings_gate": {
   "type": "collection_panel", "size": [ "100%", "100%" ],
-  "factory": { "name": "settings_cell", "control_name": "myui.settings_screen" },
+  "factory": { "name": "settings_cell", "control_name": "myui.settings_cell" },
   "bindings": [
     { "binding_name": "#title_text", "binding_condition": "always" },
     { "binding_type": "view", "binding_condition": "always",
@@ -271,6 +271,7 @@ Basis: COL-10, COL-11, BND-07, EXP-19
 }
 ```
 
+- `control_name` is the cell definition the factory creates 0 or 1 of. It points at `settings_cell` in the complete file below (the panel that wraps the screen `settings_screen`).
 - Give `binding_condition: "always"` to the bindings that read entries inside a cell (BND-07).
 - When there are many screens, you can route with one `property_bag` dictionary lookup (HOST-06, COL-47).
 
@@ -323,14 +324,12 @@ ITEM|N007Title$$$$$$$$$$$$$$$$$
 ```
 
 ```jsonc
+// The bindings of the label that draws the number itself (record_key in the complete file below)
 "bindings": [
   { "binding_name": "#form_button_text", "binding_name_override": "#raw",
     "binding_type": "collection", "binding_collection_name": "form_buttons" },
-  { "binding_type": "view", "source_property_name": "(('%.5s' * #raw) = 'ITEM|')", "target_property_name": "#is_item" },
-  { "binding_type": "view", "source_property_name": "('%.9s' * #raw)",        "target_property_name": "#head9" },
   { "binding_type": "view", "source_property_name": "('%.5s' * #raw)",        "target_property_name": "#head5" },
   { "binding_type": "view", "source_property_name": "('%.4s' * (#raw - #head5))", "target_property_name": "#num" },
-  { "binding_type": "view", "source_property_name": "((#raw - #head9) - '$')",    "target_property_name": "#title" },
   { "binding_type": "view", "source_property_name": "('myui.item.' + #num)", "target_property_name": "#title_key" }
 ]
 ```
@@ -338,6 +337,7 @@ ITEM|N007Title$$$$$$$$$$$$$$$$$
 - Do not strip the letter prefix of the number and attach it to the key as is (`myui.item.N007`). If you strip the prefix, `007` could be interpreted as a number (EXP-15).
 - A Hangul title is 3 bytes per character, so the encoder pads with UTF-8 bytes.
 - `#raw - #head9` removes every string equal to `#head9`, so design it so that the head part does not appear again in the body.
+- The label that draws a value binds and computes it itself. If a child label's `text` uses a `#title` computed by the parent panel, it is empty (BND-04). Reading the parent with `source_control_name` (BND-08, BND-10) suits a data source whose name is unique. This cell repeats with the same name in every collection slot and the name search finds the first match from the screen root (BND-25), so every slot would read the first slot `{inferred}`.
 
 ### Complete files and the order of execution
 
@@ -345,20 +345,35 @@ ITEM|N007Title$$$$$$$$$$$$$$$$$
 // RP/ui/myui/record.json   (registered in _ui_defs.json)
 {
   "namespace": "myui",
-  "record_cell": {
-    "type": "panel", "size": [ "100%", 14 ],
-    "controls": [ { "title_label": { "type": "label", "text": "#title", "localize": true, "size": [ "100%", 10 ] } } ],
+  "record_cell": {                         // Hides the whole cell when the kind is not ITEM|
+    "type": "stack_panel", "size": [ "100%", "100%c" ],
     "bindings": [
       { "binding_type": "collection_details", "binding_collection_name": "form_buttons" },
       { "binding_name": "#form_button_text", "binding_name_override": "#raw",
         "binding_type": "collection", "binding_collection_name": "form_buttons" },
-      { "binding_type": "view", "source_property_name": "(('%.5s' * #raw) = 'ITEM|')", "target_property_name": "#is_item" },
+      { "binding_type": "view", "source_property_name": "(('%.5s' * #raw) = 'ITEM|')", "target_property_name": "#visible" } ],
+    "controls": [
+      { "title_label@myui.record_title": {} },
+      { "key_label@myui.record_key": {} } ]
+  },
+  "record_title": {                        // Title: erase the first 9 bytes, then the padding
+    "type": "label", "size": [ "100%", 10 ], "text": "#title", "localize": false,
+    "bindings": [
+      { "binding_type": "collection_details", "binding_collection_name": "form_buttons" },
+      { "binding_name": "#form_button_text", "binding_name_override": "#raw",
+        "binding_type": "collection", "binding_collection_name": "form_buttons" },
       { "binding_type": "view", "source_property_name": "('%.9s' * #raw)", "target_property_name": "#head9" },
+      { "binding_type": "view", "source_property_name": "((#raw - #head9) - '$')", "target_property_name": "#title" } ]
+  },
+  "record_key": {                          // Builds a lang key from the number and draws it translated
+    "type": "label", "size": [ "100%", 10 ], "text": "#title_key", "localize": true,
+    "bindings": [
+      { "binding_type": "collection_details", "binding_collection_name": "form_buttons" },
+      { "binding_name": "#form_button_text", "binding_name_override": "#raw",
+        "binding_type": "collection", "binding_collection_name": "form_buttons" },
       { "binding_type": "view", "source_property_name": "('%.5s' * #raw)", "target_property_name": "#head5" },
       { "binding_type": "view", "source_property_name": "('%.4s' * (#raw - #head5))", "target_property_name": "#num" },
-      { "binding_type": "view", "source_property_name": "((#raw - #head9) - '$')", "target_property_name": "#title" },
-      { "binding_type": "view", "source_property_name": "('myui.item.' + #num)", "target_property_name": "#title_key" },
-      { "binding_type": "view", "source_property_name": "#is_item", "target_property_name": "#visible" } ]
+      { "binding_type": "view", "source_property_name": "('myui.item.' + #num)", "target_property_name": "#title_key" } ]
   }
 }
 ```
@@ -385,10 +400,11 @@ export function itemRecord(num, title) {                 // [kind 5][number 4][t
 
 Step explanation
 1. In the record `ITEM|N007Title$$$…`, the first 5 bytes are the kind, the next 4 bytes are the number (`N007`, a letter prefix avoids number conversion, EXP-15), and the rest is the body.
-2. The UI cuts the first 5 bytes with `'%.5s' * #raw`, erases that part with `#raw - #head5`, and cuts 4 bytes again with `'%.4s'` to get the number. For the title it erases the first 9 bytes `#head9` and erases the padding `$`.
-3. Attach the number to `#title_key` to make the lang key `myui.item.N007` (assembling lang keys in the TXT rules).
-4. The script removes `$` and `|` from the body in advance, so padding and delimiters do not mix with the body (HOST-08).
-5. The script runtime has no `TextEncoder` (`typeof TextEncoder` is `undefined`), so the byte count is taken from code points by hand. With this fix only the `ITEM|` records showed and titles and lang key translations came out right `{measured}` (2026-12-07 Windows 1.26.65).
+2. The cell (`record_cell`) shows only when the first 5 bytes are `ITEM|`. Each of the two labels that draw values binds the entry as `#raw` itself (BND-04).
+3. `record_key` cuts the first 5 bytes with `'%.5s' * #raw`, erases that part with `#raw - #head5`, and cuts 4 bytes again with `'%.4s'` to get the number. It attaches the number to make the lang key `myui.item.N007` and draws it translated with `localize: true` (assembling lang keys in the TXT rules).
+4. `record_title` erases the first 9 bytes `#head9` and then the padding `$`. The body is user text, so it uses `localize: false`.
+5. The script removes `$` and `|` from the body in advance, so padding and delimiters do not mix with the body (HOST-08).
+6. The script runtime has no `TextEncoder` (`typeof TextEncoder` is `undefined`), so the byte count is taken from code points by hand. With this fix only the `ITEM|` records showed and titles and lang key translations came out right `{measured}` (2026-12-07 Windows 1.26.65).
 
 ---
 
@@ -405,8 +421,9 @@ Basis: LAY-04, LAY-05, HOST-09, COL-18
     { "y1": { "type": "panel", "size": [ 1, 2 ], "bindings": [ /* '~Yb' */ ] } },
     { "y0": { "type": "panel", "size": [ 1, 1 ], "bindings": [ /* '~Ya' */ ] } },
     { "node@myui.node": {} } ] }
-// Each spacer: { "binding_type": "view",
-//   "source_property_name": "(not ((#raw - '~Yc') = #raw))", "target_property_name": "#visible" }
+// Each spacer binds its own #raw (BND-04) and sets #visible with a contains check:
+//   { "binding_type": "view",
+//     "source_property_name": "(not ((#raw - '~Yc') = #raw))", "target_property_name": "#visible" }
 ```
 
 - If dynamic position is not strictly needed, pre-drawn images or hand-written row and column stacks are much cheaper (unverified).
@@ -420,7 +437,11 @@ Basis: LAY-04, LAY-05, HOST-09, COL-18
   "namespace": "myui",
   "bit_spacer": {                                   // A spacer that receives $bit_token and turns on and off
     "type": "panel",
-    "bindings": [ { "binding_type": "view",
+    "bindings": [
+      { "binding_type": "collection_details", "binding_collection_name": "form_buttons" },
+      { "binding_name": "#form_button_text", "binding_name_override": "#raw",
+        "binding_type": "collection", "binding_collection_name": "form_buttons" },
+      { "binding_type": "view",
         "source_property_name": "(not ((#raw - $bit_token) = #raw))", "target_property_name": "#visible" } ]
   },
   "pos_y": {
@@ -430,11 +451,17 @@ Basis: LAY-04, LAY-05, HOST-09, COL-18
       { "y1@myui.bit_spacer": { "size": [ 1, 2 ], "$bit_token": "~Yb" } },
       { "y0@myui.bit_spacer": { "size": [ 1, 1 ], "$bit_token": "~Ya" } },
       { "node": { "type": "label", "text": "Node", "localize": false } } ]
+  },
+  "pos_row": {                                      // One cell that reads entry 0. Put it inside the root of recipe 1
+    "type": "stack_panel", "orientation": "horizontal", "size": [ "100%c", "100%c" ],
+    "collection_name": "form_buttons",
+    "controls": [ { "col0": { "type": "panel", "size": [ 40, 20 ], "collection_index": 0,
+                    "controls": [ { "p@myui.pos_y": { "anchor_from": "top_left", "anchor_to": "top_left" } } ] } } ]
   }
 }
 ```
 
-`#raw` is the string this control or its parent received (for example the value of the form entry `#form_button_text` bound as `#raw`). For y = 5 (bits `a` and `c`), the script puts `~Ya~Yc` in the string.
+Each `bit_spacer` receives `#raw` itself. A bound property belongs to the control that has the binding, so a child spacer cannot use a string its parent received in its expression as is (BND-04). In the file above, the cell of `pos_row` gives `collection_index: 0`, and every spacer binds the form entry `#form_button_text` as `#raw`. For y = 5 (bits `a` and `c`), the script puts `~Ya~Yc` in the string.
 
 ```js
 function yTokens(y) { return [0,1,2].filter(i => y & (1 << i)).map(i => "~Y" + "abc"[i]).join(""); }
