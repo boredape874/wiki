@@ -1,10 +1,10 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]server-form-research-screen-texture-rp_v1.4.0",
-    "description": "v1.4.0 - Research screen with client-side tabs and item selection in one server form, with server pages or client pages and item icons drawn from texture paths, from the server form research screen page",
+    "name": "[bedrock-research]server-form-research-screen-texture-rp_v1.5.0",
+    "description": "v1.5.0 - Research screen with client-side tabs and item selection in one server form, with server pages or client pages and item icons drawn from texture paths, from the server form research screen page. The window follows the Minecraft Ore UI Style Figma file: a light title bar, dark cards, dark slots and bevel buttons",
     "uuid": "a155b408-3689-4997-b5dc-b444ed2685b8",
-    "version": [1, 4, 0],
+    "version": [1, 5, 0],
     "min_engine_version": [1, 21, 90]
   },
   "modules": [

@@ -2,6 +2,7 @@
   "ui_defs": [
     "ui/frt.json",
     "ui/frt_items.json",
-    "ui/frt_pages.json"
+    "ui/frt_pages.json",
+    "ui/frt_look.json"
   ]
 }

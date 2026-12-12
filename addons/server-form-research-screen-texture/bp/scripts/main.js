@@ -1,7 +1,7 @@
 import { system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 
-const PACK_VERSION = "v1.4.0";
+const PACK_VERSION = "v1.5.0";
 const TEST_ITEM = "bwiki:research_screen_texture_test";
 const ITEM_COUNT = 200;
 const PAGE_SIZE = 48;

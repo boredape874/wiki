@@ -85,10 +85,10 @@ function detailBody(b) {
 
 function detail(ns, k, b) {
   return {
-    type: "image",
-    texture: "textures/ui/ffr/panel",
+    type: "panel",
     size: [158, 136],
     controls: [
+      { "bg@frsl.card": {} },
       {
         body: {
           type: "panel",
@@ -96,6 +96,7 @@ function detail(ns, k, b) {
           offset: [3, 3],
           anchor_from: "top_left",
           anchor_to: "top_left",
+          layer: 5,
           controls: [{ "scroll@frs.detail_scroll": { $scrolling_content: `${ns}.detail_body_${k}` } }],
         },
       },
@@ -107,6 +108,7 @@ function detail(ns, k, b) {
           offset: [0, -4],
           anchor_from: "bottom_middle",
           anchor_to: "bottom_middle",
+          layer: 5,
           collection_name: "form_buttons",
           controls: [{ "b@frs.progress_button": { collection_index: b.progress } }],
         },
