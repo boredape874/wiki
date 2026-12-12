@@ -276,6 +276,20 @@ This is the skeleton of vanilla `resource_pack/ui/server_form.json` (1.26.50.4, 
 - Header and label rows are `dynamic_header` and `dynamic_label`, which use `#form_button_text` as text.
 - **Input form (`custom_form`)**: Likewise a 225x200 window. The `generated_contents` inside expands the `custom_form` collection with a factory (length `#custom_form_length`). The binding names differ per row: label and header `#custom_text`, toggle `#custom_toggle_state`, slider `#custom_slider_text` and `#custom_slider_value`, step slider `#custom_slider_step_text`, `#custom_slider_step_value` and `#custom_slider_steps`, dropdown `#custom_dropdown_length`, `#custom_radio_text` and `#custom_radio_toggled`, input field `#custom_input_text` and `#custom_placeholder_text`, tooltip `#custom_tooltip_text`. The submit button at the bottom has `$pressed_button_name` as `button.submit_custom_form` and its text is `#submit_text`.
 
+These are the positions in an input form with one `textField` and the submit button, opened without packs `{measured}`(Windows 1.26.70.3, 2026-12-13). The unit is GUI px and positions are relative to the top left of the 225x200 window. The window sits in the center of the screen.
+
+| Part | Control | Position | Size |
+| --- | --- | --- | --- |
+| Title row | `title_label` | 7.5, 9 | 210 x 10 |
+| Close button | `close` | 202, 2 | 21 x 21 |
+| Inner panel | `panel_indent` | 8, 23 | 209 x 169 |
+| Visible scroll area | `scrolling_view_port` | 10, 23 | 205 x 167 |
+| Text field label | `option_label` | 12, 23 | 201 x 10 |
+| Text field | `option_text_edit_control` | 12, 35 | 201 x 30 |
+| Submit button | `submit_button` | 12, 69 | 201 x 32 |
+
+The text field row is 46 high: label 10, gap 2, text field 30, bottom gap 4. The submit button is not fixed to the bottom of the window; it comes right after the last row.
+
 These binding names are not a channel through which the server loads data; they are values the client passes to the UI after parsing the form JSON. The only way for the server to distinguish screen types is to put a marker in the title or button text ([Reskinning](./reskinning-server-forms.mdx)).
 
 ## 9. Module versions and client bindings

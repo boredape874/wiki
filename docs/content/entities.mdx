@@ -226,7 +226,7 @@ BP 엔티티 파일(`BP/entities/*.json`)은 `minecraft:entity` 아래에 `descr
 - `deals_damage` 값 형식: 문자열만 받는다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-10). format 1.21.40, 1.21.50, 1.26.30, 1.26.70 네 가지가 모두 같았다.
   - `false`/`true`는 `deals_damage | unknown child schema option type.  Allowed types:  'string'` 오류를 내고 그 값이 무시된다. 엔티티는 등록되지만 피해를 그대로 받는다. "1.26.30에서 `false`가 동작했다"는 보고는 재현되지 않았다.
   - `"no"`는 피해를 막는다(`applyDamage`가 false를 돌려주고 체력이 그대로다). `"no_but_side_effects_apply"`는 체력이 줄지 않지만 `applyDamage`는 true를 돌려주고 `entityHurt` 이벤트는 나지 않았다. `"yes"`는 피해를 준다.
-  - 배열이 아닌 `"triggers": {"cause": "all", "deals_damage": "no"}`도 배열과 똑같이 동작했다. 원자료: bedrock-json-ui-research 브랜치 `test/remaining-conflicts-bds-2`의 `audit/remaining-bds-2/`.
+  - 배열이 아닌 `"triggers": {"cause": "all", "deals_damage": "no"}`도 배열과 똑같이 동작했다. 값별 관찰은 저장소의 `native-notes/client-1-26-70-findings.md`에 있다.
   - 투사체 통과 용도로는 `"no"`를 쓰고 `"no_but_side_effects_apply"`는 피한다(투사체가 터질 수 있다).
 - 질식 면역은 `cause: suffocation`에 `deals_damage`를 끈다. 효과가 있을 때만 피해를 막으려면 `all_of`로 `is_family`와 `has_mob_effect`를 묶는다. 최신 스키마에서 "failed to parse inputs -> has_damage", "must be a preset string" 같은 필터 파싱 오류가 나도 엔티티는 동작했다.
 - 커스텀 피해 원인은 만들 수 없다. 보스에 피해 multiplier 0, resistance 255, 스크립트 취소를 모두 걸어도 `self_destruct` 피해로는 죽을 수 있다.
@@ -474,7 +474,7 @@ proj.shoot({ x: v.x * 1.5, y: v.y * 1.5, z: v.z * 1.5 });
 - `delay_filter`/`world_age_filter`는 틱이 아니라 초 단위다. `delay_filter`는 min/max 시간 후 `spawn_chance`에 따라서만 스폰을 보장한다.
 - 낮 스폰은 `population_control: monster`(와 `monster` family)가 막는다. 스포너 엔티티의 `minecraft:entity_spawned` sequence에서 `is_daytime`을 거르고 `queue_command` summon을 하는 트릭이 있다. 낮에 나오는 무리 동물에 `population_control: monster`를 쓰면 틀리니 `animal`을 쓰라는 답이 있지만, 반대로 animal을 monster로 바꿔 고친 사례도 있다(조건부).
 - 딱 한 번만 스폰하려면 스크립트 + 다이나믹 프로퍼티(점수판보다 낫다)를 쓴다.
-- 커스텀 블록 위 스폰: `minecraft:geometry.full_block`과 `material_instances`가 있는 블록이면 render method가 기본값이든 `opaque`든 스폰 규칙 몹이 스폰한다. 컴포넌트가 없는 블록과 `alpha_test` 블록 위에는 스폰하지 않았다 `{실측}`(Windows 1.26.70.3, 2026-12-10). 평지 정오에 블록 띠를 깔고 약 5분 세니 잔디 16, full_block 기본 7, opaque 5, 컴포넌트 없음 0, alpha_test 0이었다. 커스텀 바이옴에서 커스텀 블록 위 스폰이 안 되는 것은 버그로 보고됐다(2026-03-17, 재지 않음). 원자료: bedrock-json-ui-research 브랜치 `research/remaining-audit-2670`의 `audit/results-measure-2670.md`.
+- 커스텀 블록 위 스폰: `minecraft:geometry.full_block`과 `material_instances`가 있는 블록이면 render method가 기본값이든 `opaque`든 스폰 규칙 몹이 스폰한다. 컴포넌트가 없는 블록과 `alpha_test` 블록 위에는 스폰하지 않았다 `{실측}`(Windows 1.26.70.3, 2026-12-10). 평지 정오에 블록 띠를 깔고 약 5분 세니 잔디 16, full_block 기본 7, opaque 5, 컴포넌트 없음 0, alpha_test 0이었다. 커스텀 바이옴에서 커스텀 블록 위 스폰이 안 되는 것은 버그로 보고됐다(2026-03-17, 재지 않음). 측정 조건은 저장소의 `native-notes/client-1-26-70-findings.md`에 있다.
 - 커스텀 물 바이옴의 수중 몹은 수중 런타임 ID가 없으면 바닥에만 스폰한다(프록시 엔티티로 우회). 수면 위 스폰은 안 된다. 물속에서 앉은 상태로 두면 익사를 막을 수 있다.
 - 기타: 용암 스폰은 `"minecraft:spawns_lava": {}`(spawns_on_surface와 같이 쓰면 깨진다는 보고), 땅 위/지하는 `minecraft:spawns_on_surface`/`spawns_underground`다. 하늘이 보이는지는 스크립트(최상단 블록 y)로 확인한다. 천장 없는 공허 네더 팩에서는 네더 몹이 스폰하지 않는다(하드코딩으로 보임). 스폰 규칙의 `minecraft:spawn_event`는 발동하지 않는다는 보고가 있다. `brightness_filter`가 없는 monster 스폰 규칙은 정오 햇빛 아래 잔디에서도 스폰했다 `{실측}`(Windows 1.26.70.3, 2026-12-10). "제거해도 밝은 곳에서 스폰되지 않는다"는 보고는 재현되지 않았다.
 - 무리 스폰은 스폰 규칙이 리더만 스폰하고 리더가 구성원을 스폰한다. 규칙 안의 `entity_spawned`는 동작하지 않으니 `minecraft:permute_type`에 `entity_type: "NS:NAME<NS:EVENT>"`를 쓴다.
@@ -759,6 +759,6 @@ format 1.26.60에서 아래 이름은 모두 스키마에 없다는 오류로 �
 
 - `random_look_around`의 `look_time`: 공용 goal 파서가 `look_time`(없으면 2, 4)을 읽은 뒤 같은 두 멤버에 `min_look_time`, `max_look_time`을 기본값 20, 40으로 다시 쓴다. 코드대로라면 `look_time`을 줘도 효과가 없고 `min/max_look_time`만 의미가 있다 `{코드}`. 게임에서는 재지 않았다.
 - `looked_at`의 `set_target`은 `never`가 0, `once_and_stop_scanning`이 1이고, 옛 불리언 값은 업그레이드 때 true가 `once_and_stop_scanning`, false가 `never`로 바뀐다 `{코드}`. 키가 없을 때 남는 값은 찾지 못했다.
-- 원자료: bedrock-json-ui-research 브랜치 `research/remaining-audit-2670`의 `audit/results-reverse-2670.md` "엔티티 컴포넌트 엔진 기본값" 절.
+- 값을 읽은 주소와 짝짓지 못한 필드: 저장소의 `native-notes/client-1-26-70-findings.md` "엔티티 컴포넌트 엔진 기본값".
 
   - bedrock-dot-dev-docs
