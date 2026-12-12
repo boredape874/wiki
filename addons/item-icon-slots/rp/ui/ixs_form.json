@@ -3,7 +3,7 @@
 
   "caption": {
     "type": "label", "layer": 3, "localize": false, "color": [ 0.816, 0.82, 0.831 ], "font_scale_factor": 0.7,
-    "size": [ "$caption_width", 10 ], "text": "$caption"
+    "size": "$caption_size", "text": "$caption"
   },
 
   "cell_bg": {
@@ -33,7 +33,7 @@
   "slot_row": {
     "type": "stack_panel", "orientation": "horizontal", "size": [ 200, 22 ], "collection_name": "$coll",
     "controls": [
-      { "label@ixs_form.caption": { "$caption_width": 170 } },
+      { "label@ixs_form.caption": { "$caption_size": [ 170, 10 ] } },
       { "cell@ixs_form.slot_cell": { "collection_index": "$index" } }
     ]
   },
@@ -147,7 +147,7 @@
   "entity_row": {
     "type": "stack_panel", "orientation": "horizontal", "size": [ 160, 34 ], "collection_name": "form_buttons",
     "controls": [
-      { "label@ixs_form.caption": { "$caption_width": 50 } },
+      { "label@ixs_form.caption": { "$caption_size": [ 50, 10 ] } },
       { "c0@ixs_form.entity_cell": { "collection_index": "$i0" } },
       { "c1@ixs_form.entity_cell": { "collection_index": "$i1" } },
       { "c2@ixs_form.entity_cell": { "collection_index": "$i2" } }
@@ -157,7 +157,7 @@
   "player_row": {
     "type": "stack_panel", "orientation": "horizontal", "size": [ 160, 34 ], "collection_name": "form_buttons",
     "controls": [
-      { "label@ixs_form.caption": { "$caption_width": 50, "$caption": "player" } },
+      { "label@ixs_form.caption": { "$caption_size": [ 50, 10 ], "$caption": "player" } },
       { "c0@ixs_form.entity_cell": { "collection_index": 12 } }
     ]
   },

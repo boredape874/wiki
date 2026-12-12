@@ -21,6 +21,7 @@ function isCandidate(id) {
 function hide(player) {
   player.setDynamicProperty(SHOWN, undefined);
   player.runCommand("title @s clear");
+  player.runCommand("title @s reset");
 }
 
 function show(player) {

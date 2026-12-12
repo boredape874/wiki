@@ -63,6 +63,12 @@ function spotInFront(player) {
   return { x: eye.x + view.x * 1.2, y: eye.y + view.y * 1.2 - 0.6, z: eye.z + view.z * 1.2 };
 }
 
+function spotBehind(player) {
+  const view = player.getViewDirection();
+  const eye = player.getHeadLocation();
+  return { x: eye.x - view.x * 1.2, y: eye.y - view.y * 1.2 - 0.6, z: eye.z - view.z * 1.2 };
+}
+
 function label(typeId) {
   return typeId.replace("minecraft:", "").split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 }
@@ -259,7 +265,7 @@ system.runInterval(() => {
       continue;
     }
     if (!session || !session.box.isValid) session = startSession(player);
-    session.box.teleport(spotInFront(player));
+    session.box.teleport(player.isSneaking ? spotBehind(player) : spotInFront(player));
     watch(player, session);
     if (system.currentTick % 10 === 0) render(player, session);
   }

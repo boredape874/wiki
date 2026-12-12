@@ -31,6 +31,7 @@
     "size": [ "100%", "100% - 9px" ],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
+    "offset": [ 0, -12 ],
     "enable_scissor_test": true,
     "layer": 6
   },

@@ -37,10 +37,11 @@
       {
         "bar": {
           "type": "image", "layer": 3, "texture": "textures/ui/White", "color": [ 0.22, 0.494, 0.141 ], "size": [ 76, 3 ], "offset": [ 22, 24 ], "anchor_from": "top_left", "anchor_to": "top_left",
-          "clip_direction": "left",
+          "clip_direction": "left", "clip_pixelperfect": false,
           "bindings": [
             { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
-            { "binding_type": "view", "source_property_name": "(1 - (((#form_button_text - ('%.32s' * #form_button_text)) - 0) / 100))", "target_property_name": "#clip_ratio" }
+            { "binding_type": "view", "source_property_name": "(#form_button_text - ('%.32s' * #form_button_text))", "target_property_name": "#done" },
+            { "binding_type": "view", "source_property_name": "((100 - #done) * .01)", "target_property_name": "#clip_ratio" }
           ]
         }
       }
