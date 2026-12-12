@@ -8,7 +8,7 @@ sources:
 
 These are notes on JSON UI syntax and data channels from community reports. They cover the development workflow, file structure and `modifications`, bindings, the expression language, passing data from script to UI including the preserved title, HUD customization, and layout, text and animation.
 
-The source tags at the ends of items are the same as in the header of the community reports and cross-check page, and verification level marks follow the [legend on the wiki home page](../index.mdx#verification-level-marks).
+Verification level marks follow the [legend on the wiki home page](../index.mdx#verification-level-marks).
 
 ## Development workflow and debugging
 
@@ -147,10 +147,10 @@ The source tags at the ends of items are the same as in the header of the commun
   ```json
   "data_control": {
     "type": "panel", "size": [0, 0],
-    "property_bag": `{ "#preserved_text": "" }`,
+    "property_bag": { "#preserved_text": "" },
     "bindings": [
-      `{ "binding_name": "#hud_title_text_string" }`,
-      `{ "binding_name": "#hud_title_text_string", "binding_name_override": "#preserved_text", "binding_condition": "visibility_changed" }`,
+      { "binding_name": "#hud_title_text_string" },
+      { "binding_name": "#hud_title_text_string", "binding_name_override": "#preserved_text", "binding_condition": "visibility_changed" },
       { "binding_type": "view",
         "source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - $update_string) = #hud_title_text_string))",
         "target_property_name": "#visible" }

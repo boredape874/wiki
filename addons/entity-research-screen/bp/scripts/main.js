@@ -1,6 +1,6 @@
 import { ItemStack, system, world } from "@minecraft/server";
 
-const PACK_VERSION = "v1.2.0";
+const PACK_VERSION = "v1.3.0";
 const LAUNCHER = "bwiki:entity_research";
 const BOX = "bwiki:entity_research_box";
 const BOX_TAG = "bwiki_entity_research";
@@ -61,6 +61,12 @@ function spotInFront(player) {
   const view = player.getViewDirection();
   const eye = player.getHeadLocation();
   return { x: eye.x + view.x * 1.2, y: eye.y + view.y * 1.2 - 0.6, z: eye.z + view.z * 1.2 };
+}
+
+function spotBehind(player) {
+  const view = player.getViewDirection();
+  const eye = player.getHeadLocation();
+  return { x: eye.x - view.x * 1.2, y: eye.y - view.y * 1.2 - 0.6, z: eye.z - view.z * 1.2 };
 }
 
 function label(typeId) {
@@ -259,7 +265,7 @@ system.runInterval(() => {
       continue;
     }
     if (!session || !session.box.isValid) session = startSession(player);
-    session.box.teleport(spotInFront(player));
+    session.box.teleport(player.isSneaking ? spotBehind(player) : spotInFront(player));
     watch(player, session);
     if (system.currentTick % 10 === 0) render(player, session);
   }

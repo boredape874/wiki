@@ -13,7 +13,7 @@
     "type": "label",
     "layer": 3,
     "localize": false,
-    "$text_color|default": [ 0.2, 0.2, 0.2 ],
+    "$text_color|default": [ 1, 1, 1 ],
     "color": "$text_color",
     "font_scale_factor": 0.8,
     "text": "#form_button_text",
@@ -23,9 +23,8 @@
   "slot_face": {
     "type": "panel",
     "size": [ "100%", "100%" ],
-    "$slot_bg|default": "textures/ui/cell_image",
     "controls": [
-      { "bg": { "type": "image", "texture": "$slot_bg", "size": [ "100%", "100%" ] } },
+      { "bg@frtl.slot": {} },
       { "icon@frt.icon_image": {} },
       { "count@frt.text_label": { "anchor_from": "bottom_right", "anchor_to": "bottom_right", "offset": [ 0, 1 ], "$text_color": [ 1, 1, 1 ], "shadow": true } }
     ]
@@ -41,7 +40,7 @@
     "type": "panel",
     "size": [ 28, 28 ],
     "controls": [
-      { "bg": { "type": "image", "texture": "textures/ui/cell_image", "size": [ "100%", "100%" ] } },
+      { "bg@frtl.slot": {} },
       { "icon@frt.icon_image": { "$icon_size": [ 22, 22 ] } }
     ]
   },
@@ -55,10 +54,11 @@
   "arrow_face": {
     "type": "panel",
     "size": [ "100%", "100%" ],
-    "$slot_bg|default": "textures/ui/frt/button",
+    "$face_bg|default": "frtl.general_default",
+    "$content_offset|default": [ 0, -1 ],
     "controls": [
-      { "bg": { "type": "image", "texture": "$slot_bg", "size": [ "100%", "100%" ] } },
-      { "arrow": { "type": "image", "layer": 2, "texture": "$arrow_tex", "size": [ 10, 10 ] } }
+      { "bg@$face_bg": {} },
+      { "arrow@$arrow_def": { "offset": "$content_offset" } }
     ]
   },
 
@@ -69,8 +69,8 @@
     "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
     "controls": [
       { "default@frt.arrow_face": {} },
-      { "hover@frt.arrow_face": { "$slot_bg": "textures/ui/frt/button_hover" } },
-      { "pressed@frt.arrow_face": { "$slot_bg": "textures/ui/frt/button_pressed" } }
+      { "hover@frt.arrow_face": { "$face_bg": "frtl.general_hover" } },
+      { "pressed@frt.arrow_face": { "$face_bg": "frtl.general_pressed", "$content_offset": [ 0, 2 ] } }
     ]
   },
 
@@ -80,26 +80,26 @@
     "size": [ 144, 18 ],
     "collection_name": "form_buttons",
     "controls": [
-      { "prev@frt.pager": { "collection_index": "$i_prev", "$arrow_tex": "textures/ui/arrowLeft" } },
+      { "prev@frt.pager": { "collection_index": "$i_prev", "$arrow_def": "frtl.chevron_left" } },
       { "gap": { "type": "panel", "size": [ "fill", 18 ] } },
-      { "next@frt.pager": { "collection_index": "$i_next", "$arrow_tex": "textures/ui/arrowRight" } }
+      { "next@frt.pager": { "collection_index": "$i_next", "$arrow_def": "frtl.chevron_right" } }
     ]
   },
 
   "tab_face": {
     "type": "panel",
     "size": [ "100%", "100%" ],
-    "$tab_texture|default": "textures/ui/TabTopBack",
-    "$tab_text_color|default": [ 0.95, 0.95, 0.95 ],
+    "$tab_bg|default": "frtl.tab_off",
+    "$tab_text_color|default": [ 1, 1, 1 ],
     "controls": [
-      { "bg": { "type": "image", "texture": "$tab_texture", "size": [ "100%", "100% + 6px" ], "anchor_from": "top_left", "anchor_to": "top_left" } },
-      { "icon@frt.icon_image": { "$icon_size": [ 12, 12 ], "offset": [ 4, 0 ], "anchor_from": "left_middle", "anchor_to": "left_middle" } },
-      { "text@frt.text_label": { "$text_color": "$tab_text_color", "size": [ "100% - 20px", "default" ], "offset": [ 19, 0 ], "anchor_from": "left_middle", "anchor_to": "left_middle" } }
+      { "bg@$tab_bg": {} },
+      { "icon@frt.icon_image": { "$icon_size": [ 12, 12 ], "offset": [ 4, 0 ], "anchor_from": "left_middle", "anchor_to": "left_middle", "layer": 5 } },
+      { "text@frt.text_label": { "$text_color": "$tab_text_color", "size": [ "100% - 20px", "default" ], "offset": [ 19, 0 ], "anchor_from": "left_middle", "anchor_to": "left_middle", "layer": 6 } }
     ]
   },
 
-  "tab_face_on@frt.tab_face": { "$tab_texture": "textures/ui/TabTopFront", "$tab_text_color": [ 0.2, 0.2, 0.2 ] },
-  "tab_face_hover@frt.tab_face": { "$tab_texture": "textures/ui/TabTopBackHover" },
+  "tab_face_on@frt.tab_face": { "$tab_bg": "frtl.tab_on", "$tab_text_color": [ 0.118, 0.118, 0.125 ] },
+  "tab_face_hover@frt.tab_face": { "$tab_bg": "frtl.tab_hover" },
 
   "tab_toggle": {
     "type": "toggle",
@@ -149,8 +149,8 @@
     "type": "panel",
     "size": [ "100%", "100%" ],
     "controls": [
-      { "bg": { "type": "image", "texture": "textures/ui/frt/button", "size": [ "100%", "100%" ] } },
-      { "text@frt.text_label": { "$text_color": [ 0.95, 0.95, 0.95 ], "size": [ "default", "default" ] } }
+      { "bg@frtl.general_default": {} },
+      { "text@frt.text_label": { "$text_color": [ 0.118, 0.118, 0.125 ], "size": [ "default", "default" ], "offset": [ 0, -1 ], "layer": 6 } }
     ]
   },
 
@@ -158,9 +158,8 @@
     "type": "panel",
     "size": [ "100%", "100%" ],
     "controls": [
-      { "bg": { "type": "image", "texture": "textures/ui/frt/slot_chosen", "size": [ "100%", "100%" ] } },
-      { "sel": { "type": "image", "layer": 4, "texture": "textures/ui/focus_border_white", "size": [ "100%", "100%" ], "color": [ 1, 0.85, 0.1 ] } },
-      { "text@frt.text_label": { "$text_color": [ 0.2, 0.2, 0.2 ], "size": [ "default", "default" ] } }
+      { "bg@frtl.slot_chosen": {} },
+      { "text@frt.text_label": { "$text_color": [ 1, 1, 1 ], "size": [ "default", "default" ], "layer": 6 } }
     ]
   },
 
@@ -206,13 +205,12 @@
   },
 
   "header_label": {
-    "type": "label", "layer": 3, "localize": false, "color": [ 0.35, 0.35, 0.35 ], "font_scale_factor": 0.8,
+    "type": "label", "layer": 3, "localize": false, "color": [ 0.816, 0.82, 0.831 ], "font_scale_factor": 0.8,
     "size": [ "100%", 10 ]
   },
 
   "window": {
-    "type": "image",
-    "texture": "textures/ui/dialog_background_opaque",
+    "type": "panel",
     "size": [ 326, 166 ],
     "max_size": [ "100% - 8px", "100% - 8px" ],
     "offset": [ 0, 8 ],
@@ -220,20 +218,24 @@
     "$panes_def|default": "frti.items_f",
     "controls": [
       { "dim": { "type": "image", "texture": "textures/ui/Black", "alpha": 0.5, "keep_ratio": false, "size": [ 4000, 4000 ], "layer": -8 } },
-      { "bevel": { "type": "image", "texture": "textures/ui/frt/panel_bevel", "size": [ "100%", "100%" ] } },
+      { "chrome@frtl.window_chrome": {} },
       { "tabs@frt.tabs_toggle": { "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 8, -22 ], "layer": 3 } },
-      { "title": { "type": "label", "layer": 3, "localize": false, "color": [ 0.25, 0.25, 0.25 ], "text": "Research", "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [ 0, 6 ] } },
-      { "close@common.close_button": {} },
       {
         "left": {
-          "type": "image", "texture": "textures/ui/frt/panel", "size": [ 152, 136 ], "offset": [ 6, 22 ], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 1,
-          "controls": [ { "panes@$panes_def": { "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 4, 4 ] } } ]
+          "type": "panel", "size": [ 152, 136 ], "offset": [ 6, 24 ], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 1,
+          "controls": [
+            { "bg@frtl.card": {} },
+            { "panes@$panes_def": { "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 4, 4 ], "layer": 5 } }
+          ]
         }
       },
       {
         "right": {
-          "type": "image", "texture": "textures/ui/frt/panel", "size": [ 158, 136 ], "offset": [ 162, 22 ], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 1,
-          "controls": [ { "detail@frt.placeholder": { "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 4, 4 ] } } ]
+          "type": "panel", "size": [ 158, 136 ], "offset": [ 162, 24 ], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 1,
+          "controls": [
+            { "bg@frtl.card": {} },
+            { "detail@frt.placeholder": { "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 6, 6 ], "layer": 5 } }
+          ]
         }
       }
     ]
@@ -245,16 +247,16 @@
   "research_gb@frt.window": { "$tab": 1, "$panes_def": "frtg.items", "$tab_i0": 288, "$tab_i1": 289 },
 
   "placeholder": {
-    "type": "label", "layer": 3, "localize": false, "color": [ 0.4, 0.4, 0.4 ], "font_scale_factor": 0.8,
+    "type": "label", "layer": 3, "localize": false, "color": [ 0.816, 0.82, 0.831 ], "font_scale_factor": 0.8,
     "size": [ 150, "default" ], "text": "Pick a research."
   },
 
   "item_face": {
     "type": "panel",
     "size": [ "100%", "100%" ],
-    "$slot_bg|default": "textures/ui/cell_image",
+    "$slot_bg|default": "frtl.slot",
     "controls": [
-      { "bg": { "type": "image", "texture": "$slot_bg", "size": [ "100%", "100%" ] } },
+      { "bg@$slot_bg": {} },
       { "icon@frt.icon_image": {} }
     ]
   },
@@ -263,8 +265,7 @@
     "type": "panel",
     "size": [ "100%", "100%" ],
     "controls": [
-      { "face@frt.item_face": { "$slot_bg": "textures/ui/frt/slot_chosen" } },
-      { "sel": { "type": "image", "layer": 4, "texture": "textures/ui/focus_border_white", "size": [ "100%", "100%" ], "color": [ 1, 0.85, 0.1 ] } },
+      { "face@frt.item_face": { "$slot_bg": "frtl.slot_chosen" } },
       { "detail@$detail_def": { "layer": 20, "anchor_from": "top_left", "anchor_to": "top_left", "offset": "$detail_offset" } }
     ]
   },
@@ -319,10 +320,11 @@
   "progress_face": {
     "type": "panel",
     "size": [ "100%", "100%" ],
-    "$slot_bg|default": "textures/ui/frt/button",
+    "$face_bg|default": "frtl.colored_default",
+    "$content_offset|default": [ 0, -1 ],
     "controls": [
-      { "bg": { "type": "image", "texture": "$slot_bg", "size": [ "100%", "100%" ] } },
-      { "text@frt.text_label": { "$text_color": [ 0.95, 0.95, 0.95 ] } }
+      { "bg@$face_bg": {} },
+      { "text@frt.text_label": { "$text_color": [ 1, 1, 1 ], "offset": "$content_offset", "layer": 6 } }
     ]
   },
 
@@ -333,8 +335,8 @@
     "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
     "controls": [
       { "default@frt.progress_face": {} },
-      { "hover@frt.progress_face": { "$slot_bg": "textures/ui/frt/button_hover" } },
-      { "pressed@frt.progress_face": { "$slot_bg": "textures/ui/frt/button_pressed" } }
+      { "hover@frt.progress_face": { "$face_bg": "frtl.colored_hover" } },
+      { "pressed@frt.progress_face": { "$face_bg": "frtl.colored_pressed", "$content_offset": [ 0, 2 ] } }
     ]
   },
 

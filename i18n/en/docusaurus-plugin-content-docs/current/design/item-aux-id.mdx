@@ -163,7 +163,7 @@ What does not work:
     },
     {
       "icon": {
-        "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 2,
+        "type": "custom", "renderer": "inventory_item_renderer", "size": [ 16, 16 ], "layer": 5,
         "property_bag": { "#item_id_aux": 0 },
         "bindings": [
           { "binding_type": "view", "source_control_name": "data", "resolve_sibling_scope": true, "source_property_name": "#item_id_aux", "target_property_name": "#item_id_aux" },
@@ -219,6 +219,33 @@ The methods of section 4 and the attempts that do not work are collected in one 
 - The server form part can be turned on in the same world as the other server form examples. Its form titles are `§b§wis:slot` and `§b§wis:ent`, and its `server_form.json` differs only in the router line ([JSON UI optimization section 9](./json-ui-performance/index.mdx#9-the-shared-server_formjson-of-the-server-form-examples), measured).
 - The HUD part hides every HUD title that starts with `ix`, whichever pack sent it (`hud_screen.json`). Do not turn it on together with other packs that use HUD titles starting with `ix`.
 - The text on screen is English.
+
+From v1.2.0 the screens use the Ore UI look. Everything is an image of `textures/ui/White` tinted with a color from `addons/_shared/palette.json`.
+
+- The HUD boxes are cards with an outer border `#1E1E1F`, an inner border `#6D6D6E` and the fill `#48494A`. They are opaque instead of the half-transparent tip background, and still fit their content (the three card layers are nested `"100%c + Npx"` images, so no child has a `%` size on the same axis, LAY-46). Each box puts its content stack inside the card through the `$frame_content` variable. The stored amount text of the bundle menu is `#D9AF4E` instead of yellow.
+- The slot background is a well (border `#1E1E1F`, fill `#313233`, a 2 px inner shadow `#242425` along the top) instead of `cell_image`. The well is three images, so the `layer` of the icons and renderers went from 2 to 5. That is the `"layer": 5` in the section 4.1 code above.
+- Both form windows have a `#1E1E1F` border, a light gray (`#D0D1D5`) title bar and a `#313233` body. The title bar shows "Read inventory slot 17" or "Entities holding items" in the MinecraftTen font and has a close button with an X pixel icon at its right end (it maps the press to `button.menu_exit`). The row names are light gray (`#D0D1D4`). The title bar moves the content down 4 px and makes the windows 4 px taller.
+- The size of the row name labels is passed as a whole array in a variable, like `"$caption_size": [ 170, 10 ]`. With a number variable as one array element, as in `"size": [ "$caption_width", 10 ]`, the content log showed `Dangling number (no % or px in Size)`, the label width became 0 and the text did not show. Changing the variable value to `"170px"` gave the same result (measured, Windows 1.26.70.3).
+- The collections, `collection_index` values, bindings and their conditions, renderer sizes and the script are the same as v1.1.0.
+
+![The HUD card. The top row Frozen has six icons, a diamond, a chest, a golden apple, a netherite sword, red and blue, and the six slots of the bottom row Live are empty](/img/addons/item-icon-slots/frozen.jpg)
+
+v1.2.0 measured screen (Windows 1.26.70.3, 2026-12-13). This is the menu that fills 6 empty slots and clears them after 10 ticks. After the slots are cleared, the locked top row keeps its icons.
+
+Results of opening every menu (Windows 1.26.70.3, 2026-12-13):
+
+| Menu | Seen |
+| --- | --- |
+| back up slots 9-14 | The icons showed and emptied after 5 seconds |
+| 6 empty slots, 1 tick / 10 ticks | In both, Frozen has six icons and Live is empty |
+| 1 slot, count check, 3 ticks | All 12 icons |
+| 1 slot, count check, 1 tick | Only the last icon (gold ingot) |
+| 1 slot, no check, 1 tick | Shifted by one. The first diamond is missing and the gold ingot shows twice |
+| bundle contents | Only the bundle icon; the content slot is empty |
+| read inventory slot 17 | All four rows empty |
+| entities holding items | Picture below. The armor stands and the player are larger than their slots and extend past them |
+
+![The Entities holding items window. The rows are named item entity, armor stand, invisible, hand bone and player, and the entities hold a diamond, a chest and red wool](/img/addons/item-icon-slots/entities.jpg)
 
 ## 5. Probe add-on
 

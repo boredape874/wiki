@@ -1,30 +1,66 @@
 {
   "namespace": "hsb_box",
 
-  "face": {
-    "type": "image", "texture": "textures/ui/White", "size": [ "100%", "100%" ], "layer": 40, "color": "$face_color", "alpha": 0.85,
+  "rect": { "type": "image", "texture": "textures/ui/White", "anchor_from": "top_left", "anchor_to": "top_left" },
+
+  "raised": {
+    "type": "panel", "size": [ "100%", "100%" ],
     "controls": [
-      { "n": { "type": "label", "layer": 41, "localize": false, "color": [ 1, 1, 1 ], "text": "$n", "font_scale_factor": 0.8 } }
+      { "container@hsb_box.rect": { "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%", "100%" ], "offset": [ 0, 0 ], "layer": 1 } },
+      { "face@hsb_box.rect": { "color": "$face_color", "size": [ "100% - 2px", "100% - 4px" ], "offset": [ 1, 1 ], "layer": 2 } },
+      { "shadow@hsb_box.rect": { "color": "$shadow_color", "size": [ "100% - 2px", 2 ], "offset": [ 1, -1 ], "layer": 2, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } },
+      { "shine_top@hsb_box.rect": { "color": [ 1, 1, 1 ], "alpha": "$shine_alpha", "size": [ "100% - 3px", 1 ], "offset": [ 1, 1 ], "layer": 3 } },
+      { "shine_left@hsb_box.rect": { "color": [ 1, 1, 1 ], "alpha": "$shine_alpha", "size": [ 1, "100% - 6px" ], "offset": [ 1, 2 ], "layer": 3 } },
+      { "edge_right@hsb_box.rect": { "color": "$edge_color", "size": [ 1, "100% - 4px" ], "offset": [ -1, 1 ], "layer": 3, "anchor_from": "top_right", "anchor_to": "top_right" } },
+      { "edge_bottom@hsb_box.rect": { "color": "$edge_color", "size": [ "100% - 3px", 1 ], "offset": [ 1, -3 ], "layer": 3, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } }
+    ]
+  },
+
+  "pressed": {
+    "type": "panel", "size": [ "100%", "100%" ],
+    "controls": [
+      { "container@hsb_box.rect": { "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%", "100% - 3px" ], "offset": [ 0, 0 ], "layer": 1, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } },
+      { "face@hsb_box.rect": { "color": "$face_color", "size": [ "100% - 2px", "100% - 5px" ], "offset": [ 1, -1 ], "layer": 2, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } },
+      { "shine_top@hsb_box.rect": { "color": [ 1, 1, 1 ], "alpha": "$shine_alpha", "size": [ "100% - 3px", 1 ], "offset": [ 1, 4 ], "layer": 3 } },
+      { "shine_left@hsb_box.rect": { "color": [ 1, 1, 1 ], "alpha": "$shine_alpha", "size": [ 1, "100% - 7px" ], "offset": [ 1, 5 ], "layer": 3 } },
+      { "edge_right@hsb_box.rect": { "color": "$edge_color", "size": [ 1, "100% - 5px" ], "offset": [ -1, -1 ], "layer": 3, "anchor_from": "bottom_right", "anchor_to": "bottom_right" } },
+      { "edge_bottom@hsb_box.rect": { "color": "$edge_color", "size": [ "100% - 3px", 1 ], "offset": [ 1, -1 ], "layer": 3, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } }
+    ]
+  },
+
+  "face": {
+    "type": "panel", "size": [ "100%", "100%" ], "layer": 40,
+    "controls": [
+      { "parts@$parts": {} },
+      { "n": { "type": "label", "layer": 6, "localize": false, "color": "$ink", "text": "$n", "font_scale_factor": 0.8, "offset": "$ink_offset" } }
     ]
   },
 
   "slot_button": {
     "type": "button", "size": [ 18, 18 ], "anchor_from": "top_left", "anchor_to": "top_left", "focus_enabled": false,
     "default_control": "default", "hover_control": "hover", "pressed_control": "pressed",
+    "$face_default|default": [ 0.816, 0.82, 0.835 ],
+    "$face_hover|default": [ 0.694, 0.698, 0.714 ],
+    "$face_pressed|default": [ 0.694, 0.698, 0.714 ],
+    "$edge_default|default": [ 0.89, 0.89, 0.898 ],
+    "$edge_hover|default": [ 0.89, 0.89, 0.898 ],
+    "$shadow_color|default": [ 0.349, 0.349, 0.357 ],
+    "$shine_hover|default": 0.2,
+    "$ink|default": [ 0.118, 0.118, 0.125 ],
     "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "container_items" } ],
     "button_mappings": [
       { "from_button_id": "button.menu_select", "to_button_id": "$to", "mapping_type": "pressed", "consume_event": false },
       { "to_button_id": "button.container_slot_hovered", "mapping_type": "pressed" }
     ],
     "controls": [
-      { "default@hsb_box.face": { "$face_color": [ 0.2, 0.25, 0.55 ] } },
-      { "hover@hsb_box.face": { "$face_color": [ 0.3, 0.45, 0.85 ] } },
-      { "pressed@hsb_box.face": { "$face_color": [ 0.2, 0.7, 0.3 ] } }
+      { "default@hsb_box.face": { "$parts": "hsb_box.raised", "$face_color": "$face_default", "$edge_color": "$edge_default", "$shine_alpha": 0.2, "$ink_offset": [ 0, -1 ] } },
+      { "hover@hsb_box.face": { "$parts": "hsb_box.raised", "$face_color": "$face_hover", "$edge_color": "$edge_hover", "$shine_alpha": "$shine_hover", "$ink_offset": [ 0, -1 ] } },
+      { "pressed@hsb_box.face": { "$parts": "hsb_box.pressed", "$face_color": "$face_pressed", "$edge_color": "$edge_hover", "$shine_alpha": "$shine_hover", "$ink_offset": [ 0, 2 ] } }
     ]
   },
 
   "slot_name": {
-    "type": "label", "size": [ 160, 10 ], "layer": 40, "localize": false, "color": [ 0.1, 0.1, 0.1 ], "text": "#text",
+    "type": "label", "size": [ 160, 10 ], "layer": 40, "localize": false, "color": [ 0.118, 0.118, 0.125 ], "text": "#text",
     "anchor_from": "top_left", "anchor_to": "top_left",
     "bindings": [
       { "binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text", "binding_condition": "always" },
@@ -56,7 +92,14 @@
       { "s8@hsb_box.cell": { "offset": [ 24, 48 ], "$i": 0, "$to": "button.slot_8", "$n": "8" } },
       { "s9@hsb_box.cell": { "offset": [ 48, 48 ], "$i": 0, "$to": "button.slot_9", "$n": "9" } },
       { "name0@hsb_box.name_cell": { "offset": [ 80, 4 ], "$i": 0 } },
-      { "drop@hsb_box.cell": { "offset": [ 80, 24 ], "$i": 1, "$to": "button.drop_one", "$n": "Q" } },
+      {
+        "drop@hsb_box.cell": {
+          "offset": [ 80, 24 ], "$i": 1, "$to": "button.drop_one", "$n": "Q",
+          "$face_default": [ 0.788, 0.212, 0.212 ], "$face_hover": [ 0.753, 0.176, 0.176 ], "$face_pressed": [ 0.678, 0.114, 0.114 ],
+          "$edge_default": [ 0.816, 0.29, 0.294 ], "$edge_hover": [ 0.851, 0.506, 0.502 ], "$shadow_color": [ 0.678, 0.114, 0.114 ],
+          "$shine_hover": 0.4, "$ink": [ 1, 1, 1 ]
+        }
+      },
       { "name1@hsb_box.name_cell": { "offset": [ 102, 28 ], "$i": 1 } }
     ]
   },

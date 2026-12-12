@@ -1,6 +1,6 @@
 import { system, world } from "@minecraft/server";
 
-const PACK_VERSION = "v1.1.0";
+const PACK_VERSION = "v1.2.0";
 const LAUNCHER = "bwiki:actor_portrait_test";
 const TITLE = "apt";
 const SHOWN = "apt:shown";
@@ -21,6 +21,7 @@ function isCandidate(id) {
 function hide(player) {
   player.setDynamicProperty(SHOWN, undefined);
   player.runCommand("title @s clear");
+  player.runCommand("title @s reset");
 }
 
 function show(player) {

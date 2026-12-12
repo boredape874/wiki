@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
+import { ORE, KIND } from "../../_shared/ore-ui.mjs";
 
 const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "rp", "textures", "ui", "e2048");
 
@@ -22,20 +23,21 @@ const FONT = {
   9: ["111", "101", "111", "001", "111"],
 };
 
+// Tile faces from the Ore UI palette, light to strong. Light faces take dark text.
 const TILES = [
-  { fill: "#8b8b8b", text: "#ffffff" },
-  { fill: "#3b3b3b", text: "#ffffff" },
-  { fill: "#c8703c", text: "#ffffff" },
-  { fill: "#d8c3a5", text: "#3a3a3a" },
-  { fill: "#2f56b0", text: "#ffffff" },
-  { fill: "#b8221b", text: "#ffffff" },
-  { fill: "#f2c62e", text: "#3a3a3a" },
-  { fill: "#1fa64a", text: "#ffffff" },
-  { fill: "#4fd8d0", text: "#2a3a3a" },
-  { fill: "#8f5cc8", text: "#ffffff" },
-  { fill: "#4a3f3f", text: "#f2c62e" },
-  { fill: "#e870a8", text: "#ffffff" },
-  { fill: "#f4f4f4", text: "#3a3a3a" },
+  { fill: KIND.general.face, text: ORE.textDark },
+  { fill: KIND.off.face, text: ORE.text },
+  { fill: ORE.vibrant.orange, text: ORE.text },
+  { fill: ORE.pastel.orange, text: ORE.textDark },
+  { fill: ORE.vibrant.red, text: ORE.text },
+  { fill: ORE.pastel.red, text: ORE.textDark },
+  { fill: KIND.warning.face, text: ORE.textDark },
+  { fill: ORE.vibrant.green, text: ORE.text },
+  { fill: ORE.pastel.green, text: ORE.textDark },
+  { fill: ORE.vibrant.blue, text: ORE.text },
+  { fill: ORE.highlight, text: ORE.textDark },
+  { fill: ORE.vibrant.purple, text: ORE.text },
+  { fill: ORE.vibrant.pink, text: ORE.text },
 ];
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
@@ -78,7 +80,8 @@ function png(image) {
   ]);
 }
 
-const rgb = (hex, alpha = 255) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16), alpha];
+const rgba = (color, alpha = 255) => [...color.map((v) => Math.round(v * 255)), alpha];
+const mix = ([r, g, b, a], [r2, g2, b2], t) => [Math.round(r + (r2 - r) * t), Math.round(g + (g2 - g) * t), Math.round(b + (b2 - b) * t), a];
 const shade = ([r, g, b, a], f) => [Math.round(r * f), Math.round(g * f), Math.round(b * f), a];
 
 function canvas(width, height) {
@@ -93,19 +96,27 @@ function canvas(width, height) {
   return image;
 }
 
-function bevelBox(image, x0, y0, size, fill, border) {
-  image.rect(x0, y0, size, size, border);
-  image.rect(x0 + border.width, y0 + border.width, size - border.width * 2, size - border.width * 2, fill);
-  for (const [cx, cy] of [[x0, y0], [x0 + size - 1, y0], [x0, y0 + size - 1], [x0 + size - 1, y0 + size - 1]]) {
-    image.set(cx, cy, [0, 0, 0, 0]);
-  }
+// Ore UI raised button at 2 texture px per GUI px: 1 px outline, face, 1 px top and left shine,
+// 1 px lighter right and bottom edge and a 2 px darker bottom shadow. Corners are square.
+function oreTile(image, fill) {
+  const p = 2;
+  const size = image.width;
+  image.rect(0, 0, size, size, rgba(ORE.outline));
+  image.rect(p, p, size - 2 * p, size - 2 * p, fill);
+  image.rect(p, size - 3 * p, size - 2 * p, 2 * p, shade(fill, 0.6));
+  const edge = mix(fill, [255, 255, 255], 0.25);
+  image.rect(size - 2 * p, p, p, size - 4 * p, edge);
+  image.rect(p, size - 4 * p, size - 3 * p, p, edge);
+  const shine = mix(fill, [255, 255, 255], 0.2);
+  image.rect(p, p, size - 3 * p, p, shine);
+  image.rect(p, 2 * p, p, size - 6 * p, shine);
 }
 
 function digits(image, text, color, shadow) {
   const scale = text.length <= 2 ? 5 : text.length === 3 ? 4 : 3;
   const width = text.length * 3 * scale + (text.length - 1) * scale;
   const x0 = Math.floor((image.width - width) / 2);
-  const y0 = Math.floor((image.height - 5 * scale) / 2);
+  const y0 = Math.floor((image.height - 4 - 5 * scale) / 2);
   const draw = (dx, dy, c) =>
     [...text].forEach((ch, i) =>
       FONT[ch].forEach((row, y) =>
@@ -121,21 +132,28 @@ function digits(image, text, color, shadow) {
 function tile(exp) {
   const { fill, text } = TILES[exp - 1];
   const image = canvas(TILE, TILE);
-  const base = rgb(fill);
-  const border = Object.assign(shade(base, 0.6), { width: 4 });
-  bevelBox(image, 0, 0, TILE, base, border);
-  image.rect(4, 4, TILE - 8, 4, shade(base, 1.15).map((v, i) => (i < 3 ? Math.min(255, v) : v)));
-  const lightText = rgb(text).slice(0, 3).reduce((a, b) => a + b, 0) > 384;
-  digits(image, String(2 ** exp), rgb(text), lightText && shade(base, 0.45));
+  const base = rgba(fill);
+  oreTile(image, base);
+  const color = rgba(text);
+  const lightText = color.slice(0, 3).reduce((a, b) => a + b, 0) > 384;
+  digits(image, String(2 ** exp), color, lightText && shade(base, 0.55));
   return image;
 }
 
+// The board is an Ore UI well: outline, #313233 body with a darker top inset, and a recessed pit per cell.
 function board() {
   const image = canvas(BOARD, BOARD);
-  const frame = Object.assign(rgb("#5a5048"), { width: 2 });
-  bevelBox(image, 0, 0, BOARD, rgb("#5a5048"), frame);
-  const pit = Object.assign(rgb("#6d6259"), { width: 1 });
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) bevelBox(image, 3 + c * CELL, 3 + r * CELL, 28, rgb("#7d7168"), pit);
+  image.rect(0, 0, BOARD, BOARD, rgba(ORE.outline));
+  image.rect(1, 1, BOARD - 2, BOARD - 2, rgba(ORE.well));
+  image.rect(1, 1, BOARD - 2, 2, rgba(ORE.wellInset));
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const x = 3 + c * CELL;
+      const y = 3 + r * CELL;
+      image.rect(x, y, 28, 28, rgba(ORE.outline));
+      image.rect(x + 1, y + 1, 26, 26, rgba(ORE.wellInset));
+    }
+  }
   return image;
 }
 

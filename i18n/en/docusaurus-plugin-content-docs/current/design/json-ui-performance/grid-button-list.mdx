@@ -24,11 +24,11 @@ This plan draws a server form (action form) button list with the rules of [JSON 
 | --- | --- | --- |
 | 1 | `main_screen_content` of `server_form.json` | Inserts the router next to `server_form_factory` with `modifications`. Hides vanilla `long_form` when the title starts with `§b§w` |
 | 2 | Router `screen_router` (`collection_panel`) | Looks up `#§b§wjp:J` in `property_bag` with the first 10 bytes of the title and puts the result in `#collection_length`. It builds one window for this title and none otherwise (HOST-06, COL-22, COL-23) |
-| 3 | Window `list_window` | Background, title line, close button and scroll area. The scroll area stays inside the window. Kept outside the window at all times, it took touches from other forms (LAY-57) |
+| 3 | Window `list_window` | Background, title line, close button (`jup.close_button`) and scroll area. The scroll area stays inside the window. Kept outside the window at all times, it took touches from other forms (LAY-57) |
 | 4 | Scroll area `common.scrolling_panel` | Takes the panel around the grid through `$scrolling_content` |
 | 5 | Grid `list_grid` | `collection_name: "form_buttons"`, builds cells from `grid_item_template`. The cell count comes from putting `#form_button_length` into `#maximum_grid_items` |
 | 6 | Cell `list_cell` (`common.button`) | Gets its own button index through `collection_details`. Pressing it sends `button.form_button_click` with that index |
-| 7 | Cell face `list_face` | The default, hover and pressed states share one definition and differ only in the background texture |
+| 7 | Cell face `list_face` | The default, hover and pressed states share one definition and differ only in the background color (`$bg_color`) |
 
 Inside a window built by a gate factory, action form button data reached only the cells of grid + `collection_name`. Fixed `collection_index` cells and inner factories stayed empty (COL-40). So the list is built as a grid. In a window built by a router at the top of the screen, fixed cells and stack factories filled too once their bindings were `always` (COL-47).
 
@@ -38,7 +38,7 @@ Inside a window built by a gate factory, action form button data reached only th
 "name": {
   "type": "label", "layer": 3, "size": [ 76, 10 ], "offset": [ 22, 3 ],
   "anchor_from": "top_left", "anchor_to": "top_left",
-  "color": [ 0.1, 0.1, 0.1 ], "localize": false, "text": "#text",
+  "color": [ 1, 1, 1 ], "localize": false, "text": "#text",
   "bindings": [
     { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
     { "binding_type": "view", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
@@ -52,8 +52,8 @@ Inside a window built by a gate factory, action form button data reached only th
   "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
   "controls": [
     { "default@jup.list_face": {} },
-    { "hover@jup.list_face": { "$bg_texture": "textures/ui/button_borderless_lighthover" } },
-    { "pressed@jup.list_face": { "$bg_texture": "textures/ui/button_borderless_lightpressed" } }
+    { "hover@jup.list_face": { "$bg_color": [ 0.184, 0.184, 0.184 ] } },
+    { "pressed@jup.list_face": { "$bg_color": [ 0.427, 0.427, 0.431 ] } }
   ]
 },
 
@@ -87,11 +87,12 @@ A server form button sends only one text and one icon. The script pads the parts
 | --- | --- | --- |
 | Name | Padded to 12 characters (`Item 7      `) | `('%.12s' * #form_button_text)` |
 | Description | Padded to 20 characters | `(('%.32s' * #form_button_text) - ('%.12s' * #form_button_text))` |
-| Progress value | A number text from 0 to 100 | `(1 - (((#form_button_text - ('%.32s' * #form_button_text)) - 0) / 100))` into `#clip_ratio` |
+| Progress value | A number text from 0 to 100 | `(#form_button_text - ('%.32s' * #form_button_text))` into `#done`, then `((100 - #done) * .01)` into `#clip_ratio` |
 
 - `'%.Ns' * #text` cuts the first N bytes, and string `-` string removes that part.
-- The progress value is still a string after the removal. **Turn it into a number with `- 0` before dividing** (EXP-16). Dividing a string by a number froze the Windows 1.26.65 client (EXP-49). `* 1` does not turn a string into a number.
-- The filled part of the progress bar does not show since v1.3.1. The cause was not isolated in game (a hypothesis is in section 6).
+- The progress value takes two bindings. The first puts the number text in `#done`, where it is read again as an integer (EXP-15). The second multiplies by `.01`, a real number that starts with a dot, to get the ratio to clip away. `/ 100` is integer division and gives only 0 or 1 (EXP-18, EXP-27). Dividing a string by a number directly froze the Windows 1.26.65 client (EXP-49).
+- Written as one expression, `(1 - (((#form_button_text - ('%.32s' * #form_button_text)) - 0) * .01))` filled the bar the wrong way around. With a second bar in the same cells that used the expression without `1 -`, both bars had the same length in every cell (measured, Windows 1.26.70.3, 2026-12-13). A `))` right after a value closes only one group (EXP-29), so the leading `1 -` seems to be dropped (*inference*).
+- The bar has `clip_pixelperfect: false` next to `clip_direction: "left"`. Without it, every bar was filled by only about 1 GUI pixel whatever the value (measured, same day).
 
 ## 5. Example add-on
 
@@ -113,6 +114,28 @@ The 2000-button list opens, and scrolled to the end, the last cells still draw t
 - The add-on version is in the pack names, the descriptions and the file name. When a fixed version comes out, the link above points to the new file; remove the old version and import the new one.
 - The menu and screen text is in English, so the screen looks the same whatever the game language or font.
 
+From v1.5.0 the window and cells use the Ore UI look. Everything is an image of `textures/ui/White` tinted with a color from `addons/_shared/palette.json`.
+
+- Window: a 1 px border `#1E1E1F`, a light gray (`#D0D1D5`, with a `#B1B2B6` shadow below) title bar at the top with the dark title in the MinecraftTen font, and the body `#313233`. The close button is `jup.close_button` instead of `common.close_button`: a square button in the title bar color with an X pixel icon, which still maps the press to `button.menu_exit`.
+- Cells: the background is a flat color instead of a texture. Default is `#48494A`, hover `#2F2F2F` and pressed `#6D6D6E`, and the window body shows through the 2 px gap between cells. The name is white, the description `#D0D1D4`, and the progress bar has a `#242425` track with a green `#387E24` filled part.
+- The structure the performance comparison looks at is unchanged. Each cell still has six controls in each of its three states (background, icon, name, description, bar track, bar), the same as v1.4.0, and the cell size, grid, scroll area and router are the same. The image textures and colors, the label colors and the bar bindings changed (one more view binding per state, section 4). The window gains four images that do not depend on the cell count (body, title bar, its shadow, the divider before the close button) and the close button, and the scroll area gets `layer: 2` so it draws above the window. The scroll bar stays vanilla.
+- The video and picture above show the vanilla look of v1.2.0.
+
+![The 2000-button list of v1.5.0. Below a light title bar, dark cells in two columns each have an icon, a name, a description and a green bar filled by its value](/img/addons/json-ui-performance/list.jpg)
+
+v1.5.0 measured screen (Windows 1.26.70.3, 2026-12-13). All four lists open, the bars fill by value, and pressing a cell shows its number in chat.
+
+Average fps over 8 seconds with the list open on one PC (PresentMon, 1920x1080 window, no scrolling). The game was restarted for each run, in the order v1.5.0, v1.4.0, v1.5.0, v1.4.0.
+
+| Run | No form (HUD) | 100 | 500 | 1000 | 2000 |
+| --- | --- | --- | --- | --- | --- |
+| v1.5.0 first | 210 | 194 | 200 | 198 | 204 |
+| v1.4.0 first | 212 | 212 | 211 | 212 | 208 |
+| v1.5.0 second | 230 | 224 | 218 | 218 | 224 |
+| v1.4.0 second | 216 | 209 | 210 | 210 | 209 |
+
+Neither version showed a difference by button count. Even without a form the runs ranged from 210 to 230, so these numbers cannot tell which version is faster.
+
 ### Version history
 
 | Version | Change | Measured |
@@ -121,10 +144,11 @@ The 2000-button list opens, and scrolled to the end, the last cells still draw t
 | v1.3.0 | The progress bar expression is `((... * 1) / 100)` | Windows 1.26.65: opening the list froze the client. The expression divided a string by a number (EXP-49, 2026-11-18) |
 | v1.3.1 | `* 1` replaced with `- 0` | Windows 1.26.65: the 100-button list opened normally. The filled part of the progress bar did not show (2026-11-18) |
 | v1.4.0 | `always` removed from the name and description label bindings | Measured with a test pack of the same cells: the first frame was filled and fps went from about 284 to about 290 ([Filling the first frame without always](./collection-view-order.mdx), Windows 1.26.65, 2026-11-18). The v1.4.0 pack itself was not opened in game again |
+| v1.5.0 | Window and cells in the Ore UI look, the progress bar expression split into two bindings | Windows 1.26.70.3: the 100 to 2000 button lists opened and the progress bars filled by value (2026-12-13) |
 
 ## 6. Open items
 
-- Why the filled part of the progress bar does not show since v1.3.1. Hypothesis (not measured): the `/ 100` in the expression is integer division (EXP-18, EXP-27), so 0~99 become 0 and `(1 - 0)` gives `#clip_ratio` 1, which clips the whole bar. To check, open a version with `/ 100` changed to `* .01` in game. The progress bar of the [`collection-view-order`](./collection-view-order.mdx) test pack uses the same expression.
+- The progress bar of the [`collection-view-order`](./collection-view-order.mdx) test pack uses a single expression with `/ 100`, so it does not fill by value. That pack is for fps comparison and stays as it is.
 - From 3000 buttons (about 45000px) the 2-column grid drew the cells overlapping at the top. Whether the cause is the count or the height was not settled (COL-49).
 - Opening time was not measured on mobile.
 

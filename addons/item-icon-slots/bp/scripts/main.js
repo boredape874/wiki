@@ -1,7 +1,7 @@
 import { EnchantmentTypes, ItemLockMode, ItemStack, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 
-const PACK_VERSION = "v1.1.0";
+const PACK_VERSION = "v1.2.0";
 const TEST_ITEM = "bwiki:item_icon_slots_test";
 const MARK = "§r§a§b§c§r";
 const ENTITY_TAG = "bwiki_item_icon_slots";

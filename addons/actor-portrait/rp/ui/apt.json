@@ -1,24 +1,28 @@
 {
   "namespace": "apt",
 
-  "backdrop": {
-    "type": "image",
-    "texture": "textures/ui/Black",
-    "alpha": 0.5,
-    "size": [ "100%", "100%" ],
-    "layer": 1
+  "well": {
+    "type": "panel",
+    "size": [ "100%", "100% - 9px" ],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "layer": 1,
+    "controls": [
+      { "edge": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%", "100%" ], "layer": 1 } },
+      { "body": { "type": "image", "texture": "textures/ui/White", "color": [ 0.192, 0.196, 0.2 ], "size": [ "100% - 2px", "100% - 2px" ], "layer": 2 } },
+      { "inset": { "type": "image", "texture": "textures/ui/White", "color": [ 0.141, 0.141, 0.145 ], "size": [ "100% - 2px", 2 ], "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [ 0, 1 ], "layer": 3 } }
+    ]
   },
 
   "caption": {
     "type": "label",
-    "color": [ 1, 1, 1 ],
+    "color": [ 0.816, 0.82, 0.831 ],
     "font_scale_factor": 0.75,
-    "shadow": true,
     "localize": false,
     "anchor_from": "bottom_middle",
     "anchor_to": "bottom_middle",
     "offset": [ 0, -1 ],
-    "layer": 3
+    "layer": 6
   },
 
   "portrait": {
@@ -27,8 +31,9 @@
     "size": [ "100%", "100% - 9px" ],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
+    "offset": [ 0, -12 ],
     "enable_scissor_test": true,
-    "layer": 2
+    "layer": 6
   },
 
   "cell": {
@@ -72,48 +77,81 @@
   },
 
   "panel": {
-    "type": "stack_panel",
-    "orientation": "horizontal",
-    "size": [ "100%c", 72 ],
+    "type": "panel",
+    "size": [ 193, 94 ],
     "anchor_from": "top_left",
     "anchor_to": "top_left",
     "offset": [ 4, 4 ],
     "layer": 30,
     "ignored": "(not ($title_text = 'apt'))",
     "controls": [
+      { "frame": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.122 ], "size": [ "100%", "100%" ], "layer": 1 } },
+      { "body": { "type": "image", "texture": "textures/ui/White", "color": [ 0.192, 0.196, 0.2 ], "size": [ "100% - 2px", "100% - 16px" ], "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 1, 15 ], "layer": 2 } },
+      { "bar_shadow": { "type": "image", "texture": "textures/ui/White", "color": [ 0.694, 0.698, 0.714 ], "size": [ "100% - 2px", 2 ], "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 1, 13 ], "layer": 2 } },
       {
-        "still@apt.cell": {
+        "bar": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [ 0.816, 0.82, 0.835 ],
+          "size": [ "100% - 2px", 12 ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [ 1, 1 ],
+          "layer": 2,
           "controls": [
-            { "backdrop@apt.backdrop": {} },
-            { "model@apt.portrait": { "property_bag": { "actor_id": "$apt_id" } } },
-            { "label@apt.caption": { "text": "Still" } }
+            { "title": { "type": "label", "text": "Actor Portrait", "localize": false, "font_type": "MinecraftTen", "font_scale_factor": 0.8, "color": [ 0.118, 0.118, 0.125 ], "offset": [ 0, 1 ], "layer": 1 } }
           ]
         }
       },
       {
-        "auto@apt.cell": {
+        "cells": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [ "100%c", 72 ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [ 4, 18 ],
+          "layer": 4,
           "controls": [
-            { "backdrop@apt.backdrop": {} },
-            { "model@apt.portrait": { "property_bag": { "actor_id": "$apt_id", "rotate_mode": "auto" } } },
-            { "label@apt.caption": { "text": "Auto" } }
-          ]
-        }
-      },
-      {
-        "back@apt.cell": {
-          "controls": [
-            { "backdrop@apt.backdrop": {} },
-            { "model@apt.portrait": { "property_bag": { "actor_id": "$apt_id", "scale_x": 0.5, "scale_y": 0.5, "scale_z": 0.5, "rotate_y": 180 } } },
-            { "label@apt.caption": { "text": "Back" } }
-          ]
-        }
-      },
-      {
-        "tilt@apt.cell": {
-          "controls": [
-            { "backdrop@apt.backdrop": {} },
-            { "model@apt.portrait": { "property_bag": { "actor_id": "$apt_id", "rotate_x": 45 } } },
-            { "label@apt.caption": { "text": "Tilt" } }
+            {
+              "still@apt.cell": {
+                "controls": [
+                  { "well@apt.well": {} },
+                  { "model@apt.portrait": { "property_bag": { "actor_id": "$apt_id" } } },
+                  { "label@apt.caption": { "text": "Still" } }
+                ]
+              }
+            },
+            { "gap1": { "type": "panel", "size": [ 3, 72 ] } },
+            {
+              "auto@apt.cell": {
+                "controls": [
+                  { "well@apt.well": {} },
+                  { "model@apt.portrait": { "property_bag": { "actor_id": "$apt_id", "rotate_mode": "auto" } } },
+                  { "label@apt.caption": { "text": "Auto" } }
+                ]
+              }
+            },
+            { "gap2": { "type": "panel", "size": [ 3, 72 ] } },
+            {
+              "back@apt.cell": {
+                "controls": [
+                  { "well@apt.well": {} },
+                  { "model@apt.portrait": { "property_bag": { "actor_id": "$apt_id", "scale_x": 0.5, "scale_y": 0.5, "scale_z": 0.5, "rotate_y": 180 } } },
+                  { "label@apt.caption": { "text": "Back" } }
+                ]
+              }
+            },
+            { "gap3": { "type": "panel", "size": [ 3, 72 ] } },
+            {
+              "tilt@apt.cell": {
+                "controls": [
+                  { "well@apt.well": {} },
+                  { "model@apt.portrait": { "property_bag": { "actor_id": "$apt_id", "rotate_x": 45 } } },
+                  { "label@apt.caption": { "text": "Tilt" } }
+                ]
+              }
+            }
           ]
         }
       }

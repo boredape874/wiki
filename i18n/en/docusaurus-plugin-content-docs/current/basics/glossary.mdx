@@ -11,6 +11,12 @@ sources:
 
 | Term | Meaning |
 |---|---|
+| JSON | The text format most add-on files use. `{}` is an object, `[]` is an array, and strings go in double quotes. The game parser accepts `//` comments, but a trailing comma is an error except in block JSON (allowed since 26.20). [File formats](file-formats.mdx#json-and-comments) |
+| UUID | A 36-character unique number of the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. Make a new one for the manifest header and for each module, and do not copy example values from docs. [manifest.json](manifest.mdx#uuid) |
+| Identifier, namespace | A content identifier has the form `namespace:name` (for example `wiki:ruby`). The namespace is a prefix that separates your content from other packs and from vanilla (`minecraft`), written in lowercase snake_case. The `namespace` of a JSON UI file plays the same role (the `hud` in `@hud.root_panel`) |
+| Vanilla | The game's default state without add-ons, and its files. Mojang publishes them in the `bedrock-samples` repository. The verification level `{vanilla}` means the vanilla files actually do it that way |
+| Rule ID | A number this wiki gives to each JSON UI rule, like MOD-02 or EXP-16. Click an ID in the text or hover over it to see the rule. [Full rule ID table](../reference/rules.mdx) |
+| Measured | Checked by measuring directly in game. The verification level `{measured}` is the most trustworthy, and `{needs measurement}` means it has not been checked in game yet. [Verification level marks](../index.mdx#verification-level-marks) |
 | BP (behavior pack) | Pack that holds server-side definitions and scripts. Module type `data`, `script` |
 | RP (resource pack) | Client assets such as textures, models, sounds and UI. Module type `resources` |
 | Add-on | A bundle of a BP and an RP. `.mcaddon` is a compressed file that holds mcpack, mcworld, mctemplate and mceditoraddon files |
@@ -62,6 +68,8 @@ sources:
 | Collection | A list of items the engine provides (`form_buttons`, `container_items`, etc.). A control inside a collection parent points at one item with `collection_index`. [Collections and factories](../json-ui/collections-and-factory.mdx) |
 | Factory | A generator that creates controls at run time from a length or data. Server form button lists, HUD titles and chat lines are made by factories |
 | `property_bag` | An object holding initial values of a control's `#properties`. It gives the default before a binding writes a value, and renderer inputs |
+| `modifications` | The key that inserts controls or bindings into an array of a vanilla screen definition without replacing the whole definition. Only what is written in a file at the same path as vanilla is applied (MOD-02). [Modifying vanilla screens](../json-ui/modifying-vanilla.mdx) |
+| `_ui_defs.json` | The list in a resource pack's `ui/` folder that registers newly made UI files. Files at the same path as vanilla are already registered by vanilla, so they are not added (FILE-01). [Files and definitions](../json-ui/files-and-definitions.mdx) |
 | Ore UI | The screens drawn with a React-based web UI (Coherent Gameface), such as settings, the world list and loading. From 26.64 resource packs cannot change them. [Ore UI and DDUI](../ore-ui/index.mdx) |
 | DDUI | Screens the server sends with the Script API `CustomForm` and `MessageBox` and the client draws with Ore UI |
 | InvUI | A name used in this wiki. A menu screen made by redrawing the chest screen of an invisible container entity with a resource pack. [Building menu screens from an entity inventory](../design/invui/entity-inventory-ui.mdx) |

@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ORE, KIND, rect, heading, bevel, card, pixels, ICON } from "../../_shared/ore-ui.mjs";
 
 const NS = "emf_box";
 const TITLE = "§b§w§m§f";
@@ -13,22 +14,23 @@ const SLOT = { rows: 1, rowSize: 5, title: 21, description: 22, header: 23, time
 const FIGURE_PART = { id: 0, badge: 1, name: 2 };
 const ROW_PART = { button: 0, name: 1, subtitle: 2, online: 3, state: 4 };
 
-const WINDOW = [312, 206];
+const WINDOW = [312, 226];
 const ROW = [120, 34];
 const ROW_GAP = 3;
-const LIST = [8, 22];
+const LIST = [8, 27];
 const DETAIL_X = 136;
 const DETAIL_W = 168;
 const FIGURE_CELL = [DETAIL_W / FIGURE_COLUMNS, 41];
-const FIGURES_Y = 75;
+const FIGURES_Y = 79;
 const DOLL = 16;
 const BOT_DROP = 1.35;
 const BADGE = 10;
 const BAR = [DETAIL_W, 4];
 const BUTTON = [80, 20];
-const BUTTON_Y = 182;
+const BUTTON_Y = 186;
 const EMOTE_BUTTON = [BUTTON[0] / EMOTES.length, BUTTON[1]];
-const TEXT = [0.25, 0.25, 0.25];
+const TITLE_BAR = { height: 19, shadow: 2, button: 21 };
+const FOOTER_Y = 210;
 
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "rp", "ui", `${NS}.json`);
 
@@ -127,9 +129,9 @@ const slotWrap = (name, size, offset, layer, child) => ({
   },
 });
 
-function text(name, index, size, offset, scale = 1, align = "left") {
-  return slotWrap(name, size, offset, 4, {
-    [`slot@${NS}.slot_label`]: { collection_index: index, size, $emf_scale: scale, $emf_align: align },
+function text(name, index, size, offset, scale = 1, align = "left", { color = ORE.text, def = "slot_label", layer = 8 } = {}) {
+  return slotWrap(name, size, offset, layer, {
+    [`slot@${NS}.${def}`]: { collection_index: index, size, $emf_scale: scale, $emf_align: align, $emf_color: color },
   });
 }
 
@@ -137,11 +139,13 @@ function keyed(name, index, size, offset, layer, cellDef) {
   return slotWrap(name, size, offset, layer, { [`slot@${NS}.${cellDef}`]: { collection_index: index, size } });
 }
 
-function face(bg) {
-  return { type: "image", texture: bg, size: ["100%", "100%"] };
-}
+// Game rows are Ore UI cards; the action and emote buttons are general bevel buttons whose label is drawn from another slot.
+const LOOKS = {
+  card: { default: card("default"), hover: card("hover"), pressed: card("selected") },
+  general: { default: bevel("general", "default"), hover: bevel("general", "hover"), pressed: bevel("general", "pressed") },
+};
 
-function quickButton(index, size, hideWhenEmpty) {
+function quickButton(index, size, hideWhenEmpty, look) {
   const bindings = [{ binding_type: "collection_details", binding_collection_name: "container_items" }];
   if (hideWhenEmpty) {
     bindings.push(slotText, { binding_type: "view", binding_condition: "always", source_property_name: `(not (${CLEAN} = ''))`, target_property_name: "#visible" });
@@ -162,16 +166,12 @@ function quickButton(index, size, hideWhenEmpty) {
         { from_button_id: "button.menu_select", to_button_id: "button.container_auto_place", mapping_type: "pressed", consume_event: false },
         { from_button_id: "button.menu_ok", to_button_id: "button.container_auto_place", mapping_type: "focused", consume_event: false },
       ],
-      controls: [
-        { default: face("textures/ui/button_borderless_light") },
-        { hover: face("textures/ui/button_borderless_lighthover") },
-        { pressed: face("textures/ui/button_borderless_lightpressed") },
-      ],
+      controls: Object.entries(LOOKS[look]).map(([state, body]) => ({ [state]: body })),
     },
   };
 }
 
-const slotButton = (name, index, size, offset, hideWhenEmpty) => slotWrap(name, size, offset, 2, quickButton(index, size, hideWhenEmpty));
+const slotButton = (name, index, size, offset, hideWhenEmpty, look) => slotWrap(name, size, offset, 2, quickButton(index, size, hideWhenEmpty, look));
 
 function row(g) {
   const base = SLOT.rows + g * SLOT.rowSize;
@@ -184,11 +184,11 @@ function row(g) {
       ...topLeft,
       layer: 2,
       controls: [
-        slotButton("button", at("button"), ROW, [0, 0], false),
-        keyed("state", at("state"), ROW, [0, 0], 3, "row_cell"),
+        slotButton("button", at("button"), ROW, [0, 0], false, "card"),
+        keyed("state", at("state"), ROW, [0, 0], 6, "row_cell"),
         text("name", at("name"), [ROW[0] - 16, 10], [6, 4], 1),
-        text("subtitle", at("subtitle"), [ROW[0] - 10, 9], [6, 15], 0.7),
-        text("online", at("online"), [ROW[0] - 10, 9], [6, 24], 0.7),
+        text("subtitle", at("subtitle"), [ROW[0] - 10, 9], [6, 15], 0.7, "left", { color: ORE.textSecondary }),
+        text("online", at("online"), [ROW[0] - 10, 9], [6, 24], 0.7, "left", { color: ORE.textSecondary }),
       ],
     },
   };
@@ -229,7 +229,7 @@ function figure(k) {
         keyed("badge", at("badge"), FIGURE_CELL, [0, 0], 1, "badge_cell"),
         doll("player", at("id"), "p", 0),
         doll("bot", at("id"), "b", BOT_DROP),
-        text("name", at("name"), [FIGURE_CELL[0], 7], [0, FIGURE_CELL[1] - 7], 0.5, "center"),
+        text("name", at("name"), [FIGURE_CELL[0], 7], [0, FIGURE_CELL[1] - 7], 0.5, "center", { layer: 4 }),
       ],
     },
   };
@@ -243,35 +243,89 @@ function actionButton(name, index, labelIndex, x, size = BUTTON, scale = 1) {
       offset: [x, BUTTON_Y],
       ...topLeft,
       layer: 2,
-      controls: [slotButton("button", index, size, [0, 0], true), text("label", labelIndex, [size[0], 10], [0, (size[1] - 10 * scale) / 2 + 1], scale, "center")],
+      controls: [slotButton("button", index, size, [0, 0], true, "general"), text("label", labelIndex, [size[0], 10], [0, (size[1] - 10 * scale) / 2], scale, "center", { color: ORE.textDark })],
     },
   };
 }
 
 const emoteButtons = () =>
-  EMOTES.map((_, e) => actionButton(`emote${e}`, SLOT.emotes + e, SLOT.emoteLabels + e, DETAIL_X + e * EMOTE_BUTTON[0], EMOTE_BUTTON, 0.6));
+  EMOTES.map((_, e) => actionButton(`emote${e}`, SLOT.emotes + e, SLOT.emoteLabels + e, DETAIL_X + e * EMOTE_BUTTON[0], [EMOTE_BUTTON[0] - 1, EMOTE_BUTTON[1]], 0.6));
+
+function barFace(state) {
+  const pressed = state === "pressed";
+  const face = state === "default" ? KIND.general.face : KIND.general.hover;
+  return {
+    type: "panel", size: ["100%", "100%"],
+    controls: [
+      { face: rect(face, ["100%", "100% - 2px"], [0, pressed ? 2 : 0], { layer: 1 }) },
+      ...(pressed ? [] : [{ shadow: rect(KIND.general.hover, ["100%", 2], [0, 0], { layer: 1, anchor_from: "bottom_left", anchor_to: "bottom_left" }) }]),
+      { icon: { type: "panel", size: [7, 7], offset: [0, pressed ? 1 : -1], anchor_from: "center", anchor_to: "center", layer: 2, controls: pixels(ICON.close, ORE.textDark) } },
+    ],
+  };
+}
+
+function closeButton(x) {
+  return {
+    close: {
+      type: "button", size: [TITLE_BAR.button, TITLE_BAR.height + TITLE_BAR.shadow], offset: [x, 1], ...topLeft, layer: 4,
+      default_control: "default", hover_control: "hover", pressed_control: "pressed",
+      sound_name: "random.click", sound_volume: 1.0, sound_pitch: 1.0,
+      button_mappings: [
+        { from_button_id: "button.menu_select", to_button_id: "button.menu_exit", mapping_type: "pressed" },
+        { from_button_id: "button.menu_ok", to_button_id: "button.menu_exit", mapping_type: "focused" },
+      ],
+      controls: ["default", "hover", "pressed"].map((state) => ({ [state]: barFace(state) })),
+    },
+  };
+}
+
+// Light title bar with a MinecraftTen title and a bar-style close button, as in the InvUI DDUI add-ons.
+function titleBar(title) {
+  const close = WINDOW[0] - 1 - TITLE_BAR.button;
+  return [
+    { bar: rect(KIND.general.face, [WINDOW[0] - 2, TITLE_BAR.height], [1, 1], { layer: 2 }) },
+    { bar_shadow: rect(KIND.general.hover, [WINDOW[0] - 2, TITLE_BAR.shadow], [1, 1 + TITLE_BAR.height], { layer: 2 }) },
+    { title: heading(title, [8, 6], { color: ORE.textDark }) },
+    { close_edge: rect(ORE.outline, [1, TITLE_BAR.height + TITLE_BAR.shadow], [close - 1, 1], { layer: 3 }) },
+    closeButton(close),
+  ];
+}
+
+// Two 1 px lines, dark then light, as the Ore UI divider turned upright.
+const upright = (name, x, y, height) => [
+  { [`${name}_dark`]: rect(ORE.dividerDark, [1, height], [x, y], { layer: 2 }) },
+  { [`${name}_light`]: rect(ORE.dividerLight, [1, height], [x + 1, y], { layer: 2 }) },
+];
+
+const across = (name, y) => [
+  { [`${name}_dark`]: rect(ORE.dividerDark, [WINDOW[0] - 2, 1], [1, y], { layer: 2 }) },
+  { [`${name}_light`]: rect(ORE.dividerLight, [WINDOW[0] - 2, 1], [1, y + 1], { layer: 2 }) },
+];
 
 function window() {
   const d = (y, h) => [[DETAIL_W, h], [DETAIL_X, y]];
+  const listBottom = LIST[1] + GAMES * (ROW[1] + ROW_GAP) - ROW_GAP;
   return {
-    type: "image",
-    texture: "textures/ui/dialog_background_opaque",
+    type: "panel",
     size: WINDOW,
     layer: 2,
     controls: [
-      { title: { type: "label", layer: 3, localize: false, color: TEXT, text: "Minigame Lobby", ...topLeft, offset: [8, 7] } },
-      text("footer", SLOT.footer, [170, 9], [104, 8], 0.7),
-      { "close@common.close_button": {} },
+      { outline: rect(ORE.outline, WINDOW, [0, 0], { layer: 1 }) },
+      { body: rect(ORE.surface, [WINDOW[0] - 2, WINDOW[1] - 24], [1, 23], { layer: 1 }) },
+      ...titleBar("Minigame Lobby"),
+      ...upright("split", LIST[0] + ROW[0] + 3, LIST[1], BUTTON_Y + BUTTON[1] - LIST[1]),
+      ...across("footer_divider", FOOTER_Y),
+      text("footer", SLOT.footer, [WINDOW[0] - 16, 9], [8, FOOTER_Y + 5], 0.7, "left", { color: ORE.textInput }),
       ...Array.from({ length: GAMES }, (_, g) => row(g)),
-      text("game", SLOT.title, ...d(24, 10), 1.2, "center"),
-      text("header", SLOT.header, ...d(37, 10), 1, "center"),
-      text("timer", SLOT.timer, ...d(48, 14), 1.4, "center"),
-      text("estimate", SLOT.estimate, ...d(63, 9), 0.7, "center"),
-      text("description", SLOT.description, ...d(95, 18), 0.7, "center"),
+      text("game", SLOT.title, ...d(28, 10), 1, "center", { def: "slot_heading" }),
+      text("header", SLOT.header, ...d(41, 10), 1, "center"),
+      text("timer", SLOT.timer, ...d(52, 14), 1.4, "center", { def: "slot_heading" }),
+      text("estimate", SLOT.estimate, ...d(67, 9), 0.7, "center", { color: ORE.textSecondary }),
+      text("description", SLOT.description, ...d(99, 18), 0.7, "center", { color: ORE.textSecondary }),
       ...Array.from({ length: FIGURE_COLUMNS * FIGURE_ROWS }, (_, k) => figure(k)),
-      text("count", SLOT.count, ...d(159, 9), 0.8, "center"),
-      text("feed", SLOT.feed, ...d(168, 9), 0.7, "center"),
-      keyed("ready", SLOT.readyBar, BAR, [DETAIL_X, 177], 3, "ready_cell"),
+      text("count", SLOT.count, ...d(163, 9), 0.8, "center"),
+      text("feed", SLOT.feed, ...d(172, 9), 0.7, "center", { color: ORE.textSecondary }),
+      keyed("ready", SLOT.readyBar, BAR, [DETAIL_X, 181], 3, "ready_cell"),
       ...emoteButtons(),
       actionButton("secondary", SLOT.secondary, SLOT.secondaryLabel, DETAIL_X),
       actionButton("primary", SLOT.primary, SLOT.primaryLabel, DETAIL_X + DETAIL_W - BUTTON[0]),
@@ -326,11 +380,12 @@ const ui = {
   ...rowStates.defs,
   ...readyBars.defs,
   slot_label: {
-    type: "label", localize: false, text: "#text", color: TEXT,
-    "$emf_scale|default": 1, "$emf_align|default": "left",
-    font_scale_factor: "$emf_scale", text_alignment: "$emf_align",
+    type: "label", localize: false, text: "#text",
+    "$emf_scale|default": 1, "$emf_align|default": "left", "$emf_color|default": ORE.text,
+    font_scale_factor: "$emf_scale", text_alignment: "$emf_align", color: "$emf_color",
     bindings: [slotText, { binding_type: "view", source_property_name: CLEAN, target_property_name: "#text" }],
   },
+  "slot_heading@emf_box.slot_label": { font_type: "MinecraftTen" },
   empty_cell: { type: "panel", size: [18, 18] },
   badge_cell: keyedCell("emf_badge", FIGURE_CELL, badges),
   row_cell: keyedCell("emf_row", ROW, rowStates),

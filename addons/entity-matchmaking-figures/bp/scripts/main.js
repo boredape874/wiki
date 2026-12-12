@@ -1,6 +1,6 @@
 import { ItemStack, system, world } from "@minecraft/server";
 
-const PACK_VERSION = "v1.0.1";
+const PACK_VERSION = "v1.1.0";
 const LAUNCHER = "bwiki:entity_matchmaking_figures";
 const BOX = "bwiki:entity_matchmaking_figures_box";
 const BOT = "bwiki:entity_matchmaking_figures_bot";
@@ -345,8 +345,8 @@ function put(storage, slot, item) {
 function feedLine(lobby, player) {
   const entry = lobby?.feed;
   if (!entry) return "";
-  if (!entry.name) return `§8${entry.text}`;
-  return entry.playerId === player.id ? `§8You${entry.selfText}` : `§8${entry.name}${entry.text}`;
+  if (!entry.name) return `§7${entry.text}`;
+  return entry.playerId === player.id ? `§7You${entry.selfText}` : `§7${entry.name}${entry.text}`;
 }
 
 function figureIndexes(size) {
@@ -417,7 +417,7 @@ function figureCells(player, session, state, game) {
     const answer = lobby.responses?.get(member);
     const mark = lobby.phase === "starting" || answer === "accepted" ? "A" : answer === "declined" ? "X" : "";
     const id = member.playerId ? `p"${member.playerId}"` : `b"${botEntity(player, session, member).id}"`;
-    cells[index] = { id, badge: `${you ? "Y" : "M"}${mark}`, name: you ? "§1You" : `§8${member.name}` };
+    cells[index] = { id, badge: `${you ? "Y" : "M"}${mark}`, name: you ? "§eYou" : `§7${member.name}` };
   });
   return cells;
 }
@@ -459,7 +459,7 @@ function detail(player, state, game) {
     const answered = lobby.responses.has(memberOf(lobby, player));
     const accepted = [...lobby.responses.values()].filter((a) => a === "accepted").length;
     return {
-      header: "§2Match found!",
+      header: "§aMatch found!",
       timer: `${Math.ceil(Math.max(0, lobby.readyEndsAt - t) / TPS)}`,
       estimate: answered ? "Waiting for the other players" : "Accept to join the match",
       count: `${accepted} / ${game.size} accepted`,
@@ -470,7 +470,7 @@ function detail(player, state, game) {
   }
   if (state.phase === "starting") {
     return {
-      header: "§2Match starting",
+      header: "§aMatch starting",
       timer: `${Math.ceil(Math.max(0, lobby.startAt - t) / TPS)}`,
       estimate: `Sending you to ${game.name}${dots}`,
       count: `${game.size} / ${game.size} accepted`,
@@ -478,7 +478,7 @@ function detail(player, state, game) {
   }
   const [low, high] = game.estimate;
   return {
-    header: "§8Not in queue",
+    header: "§7Not in queue",
     timer: "",
     estimate: `Usual wait ${clock(seconds(low))} - ${clock(seconds(high))}`,
     count: `${game.size} players per match`,
@@ -501,21 +501,21 @@ function render(player, session) {
     const base = SLOT.rows + g * SLOT.rowSize;
     const queuedHere = state.phase !== "idle" && state.lobby?.game === g;
     putButton(base + ROW_PART.button, game.name);
-    put(storage, base + ROW_PART.name, paper(g === state.selected ? `§1${game.name}` : game.name));
-    put(storage, base + ROW_PART.subtitle, paper(queuedHere ? `§2In queue ${clock(t - state.queuedAt)}` : `§8${game.mode}`));
-    put(storage, base + ROW_PART.online, paper(`§8${thousands(online[g])} playing`));
+    put(storage, base + ROW_PART.name, paper(g === state.selected ? `§e${game.name}` : game.name));
+    put(storage, base + ROW_PART.subtitle, paper(queuedHere ? `§aIn queue ${clock(t - state.queuedAt)}` : `§7${game.mode}`));
+    put(storage, base + ROW_PART.online, paper(`§7${thousands(online[g])} playing`));
     put(storage, base + ROW_PART.state, paper(queuedHere ? "Q" : g === state.selected ? "S" : ""));
   });
   const game = GAMES[state.selected];
   const view = detail(player, state, game);
   put(storage, SLOT.title, paper(game.name));
-  put(storage, SLOT.description, paper(state.phase === "idle" ? `§8${game.description}` : ""));
+  put(storage, SLOT.description, paper(state.phase === "idle" ? `§7${game.description}` : ""));
   put(storage, SLOT.header, paper(view.header));
-  put(storage, SLOT.timer, paper(view.timer && `§1${view.timer}`));
-  put(storage, SLOT.estimate, paper(`§8${view.estimate}`));
-  put(storage, SLOT.count, paper(`§8${view.count}`));
+  put(storage, SLOT.timer, paper(view.timer && `§e${view.timer}`));
+  put(storage, SLOT.estimate, paper(`§7${view.estimate}`));
+  put(storage, SLOT.count, paper(`§7${view.count}`));
   put(storage, SLOT.feed, paper(state.phase === "idle" ? "" : feedLine(state.lobby, player)));
-  put(storage, SLOT.footer, paper(t < state.messageUntil ? `§6${state.message}` : `§8${PACK_VERSION}`));
+  put(storage, SLOT.footer, paper(t < state.messageUntil ? `§6${state.message}` : `§7${PACK_VERSION}`));
   put(storage, SLOT.readyBar, paper(view.bar));
   figureCells(player, session, state, game).forEach((cell, k) => {
     const base = SLOT.figures + k * SLOT.figureSize;

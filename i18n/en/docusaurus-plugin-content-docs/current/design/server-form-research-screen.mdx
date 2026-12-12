@@ -33,7 +33,7 @@ Conclusions:
 
 ## 1. Screen structure
 
-There are four resource pack files (as in the example add-on `server-form-research-screen`).
+There are five resource pack files (as in the example add-on `server-form-research-screen`).
 
 | File | Contents |
 | --- | --- |
@@ -41,6 +41,7 @@ There are four resource pack files (as in the example add-on `server-form-resear
 | `ui/frs.json` | Common definitions of the screen router, window, tabs, cells and details |
 | `ui/frs_items.json` | The detail definitions of the 96 item cells of the server pages. `collection_index` is a static value, so each cell needs a separate definition, and they are made with a script |
 | `ui/frs_pages.json` | The cell and detail definitions of the client pages (section 8) |
+| `ui/frs_look.json` | The Ore UI look of the window frame, cards, cell backs, button faces and tab backs (namespace `frsl`). It has no behavior; `frs.json` and the detail definitions use its parts by name |
 
 `ui/server_form.json` is byte-identical to the other server form examples apart from the one router line (`frs_router@frs.screen_router`). The full file and the reason for each part are in [JSON UI optimization section 9](./json-ui-performance/index.mdx#9-the-shared-server_formjson-of-the-server-form-examples).
 
@@ -87,6 +88,18 @@ Unlike the approach of creating every `visible`-hidden screen in every form, thi
 ### 1.2 Window
 
 The window has a fixed pixel size equal to the vanilla inventory size (326x166). Phones draw the UI large, so a window bigger than this does not fit on screen (LAY-53). The tabs go outside the top edge of the window (`offset` [8, -22]), and the left panel (152x136) and right panel (158x136) go inside a `panel` with `offset` relative to the top left (LAY-52).
+
+From v1.6.0 (texture version v1.5.0) the window has the Ore UI look of the Figma community file "Minecraft - Ore UI Style (Community)". The colors and button parts are the same as in [InvUI DDUI section 3.1](./invui/ddui/index.mdx#31-ore-ui-look), and everything is drawn with tinted `textures/ui/White` images. Only the look changed; the cells, tabs, button order, bindings and scripts are the same.
+
+- Window: a #313233 body inside a #1E1E1F outline. At the top is a light title bar (#D0D1D5 with a 2 px #B1B2B6 shadow below) with "Research" in the MinecraftTen font in the middle and a close button (× icon) at the right end, set off by a 1 px line. The close button sends `button.menu_exit` like the vanilla close button.
+- Tabs: the chosen tab has the same light color as the title bar (#D0D1D5), joins the title bar and has #1E1E20 text. Unchosen tabs are cards (#48494A, outline #6D6D6E) with white text and turn #2F2F2F on hover.
+- The left and right panels and the detail panel are cards (#48494A, outline #6D6D6E). The panels start 4 px below the title bar (y 24).
+- Cells (item cells, material and reward cells, the detail icon) are dark wells (#313233 with a 1 px #242425 top) inside a #1E1E1F outline. The chosen cell and the page number being viewed have a #6D6D6E back with a #D9AF4E border.
+- The page arrows and page numbers are general buttons (#D0D1D5 face, dark arrow or text), and "Start research" is a colored button (#387E24 face, white text). When pressed the face moves down and the shadow goes away.
+- The name and description text of the details is white, and the "Materials" and "Rewards" headers and the hint text of the empty details are #D0D1D4. The format codes the server sends (name `§c`, status `§a`/`§c`) are kept.
+- The scroll bar of the detail description is the vanilla `common.scrolling_panel` one.
+
+Both versions showed this look on Windows 1.26.70.3 (2026-12-13, the first video and picture of section 8). The other pictures and videos on this page show the vanilla look from before the change (up to v1.5.0, texture version v1.4.0).
 
 ## 2. Button order
 
@@ -160,16 +173,14 @@ The two tab toggles are placed as direct children of a horizontal `stack_panel` 
 
 ## 4. Item selection on the client too
 
-The 96 item cells are also radio toggles (group `frs_items`, `toggle_group_default_selected: -1` so that nothing is chosen at first). The `on` state control of a cell toggle holds both the selection border and that item's detail panel. The detail panel is moved from the cell position to the right panel position by computing `offset`, and is drawn above the other cells with a high `layer`. When nothing is chosen, the right panel has only the text "Choose a research."
+The 96 item cells are also radio toggles (group `frs_items`, `toggle_group_default_selected: -1` so that nothing is chosen at first). The `on` state control of a cell toggle holds both the selection border and that item's detail panel. The selection border is part of the chosen cell back (`frsl.slot_chosen`). The detail panel is moved from the cell position to the right panel position by computing `offset`, and is drawn above the other cells with a high `layer`. When nothing is chosen, the right panel has only the text "Choose a research."
 
 ```json title="frs.item_chosen (the on state of a cell toggle)"
 {
   "type": "panel",
   "size": ["100%", "100%"],
   "controls": [
-    { "face@frs.item_face": { "$slot_bg": "textures/ui/ffr/slot_chosen" } },
-    { "sel": { "type": "image", "layer": 4, "texture": "textures/ui/focus_border_white",
-               "size": ["100%", "100%"], "color": [1, 0.85, 0.1] } },
+    { "face@frs.item_face": { "$slot_bg": "frsl.slot_chosen" } },
     { "detail@$detail_def": { "layer": 20, "anchor_from": "top_left", "anchor_to": "top_left",
                               "offset": "$detail_offset" } }
   ]
@@ -252,7 +263,7 @@ The proceed button is a button that has `$pressed_button_name: "button.form_butt
 | The buttons and the close button of menu forms cannot be pressed and only scroll | A whole-screen scroll area is always present in every form | Create the scroll area only in that form | LAY-57 |
 | The first opened tab was empty | That tab was made with a `#toggle_state` length factory | Create the first tab in advance | Section 3 D |
 | The research name and description were empty | A `'*'` inside an expression, a string converted to a number, a `collection_index` given directly to a label | A plain label, a character marker, an index in a reference definition | EXP-36, EXP-15, COL-02 |
-| All page number cells disappeared | Page numbers were sent as digits only (`"1"`), which broke the hiding expression that subtracts the empty marker | Start page numbers with a format code too, like `§f1` | EXP-15 |
+| All page number cells disappeared | Page numbers were sent as digits only (`"1"`), which broke the hiding expression that subtracts the empty marker | Start page numbers with a format code too, like `§r1` (`§f` makes white text that cannot be read on the light general button) | EXP-15 |
 | On first open the current page number had no selection mark, the look differed before and after a press, and a hidden empty number appeared after a press | A `#visible` binding on each state face of the toggle (`on`, `off`, the hover face) fought with the toggle turning its state faces on and off | Put the hiding binding on a slot panel around the toggle, and keep bindings off the state faces | Section 8 |
 | All item cells show the same icon | The cell parent is a `panel` | Row stacks | COL-38, COL-50 |
 | The research screen layout was drawn in other forms too | The title gate used an `or` expression or `always` | The router uses a `property_bag` dictionary lookup, and the top gate of the screen uses the default condition | COL-39 |
@@ -283,6 +294,8 @@ A mode that draws only a button list was placed in the same pack to see behavior
 - The open time and tab switching time of methods A to F were not measured.
 - Whether the radio toggles inside cells made by a grid or a factory are exclusive was not examined in this test (INP-35).
 - The configuration that also changes pages on the client ("Client pages" in section 8) was checked on mobile, but its opening time and page switching time were not measured.
+- Each time a form opens, the content log shows `JSON UI parse failure: The # sign cannot be used without quotes around it` (Windows 1.26.70.3). There were more lines with more server form router add-ons turned on together. The screens work and the cause is unknown.
+- When Client pages opens, the content log has lines saying names such as `frsg_p0_1` and `frsg_p1_1` were not found (`JSON UI control name could not be resolved`, Windows 1.26.70.3). The page numbers work.
 - There is no numeric item ID table for 1.26.63. The apple of the item renderer version (section 8.1) shows as another item, so the numbers of the range from ID 852 need to be checked again in the game.
 
 ## 8. Example add-on
@@ -291,14 +304,14 @@ Two add-ons are provided that differ only in how icons are drawn. The rest of th
 
 | Add-on | Icons | Test item, script event |
 | --- | --- | --- |
-| Research Screen Test v1.5.0 | The item renderer draws them from numeric item IDs (section 8.1). Blocks in 3D, enchanted items with glint. The ID table must match each game version | `bwiki:research_screen_test`, `bwiki:research_screen` |
-| Research Screen Texture Test v1.4.0 | Images from texture paths (`textures/items/diamond` and so on). Blocks are flat pictures and there is no glint, but it keeps working when the game version changes | `bwiki:research_screen_texture_test`, `bwiki:research_screen_texture` |
+| Research Screen Test v1.6.0 | The item renderer draws them from numeric item IDs (section 8.1). Blocks in 3D, enchanted items with glint. The ID table must match each game version | `bwiki:research_screen_test`, `bwiki:research_screen` |
+| Research Screen Texture Test v1.5.0 | Images from texture paths (`textures/items/diamond` and so on). Blocks are flat pictures and there is no glint, but it keeps working when the game version changes | `bwiki:research_screen_texture_test`, `bwiki:research_screen_texture` |
 
 <AddonDownload id="server-form-research-screen" />
 
 <AddonDownload id="server-form-research-screen-texture" />
 
-These add-ons hold only the final configuration of this page. Tabs and item selection are handled on the client, and each detail is built when its cell is first picked (F in section 4). The other modes of the FFR final test pack used for the measurements are removed.
+These add-ons hold only the final configuration of this page. Tabs and item selection are handled on the client, and each detail is built when its cell is first picked (F in section 4). The other modes of the FFR final test pack used for the measurements are removed. The window has the Ore UI look of section 1.2 (v1.6.0, texture version v1.5.0).
 
 1. Open the file to import it (on mobile, tap the file and open it with Minecraft). In a new world, turn on the behavior pack whose name starts with `[bedrock-research]server-form-research-screen-bp` (for the texture version, `[bedrock-research]server-form-research-screen-texture-bp`). The resource pack turns on with it as a dependency, and no experimental toggle is needed.
 2. Take "Research Screen Test" (for the texture version, "Research Screen Texture Test") from the end of the Items category of the creative inventory. You can also type the name in the search box or run `/give @s` with the item ID from the table above.
@@ -309,6 +322,12 @@ These add-ons hold only the final configuration of this page. Tabs and item sele
 | --- | --- |
 | Server pages | The final configuration of this page. Page arrows are form buttons, so pressing one makes the server send the form again with the next page. 2022 buttons |
 | Client pages | Pages change on the client like tabs. The cells and details of up to 3 pages per tab are all sent in one form (6056 buttons), and page number radio toggles under the cells switch pages. The first page is built up front, and the other pages are built by a factory when their number is first pressed (the same method as D in section 3). Numbers of pages that do not exist are hidden with the empty marker. The number of the page on screen gets the same yellow border as the picked item cell. After "Start research", the form opens again on the first page of the same tab |
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/server-form-research-screen/ore-ui.mp4').default} />
+
+Client pages of v1.6.0 (Windows 1.26.70.3, 2026-12-13). It picks cells and moves to page numbers 2 and 3 and to page 2 of the Done tab. The form does not close.
+
+![Client pages of the texture version v1.5.0. The icons are flat pictures, and page number 3 of the To do tab has a gold border](/img/addons/server-form-research-screen-texture/client-page3.jpg)
 
 <video controls preload="metadata" width="100%" src={require('@site/static/video/server-form-research-screen-addon.mp4').default} />
 
@@ -346,7 +365,7 @@ Results (mobile, 1.26.63, v1.4.0):
 
 - The two versions and the other server form examples (the add-ons of [JSON UI optimization](./json-ui-performance/index.mdx) and [item numeric IDs](./item-aux-id.mdx)) can be turned on in the same world. Every title starts with the shared prefix `§b§w` and an add-on code, and `server_form.json` differs only in the router line ([JSON UI optimization section 9](./json-ui-performance/index.mdx#9-the-shared-server_formjson-of-the-server-form-examples), measured). Titles of the texture version start with `rt:`, as in `§b§wrt:Fa`. Test items and script event names differ per add-on and do not collide.
 - The add-on version is in the pack names, the descriptions and the file name. When a fixed version comes out, the link above points to the new file; remove the old version and import the new one.
-- The screen text is in English, so the screen looks the same whatever the game language or font. `ui/frs_items.json` (server pages) and `ui/frs_pages.json` (client pages), which build the research screen layouts, are generated by `addons/server-form-research-screen/tools/gen-items.mjs` in the wiki repository, and `ui/frt_items.json` and `ui/frt_pages.json` of the texture version by `addons/server-form-research-screen-texture/tools/gen-items.mjs`. To regenerate, run `node addons/server-form-research-screen/tools/gen-items.mjs` from the repository root (the texture variant works the same way). The slots per page (`PER_PAGE` 48), bindings per detail block (`BLOCK` 20), maximum materials and rewards (`MAX_MATS`, `MAX_REWARDS` 8) and the first slot numbers of the server and client pages (`SERVER_PAGES`, `CLIENT_PAGES`) are constants at the top of the script. The output is single-line JSON, so do not edit it by hand.
+- The screen text is in English, so the screen looks the same whatever the game language or font. `ui/frs_items.json` (server pages) and `ui/frs_pages.json` (client pages), which build the research screen layouts, are generated by `addons/server-form-research-screen/tools/gen-items.mjs` in the wiki repository, and `ui/frt_items.json` and `ui/frt_pages.json` of the texture version by `addons/server-form-research-screen-texture/tools/gen-items.mjs`. To regenerate, run `node addons/server-form-research-screen/tools/gen-items.mjs` from the repository root (the texture variant works the same way). The slots per page (`PER_PAGE` 48), bindings per detail block (`BLOCK` 20), maximum materials and rewards (`MAX_MATS`, `MAX_REWARDS` 8) and the first slot numbers of the server and client pages (`SERVER_PAGES`, `CLIENT_PAGES`) are constants at the top of the script. `ui/frs_look.json` (texture version `ui/frt_look.json`), which holds the window frame, cards, cell backs and button faces, is generated by `gen-look.mjs` in the same folder from the colors and parts of the shared module `addons/_shared/ore-ui.mjs` in the repository. The output is single-line JSON, so do not edit it by hand.
 
 ## Related rules
 

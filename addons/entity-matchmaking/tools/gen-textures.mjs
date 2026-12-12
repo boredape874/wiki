@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
+import { ORE, KIND } from "../../_shared/ore-ui.mjs";
 
 const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "rp", "textures", "ui", "emm");
 
@@ -49,8 +50,8 @@ function png(image) {
   ]);
 }
 
-const rgb = (hex, alpha = 255) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16), alpha];
-const CLEAR = [0, 0, 0, 0];
+const rgb = (color, alpha = 255) => [...color.map((v) => Math.round(v * 255)), alpha];
+const mix = ([r, g, b, a], [r2, g2, b2], t) => [Math.round(r + (r2 - r) * t), Math.round(g + (g2 - g) * t), Math.round(b + (b2 - b) * t), a];
 
 function canvas(width, height) {
   const image = { width, height, pixels: Buffer.alloc(width * height * 4) };
@@ -67,9 +68,6 @@ function canvas(width, height) {
     image.rect(x0, y0, t, h, color);
     image.rect(x0 + w - t, y0, t, h, color);
   };
-  image.round = () => {
-    for (const [x, y] of [[0, 0], [width - 1, 0], [0, height - 1], [width - 1, height - 1]]) image.set(x, y, CLEAR);
-  };
   image.draw = (rows, x0, y0, color) =>
     rows.forEach((row, y) => [...row].forEach((bit, x) => bit === "1" && image.set(x0 + x, y0 + y, color)));
   return image;
@@ -79,56 +77,70 @@ const PERSON = ["0011110000", "0011110000", "0011110000", "0011110000", "0000000
 const CHECK = ["00000001", "00000011", "10000110", "11001100", "01111000", "00110000"];
 const CROSS = ["1100011", "0110110", "0011100", "0011100", "0110110", "1100011"];
 
-function pip(fill, border, glyph, glyphColor, gx, gy) {
+// Ore UI raised square: outline, face, 1 px top shine, 2 px bottom shadow. Corners are square.
+function pip(tone, glyph, glyphColor, gx, gy) {
   const image = canvas(PIP, PIP);
-  image.rect(0, 0, PIP, PIP, rgb(border));
-  image.rect(1, 1, PIP - 2, PIP - 2, rgb(fill));
-  image.round();
+  image.rect(0, 0, PIP, PIP, rgb(ORE.outline));
+  image.rect(1, 1, PIP - 2, PIP - 2, rgb(tone.face));
+  image.rect(1, PIP - 3, PIP - 2, 2, rgb(tone.shadow));
+  image.rect(1, 1, PIP - 3, 1, mix(rgb(tone.face), [255, 255, 255], 0.2));
   image.draw(glyph, gx, gy, rgb(glyphColor));
   return image;
 }
 
+// An empty place is a small well: outline, #313233 body and a #242425 strip along the top.
 function emptyPip() {
   const image = canvas(PIP, PIP);
-  image.rect(1, 1, PIP - 2, PIP - 2, rgb("#000000", 40));
-  image.frame(0, 0, PIP, PIP, 1, rgb("#8a8a8a"));
-  image.round();
+  image.rect(0, 0, PIP, PIP, rgb(ORE.outline));
+  image.rect(1, 1, PIP - 2, PIP - 2, rgb(ORE.well));
+  image.rect(1, 1, PIP - 2, 2, rgb(ORE.wellInset));
   return image;
 }
 
-function rowFrame(color) {
+// Row state drawn over the Ore UI card of a game row: a 1 px ring just inside the card outline and a faint tint.
+function rowFrame(color, alpha) {
   const [w, h] = ROW;
   const image = canvas(w, h);
-  image.rect(0, 0, w, h, rgb(color, 45));
-  image.frame(0, 0, w, h, 2, rgb(color));
-  image.round();
+  image.rect(2, 2, w - 4, h - 4, rgb(color, alpha));
+  image.frame(1, 1, w - 2, h - 2, 1, rgb(color));
   return image;
 }
 
 function dot() {
   const image = canvas(6, 6);
-  image.rect(1, 0, 4, 6, rgb("#3fbf4a"));
-  image.rect(0, 1, 6, 4, rgb("#3fbf4a"));
+  image.rect(0, 0, 6, 6, rgb(ORE.outline));
+  image.rect(1, 1, 4, 4, rgb(ORE.pastel.green));
   return image;
 }
 
-function bar(color) {
+function track() {
   const image = canvas(...BAR);
-  image.rect(0, 0, ...BAR, rgb(color));
+  image.rect(0, 0, ...BAR, rgb(ORE.wellInset));
+  image.rect(0, 0, BAR[0], 1, rgb(ORE.outline));
   return image;
 }
+
+function fill() {
+  const image = canvas(...BAR);
+  image.rect(0, 0, ...BAR, rgb(KIND.colored.face));
+  image.rect(0, 0, BAR[0], 1, rgb(KIND.colored.edge));
+  image.rect(0, BAR[1] - 1, BAR[0], 1, rgb(KIND.colored.shadow));
+  return image;
+}
+
+const YOU = { face: KIND.warning.face, shadow: KIND.warning.shadow };
 
 const textures = {
   pip_empty: emptyPip(),
-  pip_filled: pip("#4a6fa5", "#2c4469", PERSON, "#c9d8ee", 2, 3),
-  pip_you: pip("#e0b32e", "#8a6a10", PERSON, "#fff6d6", 2, 3),
-  pip_accepted: pip("#3c9a3c", "#235c23", CHECK, "#ffffff", 3, 4),
-  pip_declined: pip("#b8352b", "#6e1f19", CROSS, "#ffffff", 3, 4),
-  row_selected: rowFrame("#3d6fd1"),
-  row_queued: rowFrame("#3c9a3c"),
+  pip_filled: pip(KIND.general, PERSON, ORE.textDark, 2, 2),
+  pip_you: pip(YOU, PERSON, ORE.textDark, 2, 2),
+  pip_accepted: pip(KIND.colored, CHECK, ORE.white, 3, 3),
+  pip_declined: pip(KIND.destructive, CROSS, ORE.white, 3, 3),
+  row_selected: rowFrame(ORE.white, 20),
+  row_queued: rowFrame(ORE.pastel.green, 30),
   dot: dot(),
-  bar_track: bar("#4a4a4a"),
-  bar_fill: bar("#3fbf4a"),
+  bar_track: track(),
+  bar_fill: fill(),
 };
 
 mkdirSync(outDir, { recursive: true });

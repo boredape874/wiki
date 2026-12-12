@@ -4,9 +4,9 @@
   "list_face": {
     "type": "panel",
     "size": [ "100%", "100%" ],
-    "$bg_texture|default": "textures/ui/button_borderless_light",
+    "$bg_color|default": [ 0.282, 0.286, 0.29 ],
     "controls": [
-      { "bg": { "type": "image", "texture": "$bg_texture", "size": [ "100% - 2px", "100% - 2px" ] } },
+      { "bg": { "type": "image", "texture": "textures/ui/White", "color": "$bg_color", "size": [ "100% - 2px", "100% - 2px" ] } },
       {
         "icon": {
           "type": "image", "layer": 2, "size": [ 16, 16 ], "offset": [ 3, 3 ], "anchor_from": "top_left", "anchor_to": "top_left",
@@ -16,7 +16,7 @@
       {
         "name": {
           "type": "label", "layer": 3, "size": [ 76, 10 ], "offset": [ 22, 3 ], "anchor_from": "top_left", "anchor_to": "top_left",
-          "color": [ 0.1, 0.1, 0.1 ], "localize": false, "text": "#text",
+          "color": [ 1, 1, 1 ], "localize": false, "text": "#text",
           "bindings": [
             { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
             { "binding_type": "view", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
@@ -26,21 +26,22 @@
       {
         "desc": {
           "type": "label", "layer": 3, "size": [ 76, 8 ], "offset": [ 22, 13 ], "anchor_from": "top_left", "anchor_to": "top_left",
-          "font_scale_factor": 0.7, "color": [ 0.3, 0.3, 0.3 ], "localize": false, "text": "#text",
+          "font_scale_factor": 0.7, "color": [ 0.816, 0.82, 0.831 ], "localize": false, "text": "#text",
           "bindings": [
             { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
             { "binding_type": "view", "source_property_name": "(('%.32s' * #form_button_text) - ('%.12s' * #form_button_text))", "target_property_name": "#text" }
           ]
         }
       },
-      { "bar_bg": { "type": "image", "layer": 2, "texture": "textures/ui/empty_progress_bar", "size": [ 76, 3 ], "offset": [ 22, 24 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "bar_bg": { "type": "image", "layer": 2, "texture": "textures/ui/White", "color": [ 0.141, 0.141, 0.145 ], "size": [ 76, 3 ], "offset": [ 22, 24 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
       {
         "bar": {
-          "type": "image", "layer": 3, "texture": "textures/ui/filled_progress_bar", "size": [ 76, 3 ], "offset": [ 22, 24 ], "anchor_from": "top_left", "anchor_to": "top_left",
-          "clip_direction": "left",
+          "type": "image", "layer": 3, "texture": "textures/ui/White", "color": [ 0.22, 0.494, 0.141 ], "size": [ 76, 3 ], "offset": [ 22, 24 ], "anchor_from": "top_left", "anchor_to": "top_left",
+          "clip_direction": "left", "clip_pixelperfect": false,
           "bindings": [
             { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
-            { "binding_type": "view", "source_property_name": "(1 - (((#form_button_text - ('%.32s' * #form_button_text)) - 0) / 100))", "target_property_name": "#clip_ratio" }
+            { "binding_type": "view", "source_property_name": "(#form_button_text - ('%.32s' * #form_button_text))", "target_property_name": "#done" },
+            { "binding_type": "view", "source_property_name": "((100 - #done) * .01)", "target_property_name": "#clip_ratio" }
           ]
         }
       }
@@ -54,8 +55,8 @@
     "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
     "controls": [
       { "default@jup.list_face": {} },
-      { "hover@jup.list_face": { "$bg_texture": "textures/ui/button_borderless_lighthover" } },
-      { "pressed@jup.list_face": { "$bg_texture": "textures/ui/button_borderless_lightpressed" } }
+      { "hover@jup.list_face": { "$bg_color": [ 0.184, 0.184, 0.184 ] } },
+      { "pressed@jup.list_face": { "$bg_color": [ 0.427, 0.427, 0.431 ] } }
     ]
   },
 
@@ -101,15 +102,77 @@
     ]
   },
 
+  "close_x": {
+    "type": "panel",
+    "size": [ 7, 7 ],
+    "layer": 2,
+    "controls": [
+      { "px0": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 0, 0 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px1": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 6, 0 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px2": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 1, 1 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px3": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 5, 1 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px4": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 2, 2 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px5": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 4, 2 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px6": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 3, 3 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px7": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 2, 4 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px8": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 4, 4 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px9": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 1, 5 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px10": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 5, 5 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px11": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 0, 6 ], "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "px12": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.125 ], "size": [ 1, 1 ], "offset": [ 6, 6 ], "anchor_from": "top_left", "anchor_to": "top_left" } }
+    ]
+  },
+
+  "close_face": {
+    "type": "panel",
+    "size": [ "100%", "100%" ],
+    "$face_color|default": [ 0.816, 0.82, 0.835 ],
+    "$face_offset|default": [ 0, 0 ],
+    "$icon_offset|default": [ 0, -1 ],
+    "controls": [
+      { "face": { "type": "image", "texture": "textures/ui/White", "color": "$face_color", "size": [ "100%", "100% - 2px" ], "offset": "$face_offset", "anchor_from": "top_left", "anchor_to": "top_left", "layer": 1 } },
+      { "icon@jup.close_x": { "offset": "$icon_offset" } }
+    ]
+  },
+
+  "close_button": {
+    "type": "button",
+    "size": [ 15, 16 ],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [ -1, 1 ],
+    "layer": 4,
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "sound_name": "random.click",
+    "sound_volume": 1.0,
+    "sound_pitch": 1.0,
+    "button_mappings": [
+      { "from_button_id": "button.menu_select", "to_button_id": "button.menu_exit", "mapping_type": "pressed" },
+      { "from_button_id": "button.menu_ok", "to_button_id": "button.menu_exit", "mapping_type": "focused" }
+    ],
+    "controls": [
+      { "default@jup.close_face": {} },
+      { "hover@jup.close_face": { "$face_color": [ 0.694, 0.698, 0.714 ] } },
+      { "pressed@jup.close_face": { "$face_color": [ 0.694, 0.698, 0.714 ], "$face_offset": [ 0, 2 ], "$icon_offset": [ 0, 1 ] } }
+    ]
+  },
+
   "list_window": {
     "type": "image",
-    "texture": "textures/ui/dialog_background_opaque",
+    "texture": "textures/ui/White",
+    "color": [ 0.118, 0.118, 0.122 ],
     "size": [ 224, "85%" ],
     "layer": 60,
     "controls": [
-      { "head": { "type": "label", "layer": 3, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 6, 6 ], "text": "Screen router + 2-column grid", "localize": false, "color": [ 0.25, 0.25, 0.25 ], "font_scale_factor": 0.8 } },
-      { "close@common.close_button": {} },
-      { "scroll@jup.list_scroll": {} }
+      { "body": { "type": "image", "texture": "textures/ui/White", "color": [ 0.192, 0.196, 0.2 ], "size": [ "100% - 2px", "100% - 18px" ], "offset": [ 1, 17 ], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 1 } },
+      { "bar": { "type": "image", "texture": "textures/ui/White", "color": [ 0.816, 0.82, 0.835 ], "size": [ "100% - 2px", 14 ], "offset": [ 1, 1 ], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 1 } },
+      { "bar_shadow": { "type": "image", "texture": "textures/ui/White", "color": [ 0.694, 0.698, 0.714 ], "size": [ "100% - 2px", 2 ], "offset": [ 1, 15 ], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 1 } },
+      { "close_edge": { "type": "image", "texture": "textures/ui/White", "color": [ 0.118, 0.118, 0.122 ], "size": [ 1, 16 ], "offset": [ -16, 1 ], "anchor_from": "top_right", "anchor_to": "top_right", "layer": 3 } },
+      { "head": { "type": "label", "layer": 3, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [ 6, 4 ], "text": "Screen router + 2-column grid", "localize": false, "font_type": "MinecraftTen", "color": [ 0.118, 0.118, 0.125 ], "font_scale_factor": 0.8 } },
+      { "close@jup.close_button": {} },
+      { "scroll@jup.list_scroll": { "layer": 2 } }
     ]
   },
 

@@ -354,15 +354,16 @@
     "type": "label",
     "localize": false,
     "text": "#text",
-    "color": [
-      0.25,
-      0.25,
-      0.25
-    ],
     "$emm_scale|default": 1,
     "$emm_align|default": "left",
+    "$emm_color|default": [
+      1,
+      1,
+      1
+    ],
     "font_scale_factor": "$emm_scale",
     "text_alignment": "$emm_align",
+    "color": "$emm_color",
     "bindings": [
       {
         "binding_type": "collection",
@@ -376,6 +377,9 @@
         "target_property_name": "#text"
       }
     ]
+  },
+  "slot_heading@emm_box.slot_label": {
+    "font_type": "MinecraftTen"
   },
   "empty_cell": {
     "type": "panel",
@@ -508,31 +512,1322 @@
     ]
   },
   "window": {
-    "type": "image",
-    "texture": "textures/ui/dialog_background_opaque",
+    "type": "panel",
     "size": [
       312,
-      176
+      192
     ],
     "layer": 2,
     "controls": [
       {
-        "title": {
-          "type": "label",
-          "layer": 3,
-          "localize": false,
+        "outline": {
+          "type": "image",
+          "texture": "textures/ui/White",
           "color": [
-            0.25,
-            0.25,
-            0.25
+            0.11764705882352941,
+            0.11764705882352941,
+            0.12156862745098039
           ],
-          "text": "Minigames",
+          "size": [
+            312,
+            192
+          ],
+          "offset": [
+            0,
+            0
+          ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
+          "layer": 1
+        }
+      },
+      {
+        "body": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.19215686274509805,
+            0.19607843137254902,
+            0.2
+          ],
+          "size": [
+            310,
+            168
+          ],
+          "offset": [
+            1,
+            23
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 1
+        }
+      },
+      {
+        "bar": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.8156862745098039,
+            0.8196078431372549,
+            0.8352941176470589
+          ],
+          "size": [
+            310,
+            19
+          ],
+          "offset": [
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 2
+        }
+      },
+      {
+        "bar_shadow": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.6941176470588235,
+            0.6980392156862745,
+            0.7137254901960784
+          ],
+          "size": [
+            310,
+            2
+          ],
+          "offset": [
+            1,
+            20
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 2
+        }
+      },
+      {
+        "title": {
+          "type": "label",
+          "localize": false,
+          "text": "Minigames",
+          "color": [
+            0.11764705882352941,
+            0.11764705882352941,
+            0.12549019607843137
+          ],
+          "font_type": "MinecraftTen",
+          "font_scale_factor": 1,
           "offset": [
             8,
-            7
+            6
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 3,
+          "text_alignment": "left"
+        }
+      },
+      {
+        "close_edge": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.11764705882352941,
+            0.11764705882352941,
+            0.12156862745098039
+          ],
+          "size": [
+            1,
+            21
+          ],
+          "offset": [
+            289,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 3
+        }
+      },
+      {
+        "close": {
+          "type": "button",
+          "size": [
+            21,
+            21
+          ],
+          "offset": [
+            290,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 4,
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "sound_name": "random.click",
+          "sound_volume": 1,
+          "sound_pitch": 1,
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_exit",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.menu_exit",
+              "mapping_type": "focused"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "face": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8352941176470589
+                      ],
+                      "size": [
+                        "100%",
+                        "100% - 2px"
+                      ],
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "shadow": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.6941176470588235,
+                        0.6980392156862745,
+                        0.7137254901960784
+                      ],
+                      "size": [
+                        "100%",
+                        2
+                      ],
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "anchor_from": "bottom_left",
+                      "anchor_to": "bottom_left",
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "icon": {
+                      "type": "panel",
+                      "size": [
+                        7,
+                        7
+                      ],
+                      "offset": [
+                        0,
+                        -1
+                      ],
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "layer": 2,
+                      "controls": [
+                        {
+                          "px0": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px1": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              6,
+                              0
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px2": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              1,
+                              1
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px3": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              5,
+                              1
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px4": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              2,
+                              2
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px5": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              4,
+                              2
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px6": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              3,
+                              3
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px7": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              2,
+                              4
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px8": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              4,
+                              4
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px9": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              1,
+                              5
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px10": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              5,
+                              5
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px11": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              0,
+                              6
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px12": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              6,
+                              6
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "face": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.6941176470588235,
+                        0.6980392156862745,
+                        0.7137254901960784
+                      ],
+                      "size": [
+                        "100%",
+                        "100% - 2px"
+                      ],
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "shadow": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.6941176470588235,
+                        0.6980392156862745,
+                        0.7137254901960784
+                      ],
+                      "size": [
+                        "100%",
+                        2
+                      ],
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "anchor_from": "bottom_left",
+                      "anchor_to": "bottom_left",
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "icon": {
+                      "type": "panel",
+                      "size": [
+                        7,
+                        7
+                      ],
+                      "offset": [
+                        0,
+                        -1
+                      ],
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "layer": 2,
+                      "controls": [
+                        {
+                          "px0": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px1": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              6,
+                              0
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px2": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              1,
+                              1
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px3": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              5,
+                              1
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px4": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              2,
+                              2
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px5": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              4,
+                              2
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px6": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              3,
+                              3
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px7": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              2,
+                              4
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px8": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              4,
+                              4
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px9": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              1,
+                              5
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px10": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              5,
+                              5
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px11": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              0,
+                              6
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px12": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              6,
+                              6
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "face": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.6941176470588235,
+                        0.6980392156862745,
+                        0.7137254901960784
+                      ],
+                      "size": [
+                        "100%",
+                        "100% - 2px"
+                      ],
+                      "offset": [
+                        0,
+                        2
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "icon": {
+                      "type": "panel",
+                      "size": [
+                        7,
+                        7
+                      ],
+                      "offset": [
+                        0,
+                        1
+                      ],
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "layer": 2,
+                      "controls": [
+                        {
+                          "px0": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px1": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              6,
+                              0
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px2": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              1,
+                              1
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px3": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              5,
+                              1
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px4": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              2,
+                              2
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px5": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              4,
+                              2
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px6": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              3,
+                              3
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px7": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              2,
+                              4
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px8": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              4,
+                              4
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px9": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              1,
+                              5
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px10": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              5,
+                              5
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px11": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              0,
+                              6
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "px12": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.11764705882352941,
+                              0.11764705882352941,
+                              0.12549019607843137
+                            ],
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              6,
+                              6
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           ]
+        }
+      },
+      {
+        "split_dark": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.11372549019607843,
+            0.11764705882352941,
+            0.12156862745098039
+          ],
+          "size": [
+            1,
+            145
+          ],
+          "offset": [
+            131,
+            27
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 2
+        }
+      },
+      {
+        "split_light": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.27058823529411763,
+            0.27450980392156865,
+            0.2784313725490196
+          ],
+          "size": [
+            1,
+            145
+          ],
+          "offset": [
+            132,
+            27
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 2
+        }
+      },
+      {
+        "footer_divider_dark": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.11372549019607843,
+            0.11764705882352941,
+            0.12156862745098039
+          ],
+          "size": [
+            310,
+            1
+          ],
+          "offset": [
+            1,
+            176
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 2
+        }
+      },
+      {
+        "footer_divider_light": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.27058823529411763,
+            0.27450980392156865,
+            0.2784313725490196
+          ],
+          "size": [
+            310,
+            1
+          ],
+          "offset": [
+            1,
+            177
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 2
         }
       },
       {
@@ -541,33 +1836,35 @@
           "orientation": "vertical",
           "collection_name": "container_items",
           "size": [
-            190,
+            296,
             9
           ],
           "offset": [
-            70,
-            8
+            8,
+            181
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "layer": 4,
+          "layer": 8,
           "controls": [
             {
               "slot@emm_box.slot_label": {
                 "collection_index": 28,
                 "size": [
-                  190,
+                  296,
                   9
                 ],
                 "$emm_scale": 0.7,
-                "$emm_align": "left"
+                "$emm_align": "left",
+                "$emm_color": [
+                  0.6941176470588235,
+                  0.6980392156862745,
+                  0.7098039215686275
+                ]
               }
             }
           ]
         }
-      },
-      {
-        "close@common.close_button": {}
       },
       {
         "row0": {
@@ -578,7 +1875,7 @@
           ],
           "offset": [
             8,
-            22
+            27
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -638,31 +1935,370 @@
                       "controls": [
                         {
                           "default": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_light",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.42745098039215684,
+                                    0.42745098039215684,
+                                    0.43137254901960786
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.2823529411764706,
+                                    0.28627450980392155,
+                                    0.2901960784313726
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.5
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.5
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "hover": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lighthover",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.24705882352941178,
+                                    0.24705882352941178,
+                                    0.24705882352941178
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.1843137254901961,
+                                    0.1843137254901961,
+                                    0.1843137254901961
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.4
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.4
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "pressed": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lightpressed",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.6941176470588235,
+                                    0.6980392156862745,
+                                    0.7098039215686275
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.42745098039215684,
+                                    0.42745098039215684,
+                                    0.43137254901960786
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.2
+                                }
+                              }
                             ]
                           }
                         }
@@ -687,7 +2323,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 3,
+                "layer": 6,
                 "controls": [
                   {
                     "slot@emm_box.row_cell": {
@@ -716,7 +2352,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -726,7 +2362,12 @@
                         10
                       ],
                       "$emm_scale": 1,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        1,
+                        1,
+                        1
+                      ]
                     }
                   }
                 ]
@@ -747,7 +2388,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -757,7 +2398,12 @@
                         9
                       ],
                       "$emm_scale": 0.7,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8313725490196079
+                      ]
                     }
                   }
                 ]
@@ -778,7 +2424,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -788,7 +2434,12 @@
                         9
                       ],
                       "$emm_scale": 0.7,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8313725490196079
+                      ]
                     }
                   }
                 ]
@@ -806,7 +2457,7 @@
           ],
           "offset": [
             8,
-            59
+            64
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -866,31 +2517,370 @@
                       "controls": [
                         {
                           "default": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_light",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.42745098039215684,
+                                    0.42745098039215684,
+                                    0.43137254901960786
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.2823529411764706,
+                                    0.28627450980392155,
+                                    0.2901960784313726
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.5
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.5
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "hover": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lighthover",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.24705882352941178,
+                                    0.24705882352941178,
+                                    0.24705882352941178
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.1843137254901961,
+                                    0.1843137254901961,
+                                    0.1843137254901961
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.4
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.4
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "pressed": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lightpressed",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.6941176470588235,
+                                    0.6980392156862745,
+                                    0.7098039215686275
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.42745098039215684,
+                                    0.42745098039215684,
+                                    0.43137254901960786
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.2
+                                }
+                              }
                             ]
                           }
                         }
@@ -915,7 +2905,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 3,
+                "layer": 6,
                 "controls": [
                   {
                     "slot@emm_box.row_cell": {
@@ -944,7 +2934,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -954,7 +2944,12 @@
                         10
                       ],
                       "$emm_scale": 1,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        1,
+                        1,
+                        1
+                      ]
                     }
                   }
                 ]
@@ -975,7 +2970,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -985,7 +2980,12 @@
                         9
                       ],
                       "$emm_scale": 0.7,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8313725490196079
+                      ]
                     }
                   }
                 ]
@@ -1006,7 +3006,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -1016,7 +3016,12 @@
                         9
                       ],
                       "$emm_scale": 0.7,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8313725490196079
+                      ]
                     }
                   }
                 ]
@@ -1034,7 +3039,7 @@
           ],
           "offset": [
             8,
-            96
+            101
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -1094,31 +3099,370 @@
                       "controls": [
                         {
                           "default": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_light",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.42745098039215684,
+                                    0.42745098039215684,
+                                    0.43137254901960786
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.2823529411764706,
+                                    0.28627450980392155,
+                                    0.2901960784313726
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.5
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.5
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "hover": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lighthover",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.24705882352941178,
+                                    0.24705882352941178,
+                                    0.24705882352941178
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.1843137254901961,
+                                    0.1843137254901961,
+                                    0.1843137254901961
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.4
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.4
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "pressed": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lightpressed",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.6941176470588235,
+                                    0.6980392156862745,
+                                    0.7098039215686275
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.42745098039215684,
+                                    0.42745098039215684,
+                                    0.43137254901960786
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.2
+                                }
+                              }
                             ]
                           }
                         }
@@ -1143,7 +3487,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 3,
+                "layer": 6,
                 "controls": [
                   {
                     "slot@emm_box.row_cell": {
@@ -1172,7 +3516,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -1182,7 +3526,12 @@
                         10
                       ],
                       "$emm_scale": 1,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        1,
+                        1,
+                        1
+                      ]
                     }
                   }
                 ]
@@ -1203,7 +3552,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -1213,7 +3562,12 @@
                         9
                       ],
                       "$emm_scale": 0.7,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8313725490196079
+                      ]
                     }
                   }
                 ]
@@ -1234,7 +3588,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -1244,7 +3598,12 @@
                         9
                       ],
                       "$emm_scale": 0.7,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8313725490196079
+                      ]
                     }
                   }
                 ]
@@ -1262,7 +3621,7 @@
           ],
           "offset": [
             8,
-            133
+            138
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -1322,31 +3681,370 @@
                       "controls": [
                         {
                           "default": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_light",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.42745098039215684,
+                                    0.42745098039215684,
+                                    0.43137254901960786
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.2823529411764706,
+                                    0.28627450980392155,
+                                    0.2901960784313726
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.5
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.5
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "hover": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lighthover",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.24705882352941178,
+                                    0.24705882352941178,
+                                    0.24705882352941178
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.1843137254901961,
+                                    0.1843137254901961,
+                                    0.1843137254901961
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.4
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.4
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "pressed": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lightpressed",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "outline": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.6941176470588235,
+                                    0.6980392156862745,
+                                    0.7098039215686275
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "fill": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.42745098039215684,
+                                    0.42745098039215684,
+                                    0.43137254901960786
+                                  ],
+                                  "size": [
+                                    "100% - 4px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    2,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 2px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 4,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 4,
+                                  "alpha": 0.2
+                                }
+                              }
                             ]
                           }
                         }
@@ -1371,7 +4069,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 3,
+                "layer": 6,
                 "controls": [
                   {
                     "slot@emm_box.row_cell": {
@@ -1400,7 +4098,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -1410,7 +4108,12 @@
                         10
                       ],
                       "$emm_scale": 1,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        1,
+                        1,
+                        1
+                      ]
                     }
                   }
                 ]
@@ -1431,7 +4134,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -1441,7 +4144,12 @@
                         9
                       ],
                       "$emm_scale": 0.7,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8313725490196079
+                      ]
                     }
                   }
                 ]
@@ -1462,7 +4170,7 @@
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -1472,7 +4180,12 @@
                         9
                       ],
                       "$emm_scale": 0.7,
-                      "$emm_align": "left"
+                      "$emm_align": "left",
+                      "$emm_color": [
+                        0.8156862745098039,
+                        0.8196078431372549,
+                        0.8313725490196079
+                      ]
                     }
                   }
                 ]
@@ -1492,21 +4205,26 @@
           ],
           "offset": [
             136,
-            24
+            28
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "layer": 4,
+          "layer": 8,
           "controls": [
             {
-              "slot@emm_box.slot_label": {
+              "slot@emm_box.slot_heading": {
                 "collection_index": 21,
                 "size": [
                   168,
                   10
                 ],
-                "$emm_scale": 1.2,
-                "$emm_align": "center"
+                "$emm_scale": 1,
+                "$emm_align": "center",
+                "$emm_color": [
+                  1,
+                  1,
+                  1
+                ]
               }
             }
           ]
@@ -1523,11 +4241,11 @@
           ],
           "offset": [
             136,
-            37
+            41
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "layer": 4,
+          "layer": 8,
           "controls": [
             {
               "slot@emm_box.slot_label": {
@@ -1537,7 +4255,12 @@
                   18
                 ],
                 "$emm_scale": 0.7,
-                "$emm_align": "center"
+                "$emm_align": "center",
+                "$emm_color": [
+                  0.8156862745098039,
+                  0.8196078431372549,
+                  0.8313725490196079
+                ]
               }
             }
           ]
@@ -1554,11 +4277,11 @@
           ],
           "offset": [
             136,
-            58
+            62
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "layer": 4,
+          "layer": 8,
           "controls": [
             {
               "slot@emm_box.slot_label": {
@@ -1568,7 +4291,12 @@
                   10
                 ],
                 "$emm_scale": 1,
-                "$emm_align": "center"
+                "$emm_align": "center",
+                "$emm_color": [
+                  1,
+                  1,
+                  1
+                ]
               }
             }
           ]
@@ -1585,21 +4313,26 @@
           ],
           "offset": [
             136,
-            70
+            73
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "layer": 4,
+          "layer": 8,
           "controls": [
             {
-              "slot@emm_box.slot_label": {
+              "slot@emm_box.slot_heading": {
                 "collection_index": 24,
                 "size": [
                   168,
                   18
                 ],
-                "$emm_scale": 1.8,
-                "$emm_align": "center"
+                "$emm_scale": 1.6,
+                "$emm_align": "center",
+                "$emm_color": [
+                  1,
+                  1,
+                  1
+                ]
               }
             }
           ]
@@ -1616,11 +4349,11 @@
           ],
           "offset": [
             136,
-            90
+            94
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "layer": 4,
+          "layer": 8,
           "controls": [
             {
               "slot@emm_box.slot_label": {
@@ -1630,7 +4363,12 @@
                   9
                 ],
                 "$emm_scale": 0.7,
-                "$emm_align": "center"
+                "$emm_align": "center",
+                "$emm_color": [
+                  0.8156862745098039,
+                  0.8196078431372549,
+                  0.8313725490196079
+                ]
               }
             }
           ]
@@ -1647,7 +4385,7 @@
           ],
           "offset": [
             141,
-            102
+            106
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -1717,11 +4455,11 @@
           ],
           "offset": [
             136,
-            119
+            123
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "layer": 4,
+          "layer": 8,
           "controls": [
             {
               "slot@emm_box.slot_label": {
@@ -1731,7 +4469,12 @@
                   9
                 ],
                 "$emm_scale": 0.8,
-                "$emm_align": "center"
+                "$emm_align": "center",
+                "$emm_color": [
+                  1,
+                  1,
+                  1
+                ]
               }
             }
           ]
@@ -1748,11 +4491,11 @@
           ],
           "offset": [
             136,
-            129
+            133
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "layer": 4,
+          "layer": 8,
           "controls": [
             {
               "slot@emm_box.slot_label": {
@@ -1762,7 +4505,12 @@
                   9
                 ],
                 "$emm_scale": 0.7,
-                "$emm_align": "center"
+                "$emm_align": "center",
+                "$emm_color": [
+                  0.8156862745098039,
+                  0.8196078431372549,
+                  0.8313725490196079
+                ]
               }
             }
           ]
@@ -1779,7 +4527,7 @@
           ],
           "offset": [
             136,
-            142
+            146
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -1806,7 +4554,7 @@
           ],
           "offset": [
             136,
-            150
+            152
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -1878,31 +4626,480 @@
                       "controls": [
                         {
                           "default": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_light",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "face": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8156862745098039,
+                                    0.8196078431372549,
+                                    0.8352941176470589
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shadow": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.34901960784313724,
+                                    0.34901960784313724,
+                                    0.3568627450980392
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    2
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shine_top": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "shine_left": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 6px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -3
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 3
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "hover": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lighthover",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "face": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.6941176470588235,
+                                    0.6980392156862745,
+                                    0.7137254901960784
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shadow": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.34901960784313724,
+                                    0.34901960784313724,
+                                    0.3568627450980392
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    2
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shine_top": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "shine_left": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 6px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -3
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 3
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "pressed": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lightpressed",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100% - 3px"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "face": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.6941176470588235,
+                                    0.6980392156862745,
+                                    0.7137254901960784
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 5px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shine_top": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    4
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "shine_left": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 7px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    5
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 5px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_right",
+                                  "anchor_to": "bottom_right",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 3
+                                }
+                              }
                             ]
                           }
                         }
@@ -1923,11 +5120,11 @@
                 ],
                 "offset": [
                   0,
-                  6
+                  5
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -1936,8 +5133,13 @@
                         80,
                         10
                       ],
-                      "$emm_scale": 1,
-                      "$emm_align": "center"
+                      "$emm_scale": 0.9,
+                      "$emm_align": "center",
+                      "$emm_color": [
+                        0.11764705882352941,
+                        0.11764705882352941,
+                        0.12549019607843137
+                      ]
                     }
                   }
                 ]
@@ -1955,7 +5157,7 @@
           ],
           "offset": [
             224,
-            150
+            152
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -2027,31 +5229,480 @@
                       "controls": [
                         {
                           "default": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_light",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "face": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8156862745098039,
+                                    0.8196078431372549,
+                                    0.8352941176470589
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shadow": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.34901960784313724,
+                                    0.34901960784313724,
+                                    0.3568627450980392
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    2
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shine_top": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "shine_left": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 6px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -3
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 3
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "hover": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lighthover",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "face": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.6941176470588235,
+                                    0.6980392156862745,
+                                    0.7137254901960784
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shadow": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.34901960784313724,
+                                    0.34901960784313724,
+                                    0.3568627450980392
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    2
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shine_top": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "shine_left": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 6px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    2
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 4px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    1
+                                  ],
+                                  "anchor_from": "top_right",
+                                  "anchor_to": "top_right",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -3
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 3
+                                }
+                              }
                             ]
                           }
                         },
                         {
                           "pressed": {
-                            "type": "image",
-                            "texture": "textures/ui/button_borderless_lightpressed",
+                            "type": "panel",
                             "size": [
                               "100%",
                               "100%"
+                            ],
+                            "controls": [
+                              {
+                                "container": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.11764705882352941,
+                                    0.11764705882352941,
+                                    0.12156862745098039
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    "100% - 3px"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "face": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.6941176470588235,
+                                    0.6980392156862745,
+                                    0.7137254901960784
+                                  ],
+                                  "size": [
+                                    "100% - 2px",
+                                    "100% - 5px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 2
+                                }
+                              },
+                              {
+                                "shine_top": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    4
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "shine_left": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 7px"
+                                  ],
+                                  "offset": [
+                                    1,
+                                    5
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 3,
+                                  "alpha": 0.2
+                                }
+                              },
+                              {
+                                "edge_right": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    1,
+                                    "100% - 5px"
+                                  ],
+                                  "offset": [
+                                    -1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_right",
+                                  "anchor_to": "bottom_right",
+                                  "layer": 3
+                                }
+                              },
+                              {
+                                "edge_bottom": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.8901960784313725,
+                                    0.8901960784313725,
+                                    0.8980392156862745
+                                  ],
+                                  "size": [
+                                    "100% - 3px",
+                                    1
+                                  ],
+                                  "offset": [
+                                    1,
+                                    -1
+                                  ],
+                                  "anchor_from": "bottom_left",
+                                  "anchor_to": "bottom_left",
+                                  "layer": 3
+                                }
+                              }
                             ]
                           }
                         }
@@ -2072,11 +5723,11 @@
                 ],
                 "offset": [
                   0,
-                  6
+                  5
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "layer": 4,
+                "layer": 8,
                 "controls": [
                   {
                     "slot@emm_box.slot_label": {
@@ -2085,8 +5736,13 @@
                         80,
                         10
                       ],
-                      "$emm_scale": 1,
-                      "$emm_align": "center"
+                      "$emm_scale": 0.9,
+                      "$emm_align": "center",
+                      "$emm_color": [
+                        0.11764705882352941,
+                        0.11764705882352941,
+                        0.12549019607843137
+                      ]
                     }
                   }
                 ]

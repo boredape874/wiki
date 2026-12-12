@@ -399,12 +399,12 @@ The entity has 243 slots (HOST-16).
 | Pages and starting | Form buttons. The form closes and opens again | Quick move buttons. The screen stays open and only slots change |
 | Material and reward counts | Button text | The slot item amount, drawn with `#inventory_stack_count` |
 
-Picking goes through the server, but the delay before the details changed was barely noticeable. The selection mark (yellow border) checks the cell item's lore for `SELECTED`.
+Picking goes through the server, but the delay before the details changed was barely noticeable. The selection mark (from v1.3.0 a selected card with a gold border) checks the cell item's lore for `SELECTED`.
 
 ### 7.3 Decisions
 
 - **Keep pick buttons in slots apart from the icon slots.** Quick-moving the icon slot item emptied the slot for a moment, the empty-cell rule hid it, and the row shrank and grew back. Each cell gets its own hidden pick slot, and the cell keeps its size even when empty.
-- **Pass the start button state through the button slot item.** Every half second the script counts the materials and adds or removes `READY` in the button item's lore. With `READY` the button draws a green `Start research`, without it a grey `Not enough materials`.
+- **Pass the start button state through the button slot item.** Every half second the script counts the materials and adds or removes `READY` in the button item's lore. With `READY` the button draws a green `Start research`, without it a grey `Not enough materials` (from v1.3.0 the green one is a colored button and the grey one a disabled button).
 - **Show the first tab's content when the screen opens.** The first tab's content is visible while the second tab toggle is off (`(not #toggle_state)`), and the first tab toggle has `toggle_default_state: true`.
 
 ### 7.4 Example add-on
@@ -416,9 +416,23 @@ Picking goes through the server, but the delay before the details changed was ba
 3. Hold the item and tap the middle of the screen to open the research screen.
 4. Sneak and use the item to reset the research and get 64 of each of the 10 materials.
 
+The v1.3.0 window has the Ore UI look of [InvUI-based DDUI imitation section 3.1](./ddui/index.mdx#31-ore-ui-look). The colors are the values of `addons/_shared/palette.json` in the wiki repository, applied to `textures/ui/White` images, and the UI file `ui/ers_box.json` is written by hand.
+
+- Window: a #313233 body inside a #1E1E1F outline. At the top is a light title bar (#D0D1D5 with a 2 px #B1B2B6 shadow below) with a MinecraftTen `Research` in the middle and a close button (X icon) on the right, set off by a 1 px line. The window is 326x190.
+- Tabs: they sit on top of the title bar. The selected tab runs into the bar in the same light color with dark text. Unselected tabs are card color #48494A with white text, #585959 on hover.
+- The cell area on the left and the details on the right are wells (#313233, 2 px #242425 along the inner top). Cells, the detail icon and the material and reward cells are cards (outline #6D6D6E, face #48494A), and the picked cell is a selected card (face #6D6D6E, outline #B1B2B5) with a 1 px gold (#D9AF4E) border.
+- The page arrows are general buttons (face #D0D1D5) with pixel arrows. The start button is a colored button (green #387E24, white text) when `READY` and a disabled button (face #B1B2B6, text #595A5C) otherwise. The `Researched` note is light green text (#9DDF77) in a well.
+- Text is white, the description and the `Materials` and `Rewards` headers are #D0D1D4, the `Pick a research.` hint is #B1B2B5 and the message at the bottom is #FF8A8A.
+- Slots, buttons and bindings are the same as v1.2.0. The screenshot above and the second video below show the look before v1.3.0.
+- While you sneak, the box entity moves behind you. In front of you, a sneaking use also opens the box, so `itemUse` does not fire and the reset does not run (measured, Windows 1.26.70.3).
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-research-screen/ore-ui.mp4').default} />
+
+v1.3.0 measurement video (Windows 1.26.70.3, 2026-12-13). Tabs, picking a cell (gold border), page turns, the tab counts 79 and 41 after a research with the green button, and the `Researched` note all appeared as described above. The gray button and `Missing 5 Emerald` when materials are short are not in the video but were checked too. The success text `Researched Item 5.` is drawn in the same #FF8A8A. A cell does not change on hover.
+
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-research-screen-addon.mp4').default} />
 
-Example add-on measurement video (mobile 1.26.63, 2026-11-15).
+Example add-on measurement video (mobile 1.26.63, 2026-11-15, look before v1.3.0).
 
 ## 8. 2048 test: animation replay and flicker
 
@@ -533,6 +547,18 @@ All of these are measured. Forcing a layout pass with a label whose width change
 
 It can be turned on in the same world as the other entity inventory examples (Entity Menu Lab, the research screen) (section 2.2.3, measured).
 
+From v1.2.0 the window has the Ore UI look of [InvUI DDUI overview section 3.1](./ddui/index.mdx#31-ore-ui-look).
+
+- The background is #313233 with a #1E1E1F outline. A light title bar (#D0D1D5 with a #B1B2B6 shadow below) has a MinecraftTen "2048" on the left and the score and a close button on the right. A 1 px line sets off the close button.
+- The board is a well. A #242425 strip runs along the top of a #313233 base, and the 16 cells are #242425 pits inside a #1E1E1F outline.
+- Tiles are square-cornered, like Ore UI buttons: an outline, a shine on the top and left, a lighter right and bottom edge and a 2 px shadow below. From 2 upward they are #D0D1D5 (general face), #8C8D90, #BD6429, #FFB98A, #CE2727, #FF8A8A, #E1B922, #387E24, #9DDF77, #2E6BE5, #D9AF4E (2048), #4D26BD and #C42B9B, with dark digits on light faces. `tools/gen-tiles.mjs` draws them.
+- The direction buttons are general buttons with pixel chevrons, and New is a green colored button. The direction pads sit at the middle of each side of the board, New at the bottom right, and the status text centered below the board.
+- Slots, buttons and the script are the same as v1.1.0. The second clip below shows the earlier look.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-2048/ore-ui.mp4').default} />
+
+v1.2.0 measurement video (Windows 1.26.70.3, 2026-12-13). Sliding and merging tiles, the score, New, and the hovered and pressed buttons appeared as described above. `You made 2048!` and `Game over` were checked with a copy whose board was filled in advance.
+
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-2048-addon.mp4').default} />
 
 ## 9. Example: matchmaking queue
@@ -552,7 +578,7 @@ A matchmaking mockup for a server with several minigames. Each game has its own 
 | Match found | "Match found!", seconds left, a bar that drains over 10 seconds, green checks on the slots of players who accepted | Accept, Decline |
 | Starting | "Match starting", a 4 second count | None |
 
-- The list on the left is Sky Duels (2 players), Bed Rush (8), Parkour Race (6) and Hide and Seek (10). Tapping a row chooses it. The game cannot be switched while queued. The chosen row has a blue frame, and the queued row has a green frame and a blinking dot. The "N playing" numbers drift a little every 3 seconds.
+- The list on the left is Sky Duels (2 players), Bed Rush (8), Parkour Race (6) and Hide and Seek (10). Tapping a row chooses it. The game cannot be switched while queued. The chosen row has a white frame, and the queued row has a light green frame and a blinking dot (from v2.1.0; before that a blue frame and a green frame). The "N playing" numbers drift a little every 3 seconds.
 - The queue continues after the screen is closed, and the action bar shows the game, the time in queue and the player count. When a match is found, a sound plays and the action bar says how to accept.
 - If anyone declines, the ready check fails at once. Whoever declined leaves the queue, and the others go back to the queue with their queue time kept. Anyone who does not answer within 10 seconds is removed. When everyone accepts, the screen goes back to the start after 4 seconds. No game is played.
 
@@ -575,7 +601,7 @@ The entity has `inventory_size: 243` and the name `§b§w§m§m` (section 2.2.1)
 - Player slots, row frames and the ready bar are built like the 2048 tiles: a `stack_panel` factory looks up `property_bag` with the slot name as the key and builds one control (COL-22). When the key changes the control is built again, so the grow animation plays each time a slot fills (ANI-37).
 - The ready bar drains over 10 seconds with a single `size` animation. The script does not send the time left; it switches the key between `Ta` and `Tb` for each ready check so the bar is built again.
 - Buttons reach the script through quick move of a slot (section 2.5). The main and second buttons hide when their own slot is empty, through `#visible`. Button labels are read from other slots and drawn over the buttons.
-- Text that starts with a digit gets a color code in front (`§1` for the clock, `§8` for the player count). Otherwise the expression reads it as a number and `0 / 8 accepted` becomes `0` (EXP-30, EXP-44, jsonui-tester).
+- Text that starts with a digit gets a color code in front (`§e` for the clock, `§7` for the player count). Otherwise the expression reads it as a number and `0 / 8 accepted` becomes `0` (EXP-30, EXP-44, jsonui-tester). So the text color cannot be changed in an expression, and when the window turned dark in v2.1.0 the script's color codes moved to brighter ones (`§8` to `§7`, `§1` to `§e`, `§2` in headers to `§a`). The `§2` and `§4` of button labels stay, since they sit on light buttons.
 
 ### 9.4 Random values
 
@@ -599,9 +625,21 @@ In a Node run with a stand-in for `@minecraft/server`, accepting automatically f
 2. Take "Matchmaking" (compass) from the end of the items category of the creative inventory, or use `/give @s bwiki:entity_matchmaking`.
 3. Hold the item and tap the middle of the screen to open the matchmaking screen.
 
+From v2.1.0 the window has the Ore UI look of [InvUI DDUI overview section 3.1](./ddui/index.mdx#31-ore-ui-look).
+
+- The background is #313233 with a #1E1E1F outline. A light title bar (#D0D1D5 with a #B1B2B6 shadow below) has a MinecraftTen "Minigames" on the left and a close button on the right, set off by a 1 px line. The footer (notice or version) moved below a divider at the bottom.
+- Game rows are Ore UI cards (#48494A, outline #6D6D6E) and take the selected card look while pressed. The chosen row and the queued row add a 1 px white or light green (#9DDF77) line just inside the card outline. An upright divider separates the list from the right side.
+- The game name and the clock on the right are in MinecraftTen. Player slots are square buttons: others in the general face (#D0D1D5), you in yellow (#E1B922), accepted in green (#387E24) and declined in red (#C93636), with a small well for an empty slot. The ready bar is a green bar in a #242425 groove.
+- The main and second buttons are general buttons, and their labels keep the colors the script gives (green for Play and Accept, red for Cancel and Decline).
+- Slots, buttons and script behavior are the same as v2.0.0, and the script only changed the color codes above (section 9.3).
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-matchmaking/ore-ui.mp4').default} />
+
+v2.1.0 measurement video (Windows 1.26.70.3, 2026-12-13). Picking a game, waiting, and the ready check with Accept appeared as described above. The notices after a missed ready check and when the game starts were seen too.
+
 <video controls preload="metadata" width="100%" src={require('@site/static/video/entity-matchmaking-addon.mp4').default} />
 
-Measurement video (mobile, 2026-11-15). The video and the screenshots above come from the test pack v1.0.0 that this example was built from. The screen and the script behavior are the same as the example add-on; only the names, identifiers, vanilla hiding (section 2.2.2) and layers (section 2.2.3) differ. No problems were seen with the test pack (measured).
+Measurement video (mobile, 2026-11-15). The video and the screenshots above come from the test pack v1.0.0 that this example was built from. The screen and the script behavior are the same as the example add-on; only the names, identifiers, vanilla hiding (section 2.2.2) and layers (section 2.2.3) differ. No problems were seen with the test pack (measured). The v2.1.0 Ore UI look above differs from the look in the video and screenshots.
 
 ## 10. Example: figure lobby
 
@@ -668,7 +706,18 @@ The entity has `inventory_size: 243` and the name `§b§w§m§f` (section 2.2.1)
 2. Take "Minigame Lobby" from the end of the items category of the creative inventory, or use `/give @s bwiki:entity_matchmaking_figures`.
 3. Hold the item and tap the middle of the screen to open the lobby. Pick a game and press Play to fill the figure cells.
 
-The measurements (mobile, 2026-11-15) used the test packs v1.0.0 to v1.3.0 that this example was built from. The screen and the script behavior are the same as the example add-on; only the names, identifiers and layers differ (section 2.2.3; the test packs used 50 and 100). The example add-on itself has not been run in game yet `{unverified}`.
+The measurements (mobile, 2026-11-15) used the test packs v1.0.0 to v1.3.0 that this example was built from. The screen and the script behavior are the same as the example add-on; only the names, identifiers and layers differ (section 2.2.3; the test packs used 50 and 100). The example add-on v1.1.0 was run on Windows 1.26.70.3 (video below).
+
+From v1.1.0 the window has the same Ore UI look as section 9.5 (title "Minigame Lobby", card game rows, an upright divider, the footer at the bottom, general main and second buttons, and the bright color codes of section 9.3). Only the figure places differ.
+
+- An empty place is a well (#313233 base with a #242425 strip along the top), another member is an Ore UI card (#48494A, outline #6D6D6E), and you are a card with a #D9AF4E ring and a little of that color mixed in. A 1 px gap around each place separates it from its neighbours.
+- The accepted and declined marks are square buttons in green (#387E24) and red (#C93636). Your name is `§e` and other names are `§7`.
+- The four emote buttons are small general buttons with a 1 px gap.
+- Slots, buttons and script behavior are the same as v1.0.1, and the script only changed its color codes.
+
+<video controls preload="metadata" width="100%" src={require('@site/static/video/addons/entity-matchmaking-figures/ore-ui.mp4').default} />
+
+v1.1.0 measurement video (Windows 1.26.70.3, 2026-12-13). Pressing the four emotes (Hi, Clap, Jump, Nod) moves your figure and shows a text such as `You wave`. The bot figures emote too. The figures stay inside their cells, and the names are small but readable.
 
 ## Related rules
 

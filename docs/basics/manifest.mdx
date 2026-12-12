@@ -80,6 +80,35 @@ Windows 1.26.65.1 클라이언트의 모듈 type 열거값은 `invalid`, `resour
 
 한 팩에 `data`와 `resources`를 함께 둘 수는 없다. 모듈 필드는 `type`, `uuid`, `version`, `description`(메모), `language`(`"javascript"`만), `entry`다.
 
+### 가장 작은 리소스 팩 manifest
+
+리소스 팩 하나에 필요한 최소 구성이다. UUID 두 개(`header.uuid`, 모듈 `uuid`)는 새로 만든다. 예시 값을 복사하면 같은 예시를 복사한 다른 팩과 부딪힌다([UUID](#uuid)). `format_version` 2로 쓰려면 `version`과 `min_engine_version`을 배열(`[1, 0, 0]`)로 바꾼다.
+
+```jsonc
+{
+  "format_version": 3,
+  "header": {
+    "name": "My RP",
+    "description": "My first resource pack",
+    "uuid": "9943a234-59f6-4747-8e81-6df22d4cf6d4",   // 새로 만든다. 이 값을 복사하지 않는다
+    "version": "1.0.0",
+    "min_engine_version": "1.26.40"
+  },
+  "modules": [
+    { "type": "resources", "uuid": "6d73316d-93f5-4f44-88b1-9aa27979cca7", "version": "1.0.0" }   // 이것도 새로 만든다
+  ],
+  "metadata": { "authors": ["Your Name"] }   // format 3에서는 사실상 필수
+}
+```
+
+### 행동 팩 전체 예
+
+스크립트를 쓰는 행동 팩의 큰 예다.
+
+:::warning[의존성 UUID는 내 리소스 팩의 값으로]
+`dependencies`의 첫 항목 `66c6e9a8-…`은 내 리소스 팩의 UUID가 아니다. 그대로 두면 내 리소스 팩 대신 다른 팩을 가리키므로, 내 리소스 팩 `manifest.json`의 `header.uuid`와 `header.version`으로 바꾼다. 이 예의 다른 UUID도 모두 새로 만든다.
+:::
+
 ```json
 {
   "format_version": 3,

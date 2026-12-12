@@ -64,7 +64,7 @@ Choose in this order.
 | Number shown at once | One per channel (several for chat) | No limit |
 | Passing numbers | Needs string encoding | Directly as numbers through `MolangVariableMap` |
 | For one player only | Forms and titles are per player by nature | `Player.spawnParticle` |
-| Occlusion | Always on top | Can be hidden behind blocks and entities [inferred] |
+| Occlusion | Always on top | Can be hidden behind blocks and entities `{inferred}` |
 
 - **[ALT-01]** Displays that must follow a 3D position (a number above a head, a hit indicator) cannot be built with JSON UI. The control position formula is made only of the parent size with anchor factors and the `offset` expression, and the only other thing that moves a control is `follows_cursor`, which uses the cursor position, so there is no term a world position could enter. In a Windows 1.26.70.3 measurement, while the camera moved and turned, particles in the world changed their place on the screen but the rectangle of a HUD control stayed the same. Use particles or entities. `{code (binary), inferred, measured}` ([Source](../reference/source-abbreviations.mdx): NB-308, NB-313, NB-512 (Windows 1.26.70.3), measured: jui70-kd5-2 (Windows 1.26.70.3, 2026-12-12))
 - **[ALT-02]** For display only, a method that does not touch vanilla UI files wins on compatibility. Choose a JSON UI reskin when interaction is needed. `{inferred}` ([Source](../reference/source-abbreviations.mdx): DI 6-8, BA 6, AP 5)

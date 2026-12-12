@@ -12,6 +12,26 @@ sources:
 
 An add-on is split into a **behavior pack (BP)** and a **resource pack (RP)**. A BP holds server-side definitions (entity, item and block behavior, loot tables, recipes, functions, scripts), and an RP holds client-side assets (textures, models, sounds, animations, UI, particles). The pack kind is decided by the `modules` type in `manifest.json`, not by the folder name (details in [manifest.mdx](manifest.mdx)). Packs are developed under `development_behavior_packs` and `development_resource_packs` in the `com.mojang` folder. (Source: bedrock-wiki, project-setup)
 
+## Minimal layout
+
+You need very little at first. The one file every pack must have is `manifest.json` directly under the pack folder, and the pack kind is decided by the module type inside it. Below is a minimal BP and RP pair; add the other folders when you use them. A minimal resource pack manifest is in [manifest.json](manifest.mdx#minimal-resource-pack-manifest).
+
+```text
+development_behavior_packs/
+  my_pack_bp/
+    manifest.json        ← module type "data" (plus "script" if you use scripts)
+    pack_icon.png        ← optional
+    items/  scripts/     ← only when used
+development_resource_packs/
+  my_pack_rp/
+    manifest.json        ← module type "resources"
+    pack_icon.png        ← optional
+    texts/en_US.lang     ← only when used
+    textures/  ui/       ← only when used
+```
+
+The header UUIDs and module UUIDs of the BP and RP must all differ from each other. Make new ones instead of copying example UUIDs from docs ([manifest.json](manifest.mdx#uuid)).
+
 ## Folder structure (Bedrock Wiki Pack Folder Structure)
 
 Below is the full list of folders and files that a BP and an RP can contain. (Source: bedrock-wiki, documentation/pack-structure)

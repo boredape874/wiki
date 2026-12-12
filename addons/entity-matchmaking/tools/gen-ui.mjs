@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ORE, KIND, rect, heading, bevel, card, pixels, ICON } from "../../_shared/ore-ui.mjs";
 
 const NS = "emm_box";
 const TEXTURES = "textures/ui/emm";
@@ -11,17 +12,18 @@ const PIPS = 10;
 const SLOT = { rows: 1, rowSize: 5, title: 21, description: 22, header: 23, timer: 24, estimate: 25, count: 26, feed: 27, footer: 28, primary: 29, secondary: 30, readyBar: 31, pips: 32, primaryLabel: 42, secondaryLabel: 43 };
 const ROW_PART = { button: 0, name: 1, subtitle: 2, online: 3, state: 4 };
 
-const WINDOW = [312, 176];
+const WINDOW = [312, 192];
 const ROW = [120, 34];
 const ROW_GAP = 3;
-const LIST = [8, 22];
+const LIST = [8, 27];
 const DETAIL_X = 136;
 const DETAIL_W = 168;
 const PIP = 14;
 const PIP_CELL = 16;
 const BAR = [DETAIL_W, 4];
 const BUTTON = [80, 20];
-const TEXT = [0.25, 0.25, 0.25];
+const TITLE_BAR = { height: 19, shadow: 2, button: 21 };
+const FOOTER_Y = 176;
 
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "rp", "ui", `${NS}.json`);
 
@@ -115,9 +117,9 @@ const slotWrap = (name, size, offset, layer, child) => ({
   },
 });
 
-function text(name, index, size, offset, scale = 1, align = "left") {
-  return slotWrap(name, size, offset, 4, {
-    [`slot@${NS}.slot_label`]: { collection_index: index, size, $emm_scale: scale, $emm_align: align },
+function text(name, index, size, offset, scale = 1, align = "left", { color = ORE.text, def = "slot_label" } = {}) {
+  return slotWrap(name, size, offset, 8, {
+    [`slot@${NS}.${def}`]: { collection_index: index, size, $emm_scale: scale, $emm_align: align, $emm_color: color },
   });
 }
 
@@ -125,11 +127,13 @@ function keyed(name, index, size, offset, layer, cellDef) {
   return slotWrap(name, size, offset, layer, { [`slot@${NS}.${cellDef}`]: { collection_index: index, size } });
 }
 
-function face(bg) {
-  return { type: "image", texture: bg, size: ["100%", "100%"] };
-}
+// Game rows are Ore UI cards; the action buttons are general bevel buttons whose label is drawn from another slot.
+const LOOKS = {
+  card: { default: card("default"), hover: card("hover"), pressed: card("selected") },
+  general: { default: bevel("general", "default"), hover: bevel("general", "hover"), pressed: bevel("general", "pressed") },
+};
 
-function quickButton(index, size, hideWhenEmpty) {
+function quickButton(index, size, hideWhenEmpty, look) {
   const bindings = [{ binding_type: "collection_details", binding_collection_name: "container_items" }];
   if (hideWhenEmpty) {
     bindings.push(slotText, { binding_type: "view", binding_condition: "always", source_property_name: `(not (${CLEAN} = ''))`, target_property_name: "#visible" });
@@ -150,16 +154,12 @@ function quickButton(index, size, hideWhenEmpty) {
         { from_button_id: "button.menu_select", to_button_id: "button.container_auto_place", mapping_type: "pressed", consume_event: false },
         { from_button_id: "button.menu_ok", to_button_id: "button.container_auto_place", mapping_type: "focused", consume_event: false },
       ],
-      controls: [
-        { default: face("textures/ui/button_borderless_light") },
-        { hover: face("textures/ui/button_borderless_lighthover") },
-        { pressed: face("textures/ui/button_borderless_lightpressed") },
-      ],
+      controls: Object.entries(LOOKS[look]).map(([state, body]) => ({ [state]: body })),
     },
   };
 }
 
-const slotButton = (name, index, size, offset, hideWhenEmpty) => slotWrap(name, size, offset, 2, quickButton(index, size, hideWhenEmpty));
+const slotButton = (name, index, size, offset, hideWhenEmpty, look) => slotWrap(name, size, offset, 2, quickButton(index, size, hideWhenEmpty, look));
 
 function row(g) {
   const base = SLOT.rows + g * SLOT.rowSize;
@@ -172,11 +172,11 @@ function row(g) {
       ...topLeft,
       layer: 2,
       controls: [
-        slotButton("button", at("button"), ROW, [0, 0], false),
-        keyed("state", at("state"), ROW, [0, 0], 3, "row_cell"),
+        slotButton("button", at("button"), ROW, [0, 0], false, "card"),
+        keyed("state", at("state"), ROW, [0, 0], 6, "row_cell"),
         text("name", at("name"), [ROW[0] - 16, 10], [6, 4], 1),
-        text("subtitle", at("subtitle"), [ROW[0] - 10, 9], [6, 15], 0.7),
-        text("online", at("online"), [ROW[0] - 10, 9], [6, 24], 0.7),
+        text("subtitle", at("subtitle"), [ROW[0] - 10, 9], [6, 15], 0.7, "left", { color: ORE.textSecondary }),
+        text("online", at("online"), [ROW[0] - 10, 9], [6, 24], 0.7, "left", { color: ORE.textSecondary }),
       ],
     },
   };
@@ -188,7 +188,7 @@ function pipRow() {
   return {
     pips: {
       type: "stack_panel", orientation: "horizontal", collection_name: "container_items",
-      size: [PIPS * PIP_CELL, PIP], offset: [DETAIL_X + left, 102], ...topLeft, layer: 3, controls: cells,
+      size: [PIPS * PIP_CELL, PIP], offset: [DETAIL_X + left, 106], ...topLeft, layer: 3, controls: cells,
     },
   };
 }
@@ -198,35 +198,89 @@ function actionButton(name, index, labelIndex, x) {
     [name]: {
       type: "panel",
       size: BUTTON,
-      offset: [x, 150],
+      offset: [x, 152],
       ...topLeft,
       layer: 2,
-      controls: [slotButton("button", index, BUTTON, [0, 0], true), text("label", labelIndex, [BUTTON[0], 10], [0, 6], 1, "center")],
+      controls: [slotButton("button", index, BUTTON, [0, 0], true, "general"), text("label", labelIndex, [BUTTON[0], 10], [0, 5], 0.9, "center", { color: ORE.textDark })],
     },
   };
 }
 
+function barFace(state) {
+  const pressed = state === "pressed";
+  const face = state === "default" ? KIND.general.face : KIND.general.hover;
+  return {
+    type: "panel", size: ["100%", "100%"],
+    controls: [
+      { face: rect(face, ["100%", "100% - 2px"], [0, pressed ? 2 : 0], { layer: 1 }) },
+      ...(pressed ? [] : [{ shadow: rect(KIND.general.hover, ["100%", 2], [0, 0], { layer: 1, anchor_from: "bottom_left", anchor_to: "bottom_left" }) }]),
+      { icon: { type: "panel", size: [7, 7], offset: [0, pressed ? 1 : -1], anchor_from: "center", anchor_to: "center", layer: 2, controls: pixels(ICON.close, ORE.textDark) } },
+    ],
+  };
+}
+
+function closeButton(x) {
+  return {
+    close: {
+      type: "button", size: [TITLE_BAR.button, TITLE_BAR.height + TITLE_BAR.shadow], offset: [x, 1], ...topLeft, layer: 4,
+      default_control: "default", hover_control: "hover", pressed_control: "pressed",
+      sound_name: "random.click", sound_volume: 1.0, sound_pitch: 1.0,
+      button_mappings: [
+        { from_button_id: "button.menu_select", to_button_id: "button.menu_exit", mapping_type: "pressed" },
+        { from_button_id: "button.menu_ok", to_button_id: "button.menu_exit", mapping_type: "focused" },
+      ],
+      controls: ["default", "hover", "pressed"].map((state) => ({ [state]: barFace(state) })),
+    },
+  };
+}
+
+// Light title bar with a MinecraftTen title and a bar-style close button, as in the InvUI DDUI add-ons.
+function titleBar(title) {
+  const close = WINDOW[0] - 1 - TITLE_BAR.button;
+  return [
+    { bar: rect(KIND.general.face, [WINDOW[0] - 2, TITLE_BAR.height], [1, 1], { layer: 2 }) },
+    { bar_shadow: rect(KIND.general.hover, [WINDOW[0] - 2, TITLE_BAR.shadow], [1, 1 + TITLE_BAR.height], { layer: 2 }) },
+    { title: heading(title, [8, 6], { color: ORE.textDark }) },
+    { close_edge: rect(ORE.outline, [1, TITLE_BAR.height + TITLE_BAR.shadow], [close - 1, 1], { layer: 3 }) },
+    closeButton(close),
+  ];
+}
+
+// Two 1 px lines, dark then light, as the Ore UI divider turned upright.
+const upright = (name, x, y, height) => [
+  { [`${name}_dark`]: rect(ORE.dividerDark, [1, height], [x, y], { layer: 2 }) },
+  { [`${name}_light`]: rect(ORE.dividerLight, [1, height], [x + 1, y], { layer: 2 }) },
+];
+
+const across = (name, y) => [
+  { [`${name}_dark`]: rect(ORE.dividerDark, [WINDOW[0] - 2, 1], [1, y], { layer: 2 }) },
+  { [`${name}_light`]: rect(ORE.dividerLight, [WINDOW[0] - 2, 1], [1, y + 1], { layer: 2 }) },
+];
+
 function window() {
   const d = (y, h) => [[DETAIL_W, h], [DETAIL_X, y]];
+  const listBottom = LIST[1] + GAMES * (ROW[1] + ROW_GAP) - ROW_GAP;
   return {
-    type: "image",
-    texture: "textures/ui/dialog_background_opaque",
+    type: "panel",
     size: WINDOW,
     layer: 2,
     controls: [
-      { title: { type: "label", layer: 3, localize: false, color: TEXT, text: "Minigames", ...topLeft, offset: [8, 7] } },
-      text("footer", SLOT.footer, [190, 9], [70, 8], 0.7),
-      { "close@common.close_button": {} },
+      { outline: rect(ORE.outline, WINDOW, [0, 0], { layer: 1 }) },
+      { body: rect(ORE.surface, [WINDOW[0] - 2, WINDOW[1] - 24], [1, 23], { layer: 1 }) },
+      ...titleBar("Minigames"),
+      ...upright("split", LIST[0] + ROW[0] + 3, LIST[1], listBottom - LIST[1]),
+      ...across("footer_divider", FOOTER_Y),
+      text("footer", SLOT.footer, [WINDOW[0] - 16, 9], [8, FOOTER_Y + 5], 0.7, "left", { color: ORE.textInput }),
       ...Array.from({ length: GAMES }, (_, g) => row(g)),
-      text("game", SLOT.title, ...d(24, 10), 1.2, "center"),
-      text("description", SLOT.description, ...d(37, 18), 0.7, "center"),
-      text("header", SLOT.header, ...d(58, 10), 1, "center"),
-      text("timer", SLOT.timer, ...d(70, 18), 1.8, "center"),
-      text("estimate", SLOT.estimate, ...d(90, 9), 0.7, "center"),
+      text("game", SLOT.title, ...d(28, 10), 1, "center", { def: "slot_heading" }),
+      text("description", SLOT.description, ...d(41, 18), 0.7, "center", { color: ORE.textSecondary }),
+      text("header", SLOT.header, ...d(62, 10), 1, "center"),
+      text("timer", SLOT.timer, ...d(73, 18), 1.6, "center", { def: "slot_heading" }),
+      text("estimate", SLOT.estimate, ...d(94, 9), 0.7, "center", { color: ORE.textSecondary }),
       pipRow(),
-      text("count", SLOT.count, ...d(119, 9), 0.8, "center"),
-      text("feed", SLOT.feed, ...d(129, 9), 0.7, "center"),
-      keyed("ready", SLOT.readyBar, BAR, [DETAIL_X, 142], 3, "ready_cell"),
+      text("count", SLOT.count, ...d(123, 9), 0.8, "center"),
+      text("feed", SLOT.feed, ...d(133, 9), 0.7, "center", { color: ORE.textSecondary }),
+      keyed("ready", SLOT.readyBar, BAR, [DETAIL_X, 146], 3, "ready_cell"),
       actionButton("secondary", SLOT.secondary, SLOT.secondaryLabel, DETAIL_X),
       actionButton("primary", SLOT.primary, SLOT.primaryLabel, DETAIL_X + DETAIL_W - BUTTON[0]),
     ],
@@ -280,11 +334,12 @@ const ui = {
   ...rowStates.defs,
   ...readyBars.defs,
   slot_label: {
-    type: "label", localize: false, text: "#text", color: TEXT,
-    "$emm_scale|default": 1, "$emm_align|default": "left",
-    font_scale_factor: "$emm_scale", text_alignment: "$emm_align",
+    type: "label", localize: false, text: "#text",
+    "$emm_scale|default": 1, "$emm_align|default": "left", "$emm_color|default": ORE.text,
+    font_scale_factor: "$emm_scale", text_alignment: "$emm_align", color: "$emm_color",
     bindings: [slotText, { binding_type: "view", source_property_name: CLEAN, target_property_name: "#text" }],
   },
+  "slot_heading@emm_box.slot_label": { font_type: "MinecraftTen" },
   empty_cell: { type: "panel", size: [18, 18] },
   pip_cell: keyedCell(`${NS}_pip`, [PIP_CELL, PIP], pips),
   row_cell: keyedCell(`${NS}_row`, ROW, rowStates),

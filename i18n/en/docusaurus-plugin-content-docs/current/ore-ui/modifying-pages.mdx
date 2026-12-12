@@ -50,7 +50,7 @@ After connecting, open the Ore UI death screen with `/die` and the pack's CSS is
 - The location inside the pack is `hbui/<file>`. There is no need to put copies in the pack root or in `gui/dist/hbui/` (measured 2026-10-24: placing it only in `hbui/` was enough for it to change).
 - Encryption is only a condition for opening Ore UI, not protection. The key is given to the client, so a connecting client can decrypt the pack (tools such as `bedrockpack steal`).
 
-## 2. Method B: the `content.zipe` local pack `{measured, 2026-10-27}`
+## 2. Method B: the `content.zipe` local pack `{measured}` (2026-10-27)
 
 ### Concept
 
@@ -148,7 +148,7 @@ go run . ../inject-pack OreUiProbeContentKey0123456789AB
 | Click button and click count | Mouse `click` events, `:hover` |
 | Rotating icon | Loading a pack texture as `pack://textures/ui/...png`, `@keyframes` animation |
 
-## 5. The debug death screen pack `{partly measured}`
+## 5. The debug death screen pack `{measured}` (some items)
 
 `deathdebug-pack` is a debug pack used wrapped in the `content.zipe` form. It swaps `gameplay.html` to float two panels over the vanilla screen, and pressing the bottom center strip hides or shows them again.
 

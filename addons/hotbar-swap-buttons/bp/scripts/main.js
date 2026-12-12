@@ -1,6 +1,6 @@
 import { world, system, ItemStack } from "@minecraft/server";
 
-const PACK_VERSION = "v1.0.0";
+const PACK_VERSION = "v1.1.0";
 const LAUNCHER = "bwiki:hotbar_swap_buttons";
 const BOX = "bwiki:hotbar_swap_buttons_box";
 const BOX_TAG = "bwiki_hotbar_swap_buttons_box";
