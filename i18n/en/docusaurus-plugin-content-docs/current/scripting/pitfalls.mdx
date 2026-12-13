@@ -56,7 +56,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
 world.afterEvents.playerLeave.subscribe(({ playerId }) => lastUse.delete(playerId));
 ```
 
-If you need to respect pausing, use `system.currentTick`, and if you need real time, use `Date.now()`.
+If you need to respect pausing, use `system.currentTick`, and if you need real time, use `Date.now()`. To show the remaining time, do not store a value that is lowered every tick; subtract `system.currentTick` from the end tick.
 
 ## Community notes
 
@@ -67,6 +67,7 @@ Verification level marks follow the [legend on the wiki home page](../index.mdx#
 
 ### Pattern recipe collection
 
+- **`not a function` errors**: Looping a player array with `for (const player in players)` makes `player` an index string, so method calls fail. Use `for (const player of players)` `{community confirmed}`. In damage events, call entity methods such as `getEntitiesFromViewDirection()` on `damageSource.damagingEntity`, not on `damageSource`.
 - **Repetition without a command block**: To run every 24000 ticks, use `system.runInterval` or a tick.json function + a score counter. An observation that at the slowest tick speed an every-tick interval ran about once per 3 seconds.
 - **Choosing a material from a game mode flag**: Poll `player.getGameMode()` (beware the enum case) + `addTag`/`removeTag`, or use `world.afterEvents.playerGameModeChange` (misses players who are already in that mode on join), and choose the material in the RP player.json with `query.all_tags('tag')`. Filters: `world.getPlayers({gameMode: "Survival"})`, `GameMode.Creative`.
 - **Effect while holding**: Check the main hand in `runInterval(..., 20)` and then `addEffect('speed', 30, {amplifier:1, showParticles:false})`. Event style: `playerHotbarSelectedSlotChange` + `playerInventoryItemChange` (dropping from an empty slot has no slot change event, so use both) to start/`clearRun` a per-player interval, with run ids in a WeakMap. Restricting items by tag: drop/eject after an inventory change (poll for armor).

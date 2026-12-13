@@ -7,6 +7,7 @@ sources:
   - npm-minecraft-server
   - bedrock-wiki
   - bedrock-dot-dev-docs
+  - private-research
 ---
 
 26.70은 2026년 네 번째 게임 드롭 Deep Freeze의 배드락판이다. 정식판은 2026-12-08에 빌드 v26.70.3(manifest와 format_version 표기 `1.26.70`)으로 나왔다. 이 페이지는 공식 변경 로그(minecraft.net의 minecraft--bedrock-edition-26-70-changelog 기사)에서 애드온, 리소스팩, 스크립트, UI, 서버에 영향을 주는 항목을 옮기고, 같은 날 Bedrock Wiki(wiki.bedrock.dev)에 반영된 내용을 더했다. 프리뷰 기간의 UI 변경 세부는 [26.70 프리뷰](preview-26-70.mdx)에 있다. (출처: minecraft-changelog-26-70, bedrock-wiki)
@@ -123,6 +124,7 @@ npm 게시일은 모두 2026-12-08이다. npm `latest` 태그가 `2.12.0`, `beta
 - DDUI 데이터 스토어의 평평한 변수 이름 규칙에 대한 변경은 변경 로그에 없다. 이 규칙은 따로 조사 중이다.
 - 커스텀 디멘션 관련 항목은 beta `PlayerDimensionChangeSource` 말고 없다.
 - 리소스팩의 DDUI 레이아웃(`ddui/root`) 제한은 풀리지 않았다. 리소스팩의 `ddui/root/custom_form.json`은 무시되고 내장 모양으로 나왔다 `{실측}`(Windows 1.26.70.3, 2026-12-10)([26.70 프리뷰](preview-26-70.mdx)).
+- 애드온과 팩 없이도 1인칭 손이 보이지 않는다는 보고가 둘 있다. 그중 하나는 모바일 버그이며 3인칭 도구와 손에 든 3D 어태처블도 깨진다고 한다. 알려진 해결법은 없다 `{미검증}`.
 
 ## 인게임 문서에서 바뀐 것
 

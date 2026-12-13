@@ -7,6 +7,7 @@ sources:
   - npm-minecraft-server
   - bedrock-wiki
   - bedrock-dot-dev-docs
+  - private-research
 ---
 
 26.70 is the Bedrock side of Deep Freeze, the fourth game drop of 2026. The release came out on 2026-12-08 as build v26.70.3 (manifest and format_version notation `1.26.70`). This page copies the items that affect add-ons, resource packs, scripts, UI and servers from the official changelog (the minecraft--bedrock-edition-26-70-changelog article on minecraft.net), and adds what was reflected on Bedrock Wiki (wiki.bedrock.dev) the same day. Details of the UI changes during the Preview period are in [26.70 preview](preview-26-70.mdx). (Source: minecraft-changelog-26-70, bedrock-wiki)
@@ -123,6 +124,7 @@ All npm publish dates are 2026-12-08. The npm `latest` tag moved to `2.12.0` and
 - The changelog has no change to the flat variable name rule of the DDUI data store. This rule is being investigated separately.
 - There is no custom-dimension item other than the beta `PlayerDimensionChangeSource`.
 - The restriction on DDUI layouts (`ddui/root`) in resource packs was not lifted. A resource pack's `ddui/root/custom_form.json` was ignored and the built-in layout showed `{measured}`(Windows 1.26.70.3, 2026-12-10)([26.70 preview](preview-26-70.mdx)).
+- Two reports say the first-person hand can be invisible even without add-ons or packs. One of them calls it a mobile bug that also breaks third-person tools and held 3D attachables. There is no known fix `{unverified}`.
 
 ## Changes in the in-game docs
 
