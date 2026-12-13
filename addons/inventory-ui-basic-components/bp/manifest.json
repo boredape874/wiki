@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]inventory-ui-basic-components-bp_v1.1.0",
+    "name": "[mcbe-dev-wiki]inventory-ui-basic-components-bp_v1.1.0",
     "description": "v1.1.0 - 25 basic Ore UI style components drawn in an entity chest screen, one page each. Every press goes to the server as a slot button and the server answers through slot names. Works next to the other entity inventory examples. Use the Inventory UI Basic Components item from the creative inventory.",
     "uuid": "ede72122-2f8a-4ef9-ad08-2a61e8c6bee5",
     "version": [1, 1, 0],

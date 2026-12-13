@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]json-ui-performance-bp_v1.5.0",
+    "name": "[mcbe-dev-wiki]json-ui-performance-bp_v1.5.0",
     "description": "v1.5.0 - Server form button list drawn by a screen router with a 2-column grid, from the JSON UI optimization page. Works next to the other server form examples. Use the JSON UI Optimization Test item from the creative inventory.",
     "uuid": "874506d5-43d7-4982-a2bb-79e07467480b",
     "version": [1, 5, 0],

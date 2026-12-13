@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]actor-portrait-rp_v1.2.0",
+    "name": "[mcbe-dev-wiki]actor-portrait-rp_v1.2.0",
     "description": "v1.2.0 - HUD panel from the title factory with four actor_portrait_renderer cells, drawn in the Ore UI look: a light title bar with a MinecraftTen title over a dark body, and each portrait in an inset well with a light gray caption. Each cell picks its actor_id from 32 candidate player ids with variables whose requires compare the subtitle, and sets rotate_mode auto, scale_x/y/z with rotate_y, or rotate_x.",
     "uuid": "7ae6a7c9-0b0f-49e4-8660-d7ab2f6fd626",
     "version": [1, 2, 0],

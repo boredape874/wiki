@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]entity-matchmaking-figures-rp_v1.1.0",
+    "name": "[mcbe-dev-wiki]entity-matchmaking-figures-rp_v1.1.0",
     "description": "v1.1.0 - Lobby screen added to the vanilla chest panel and picked by the container title. Lobby members are drawn by live_horse_renderer from quoted entity ids in slot names, and bot entities are shown only in the UI through q.is_in_ui. Vanilla chest parts are hidden only by bindings inserted with modifications that read the shared entity_ui_hide_vanilla marker. The window follows the Minecraft Ore UI Style Figma file: a light title bar with a close button, game rows and figure places as Ore UI cards, Ore UI bevel buttons, and a footer line under a divider.",
     "uuid": "6f9353ad-afb7-4342-9579-7a7b699ef59b",
     "version": [1, 1, 0],

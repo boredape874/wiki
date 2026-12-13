@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]hotbar-swap-buttons-rp_v1.1.0",
+    "name": "[mcbe-dev-wiki]hotbar-swap-buttons-rp_v1.1.0",
     "description": "v1.1.0 - Draws nine hotbar swap buttons over one entity chest slot. The buttons are Ore UI bevel buttons after the Minecraft Ore UI Style Figma file: light general buttons for 1 to 9 and a red destructive button for the drop comparison.",
     "uuid": "2ea336c1-cab1-4aba-8d9d-67bca23c0152",
     "version": [1, 1, 0],

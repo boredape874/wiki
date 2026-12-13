@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]hud-expression-cost-bp_v1.0.0",
+    "name": "[mcbe-dev-wiki]hud-expression-cost-bp_v1.0.0",
     "description": "v1.0.0 - Sends a new HUD title every tick with 64 item cells in the subtitle while the HUD Expression Cost item is held, to compare one shared cell expression with per-cell fixed expressions at 64, 256 and 512 cells. Use the item to switch modes.",
     "uuid": "dd9e1d0b-1d30-447b-8bab-30e554aa7914",
     "version": [1, 0, 0],

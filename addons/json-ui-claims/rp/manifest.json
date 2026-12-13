@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]json-ui-claims-rp_v1.0.0",
+    "name": "[mcbe-dev-wiki]json-ui-claims-rp_v1.0.0",
     "description": "v1.0.0 - Probe windows that measure open JSON UI claims of the wiki: expressions, layout, files and modifications, form controls, HUD title.",
     "uuid": "fb433f02-7a5e-4556-a9d8-58ea8eadc490",
     "version": [1, 0, 0],

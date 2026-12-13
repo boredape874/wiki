@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]entity-matchmaking-figures-bp_v1.1.0",
+    "name": "[mcbe-dev-wiki]entity-matchmaking-figures-bp_v1.1.0",
     "description": "v1.1.0 - A minigame lobby drawn in an entity inventory screen that shows every lobby member as a standing figure: real players and simulated players with emotes, bots that slowly look around, a ready check and cancel. Works next to the other entity inventory examples. Use the Minigame Lobby item from the creative inventory.",
     "uuid": "8805f335-e0e8-4b66-9653-bc18871ed721",
     "version": [1, 1, 0],

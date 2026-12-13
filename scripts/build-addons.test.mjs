@@ -9,7 +9,7 @@ import { build, readAddon, validate } from './build-addons.mjs';
 function manifest(id, kind, v, uuid, extra = {}) {
   return {
     format_version: 2,
-    header: { name: `[bedrock-research]${id}-${kind}_v${v.join('.')}`, description: `v${v.join('.')} - t`, uuid, version: v },
+    header: { name: `[mcbe-dev-wiki]${id}-${kind}_v${v.join('.')}`, description: `v${v.join('.')} - t`, uuid, version: v },
     modules: [{ type: kind === 'bp' ? 'data' : 'resources', uuid: `${uuid}-m`, version: [1, 0, 0] }],
     ...extra,
   };
@@ -46,8 +46,8 @@ test('reports version mismatches', () => {
 
 test('reports pack names off the format', () => {
   const errs = validate([readAddon(addon(tmp(), 'a', { name: 'b' }))]);
-  assert.ok(errs.some((e) => e.includes('bp name [bedrock-research]b-bp_v1.2.3, expected [bedrock-research]a-bp_v1.2.3')));
-  assert.ok(errs.some((e) => e.includes('rp name [bedrock-research]b-rp_v1.2.3, expected [bedrock-research]a-rp_v1.2.3')));
+  assert.ok(errs.some((e) => e.includes('bp name [mcbe-dev-wiki]b-bp_v1.2.3, expected [mcbe-dev-wiki]a-bp_v1.2.3')));
+  assert.ok(errs.some((e) => e.includes('rp name [mcbe-dev-wiki]b-rp_v1.2.3, expected [mcbe-dev-wiki]a-rp_v1.2.3')));
 });
 
 test('reports items shared between add-ons', () => {
@@ -66,10 +66,10 @@ test('packs bp and rp under the add-on id with the version in the file name', ()
   const root = tmp();
   addon(path.join(root, 'addons'), 'demo');
   const data = build(path.join(root, 'addons'), path.join(root, 'out'), path.join(root, 'data.json'));
-  assert.equal(data.demo.file, '[bedrock-research]demo_v1.2.3.mcaddon');
-  assert.equal(data.demo.name, '[bedrock-research]demo');
+  assert.equal(data.demo.file, '[mcbe-dev-wiki]demo_v1.2.3.mcaddon');
+  assert.equal(data.demo.name, '[mcbe-dev-wiki]demo');
   assert.deepEqual(data.demo.items, ['t:demo']);
-  const files = Object.keys(unzipSync(fs.readFileSync(path.join(root, 'out', '[bedrock-research]demo_v1.2.3.mcaddon')))).sort();
+  const files = Object.keys(unzipSync(fs.readFileSync(path.join(root, 'out', '[mcbe-dev-wiki]demo_v1.2.3.mcaddon')))).sort();
   assert.deepEqual(files, ['demo_bp/items/a.json', 'demo_bp/items/sub/b.json', 'demo_bp/manifest.json', 'demo_bp/scripts/main.js', 'demo_rp/manifest.json', 'demo_rp/texts/en_US.lang']);
 });
 

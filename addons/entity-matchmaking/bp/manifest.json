@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]entity-matchmaking-bp_v2.1.0",
+    "name": "[mcbe-dev-wiki]entity-matchmaking-bp_v2.1.0",
     "description": "v2.1.0 - A minigame matchmaking mockup drawn in an entity inventory screen: per game queues filled by simulated players, cancel, and a 10 second ready check, updated live from slot item names. Works next to the other entity inventory examples. Use the Matchmaking item from the creative inventory.",
     "uuid": "8f8dffdd-dc20-4def-aa5c-8765e1ae172b",
     "version": [2, 1, 0],

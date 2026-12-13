@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]collection-view-order-rp_v1.1.0",
+    "name": "[mcbe-dev-wiki]collection-view-order-rp_v1.1.0",
     "description": "v1.1.0 - The json-ui-performance button list twice: A keeps always on the label bindings, V drops it and relies on the collection then view order.",
     "uuid": "3ea6e422-55d2-4fbe-805d-3151fb8f900a",
     "version": [1, 1, 0],

@@ -6,8 +6,8 @@
 
 ## 준비
 
-1. `static/downloads/[bedrock-research]touch-probes_v1.0.0.mcaddon`을 휴대폰으로 옮겨 연다.
-2. 새 평지 월드(치트 켬, 크리에이티브)를 만들고 행동 팩 `[bedrock-research]touch-probes-bp`를 켠다. 리소스 팩은 의존성으로 함께 켜진다.
+1. `static/downloads/[mcbe-dev-wiki]touch-probes_v1.0.0.mcaddon`을 휴대폰으로 옮겨 연다.
+2. 새 평지 월드(치트 켬, 크리에이티브)를 만들고 행동 팩 `[mcbe-dev-wiki]touch-probes-bp`를 켠다. 리소스 팩은 의존성으로 함께 켜진다.
 3. 크리에이티브 인벤토리에서 "Touch Probes"(책과 깃펜 아이콘)를 꺼내 들고 사용하면 메뉴가 열린다. 채팅에서 `/scriptevent bwiki:touch_probes k`처럼 마지막 글자로 바로 열 수도 있다(k, l, n, v, p).
 4. 모든 시험 창은 20초(초상화 창은 30초) 뒤 스스로 닫힌다. 뒤로 가기가 막혀도 기다리면 된다.
 
@@ -72,8 +72,8 @@
 게임 안에서 시간을 재는 표시는 없으므로 휴대폰 화면 녹화로 잰다.
 
 1. 휴대폰 화면 녹화를 켠다(가능하면 60fps).
-2. `[bedrock-research]json-ui-performance` 애드온의 "JSON UI Optimization Test"를 사용해 버튼 수 메뉴를 연다. 1000을 누르고 목록이 다 그려질 때까지 기다렸다 닫는다. 같은 일을 세 번 한다.
-3. `[bedrock-research]server-form-research-screen` 애드온의 "Research Screen Test"로 연구 화면을 세 번 연다. 탭도 두세 번 바꿔 본다.
+2. `[mcbe-dev-wiki]json-ui-performance` 애드온의 "JSON UI Optimization Test"를 사용해 버튼 수 메뉴를 연다. 1000을 누르고 목록이 다 그려질 때까지 기다렸다 닫는다. 같은 일을 세 번 한다.
+3. `[mcbe-dev-wiki]server-form-research-screen` 애드온의 "Research Screen Test"로 연구 화면을 세 번 연다. 탭도 두세 번 바꿔 본다.
 4. 녹화 파일을 보내 준다. 누른 버튼에서 손을 뗀 프레임부터 새 화면이 다 그려진 프레임까지를 세어 시간으로 바꾼다. 직접 세어 줄 수 있으면 회차마다 숫자로 적어 준다.
 
 두 애드온 파일은 같은 `static/downloads` 폴더에 있다.

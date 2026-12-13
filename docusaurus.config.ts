@@ -32,7 +32,7 @@ const ruleLocales = [
 ].map((root) => ({ root, rules: loadRules(root) }));
 
 const config: Config = {
-  title: isEn ? 'Bedrock Development Wiki' : 'Bedrock 개발 위키',
+  title: isEn ? 'MCBE Dev Wiki' : 'MCBE 개발 위키',
   tagline: isEn
     ? 'Minecraft Bedrock JSON UI, add-ons, Script API and servers in one place'
     : '마인크래프트 배드락 JSON UI, 애드온, Script API, 서버 종합 정리',
@@ -78,7 +78,7 @@ const config: Config = {
     ],
   ],
   themeConfig: {
-    navbar: { title: 'Bedrock 개발 위키', items: [
+    navbar: { title: 'MCBE 개발 위키', items: [
         { type: 'localeDropdown', position: 'right', className: 'navbar-locale' },
         {
           type: 'dropdown',

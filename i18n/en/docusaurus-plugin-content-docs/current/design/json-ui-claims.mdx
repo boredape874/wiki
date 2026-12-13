@@ -452,7 +452,7 @@ With the options `gfx_hud_text_background_opacity` (HUD) and `gfx_actionbar_text
 
 <AddonDownload id="json-ui-claims" />
 
-1. Open the file to import it. In a new world, turn on the behavior pack that starts with `[bedrock-research]json-ui-claims-bp`. The resource pack comes on as a dependency.
+1. Open the file to import it. In a new world, turn on the behavior pack that starts with `[mcbe-dev-wiki]json-ui-claims-bp`. The resource pack comes on as a dependency.
 2. Take "JSON UI Claims Test" from the creative inventory and use it, or run `/scriptevent bwiki:json_ui_claims`, to open the window menu. The last word opens a window directly, as in `/scriptevent bwiki:json_ui_claims 1` (1 expressions, 2 layout, 3 files, 4 form controls, 5 additional items, 6/7/8 multi-line marker, 9 structure renderer, r structure renderer with a moving armor stand and a changing block, h a form with a title 3 seconds after opening, s a 3-button form, a/b/c title gate, m message form). Open window 9 near blocks placed from (3,-60,3) to (5,-57,5).
 3. To check the other operations in section 4, change the `modifications` in `ui/thanks_for_testing_screen.json` and reload the UI. The add-on ships the last variant (an insert into the `variables` array), so the second line of window 3 shows FROM_VARIABLES.
 4. `ui/juc_err.json` has a deliberate JSON syntax error (a trailing comma). Window 3 shows on its `errs` row that the definition after the error is missing.

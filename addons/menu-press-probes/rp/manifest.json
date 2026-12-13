@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]menu-press-probes-rp_v1.0.0",
+    "name": "[mcbe-dev-wiki]menu-press-probes-rp_v1.0.0",
     "description": "v1.0.0 - Draws the menu press probe buttons and slot name labels over an entity chest screen.",
     "uuid": "983c47e8-d89f-4901-a129-e093551b88d3",
     "version": [1, 0, 0],

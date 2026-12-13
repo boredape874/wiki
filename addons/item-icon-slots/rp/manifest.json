@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]item-icon-slots-rp_v1.2.0",
+    "name": "[mcbe-dev-wiki]item-icon-slots-rp_v1.2.0",
     "description": "v1.2.0 - Draws item icons from real inventory slots without numeric item IDs, from the item aux ID page. HUD boxes are Ore UI cards and the form windows have a light title bar with a MinecraftTen title and close button; slots are dark inset wells",
     "uuid": "997c97ae-2c9d-42d4-8c11-4e9c9c636a86",
     "version": [1, 2, 0],

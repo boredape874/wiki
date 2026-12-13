@@ -1,4 +1,4 @@
-// Packs each addons/<id> that has both bp and rp folders into static/downloads/[bedrock-research]<id>_v<version>.mcaddon and lists them in src/data/addons.json.
+// Packs each addons/<id> that has both bp and rp folders into static/downloads/[mcbe-dev-wiki]<id>_v<version>.mcaddon and lists them in src/data/addons.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -49,7 +49,7 @@ export function validate(addons) {
     const v = versionOf(a.packs.bp);
     for (const [kind, m] of Object.entries(a.packs)) {
       if (versionOf(m) !== v) errors.push(`${a.id}: ${kind} version ${versionOf(m)} differs from bp ${v}`);
-      const expectedName = `[bedrock-research]${a.id}-${kind}_v${v}`;
+      const expectedName = `[mcbe-dev-wiki]${a.id}-${kind}_v${v}`;
       if (m.header.name !== expectedName) errors.push(`${a.id}: ${kind} name ${m.header.name}, expected ${expectedName}`);
       if (!m.header.description.startsWith(`v${v} - `)) errors.push(`${a.id}: ${kind} description must start with "v${v} - "`);
       for (const u of [m.header.uuid, ...m.modules.map((x) => x.uuid)]) {
@@ -90,7 +90,7 @@ export function build(addonsDir, outDir, dataFile) {
   const data = {};
   for (const a of addons) {
     const version = versionOf(a.packs.bp);
-    const file = `[bedrock-research]${a.id}_v${version}.mcaddon`;
+    const file = `[mcbe-dev-wiki]${a.id}_v${version}.mcaddon`;
     const bytes = pack(a);
     fs.writeFileSync(path.join(outDir, file), bytes);
     const mev = a.packs.bp.header.min_engine_version;
@@ -99,7 +99,7 @@ export function build(addonsDir, outDir, dataFile) {
       version,
       file,
       size: bytes.length,
-      name: `[bedrock-research]${a.id}`,
+      name: `[mcbe-dev-wiki]${a.id}`,
       items: a.launchers,
       minEngine: Array.isArray(mev) ? mev.join('.') : mev ?? null,
       modules,

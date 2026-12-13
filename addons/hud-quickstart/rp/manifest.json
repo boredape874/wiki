@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]hud-quickstart-rp_v1.1.0",
+    "name": "[mcbe-dev-wiki]hud-quickstart-rp_v1.1.0",
     "description": "v1.1.0 - Shows a HUD label in an Ore UI style card (dark gray fill, light gray rim, white text) while the title starts with the prefix hudlabel_demo: and hides the vanilla title for that prefix. The UI files are the example of the HUD and title channels page, section 10.",
     "uuid": "034a7c4f-e312-4aa5-b7ea-07470f64311d",
     "version": [1, 1, 0],

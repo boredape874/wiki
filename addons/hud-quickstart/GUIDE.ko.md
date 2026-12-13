@@ -4,8 +4,8 @@
 
 ## 준비
 
-1. `static/downloads/[bedrock-research]hud-quickstart_v1.1.0.mcaddon`을 연다.
-2. 새 월드(치트 켬)를 만들고 행동 팩 `[bedrock-research]hud-quickstart-bp`를 켠다. 리소스 팩이 의존성으로 함께 켜지는지 본다.
+1. `static/downloads/[mcbe-dev-wiki]hud-quickstart_v1.1.0.mcaddon`을 연다.
+2. 새 월드(치트 켬)를 만들고 행동 팩 `[mcbe-dev-wiki]hud-quickstart-bp`를 켠다. 리소스 팩이 의존성으로 함께 켜지는지 본다.
 3. 크리에이티브 인벤토리 아이템 분류에서 "HUD Quickstart"(이름표 아이콘)를 꺼낸다.
 
 ## 확인할 것

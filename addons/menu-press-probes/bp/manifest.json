@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]menu-press-probes-bp_v1.0.0",
+    "name": "[mcbe-dev-wiki]menu-press-probes-bp_v1.0.0",
     "description": "v1.0.0 - Entity chest menu press probes: hotbar swap, quick move, cursor take and drop variants side by side, with a log of which variant sent a request. Use the Menu Press Probes item from the creative inventory.",
     "uuid": "70a3e416-4646-4e59-8bd9-c3b15a03aae4",
     "version": [1, 0, 0],

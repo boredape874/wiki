@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]hotbar-swap-buttons-bp_v1.1.0",
+    "name": "[mcbe-dev-wiki]hotbar-swap-buttons-bp_v1.1.0",
     "description": "v1.1.0 - Nine buttons on one entity chest slot, each sending the slot to a different hotbar slot. Works with a full inventory. Use the Hotbar Swap Buttons item from the creative inventory.",
     "uuid": "b834c1d4-5b71-4aa4-a49a-dbdc024ffcdb",
     "version": [1, 1, 0],

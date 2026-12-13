@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]inventory-ui-enhanced-components-rp_v1.1.0",
+    "name": "[mcbe-dev-wiki]inventory-ui-enhanced-components-rp_v1.1.0",
     "description": "v1.1.0 - Component window added to the vanilla chest panel and picked by the container title. Each page is a panel shown when the page key in a slot name matches. The window and every component follow the Minecraft Ore UI Style Figma file: a light title bar, bevel buttons with a lighter edge and a bottom shadow, Ore UI cards, wells and a grouped page list. Vanilla chest parts are hidden only by bindings inserted with modifications that read the shared entity_ui_hide_vanilla marker.",
     "uuid": "91710207-28ed-4295-9626-24824f8c47a4",
     "version": [1, 1, 0],

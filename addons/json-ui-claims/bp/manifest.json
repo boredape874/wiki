@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]json-ui-claims-bp_v1.0.0",
+    "name": "[mcbe-dev-wiki]json-ui-claims-bp_v1.0.0",
     "description": "v1.0.0 - Opens the JSON UI claim probe windows. Works next to the other server form examples. Use the JSON UI Claims Test item from the creative inventory.",
     "uuid": "b07d6067-694a-479f-a825-fe72d980f0f7",
     "version": [1, 0, 0],

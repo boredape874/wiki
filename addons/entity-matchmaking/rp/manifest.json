@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]entity-matchmaking-rp_v2.1.0",
+    "name": "[mcbe-dev-wiki]entity-matchmaking-rp_v2.1.0",
     "description": "v2.1.0 - A minigame matchmaking mockup drawn in an entity inventory screen, with player slots, a ready check bar and row highlights built by factories keyed on slot item names. The window follows the Minecraft Ore UI Style Figma file: a light title bar with a close button, game rows as Ore UI cards, Ore UI bevel buttons and player slots, and a footer line under a divider.",
     "uuid": "b0660ebe-19a2-467a-b8bf-9162fa533c44",
     "version": [2, 1, 0],

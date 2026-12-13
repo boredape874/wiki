@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[bedrock-research]hud-expression-cost-rp_v1.0.0",
+    "name": "[mcbe-dev-wiki]hud-expression-cost-rp_v1.0.0",
     "description": "v1.0.0 - HUD panels of 64, 256 and 512 item cells built from the title factory, each with one shared cell expression fed by cell variables or with a fixed expression per cell picked by requires. A sliding marker outside the factory shows the frame rate.",
     "uuid": "a35cc6f0-ae09-4745-9e77-710f9eff3694",
     "version": [1, 0, 0],
