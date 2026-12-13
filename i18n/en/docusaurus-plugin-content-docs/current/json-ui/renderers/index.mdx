@@ -6,6 +6,7 @@ sources:
   - repo-guide
   - bedrock-samples
   - private-research
+  - netease-dev-guide
 ---
 
 Giving `"renderer": "name"` to a `"type": "custom"` control makes the engine draw that area instead of a texture. Item icons, player models, the heart and hunger bars, progress bars and gradients are all renderers. A renderer takes only its size and position from the control, and takes what to draw from bindings or `property_bag` keys fixed per renderer.
@@ -85,6 +86,21 @@ These are the 43 kinds vanilla 1.26.50.4 uses as `renderer` values (Appendix B v
 | `panorama_renderer` | 1 | |
 | `web_view_renderer` | 1 | |
 | `splash_text_renderer` | 1 | |
+
+## `property_bag` keys per renderer (client code)
+
+These are the keys the client reads for each renderer, collected from the code `{code (binary)}` (Windows 1.26.65, 1.26.70.3). Both builds read the same keys. The on-screen effect of each key was not verified. The keys match those listed in the NetEase guide (Source: netease-dev-guide). Function addresses are in native-notes/netease-guide/results-reverse.md. Items, players and entities, and progress bars are listed on their own subpages.
+
+| Renderer | Keys read |
+| --- | --- |
+| `flying_item_renderer` | `flying_item_count`, plus these with a 0-based number suffix: `flying_item_id_aux`, `flying_item_origin_position_x`, `flying_item_origin_position_y`, `flying_item_origin_scale`, `flying_item_destination_position_x`, `flying_item_destination_position_y`, `flying_item_destination_scale` (for example `flying_item_id_aux0`). It also reads `flying_item_user_data` |
+| `panorama_renderer` | `#texture`, `#texture_file_system`, `#uv_offset_x`, `#gesture_mouse_delta_x`, `#scroll_button_release`, `#can_scroll_left`, `#can_scroll_right` |
+| `animated_gif_renderer` | `#gif_path`, `#pause_gif` |
+| `qr_code_renderer` | `#qr_code_content`. When it is created it reads the control properties `background_color` and `foreground_color` |
+| `bohr_model_renderer` | `proton_count`, `neutron_count`, `electron_count`, `init_model` |
+| `enchanting_book_renderer` | `#open` |
+
+The NetEase guide's `#item_mod_value`, `#item_mod_id` and `#item_micro_item_value` do not exist in either build.
 
 ## Names seen only in the binary
 

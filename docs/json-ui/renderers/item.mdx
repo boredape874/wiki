@@ -6,6 +6,7 @@ sources:
   - repo-guide
   - bedrock-samples
   - private-research
+  - netease-dev-guide
 ---
 
 `inventory_item_renderer`는 `#item_id_aux` 숫자 하나로 아이템을 그린다. 값은 `아이템 번호 x 65536 + 데이터 값`이고 인챈트 반짝임은 32768을 더한다(ANI-23). 텍스처 경로로 그릴 때와 달리 블록이 3D로 나오고 반짝임도 나온다.
@@ -42,6 +43,10 @@ sources:
 | 없음 또는 빈 문자열 | 256 x 65536 이하 | 그대로 둔다 |
 
 변수(`"$n"`)와 바인딩으로 넣은 이름, 실행 중에 바인딩되는 숫자는 이 처리를 거치지 않는다.
+
+## 코드가 읽는 다른 키
+
+`inventory_item_renderer`가 `#item_id_aux` 밖에 읽는 키다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). `#fade_in_icon_time_seconds`, `#item_lodestone_tracking_handle`, `#banner_patterns`, `#banner_colors`, `#shield_base_color`, `#shield_is_active`, `#decorated_pot_sherds`, `#serialized_actor_pose`, `#armor_trim_material`. 위 ANI-61의 키와 따로 있는 목록이다. 키마다의 화면 효과는 확인하지 않았다(출처: netease-dev-guide). 넷이즈 가이드의 `#item_mod_value`, `#item_mod_id`, `#item_micro_item_value`는 두 빌드에 없다.
 
 ## 레이어
 

@@ -9,6 +9,7 @@ sources:
   - bedrock-wiki
   - private-research
   - netease-mcdocs
+  - netease-dev-guide
 ---
 
 Images are drawn by `image` controls. The basics are stretching one texture (`keep_ratio: false`), covering the control while keeping the ratio (`fill`, ANI-55), repeating it (`tiled`), stretching while preserving corners with 9-slice, and showing only part of it (`clip_ratio`). What the engine draws directly (item icons, player models, hearts) is the `custom` type + `renderer`, collected separately in the [Renderers](./renderers/index.mdx) category. What changes over time is animation (`anim_type`).
@@ -70,6 +71,8 @@ The values and arguments of `anim_type` (NB-601): `alpha` (real number, opacity)
 The full list of `easing` (NB-602): `linear`, `spring`, `in_quad`, `out_quad`, `in_out_quad`, `in_cubic`, `out_cubic`, `in_out_cubic`, `in_quart`, `out_quart`, `in_out_quart`, `in_quint`, `out_quint`, `in_out_quint`, `in_sine`, `out_sine`, `in_out_sine`, `in_expo`, `out_expo`, `in_out_expo`, `in_circ`, `out_circ`, `in_out_circ`, `in_bounce`, `out_bounce`, `in_out_bounce`, `in_back`, `out_back`, `in_out_back`, `in_elastic`, `out_elastic`, `in_out_elastic`. Of these, vanilla uses only 14 (ANI-10).
 
 Animation properties (NB-601): `anim_type`, `duration` (seconds), `next` (the animation to follow after it ends), `destroy_at_end`, `play_event`, `end_event`, `start_event`, `reset_event`, `easing`, `from`, `to`, `initial_uv`, `fps`, `frame_count`, `frame_step`, `reversible` (run backwards after ending), `resettable`, `scale_from_starting_alpha`, `activated`. Of these, the engine ignores `start_event` and `activated` (ANI-19), and it reads `frame_step` but does not use it in playback (ANI-09).
+
+The keys and defaults the `flip_book` parser reads are `fps` (0), `frame_count` (1), `frame_step` (1.0), `reversible` (false) and `looping` (true), and `initial_uv` is read separately `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The NetEase guide's `frame_count`, `fps` and `reversible` exist internationally too, and `initial_frame` does not exist in either build (Source: netease-dev-guide). The keys common to all animations are `duration`, `next`, `destroy_at_end`, `wait_until_rendered_to_play`, `play_event`, `end_event`, `reset_event`, `easing` and `resettable` `{code (binary)}` (Windows 1.26.65, 1.26.70.3). `orientation` was not checked in this research.
 
 ## Images
 

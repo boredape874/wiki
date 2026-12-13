@@ -44,7 +44,7 @@ The in-game measurement records for this section are in [Content and rendering c
 
 ## NetEase China Edition only features
 
-The `netease:*` features in the NetEase China Edition guide do not exist on the international edition. The BDS 1.26.70.3 Linux binary contains no `netease` string `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). Using a `netease:*` component logs `this component was found in the input, but is not present in the Schema`, and the result differs by kind `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13).
+The `netease:*` features in the NetEase China Edition guide do not exist on the international edition. The BDS 1.26.70.3 Linux binary contains no `netease` string `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). Using a `netease:*` component logs `this component was found in the input, but is not present in the Schema`, and the result differs by kind `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). The client executable (Windows 1.26.65, 1.26.70.3) also contains no `netease` string, and the NetEase guide's `use_colormap`, `preload_textures_list` and `flipbook_textures_items` are absent too. By contrast, `water_fog_distance` and `water_surface_transparency` do exist in the client `{code (binary)}` (Windows 1.26.65, 1.26.70.3) (Source: netease-dev-guide).
 
 - Items: `netease:customtips`, `netease:fuel` and the description field `custom_item_type` only log errors and the item still registers (the field is ignored).
 - Blocks: `netease:render_layer` and `netease:aabb` leave the block unregistered.

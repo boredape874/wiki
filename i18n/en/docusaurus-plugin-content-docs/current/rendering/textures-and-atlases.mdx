@@ -2,7 +2,7 @@
 title: Textures and atlases
 description: terrain_texture.json and the terrain atlas, size rules, the 26.30 padding removal, mipmaps, flipbooks, compositing, tint and color maps, fonts, glyphs, UI materials and panoramas
 sidebar_position: 7
-sources: [private-research, bedrock-wiki, ms-learn]
+sources: [private-research, bedrock-wiki, ms-learn, netease-dev-guide]
 ---
 
 # Textures and atlases
@@ -32,6 +32,8 @@ The key of `texture_data` is the `texture` value of the block's `material_instan
 - **2026-06 mipmap and atlas bugs**: Changing `num_mip_levels`, `padding` and `texture_name` also changes vanilla. `num_mip_levels` 0 hid water and lava seams. The texture bug appeared only after turning on the pack and rejoining the world, and atlas bleeding showed on cross textures. The Marketplace forbids modifying vanilla files and requires `textures/<studio>/<project>/`.
 - **Other atlas bugs**: Deleting an atlas texture can break animated block textures. White lines in UVs are a texture transfer bug with no workaround (2026-07-27). Black grids seen at a distance or purple-black flashes come from flipbook mipmaps or a missing `terrain_texture` entry. In a pack with large texture array variants in `terrain_texture` (about 300, 492 entries with 1~18 variants each), block textures break at random on all devices. The cause was confirmed to be texture variants, and removing variants stops it. It was reported as MCPE-244074 and Mojang has not fixed it. The `minecraft:web` block texture array gives an "un-weighted textures" warning, and cobwebs have no variants.
 - **26.60**: Small textures stay blurry when first loaded (while loading), and in the 26.60 Preview the 3D crosshair renders oddly at extreme angles (may be anisotropic filtering).
+
+- **`name:number` block texture names**: when a block texture name matches the regex `^(\w+):([0-9]+)$`, the client looks up the `terrain_texture.json` entry by the part before `:` and uses the number as an index into that entry's `textures` array. The index is 0-based, and an index at or beyond the array length uses element 0. The whole name is never looked up as a key first, so a key shaped like `word:digits` cannot be found under that name. Do not name keys that way. `\w` matches only letters, digits and `_`, so names containing `.` or `-` are not affected. A number beyond 32-bit range throws `stoi argument out of range`. No code catching the exception in that call was found, and whether the game actually exits was not measured. The NetEase guide calls this number an atlas index and reports a crash (Source: netease-dev-guide) `{code (binary)}` (Windows 1.26.65, 1.26.70.3).
 
 ## Mipmaps
 

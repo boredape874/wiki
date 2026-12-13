@@ -2,7 +2,7 @@
 title: Materials and shaders
 description: .material syntax and inheritance, states, defines, blend, stencil and depth fields, recipes for emission, translucency, outlines and seeing through walls, materials under VV, material.bin shaders
 sidebar_position: 5
-sources: [private-research, bedrock-wiki, ms-learn]
+sources: [private-research, bedrock-wiki, ms-learn, netease-dev-guide]
 ---
 
 # Materials and shaders
@@ -49,7 +49,7 @@ Most vanilla entity materials descend from `entity_static`. Following one villag
 | `samplerStates` | Per-sampler `textureFilter`, `textureWrap`, `shaderStage`. Values are in the enum table below |
 | `msaaSupport` | Multisampling support: `NonMSAA`, `MSAA`, `Both` `{code}` |
 | `stencilRefOverride` | Boolean. Setting `stencilRef` writes the same value to the front and back reference and also turns this flag on `{code}` |
-| `depthBias`, `slopeScaledDepthBias` | Float. Depth bias values. There is no range check, and the value with its sign flipped is stored in the rasterizer state. The default is unknown `{code}`. Materials given `5.0`, `-5.0`, `1000000.0`, `-1000000.0` and a `slopeScaledDepthBias` of `100000.0` and `-100000.0` were accepted without an error log. Of 11 cubes, only the two given `5.0` and `-5.0` were not visible, and the reason is unknown. When an entity with the default material (red) and an entity with the changed material (blue) were spawned at the same position and `depthBias` was set to 1000, -1000, 50000, -50000, 1000000 and -1000000 and `slopeScaledDepthBias` to 1000 and -1000, only the blue one was visible in both spawn orders. Neither size nor sign changed the z order, so no effect was visible. Whether the bias is not applied or the setup was insufficient was not settled `{measured}` |
+| `depthBias`, `slopeScaledDepthBias` | Float. Depth bias values. There is no range check, and the value with its sign flipped is stored in the rasterizer state. The default for both is 0 `{code (binary)}` (Windows 1.26.65, 1.26.70.3). Materials given `5.0`, `-5.0`, `1000000.0`, `-1000000.0` and a `slopeScaledDepthBias` of `100000.0` and `-100000.0` were accepted without an error log. Of 11 cubes, only the two given `5.0` and `-5.0` were not visible, and the reason is unknown. When an entity with the default material (red) and an entity with the changed material (blue) were spawned at the same position and `depthBias` was set to 1000, -1000, 50000, -50000, 1000000 and -1000000 and `slopeScaledDepthBias` to 1000 and -1000, only the blue one was visible in both spawn orders. Neither size nor sign changed the z order, so no effect was visible. Whether the bias is not applied or the setup was insufficient was not settled `{measured}` |
 | `primitiveMode` | String enum: `None`, `QuadList`, `TriangleList`, `TriangleStrip`, `LineList`, `Line`. Case sensitive; an unknown value is skipped without a log `{code}`. Materials given `LineList` and `Line` loaded and spawned with no crash or log line, and the drawn shape could not be told to be a line because the entity was half buried in the ground `{measured}` |
 | `renderTargetFormats` | An array of arrays (one string array per render target). The 28 value names are in the table below. A wrong entry becomes `UNKNOWN_TEXTURE_FORMAT` (0) `{code}` |
 | `samplerIndex` in `samplerStates`, `field` in `vertexFields` | Sampler index (only 0 to 7 are accepted, and an entry with 8 or more is skipped whole without a log; a missing key means 0), vertex field name `{code}` |
@@ -90,6 +90,40 @@ The 10 names and bits of `states` are as follows. `states` sets the bits to 0 an
 | `EnableAlphaToCoverage` | `0x200` | adds the `ALPHA_TO_COVERAGE` define |
 
 The cull mode is none if `DisableCulling` is set, front-face culling if `InvertCulling` is set, and the default cull mode otherwise. The color write mask is 0 if `DisableColorWrite` is set; otherwise RGB, with alpha added only when `DisableAlphaWrite` is absent. `PolygonOffset` is an ignored name, so it only logs `Render state ... is ignored and will have no effect`.
+
+### Constructor defaults and unread fields `{code (binary)}`
+
+These are the defaults the Windows 1.26.65 material constructor sets. They remain when the file has no such key (the `depthBias` fields are read the same way in 1.26.70.3). Combined with the `blendSrc`, `blendDst`, `alphaSrc`, `alphaDst` defaults above (SourceAlpha, OneMinusSrcAlpha, One, OneMinusSrcAlpha), this table matches the defaults the NetEase guide lists (Source: netease-dev-guide).
+
+| Field | Default |
+|---|---|
+| `textureFilter` | `Point` |
+| `textureWrap` | `Repeat` |
+| `msaaSupport` | `NonMSAA`. When an internal global setting is on, it is forced to `NonMSAA` regardless of the file value |
+| `primitiveMode` | `TriangleList` |
+| `depthFunc` | `Less` |
+| `depthBias`, `slopeScaledDepthBias` | 0 |
+| `stencilRef` | 0 |
+| `stencilReadMask`, `stencilWriteMask` | `0xffffffff` |
+| `stencilRefOverride` | `false`. Giving `stencilRef` sets it to `true` |
+
+- `geometryShader` is read alongside `vertexShader` and `fragmentShader`, as the NetEase guide describes (Source: netease-dev-guide).
+- `depthBiasOGL`, `slopeScaledDepthBiasOGL` and `vrGeometryShader` are not read by the international client (1.26.65, 1.26.70.3). They appear to be NetEase-only fields (Source: netease-dev-guide).
+- Whether the renderer uses the buffer's current value when `stencilRefOverride` is `false` is unknown, because the consuming code was not read.
+- Details such as function addresses are in native-notes/netease-guide/results-reverse.md.
+
+### Pack merging and applying defines `{code (binary)}` (Windows 1.26.65, 1.26.70.3)
+
+- Material files at the same path are read per pack and first merged as JSON. Objects merge recursively and the later value wins for the same key. Keys are compared by the part before `:`, so `entity_alphatest` and `entity_alphatest:entity` are the same entry, and the later key name is kept.
+- Arrays are not unioned. The later array replaces the elements at the same indices, and only the extra tail elements of a longer earlier array are kept. So when two packs both write `+defines` for the same material, the earlier pack's values at the same indices are lost. That packs are merged from the end of the resource list toward the front, making the end the lowest-priority pack, is an inference.
+- `defines`, `+defines` and `-defines` are then applied once to the merged JSON. If `defines` exists, `+defines` and `-defines` are not read; otherwise `+defines` is applied and then `-defines`.
+- `samplerStates` uses the plain key if present and falls back to `+samplerStates`. No code reads `-samplerStates`.
+- The NetEase guide's order of "all overrides, then all adds, then all removes" does not match international behavior (Source: netease-dev-guide).
+- This comes from reading the code; it was not measured in game with two packs.
+
+### The list file `materials/common.json` `{code (binary)}` (Windows 1.26.65)
+
+`materials/common.json` is always loaded, followed by `materials/fancy.json` or `materials/sad.json` depending on the graphics (fancy) setting. List entries read `path`, `defines`, `+defines` and `-defines`. Writing `tag` gives the message `key "%s" is no longer supported, please remove`. The on-screen effect was not verified (Source: netease-dev-guide).
 
 ### Example: linking an alpha test entity material to a client entity
 

@@ -2,7 +2,7 @@
 title: 텍스처와 아틀라스
 description: terrain_texture.json과 지형 아틀라스, 크기 규칙, 26.30 패딩 제거, 밉맵, 플립북, 합성·틴트·컬러맵, 폰트·글리프·UI 머티리얼·파노라마
 sidebar_position: 7
-sources: [private-research, bedrock-wiki, ms-learn]
+sources: [private-research, bedrock-wiki, ms-learn, netease-dev-guide]
 ---
 
 # 텍스처와 아틀라스
@@ -32,6 +32,8 @@ sources: [private-research, bedrock-wiki, ms-learn]
 - **2026-06 밉맵·아틀라스 버그**: `num_mip_levels`, `padding`, `texture_name`을 바꾸면 바닐라도 바뀐다. `num_mip_levels` 0으로 물·용암 이음매를 숨겼다. 텍스처 버그는 팩을 켜고 월드에 재접속한 뒤에만 나타나고 교차 텍스처에서 아틀라스 번짐이 보였다. Marketplace는 바닐라 파일 수정을 금지하고 `textures/<studio>/<project>/`를 요구한다.
 - **기타 아틀라스 버그**: 아틀라스 텍스처를 지우면 애니메이션 블록 텍스처가 깨질 수 있다. UV의 흰 선은 텍스처 전송 버그로 우회책이 없다(2026-07-27). 멀리서 보이는 검은 격자나 보라-검정 번쩍임은 플립북 밉맵이나 `terrain_texture` 항목 누락 때문이다. `terrain_texture`의 textures 배열 변형이 큰 팩(약 300개, 492개 항목에 변형 1~18개)에서 모든 기기의 블록 텍스처를 무작위로 깨뜨린다. 원인은 텍스처 변형으로 확인됐고 변형을 지우면 멈춘다. MCPE-244074로 보고됐고 Mojang 수정은 없다. `minecraft:web` 블록 텍스처 배열은 "un-weighted textures" 경고를 내며 거미줄에는 변형이 없다.
 - **26.60**: 작은 텍스처가 처음 로드될 때 흐릿하게 남고(로딩 중), 26.60 프리뷰에서 3D 조준점이 극단 각도에서 이상하게 렌더링된다(이방성 필터링일 수 있음).
+
+- **`이름:번호` 블록 텍스처 이름**: 블록 텍스처 이름이 정규식 `^(\w+):([0-9]+)$`에 맞으면 클라이언트는 `:` 앞 이름으로 `terrain_texture.json` 항목을 찾고, 뒤 숫자를 그 항목 `textures` 배열의 번호로 쓴다. 번호는 0부터 세고 배열 길이 이상이면 0번을 쓴다. 이름 전체를 먼저 키로 찾지 않으므로 `word:digits` 꼴의 키는 그 이름으로 찾을 수 없다. 키 이름을 이런 꼴로 짓지 않는다. `\w`는 영문, 숫자, `_`만 맞으므로 `.`이나 `-`가 든 이름에는 적용되지 않는다. 숫자가 32비트 정수를 넘으면 `stoi argument out of range` 예외가 난다. 이 호출 안에서 예외를 잡는 코드는 확인하지 못했고 게임이 실제로 꺼지는지는 실측하지 않았다. 넷이즈 가이드는 이 번호를 아틀라스 번호라 부르고 크래시한다고 적는다(출처: netease-dev-guide) `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3).
 
 ## 밉맵
 

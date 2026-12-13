@@ -7,6 +7,7 @@ sources:
   - bedrock-samples
   - private-research
   - netease-mcdocs
+  - netease-dev-guide
 ---
 
 Four renderers draw a player or an entity inside UI. An international resource pack cannot draw custom models in UI, and what these renderers draw is fixed.
@@ -43,3 +44,16 @@ These were measured with a probe pack (`UKP`) that lays out on the HUD the keys 
 - **[ANI-42]** Adding `rotate_mode: "auto"` and `scale_*` 0.6 to the `property_bag` of the NPC edit screen skin list portrait (`npc_interact.skin_model`) from a resource pack changed nothing. Only the hovered skin turned, and the portraits turned along when the real NPC turned its head. The NPC screen controller writes, for each `skins_collection` cell, `scale_*`, `rotate_*` and `translate_*` (the values stored with the skin entry), `skin`, `actor_id` (the NPC being edited) and `rotate_mode` (`auto` only for the hovered cell, empty text for the rest) into the bag again. The portraits on this screen cannot be transformed by a pack. `{measured, code (binary)}` ([Source](../../reference/source-abbreviations.mdx): UKP, NB-957, NB-898 (Windows 1.26.70.3))
 
 Why `actor_id` cannot be bound at run time is in BND-38 (bindings cut integers to 32 bits). Per-key measurements and a comparison with the other entity renderers are in the design document [Drawing entity portraits with actor_portrait_renderer](../../design/hidden-elements/actor-portrait-renderer.mdx).
+
+## Keys the code reads (player renderers)
+
+These are the keys the client code reads `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The on-screen effect of each key was not verified (Source: netease-dev-guide). Function addresses are in native-notes/netease-guide/results-reverse.md.
+
+| Renderer | Keys read |
+| --- | --- |
+| `paper_doll_renderer` | `#skin_rotation`, `#set_target_rotation`, `#pack_id`, `#skin_idx`, `#skin_name`, `#animation_to_play`, `#animation_to_play_when_done`, `#sound_to_play`, `#disable_head_follow_mouse`, `#force_dirty_animation`, `#custom_rot_y`, `#gesture_delta_source`, `#gesture_mouse_delta_x`. `#force_skin_update` is read only by 1.26.65 and the string is absent from 1.26.70.3 |
+| `live_player_renderer` | `#look_at_cursor` |
+| `name_tag_renderer` | `#playername`, `#x_padding`, `#y_padding` |
+| `actor_portrait_renderer` | `actor_id`, `scale_x/y/z`, `rotate_x/y/z`, `translate_x/y/z`, `use_live_animation`, `rotate_mode` (value `auto`), `skin`. It also reads `variant` and `mark_variant` inside `skin` |
+
+The NetEase guide's `#player_uuid` does not exist in either build. Only the control property `use_uuid` does.

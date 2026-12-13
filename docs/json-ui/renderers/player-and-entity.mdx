@@ -7,6 +7,7 @@ sources:
   - bedrock-samples
   - private-research
   - netease-mcdocs
+  - netease-dev-guide
 ---
 
 UI 안에 플레이어나 엔티티를 그리는 렌더러는 넷이다. 국제판 리소스 팩은 커스텀 모델을 UI에 그릴 수 없고, 이 렌더러들이 그리는 대상도 정해져 있다.
@@ -43,3 +44,16 @@ UI 안에 플레이어나 엔티티를 그리는 렌더러는 넷이다. 국제�
 - **[ANI-42]** NPC 편집 화면의 외형 목록 초상(`npc_interact.skin_model`)에 리소스 팩이 `property_bag`의 `rotate_mode: "auto"`와 `scale_*` 0.6을 더해도 바뀌지 않았다. 호버한 외형만 돌았고, 초상은 실제 NPC가 고개를 돌리면 따라 돌았다. NPC 화면 컨트롤러는 `skins_collection` 칸마다 `scale_*`, `rotate_*`, `translate_*`(외형 항목의 저장값), `skin`, `actor_id`(편집 중인 NPC), `rotate_mode`(hover 칸만 `auto`, 나머지는 빈 글)를 bag에 다시 써 넣는다. 이 화면의 초상은 팩으로 변환할 수 없다. `{실측, 코드(바이너리)}` ([출처](../../reference/source-abbreviations.mdx): UKP, NB-957, NB-898 (Windows 1.26.70.3))
 
 `actor_id`를 실행 중에 바인딩으로 넣을 수 없는 이유는 BND-38(바인딩이 정수를 32비트로 자름)에 있다. 키별 실측과 다른 엔티티 렌더러 비교는 기획 문서 [actor_portrait_renderer로 엔티티 초상 그리기](../../design/hidden-elements/actor-portrait-renderer.mdx)에 있다.
+
+## 코드가 읽는 키 (플레이어 렌더러)
+
+클라이언트 코드가 읽는 키를 모은 것이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 키마다 화면에 나타나는 효과는 확인하지 않았다(출처: netease-dev-guide). 함수 주소는 native-notes/netease-guide/results-reverse.md에 있다.
+
+| 렌더러 | 읽는 키 |
+| --- | --- |
+| `paper_doll_renderer` | `#skin_rotation`, `#set_target_rotation`, `#pack_id`, `#skin_idx`, `#skin_name`, `#animation_to_play`, `#animation_to_play_when_done`, `#sound_to_play`, `#disable_head_follow_mouse`, `#force_dirty_animation`, `#custom_rot_y`, `#gesture_delta_source`, `#gesture_mouse_delta_x`. `#force_skin_update`는 1.26.65만 읽고 1.26.70.3에는 문자열이 없다 |
+| `live_player_renderer` | `#look_at_cursor` |
+| `name_tag_renderer` | `#playername`, `#x_padding`, `#y_padding` |
+| `actor_portrait_renderer` | `actor_id`, `scale_x/y/z`, `rotate_x/y/z`, `translate_x/y/z`, `use_live_animation`, `rotate_mode`(값 `auto`), `skin`. `skin` 안의 `variant`, `mark_variant`도 읽는다 |
+
+넷이즈 가이드의 `#player_uuid`는 두 빌드에 없다. 컨트롤 속성 `use_uuid`만 있다.

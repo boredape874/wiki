@@ -44,7 +44,7 @@ sources:
 
 ## 넷이즈 중국판 전용 기능
 
-넷이즈 중국판 가이드에 나오는 `netease:*` 기능은 국제판에 없다. BDS 1.26.70.3 Linux 바이너리에는 `netease` 문자열이 없다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). `netease:*` 컴포넌트를 쓰면 `this component was found in the input, but is not present in the Schema`가 로그에 남고, 결과는 종류마다 다르다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
+넷이즈 중국판 가이드에 나오는 `netease:*` 기능은 국제판에 없다. BDS 1.26.70.3 Linux 바이너리에는 `netease` 문자열이 없다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). `netease:*` 컴포넌트를 쓰면 `this component was found in the input, but is not present in the Schema`가 로그에 남고, 결과는 종류마다 다르다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 클라이언트 실행 파일(Windows 1.26.65, 1.26.70.3)에도 `netease` 문자열이 없고, 넷이즈 가이드의 `use_colormap`, `preload_textures_list`, `flipbook_textures_items`도 없다. 반대로 `water_fog_distance`, `water_surface_transparency`는 클라이언트에 있다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3)(출처: netease-dev-guide).
 
 - 아이템: `netease:customtips`, `netease:fuel`, description의 `custom_item_type`은 오류만 남기고 아이템은 등록된다(필드는 무시).
 - 블록: `netease:render_layer`, `netease:aabb`는 블록이 등록되지 않는다.

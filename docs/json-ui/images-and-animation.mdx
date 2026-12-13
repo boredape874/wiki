@@ -9,6 +9,7 @@ sources:
   - bedrock-wiki
   - private-research
   - netease-mcdocs
+  - netease-dev-guide
 ---
 
 이미지는 `image` 컨트롤이 그린다. 텍스처 한 장을 늘리고(`keep_ratio: false`), 비율을 지킨 채 컨트롤을 덮고(`fill`, ANI-55), 반복하고(`tiled`), 9-slice로 모서리를 보존하며 늘리고, 일부만 보이게(`clip_ratio`) 하는 것이 기본기다. 엔진이 직접 그리는 것(아이템 아이콘, 플레이어 모델, 하트)은 `custom` 타입 + `renderer`이고 [렌더러](./renderers/index.mdx) 카테고리에 따로 모았다. 시간에 따라 변하는 것은 애니메이션(`anim_type`)이다.
@@ -70,6 +71,8 @@ sources:
 `easing`의 전체 목록(NB-602): `linear`, `spring`, `in_quad`, `out_quad`, `in_out_quad`, `in_cubic`, `out_cubic`, `in_out_cubic`, `in_quart`, `out_quart`, `in_out_quart`, `in_quint`, `out_quint`, `in_out_quint`, `in_sine`, `out_sine`, `in_out_sine`, `in_expo`, `out_expo`, `in_out_expo`, `in_circ`, `out_circ`, `in_out_circ`, `in_bounce`, `out_bounce`, `in_out_bounce`, `in_back`, `out_back`, `in_out_back`, `in_elastic`, `out_elastic`, `in_out_elastic`. 이 중 바닐라가 쓰는 것은 14개뿐이다(ANI-10).
 
 애니메이션 속성(NB-601): `anim_type`, `duration`(초), `next`(끝난 뒤 이어질 애니메이션), `destroy_at_end`, `play_event`, `end_event`, `start_event`, `reset_event`, `easing`, `from`, `to`, `initial_uv`, `fps`, `frame_count`, `frame_step`, `reversible`(끝난 뒤 거꾸로 실행), `resettable`, `scale_from_starting_alpha`, `activated`. 이 가운데 `start_event`와 `activated`는 엔진이 무시하고(ANI-19), `frame_step`은 읽기만 하고 재생에 쓰지 않는다(ANI-09).
+
+`flip_book` 파서가 읽는 키와 기본값은 `fps`(0), `frame_count`(1), `frame_step`(1.0), `reversible`(false), `looping`(true)이고 `initial_uv`는 따로 읽는다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 넷이즈 가이드의 `frame_count`, `fps`, `reversible`은 국제판에도 있고 `initial_frame`은 두 빌드에 없다(출처: netease-dev-guide). 모든 애니메이션에 공통인 키는 `duration`, `next`, `destroy_at_end`, `wait_until_rendered_to_play`, `play_event`, `end_event`, `reset_event`, `easing`, `resettable`이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). `orientation`은 이 조사에서 확인하지 않았다.
 
 ## 이미지
 

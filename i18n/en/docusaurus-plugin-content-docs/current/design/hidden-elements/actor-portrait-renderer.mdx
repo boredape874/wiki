@@ -158,7 +158,7 @@ This compares the other renderers that draw entities or characters. The keys and
 | `live_horse_renderer` | a mob in the world | `#entity_id` (string only; written as an integer it draws nothing) | always looks at the cursor, with no key to turn it off | horse screen |
 | `live_player_renderer` | the local player | cannot be picked | fixed front view. With `#look_at_cursor: true` the head and body look at the cursor | inventory screen |
 | `hud_player_renderer` | the local player | cannot be picked | fixed at an angle. Drawn only for a few seconds after the player state changes | HUD doll |
-| `paper_doll_renderer` | a model built from a skin, not a world entity | the selected skin, `#skin_idx` with `#pack_id`, `#skin_name`, `#player_uuid` | `rotation` (`auto`, `gesture_x`, `custom_y`), `#custom_rot_y`, `#set_target_rotation`. Animations are picked with `#animation_to_play` | pause screen, skin screens |
+| `paper_doll_renderer` | a model built from a skin, not a world entity | the selected skin, `#skin_idx` with `#pack_id`, `#skin_name` | `rotation` (`auto`, `gesture_x`, `custom_y`), `#custom_rot_y`, `#set_target_rotation`. Animations are picked with `#animation_to_play` | pause screen, skin screens |
 | `equipment_preview_renderer` | the item worn by an armor stand it creates itself | `#item_id_aux`, dye color, armor trim | fixed angle | smithing table |
 
 ### 7.1 Keys and conditions per renderer
@@ -181,7 +181,7 @@ This compares the other renderers that draw entities or characters. The keys and
 
 **`paper_doll_renderer`**
 - Draws: a player model built from a skin, not a world entity. It draws even in menus without a world.
-- Skin choice: the control properties `use_selected_skin` (default true), `use_uuid`, `use_skin_by_name`, and `#skin_idx`, `#pack_id`, `#skin_name`, `#player_uuid` in `property_bag`.
+- Skin choice: the control properties `use_selected_skin` (default true), `use_uuid`, `use_skin_by_name`, and `#skin_idx`, `#pack_id`, `#skin_name` in `property_bag`. `#player_uuid` is not a key in either build (`use_uuid` exists only as a control property) `{code (binary)}` (Windows 1.26.65, 1.26.70.3).
 - Rotation: the control property `rotation` picks `auto` (accumulated time x 30 degrees), `gesture_x` (drag) or `custom_y` (the `#custom_rot_y` value), and `starting_rotation` and `camera_tilt_degrees` set the start angle and camera tilt. Given `#set_target_rotation`, it turns to that angle and then goes back to its previous mode. Vanilla turns on `auto` with `#skin_rotation`.
 - Animation: picked with `#animation_to_play`, `#animation_to_play_when_done` and `#sound_to_play`. With `#disable_head_follow_mouse` the head does not follow the cursor.
 
