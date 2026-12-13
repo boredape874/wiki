@@ -1,0 +1,23 @@
+ContentLog2026-12-13_23-39-43_1.txt
+23:40:48[UI][error]-UI Control: hud_screen | UI Control: variables_button_mappings_and_controls | UI Control: safezone_screen_matrix | UI Control: inner_matrix | UI Control: safezone_screen_panel | UI Control: root_screen_panel | UI Control: root_panel | UI Control: jui70_ne_1_kit | UI Control: left | UI Control: n08_flipbook | On Control Path: /hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/jui70_ne_1_kit/left/n08_flipbook/frame | ----------------------------------------------------
+Unknown properties found in def[f_frame] from namespace[ne1def]
+- Unknown property [initial_frame]
+----------------------------------------------------
+
+23:40:48[UI][error]-JSON UI binding loop detected: View bindings on property '#n' form a cycle
+
+23:40:48[UI][error]-JSON UI binding loop detected: View bindings on property '#n' form a cycle
+
+23:40:48[UI][error]-JSON UI binding loop detected: View bindings on property '#n' form a cycle
+
+23:41:50[UI][error]-UI Control: hud_screen | UI Control: variables_button_mappings_and_controls | UI Control: safezone_screen_matrix | UI Control: inner_matrix | UI Control: safezone_screen_panel | UI Control: root_screen_panel | UI Control: root_panel | UI Control: jui70_ne_1_kit | UI Control: left | UI Control: n08_flipbook | On Control Path: /hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/jui70_ne_1_kit/left/n08_flipbook/frame | ----------------------------------------------------
+Unknown properties found in def[f_frame] from namespace[ne1def]
+- Unknown property [initial_frame]
+----------------------------------------------------
+
+23:41:50[UI][error]-JSON UI binding loop detected: View bindings on property '#n' form a cycle
+
+23:41:50[UI][error]-JSON UI binding loop detected: View bindings on property '#n' form a cycle
+
+23:41:50[UI][error]-JSON UI binding loop detected: View bindings on property '#n' form a cycle
+

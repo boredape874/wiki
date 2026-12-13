@@ -10,6 +10,7 @@ sources:
   - bedrock-samples
   - repo-guide
   - bedrock-dot-dev-docs
+
 ---
 
 # Blocks
@@ -88,6 +89,7 @@ The spelling is `light_dampening` (not damping). A block that uses geometry must
 
 - Put `terrain_texture.json` (singular) and `item_texture.json` in `RP/textures/`. Putting the `.png` extension in a path breaks PBR texture sets. Invalid JSON or a UTF-8-SIG (BOM) file gives `failed to parse`.
 - The lang key is `tile.<ns>:<id>.name`. Do not use uppercase in identifiers.
+- After removing the pack from a world, an already placed custom block still reports `ne:persist` from `getBlock().typeId` and `BlockTypes.get` returns nothing (`isAir` is false). `testforblock` throws a `CommandError` containing `Unexpected "ne:persist"`. After adding the pack back, all 4 positions were restored, including one in the same subchunk where a block update was caused next to it (two stone blocks placed with script `setBlockType`) `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). On the client, with the pack removed all six custom blocks look like dirt-like brown blocks and `/testforblock` reports that spot as `%tile.ne5:opq.name`. After the pack was added back, all six, including those in the updated subchunk, were restored to their original look `{measured}` (Windows 1.26.70.3, 2026-12-13).
 - Put `menu_category` directly inside `description` (not inside `traits`). Values are lowercase (`"Construction"` or the typo `menu_catagory` silently hides it from creative). To hide, use `"none"` or omit it (omitting was allowed again from Preview 26.20.23). If you use `replace_block_item`, the item's menu_category takes priority. `register_to_creative_menu` stopped working in 1.26.20. Put `traits` inside `description` too.
 
 ### Reading the Content Log
@@ -629,6 +631,7 @@ For `explosion_resistance` of `minecraft:destructible_by_explosion` use the blas
 ## 16. What blocks cannot do and entity alternatives
 
 - Impossible (replace with entities or scripts): falling/gravity blocks (a custom falling entity with the same texture), animation controllers and continuous animation, chests/containers (before 26.50 block_entity), signs/text, custom fluids, barrier visibility, end gateway effect, blocks visible through walls, non-solid blocks that cannot be attached, blocking mob pathing (decided by the entity-side `behavior.avoid_block`), setting vanilla map colors, modifying/replacing vanilla blocks, dispenser detection, XP drops from blocks (scripts needed), neighbor change events in the 26.60 stable API (`onNeighborChanged` is in the beta API and on the 27.0.20 preview, see [Hooks](#hooks)).
+- Vanilla `falling_block` moves each tick by `v' = v - 0.04; y += v'; v = v' * 0.98` (gravity, move, drag, in that order). Recording sand falling 20 blocks every tick matched with a velocity error of at most 6.9e-08 and a position error of at most 1.9e-06, while assuming `v = v * 0.98 - 0.04` drifted the position by up to 1.9e-02 `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). A custom falling entity can imitate this formula.
 - Entity alternative patterns: interactive furniture, item displays, storage drawers and pedestals are made with invisible entities (summoned on placement, removed on destruction, collision from entity components). Inventory block = inventory entity, and `player.openInventory` does not exist. An entity chest can despawn on close and save its inventory with scripts, but many entities cause lag. To protect against `/kill @e`, give minimum health 1. Needing one more click on a furniture entity is because the hitbox is small, so enlarge the hitbox. The detailed entity-side rules are in section 16 of [Entities](./entities.mdx).
 - Custom heads are 16-direction and wearable. The charged creeper drop is hardcoded, and only the wither skeleton loot is data-driven. Block geometry has no Molang, so there are only 4 head bones.
 - What custom wood sets lack (2026-02): sign text, double slab pick block, shelf item display/comparator, block sounds for sound blocks, lava flammability (added later in 1.26.20).

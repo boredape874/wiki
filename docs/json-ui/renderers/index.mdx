@@ -86,6 +86,34 @@ ANI-46과 ANI-47은 Windows 1.26.65.1 클라이언트를 역컴파일해 읽은 
 | `web_view_renderer` | 1 | |
 | `splash_text_renderer` | 1 | |
 
+## 렌더러별 `property_bag` 키 (클라이언트 코드)
+
+클라이언트가 렌더러마다 읽는 키를 코드에서 모은 것이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 두 빌드에서 같은 키를 읽는다. 키마다 화면에 나타나는 효과는 확인하지 않았다. 아이템, 플레이어와 엔티티, 진행 막대는 각 하위 페이지에 따로 적었다.
+
+| 렌더러 | 읽는 키 |
+| --- | --- |
+| `flying_item_renderer` | `flying_item_count`와, 뒤에 0부터 세는 번호가 붙는 `flying_item_id_aux`, `flying_item_origin_position_x`, `flying_item_origin_position_y`, `flying_item_origin_scale`, `flying_item_destination_position_x`, `flying_item_destination_position_y`, `flying_item_destination_scale`(예: `flying_item_id_aux0`). `flying_item_user_data`도 읽는다 |
+| `panorama_renderer` | `#texture`, `#texture_file_system`, `#uv_offset_x`, `#gesture_mouse_delta_x`, `#scroll_button_release`, `#can_scroll_left`, `#can_scroll_right` |
+| `animated_gif_renderer` | `#gif_path`, `#pause_gif` |
+| `qr_code_renderer` | `#qr_code_content`. 만들 때 컨트롤 속성 `background_color`, `foreground_color`를 읽는다 |
+| `bohr_model_renderer` | `proton_count`, `neutron_count`, `electron_count`, `init_model` |
+| `enchanting_book_renderer` | `#open` |
+
+
+게임에서 잰 효과는 다음과 같다(Windows 1.26.70.3, 싱글 월드, HUD에 올린 컨트롤) `{실측}`(Windows 1.26.70.3, 2026-12-13). 위 표는 키 이름이고, 아래는 그 값을 바꿨을 때 화면에 나온 것이다. 아래에 적지 않은 키는 효과를 재지 않았다.
+
+- `qr_code_renderer`의 `#qr_code_content`: 값이 있으면 QR이 그려지고, 키가 없거나 빈 문자열이면 아무것도 그려지지 않는다.
+- `animated_gif_renderer`의 `#gif_path`: 디스크 절대 경로만 그려졌다(`/`와 `\` 둘 다). `textures/...` 꼴은 확장자가 있어도 없어도 비었다. `#pause_gif: true`는 첫 장에서 멈췄다.
+- `panorama_renderer`의 `#texture`: `property_bag`에 직접 적은 값은 13가지를 시험해 모두 그려지지 않았다. 다른 이름의 속성에 값을 두고 `view` 바인딩으로 `#texture`와 `#texture_file_system`에 넘기면 그려졌다. 그려진 조합은 `textures/...` 경로(예: `textures/ne2/pano`)에 `InUserPackage`를 준 것과, 확장자를 포함한 절대 경로에 `RawPath`를 준 것이다(둘 다 `rotation: gesture_x`, `bilinear: true`).
+
+```json
+"property_bag": { "#t": "textures/ne2/pano", "#f": "InUserPackage" },
+"bindings": [
+  { "binding_type": "view", "source_property_name": "#t", "target_property_name": "#texture" },
+  { "binding_type": "view", "source_property_name": "#f", "target_property_name": "#texture_file_system" }
+]
+```
+
 ## 바이너리에서만 보이는 이름
 
 Windows 1.26.65 클라이언트는 렌더러 이름 대부분을 한 문자열로 갖고 있지 않다. 17자 이상 이름은 16바이트 조각 두 개로 나눠 비교하기 때문에, 문자열 검색으로 이름을 찾으면 `inventory_item_renderer`조차 나오지 않는다. 조각을 이어 붙여 복원한 이름 가운데 바닐라 43종에 없는 것은 `background_renderer` 하나였다. 이 이름은 ANI-05대로 HUD와 일시정지 화면에서 아무것도 그리지 않았다. `{코드(바이너리), 실측}`

@@ -7,6 +7,7 @@ sources:
   - bedrock-wiki
   - ms-learn
   - bedrock-samples
+
 ---
 
 # 레시피, 스미딩, 아이템 태그
@@ -64,7 +65,7 @@ sources:
 
 ### 레시피 해금
 
-1.20.10 이후 플레이어가 레시피를 해금한다. manifest의 `min_engine_version`이 1.20.11 이상(1.20.30 권장)이어야 한다. 레시피가 보이지 않으면 `"unlock": { "context": "AlwaysUnlocked" }`를 넣는다. `unlock`을 빼서 레시피 책에서 숨기려 하면 레시피가 크래시한다. 태그로 해금하는 기능은 폐기됐다는 보고가 있다(2026-10). `unlock` 배열은 `{ "item": ..., "data": ...}`(인벤토리에 그 아이템이 있으면 해금)와 `{ "context": ... }`(`AlwaysUnlocked`, `PlayerInWater`: 처음 물에 들어갈 때, `PlayerHasManyItems`: 인벤토리에 10개 넘는 아이템)를 쓴다. 제작대는 `"unlock": {"context": "AlwaysUnlocked"}`다.
+1.20.10 이후 플레이어가 레시피를 해금한다. manifest의 `min_engine_version`이 1.20.11 이상(1.20.30 권장)이어야 한다. 레시피가 보이지 않으면 `"unlock": { "context": "AlwaysUnlocked" }`를 넣는다. format 1.20.10과 1.26.70 레시피에서 `unlock`을 빼면 `1.20+ Recipes require unlock data`가 로그에 남고 레시피가 등록되지 않는다(크래시는 없었다) `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). format 1.12와 1.20.0 파일은 `unlock` 없이도 로드된다. 태그로 해금하는 기능은 폐기됐다는 보고가 있다(2026-10). `unlock` 배열은 `{ "item": ..., "data": ...}`(인벤토리에 그 아이템이 있으면 해금)와 `{ "context": ... }`(`AlwaysUnlocked`, `PlayerInWater`: 처음 물에 들어갈 때, `PlayerHasManyItems`: 인벤토리에 10개 넘는 아이템)를 쓴다. 제작대는 `"unlock": {"context": "AlwaysUnlocked"}`다.
 
 ## 3. 규칙과 제한 (커뮤니티 보고)
 
@@ -82,6 +83,11 @@ sources:
 - 염료로 다시 칠하는 레시피는 모든 대상 아이템에 `"minecraft:tags": {"tags": ["ns:tag"]}`를 주고 shapeless 재료와 `unlock`에 `{"tag": "ns:tag"}`를 쓴다(바닐라 예 bedrock-samples `behavior_pack/recipes/bowl.json`).
 - 양조 레시피는 format 1.20.10 `minecraft:recipe_brewing_mix`, tags `["brewing_stand"]`, input/reagent/output으로 쓴다(예: `minecraft:potion_type:awkward` + `minecraft:speckled_melon`, 결과 `minecraft:potion_type:healing`). 입출력은 겹치지 않는 아이템이어야 하고 출력은 항상 하나이며 데이터 값을 쓸 수 없다.
 - 자체 레시피와 연료를 가진 커스텀 화로 컴포넌트는 없다. 자체 레시피 태그를 가진 커스텀 제작대나 스크립트를 쓰고, "Better Smelters" 애드온이 템플릿을 제공한다. 제련 후 남는 커스텀 양동이는 명령/스크립트로 처리한다.
+- 재료의 `"durability":[1,100]`은 오류 없이 무시된다. 클라이언트에는 와일드카드(`MetadataValue:32767`) 재료로 전달됐다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
+- 같은 identifier의 레시피 파일 두 개는 `JSON: recipes/n06_b.json has duplicate identifier in same pack: ne:n06_dup`를 내고 두 번째 파일이 버려지며 첫 파일의 레시피만 남는다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
+- shapeless/석재 절단기 재료의 `count: 2`는 오류 없이 받아지고 클라이언트에는 Count:1 입력 두 개로 펼쳐져 전달됐다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
+- smithing 재료 `minecraft:diamond`는 `Smithing Transform Recipe: ne:n08_diamond addition item must have the 'minecraft:transform_materials' tag.`로 거부된다. addition에 아이템을 쓰려면 그 태그가 필요하다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
+- 결과 아이템이 없으면 `The Item: ne:nothing is missing or invalid, can't make the recipe`와 `Recipe result malformed`가 나고 레시피가 거부된다(크래시 없음) `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
 
 ## 4. 스미딩
 

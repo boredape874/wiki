@@ -43,6 +43,10 @@ On world entry, every numeric `#item_id_aux` in a `property_bag` is rewritten fr
 
 A name given by a variable (`"$n"`) or a binding, and a number bound at run time, do not go through this pass.
 
+## Other keys the code reads
+
+These are keys `inventory_item_renderer` reads besides `#item_id_aux` `{code (binary)}` (Windows 1.26.65, 1.26.70.3): `#fade_in_icon_time_seconds`, `#item_lodestone_tracking_handle`, `#banner_patterns`, `#banner_colors`, `#shield_base_color`, `#shield_is_active`, `#decorated_pot_sherds`, `#serialized_actor_pose`, `#armor_trim_material`. This list is separate from the keys in ANI-61 above. The on-screen effect of each key was not verified.
+
 ## Layer
 
 When the sum of ancestor layers is high, item icons are not drawn. In a chest screen they drew up to a sum of 94 and not from 99. The limit computed from the code is effective layer 100. The details are in [ANI-38 in the renderer overview](./index.mdx#common-rules).

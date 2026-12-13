@@ -1,0 +1,2 @@
+import { make } from './lib/ne-world.mjs';
+export const { extraFiles, behavior, cases } = make({ big: false, water: { water_surface_color: '#ff0000', water_fog_color: '#ff0000', water_surface_transparency: 0.1, water_fog_distance: 5 } });

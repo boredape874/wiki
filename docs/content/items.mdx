@@ -9,6 +9,7 @@ sources:
   - ms-learn
   - bedrock-samples
   - repo-guide
+
 ---
 
 # 아이템
@@ -96,6 +97,7 @@ block_placer 아이템은 `minecraft:icon`을 생략하면 블록의 3D 아이�
 - 열린 월드에서는 개발 팩의 커스텀 아이템이 다시 불러와도 등록되지 않을 수 있다. 게임을 완전히 재시작한다.
 - 아이템 JSON은 BP `items/`에 두며 그 아래 하위 폴더도 된다(`recipes/`도 같음). "minecraft:weapon ... 1.21.60" 오류는 지금 고치는 아이템이 아니라 다른 아이템 파일에서 올 수 있다. 정식판에서 "elements not in the schema"가 나면 프리뷰 전용 키를 썼는지 의심한다. MCTools가 만든 파일은 낡은 키를 낼 수 있다. 파일 하나에는 아이템 하나만 두고 `description` 블록을 한 파일에서 되풀이하지 않는다.
 - 식별자에는 예약된 `minecraft:` 네임스페이스를 쓰지 않는다. 엔티티, 어태처블, 아이템에 같은 식별자를 주면 충돌한다. `worldedit:brush`는 바닐라 brush와 충돌한 것으로 보이며 `brush2`로 바꾸니 정상이었다.
+- 네임스페이스 없는 식별자 `caomei`(format 1.26.70)는 등록이 거부된다: `Item 'caomei' (format_version: 1.26.70) cannot be registered because no 1.16.100+ Vanilla format version exists!`. `ItemTypes.get`은 `caomei`와 `minecraft:caomei` 모두 비었고 `new ItemStack("caomei")`는 `Invalid item identifier 'caomei'.`를 던진다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 메시지가 네임스페이스 부재를 직접 말하지는 않는다.
 
 ### 이름과 로어
 
@@ -177,6 +179,7 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
 - 아이템 다이나믹 프로퍼티로 탄창 같은 아이템별 데이터를 저장한다. 쇠뇌 ItemStack의 다이나믹 프로퍼티가 사라지는 버그 보고가 있다.
 - "book" 아이템 컴포넌트로 편집 가능한 책을 연다는 보고가 있다. `{단일 보고}`
 - 아이템 잠금은 `item_lock` 모드 `lock_in_slot`(또는 `lock_in_inventory`)을 명령이나 스크립트로 준다. 잠금 텍스트 도배는 `gamerule showtags false`로 끈다. 모험 모드 곡괭이는 Can Destroy 속성을 가진 ItemStack을 준다.
+- `/give <player> apple 1 0 {"minecraft:keep_on_death":{}}`와 `{"minecraft:item_lock":{"mode":"lock_in_inventory"}}`(`lock_in_slot`도 같음)는 모두 성공한다. 스크립트 `ItemStack.keepOnDeath`는 true, `lockMode`는 `inventory`/`slot`으로 읽혔다. `kill` 뒤 keep_on_death 아이템은 남고 나머지는 드롭됐다(잠금 아이템도 드롭) `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
 - 스크립트로 도구 채굴 속도를 동적으로 바꿀 수 없고 점프 높이 컴포넌트도 없다. 에임 어시스트 JSON 카테고리는 `BP/aim_assist/categories/*.json`에 카메라 프리셋과 함께 두고 켜는 시점은 스크립트가 정한다.
 
 ## 6. 사용 시간, 음식, 쿨다운
@@ -406,6 +409,7 @@ geometry 루트 뼈에는 `"binding": "q.item_slot_to_bone_name(c.item_slot)"`�
 ### 방어구 어태처블
 
 - 바닐라 방식은 파일 두 개(손에 든 표시와 착용 레이어, 예 `netherite_helmet.json`, `netherite_helmet.player.json`)다. 착용 레이어는 `parent_setup`(예: `v.chest_layer_visible = 0.0;`), geometry `geometry.player.armor.chestplate`, materials `armor`/`armor_enchanted`, 텍스처 `textures/models/armor/...`, 렌더 컨트롤러 `controller.render.armor`를 쓴다. 한 모델로 세트 전체를 쓸 때는 part visibility로 관계없는 뼈를 숨긴다. 어태처블은 식별자당 하나뿐이라 큰 방어구 아이콘을 원하면 아이템 어태처블과 방어구 어태처블을 합쳐 렌더 컨트롤러로 geometry/텍스처를 고른다.
+- 방어구 어태처블의 `parent_setup`에 `variable.helmet_layer_visible = 0.0;`을 두면 플레이어의 `helmet` 본이 숨는다. 플레이어에 머리 위 상자 둘을 더하고 오른쪽 상자(본 이름 `helmet`)에 바닐라 `controller.render.player.third_person`과 같은 `part_visibility` 식을 준 도우미 본으로 확인했다. 투구 없음, `parent_setup` 없음, 1.0에서는 상자가 둘 다 보였고 0.0에서만 `helmet` 상자가 사라졌으며 투구 모델은 정상으로 나왔다. 겉 레이어가 있는 실제 스킨으로는 보지 않았다 `{실측}`(Windows 1.26.70.3, 2026-12-13). 어태처블에 렌더 컨트롤러를 둘 때의 1인칭 동작은 [어태처블과 아이템](../rendering/attachables-and-items.mdx)에 있다.
 - 머리 등에 붙이려면 방어구식 어태처블은 뼈 폴더 경로로 붙으니 플레이어 머리 geometry와 같은 실제 경로(예: `body/head/head/pumpkin_cubes`)에 뼈를 중첩한다. 스케일된 몹에서 `head` 뼈에 붙인 어태처블은 머리와 함께 스케일된다.
 - 착용 방어구 어태처블은 1인칭에서 보이지 않는다. 유일한 우회법은 클라이언트 플레이어 엔티티 렌더 컨트롤러를 수정하는 것이다(호환성 저하).
 - 커스텀 geometry 엔티티의 바닐라 갑옷은 RP 클라이언트 엔티티 `description`에 `"enable_attachables": true`를 둔다. 휴머노이드가 아닌 모델에는 부위별 어태처블과 geometry를 RP `attachables/`에 만든다. 한 엔티티에만 적용하려면 고유 어태처블 식별자(예: `minecraft:diamond_helmet.jenny`)와 `item` 맵 Molang 조건 `"item": {"minecraft:diamond_helmet": "query.owner_identifier == 'ns:jenny'"}`을 쓴다(바닐라 식별자를 재사용하면 그 갑옷을 입은 모든 몹이 바뀐다). 아이템 ID는 정확해야 한다(`minecraft:diamond_chestplate`). 틀리면 content log에도 나오지 않는다. 바닐라 `animation.armor.chestplate.offset`/`animation.armor.helmet.offset`을 animate하고 몸통 갑옷에는 `armor`/`armor_enchanted`, 투구에는 `entity_alphatest`/`entity_alphatest_glint`를 쓴다. 플레이어가 아닌 착용자 감지는 `q.owner_identifier != 'minecraft:player'`이고 속성으로 갑옷 부위를 숨기려면 `"part_visibility":[{"head":"q.has_property('test:your_property') ? q.property('test:your_property') != 1 : true"}]`를 쓴다.

@@ -91,6 +91,8 @@ my_pack.title=§l나의 팩
 
 TXT-26~TXT-29는 네이티브 클라이언트(Windows 1.26.65.1, 일부는 Android 1.26.52.3)를 역컴파일해 읽은 코드를 Windows 1.26.65.1 게임에서 확인한 것이다(2026-11-20). 시험 창은 애드온 `addons/json-ui-claims`의 `juc_tester.json`이다. 크기는 `ui_tree`의 사각형(GUI 단위)으로, 글자 모양은 스크린숏으로 판정했다.
 
+중국어와 한글이 섞인 한 줄(`Ag1 中文测试 한글`)을 `font_type`별로 그리면 `font_type`이 없거나 `default`, `rune`, `MinecraftTen`이면 줄 전체가 unicode 글꼴로 바뀌고, `smooth`는 줄 전체를 자기 글꼴로 유지하며, `unicode`는 그대로 unicode다. 영문만 있는 줄은 모두 자기 글꼴이다. 중국어가 들어가도 무조건 unicode 글꼴로 바뀌는 것은 아니다. 글꼴에 그 글자가 있는지로 갈린다는 TXT-03과 맞는다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
+
 ## 글자 폭과 줄 배치
 
 - **[TXT-32]** 기본 글꼴(`normal`)의 ASCII 글자 진행 폭: `! ' , . : ; i |` 2, `` ` ``와 `l` 3, 공백과 `" ( ) * I [ ] t { }` 4, `< > f k` 5, `@ ~` 7, 나머지 출력 가능한 ASCII 6. label의 측정 폭은 진행 폭의 합 그대로다(`AAAA` 24, `iiii` 8, `WWWW` 24). 굵게(TXT-29의 `l` 형식 코드)는 유니코드 글자를 포함해 글자마다 1을 더한다(굵게 `AAAA` 28). 진행 폭에는 글자 뒤 1 px 사이 칸이 들어 있다. `{실측, 코드(바이너리)}` ([출처](../reference/source-abbreviations.mdx): 2026-12-11 Windows 1.26.70.3 실측 r2, jui70-txtuni, NB-525, NB-529 (Windows 1.26.70.3))

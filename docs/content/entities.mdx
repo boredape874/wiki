@@ -10,6 +10,7 @@ sources:
   - bedrock-samples
   - repo-guide
   - bedrock-dot-dev-docs
+
 ---
 
 # 엔티티 (동작 쪽)
@@ -388,6 +389,8 @@ BP 엔티티 파일(`BP/entities/*.json`)은 `minecraft:entity` 아래에 `descr
 - `can_power_jump` `{충돌}`: 점프할 때 하차를 일으켰다는 보고와 이것으로 만든 탱크가 동작했다는 보고가 있다.
 - 커스텀 안장 아이템 표시는 재접속하면 사라지고 `minecraft:saddle`만 유지된다. 안장이 보이지 않으면 BP의 `minecraft:is_saddled`를 확인한다.
 - 소유자만 탈 수 있는 테이밍 탈것은 "탑승자가 주인" JSON 필터가 없으니 스크립트를 쓴다. Happy ghast/ghastling은 서서 탈 수 있는 이동 플랫폼이고 `"minecraft:is_collidable": {}`로 위에 설 수 있다.
+- 기본 탑승 정원은 좌석 수와 같다. `seat_count` 2에 좌석 2개면 `addRider`가 true, true, false였고 좌석 3개(`seat_count` 3)면 3명까지 탔다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 인원 한도는 좌석별 `min_rider_count`/`max_rider_count`로 정한다.
+- 좌석 활성화는 탑승자 수 N 기준이다. N이 `min_rider_count` 이상 `max_rider_count` 이하인 좌석만 쓰이고 기존 탑승자는 다시 배정된다. 좌석 s0(min 0, max 1), s1(min 2, max 2), s2(min 2, max 2)에서 r1은 처음 s0 `(0,1,0)`에 앉았다가 r2가 타자 s1 `(0,1,1)`로 옮겨졌고 r2는 s2 `(0,1,-1)`에 앉았다. 세 번째 `addRider`는 false였다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
 
 ## 8. 투사체
 

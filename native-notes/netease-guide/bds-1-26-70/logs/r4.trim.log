@@ -1,0 +1,342 @@
+r4.log:[2026-12-13 14:39:37:408 WARN] [Scripting] [NE] script loaded
+r4.log:[2026-12-13 14:39:37:418 ERROR] [Blocks] block_definitions | development_behavior_packs/ne | blocks/n12_pv_perm.json |  -> permutations[0] -> components -> minecraft:part_visibility: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:418 ERROR] [Blocks] block_definitions | development_behavior_packs/ne | blocks/n03_max16.json |  -> components -> minecraft:max_stack_size: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:418 ERROR] [Blocks] block_definitions | development_behavior_packs/ne | blocks/n20_render_layer.json |  -> components -> netease:render_layer: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:418 ERROR] [Blocks] block_definitions | development_behavior_packs/ne | blocks/n20_aabb.json |  -> components -> netease:aabb: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:418 ERROR] [Blocks] block_definitions | development_behavior_packs/ne | blocks/n12_pv_nogeo.json |  -> components -> minecraft:part_visibility: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:418 ERROR] [Blocks] block_definitions | development_behavior_packs/ne | blocks/n12_pv.json |  -> components -> minecraft:part_visibility: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Error Parsing Item 'ne:n20_fuel':
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> netease:fuel: this component was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Error Parsing Item 'ne:n01_chorus':
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> on_use_action: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> on_use_range: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item] Item 'caomei' (format_version: 1.26.70) cannot be registered because no 1.16.100+ Vanilla format version exists!
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Error Parsing Item 'ne:n02_both':
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:max_damage: this component was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Error Parsing Item 'ne:n01_cooldown':
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> cooldown_type: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> cooldown_time: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Error Parsing Item 'ne:n01_cooldown_chorus':
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> on_use_action: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> on_use_range: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> cooldown_type: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> cooldown_time: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Error Parsing Item 'ne:n01_str_low':
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> minecraft:food -> saturation_modifier: invalid numeric value'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Error Parsing Item 'ne:n20_customtips':
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> components -> netease:customtips: this component was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Error Parsing Item 'ne:n20_cit':
+r4.log:[2026-12-13 14:39:37:566 ERROR] [Item]  Failed to parse field ' -> description -> custom_item_type: this member was found in the input, but is not present in the Schema'
+r4.log:[2026-12-13 14:39:37:596 WARN] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_1160 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:597 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_12660 | minecraft:entity |  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:597 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_12660 | minecraft:entity | ERROR: Entity 'ne:n11_lookat_12660' failed to load from JSON: parse errors occurred:  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:597 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_1260 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:597 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_1260 | minecraft:entity | ERROR: Entity 'ne:n11_peek_1260' failed to load from JSON: parse errors occurred:  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:597 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_12630 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:597 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_12630 | minecraft:entity | ERROR: Entity 'ne:n11_peek_12630' failed to load from JSON: parse errors occurred:  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:598 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n15_veh_max | minecraft:entity |  -> components -> minecraft:rideable -> max_rider_count: this member was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:598 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n15_veh_max | minecraft:entity | ERROR: Entity 'ne:n15_veh_max' failed to load from JSON: parse errors occurred:  -> components -> minecraft:rideable -> max_rider_count: this member was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:598 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_1260 | minecraft:entity |  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:598 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_1260 | minecraft:entity | ERROR: Entity 'ne:n11_lookat_1260' failed to load from JSON: parse errors occurred:  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:598 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_12630 | minecraft:entity |  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:598 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_12630 | minecraft:entity | ERROR: Entity 'ne:n11_lookat_12630' failed to load from JSON: parse errors occurred:  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Json] w1 | actor_definitions | development_behavior_packs/ne | ne:n15_veh_max_1160 | minecraft:entity | components | minecraft:rideable | max_rider_count | child 'max_rider_count' not valid here.
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_121100 | minecraft:entity |  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_121100 | minecraft:entity | ERROR: Entity 'ne:n11_lookat_121100' failed to load from JSON: parse errors occurred:  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek | minecraft:entity | ERROR: Entity 'ne:n11_peek' failed to load from JSON: parse errors occurred:  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat | minecraft:entity |  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat | minecraft:entity | ERROR: Entity 'ne:n11_lookat' failed to load from JSON: parse errors occurred:  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 WARN] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_12150 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_121100 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:599 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_121100 | minecraft:entity | ERROR: Entity 'ne:n11_peek_121100' failed to load from JSON: parse errors occurred:  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:600 ERROR] [Json] w1 | actor_definitions | development_behavior_packs/ne | ne:n15_veh_max_1200 | minecraft:entity | components | minecraft:rideable | max_rider_count | child 'max_rider_count' not valid here.
+r4.log:[2026-12-13 14:39:37:600 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n20_cet | minecraft:entity |  -> components -> netease:custom_entity_type: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:600 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n20_cet | minecraft:entity | ERROR: Entity 'ne:n20_cet' failed to load from JSON: parse errors occurred:  -> components -> netease:custom_entity_type: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:601 WARN] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_lookat_12150 | minecraft:entity |  -> components -> minecraft:lookat: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:601 WARN] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_1120 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:601 WARN] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_1200 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:602 WARN] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_1210 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:602 ERROR] [Log] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_12660 | minecraft:entity |  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:602 ERROR] [Actor] w1 | actor_definitions | development_behavior_packs/ne | ne:n11_peek_12660 | minecraft:entity | ERROR: Entity 'ne:n11_peek_12660' failed to load from JSON: parse errors occurred:  -> components -> minecraft:behavior.peek: this component was found in the input, but is not present in the Schema
+r4.log:[2026-12-13 14:39:37:947 ERROR] [Molang] w1 | n14_is_biome | query.is_biome('plains') ? 1 : 0 | Failed to resolve query query.is_biome.  Either the query does not exist or it is not supported in this context.
+r4.log:[2026-12-13 14:39:37:947 ERROR] [Molang] w1 | n14_is_biome | query.is_biome('plains') ? 1 : 0 | unrecognized token: query.is_biome('plains') ? 1 : 0
+r4.log:[2026-12-13 14:39:37:948 ERROR] [Molang] w1 | n14_get_height_at | query.get_height_at(v.worldx, v.worldz) | Failed to resolve query query.get_height_at.  Either the query does not exist or it is not supported in this context.
+r4.log:[2026-12-13 14:39:37:948 ERROR] [Molang] w1 | n14_get_height_at | query.get_height_at(v.worldx, v.worldz) | unrecognized token: query.get_height_at(v.worldx, v.worldz)
+r4.log:[2026-12-13 14:39:37:948 ERROR] [FeatureRegistry] w1 | n14_get_height_at | y must be provided, either as a Molang expression string or as a sub-object
+r4.log:[2026-12-13 14:39:37:980 ERROR] [FeatureRegistry] w1 | ne:n13_hellcave | The feature uses the feature type 'minecraft:hell_cave_carver_feature', which is considered internal and thus not compatible with this engine version of the game.
+r4.log:[2026-12-13 14:39:37:980 ERROR] [FeatureRegistry] w1 | No definition found for feature 'ne:n13_hellcave'
+r4.log:[2026-12-13 14:39:37:980 ERROR] [FeatureRegistry] w1 | No definition found for feature 'ne:n13_does_not_exist'
+r4.log:[2026-12-13 14:39:38:062 ERROR] [Recipes] recipes/n08_diamond.json | ne:n08_diamond | Smithing Transform Recipe: ne:n08_diamond addition item must have the 'minecraft:transform_materials' tag.
+r4.log:[2026-12-13 14:39:38:062 ERROR] [Recipes] recipes/n04_12010.json | ne:n04_12010 | 1.20+ Recipes require unlock data
+r4.log:[2026-12-13 14:39:38:062 ERROR] [Recipes] recipes/n10_nothing.json | ne:n10_nothing | The Item: ne:nothing is missing or invalid, can't make the recipe
+r4.log:[2026-12-13 14:39:38:062 ERROR] [Recipes] recipes/n10_nothing.json | ne:n10_nothing | Recipe result malformed
+r4.log:[2026-12-13 14:39:38:063 ERROR] [Recipes] JSON: recipes/n06_b.json has duplicate identifier in same pack: ne:n06_dup
+r4.log:[2026-12-13 14:39:38:063 ERROR] [Recipes] recipes/n04_12670.json | ne:n04_12670 | 1.20+ Recipes require unlock data
+r4.log:[2026-12-13 14:39:38:063 ERROR] [Recipes] recipes/n08_diamond_2670.json | ne:n08_diamond_2670 | Smithing Transform Recipe: ne:n08_diamond_2670 addition item must have the 'minecraft:transform_materials' tag.
+r4.log:[2026-12-13 14:39:42:149 WARN] [Scripting] [NE] Y0=-60 top=minecraft:grass_block
+r4.log:[2026-12-13 14:39:42:154 WARN] [Scripting] [NE] REG item ne:n01_chorus ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:154 WARN] [Scripting] [NE] REG item ne:n01_ctl ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:154 WARN] [Scripting] [NE] REG item ne:n01_cooldown ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:154 WARN] [Scripting] [NE] REG item ne:n01_cooldown_chorus ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:154 WARN] [Scripting] [NE] REG item ne:n01_str_low ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:154 WARN] [Scripting] [NE] REG item ne:n02_both ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item ne:n02_stack_only ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item ne:n02_dur_stack ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item ne:n02_dur_only ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item ne:n02_ctl ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item caomei ItemTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item ne:n20_customtips ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item ne:n20_fuel ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item ne:n20_ctl ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item ne:n20_cit ItemTypes.get=REG
+r4.log:[2026-12-13 14:39:42:155 WARN] [Scripting] [NE] REG item minecraft:caomei ItemTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG block ne:n03_max16 BlockTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG block ne:n03_ctl BlockTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG block ne:n12_pv BlockTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG block ne:n12_pv_perm BlockTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG block ne:n12_pv_nogeo BlockTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG block ne:n20_render_layer BlockTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG block ne:n20_aabb BlockTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_ctl EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_1120 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_1120 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_1160 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_1160 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_1200 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_1200 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_1210 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_1210 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_12150 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_12150 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_121100 EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_121100 EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_1260 EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_1260 EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_12630 EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_12630 EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_lookat_12660 EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n11_peek_12660 EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n15_veh EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:156 WARN] [Scripting] [NE] REG entity ne:n15_veh_max EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] REG entity ne:n15_veh_sc3 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] REG entity ne:n15_veh_max_1160 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] REG entity ne:n15_veh_max_1200 EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] REG entity ne:n15_rider EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] REG entity ne:n16_veh EntityTypes.get=REG
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] REG entity ne:n20_cet EntityTypes.get=MISSING
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n01_chorus=64 durability=none
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n01_ctl=16 durability=none
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n01_cooldown=64 durability=none
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n01_cooldown_chorus=64 durability=none
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n01_str_low=64 durability=none
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n02_both=64 durability=none
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n02_stack_only=64 durability=none
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n02_dur_stack=64 durability={"max":10}
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n02_dur_only=64 durability={"max":10}
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N02/N01 maxAmount ne:n02_ctl=64 durability=none
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N03 ItemStack ne:n03_max16 THROW Error: Invalid item identifier 'ne:n03_max16'.
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N03 new ItemStack(ne:n03_ctl).maxAmount=64
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N09 new ItemStack(caomei) THROW Error: Invalid item identifier 'caomei'.
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N09 new ItemStack(minecraft:caomei) THROW Error: Invalid item identifier 'minecraft:caomei'.
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N09 new ItemStack(ne:caomei) THROW Error: Invalid item identifier 'ne:caomei'.
+r4.log:[2026-12-13 14:39:42:157 WARN] [Scripting] [NE] N10 ItemStack ne:nothing THROW Error: Invalid item identifier 'ne:nothing'.
+r4.log:[2026-12-13 14:39:42:649 WARN] [Scripting] [NE] N13 place feature ne:n13_hellcave THROW CommandError: Error occurred with parsing command params: Syntax error: Unexpected "ne:n13_hellcave": at "e feature >>ne:n13_hellcave<< 30 -57 30"
+r4.log:[2026-12-13 14:39:42:649 WARN] [Scripting] [NE] N13 place feature ne:n13_ctl successCount=0
+r4.log:[2026-12-13 14:39:42:649 WARN] [Scripting] [NE] N13 place feature ne:n14_sb successCount=0
+r4.log:[2026-12-13 14:39:42:649 WARN] [Scripting] [NE] N13 place feature ne:n13_does_not_exist THROW CommandError: Error occurred with parsing command params: Syntax error: Unexpected "ne:n13_does_not_exist": at "e feature >>ne:n13_does_not_exist<< 30 -57 30"
+r4.log:[2026-12-13 14:39:42:649 WARN] [Scripting] [NE] N13 place feature ne:nonexistent_feature THROW CommandError: Error occurred with parsing command params: Syntax error: Unexpected "ne:nonexistent_feature": at "e feature >>ne:nonexistent_feature<< 30 -57 30"
+r4.log:[2026-12-13 14:39:43:150 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_lookat' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:150 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_peek' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:151 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_ctl OK typeId=ne:n11_ctl valid=true
+r4.log:[2026-12-13 14:39:43:151 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_1120 OK typeId=ne:n11_lookat_1120 valid=true
+r4.log:[2026-12-13 14:39:43:151 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_1120 OK typeId=ne:n11_peek_1120 valid=true
+r4.log:[2026-12-13 14:39:43:151 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_1160 OK typeId=ne:n11_lookat_1160 valid=true
+r4.log:[2026-12-13 14:39:43:151 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_1160 OK typeId=ne:n11_peek_1160 valid=true
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_1200 OK typeId=ne:n11_lookat_1200 valid=true
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_1200 OK typeId=ne:n11_peek_1200 valid=true
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_1210 OK typeId=ne:n11_lookat_1210 valid=true
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_1210 OK typeId=ne:n11_peek_1210 valid=true
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_12150 OK typeId=ne:n11_lookat_12150 valid=true
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_12150 OK typeId=ne:n11_peek_12150 valid=true
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_121100 THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_lookat_121100' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_121100 THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_peek_121100' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_1260 THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_lookat_1260' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_1260 THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_peek_1260' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_12630 THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_lookat_12630' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_12630 THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_peek_12630' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_lookat_12660 THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_lookat_12660' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n11_peek_12660 THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n11_peek_12660' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] N11/N20 spawn ne:n20_cet THROW InvalidArgumentError: Invalid value passed to argument [0]. 'ne:n20_cet' is not a valid entity type.
+r4.log:[2026-12-13 14:39:43:152 WARN] [Scripting] [NE] EVT playerSpawn Steve initial=true
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1200 at {"x":60.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1200 at {"x":60.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1200 at {"x":60.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1210 at {"x":63.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1210 at {"x":63.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1210 at {"x":63.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_ctl at {"x":66.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_ctl at {"x":66.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1210 at {"x":66.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1210 at {"x":66.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1210 at {"x":66.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1120 at {"x":69.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1120 at {"x":69.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1120 at {"x":69.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_12150 at {"x":69.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1120 at {"x":72.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1120 at {"x":72.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1120 at {"x":72.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_12150 at {"x":72.5,"y":-60,"z":8.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1160 at {"x":75.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1160 at {"x":75.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1160 at {"x":75.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1160 at {"x":78.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1160 at {"x":78.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_peek_1160 at {"x":78.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n15_rider at {"x":45.5,"y":-60,"z":20.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1200 at {"x":81.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1200 at {"x":81.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n11_lookat_1200 at {"x":81.5,"y":-60,"z":5.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive minecraft:pig at {"x":39.49,"y":-60,"z":-3.51}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive minecraft:pig at {"x":39.49,"y":-60,"z":-3.51}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n15_rider at {"x":40.5,"y":-59,"z":19.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n16_veh at {"x":40.5,"y":-60,"z":20.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n15_rider at {"x":40.5,"y":-59,"z":21.5}
+r4.log:[2026-12-13 14:39:46:150 WARN] [Scripting] [NE] N11 alive ne:n15_rider at {"x":26.5,"y":-60,"z":20.5}
+r4.log:[2026-12-13 14:39:48:150 WARN] [Scripting] [NE] N15-default veh=ne:n15_veh rideable comp=yes seatCount=2 controllingSeat=0 seats=[{},{}] familyTypes=undefined vehLoc={"x":10.5,"y":-60,"z":20.5} rot={"y":0,"x":0}
+r4.log:[2026-12-13 14:39:49:151 WARN] [Scripting] [NE] sim spawned at {"x":1.5,"y":-57,"z":4.5} gamemode=Survival
+r4.log:[2026-12-13 14:39:49:152 WARN] [Scripting] [NE] N15-default addRider(r1) returned true
+r4.log:[2026-12-13 14:39:49:152 WARN] [Scripting] [NE] EVT playerSpawn SimBot initial=true
+r4.log:[2026-12-13 14:39:49:651 WARN] [Scripting] [NE] N15-default after r1: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":0},"ridingOn":"ne:n15_veh"}]
+r4.log:[2026-12-13 14:39:50:650 WARN] [Scripting] [NE] N15-default addRider(r2) returned true
+r4.log:[2026-12-13 14:39:50:650 WARN] [Scripting] [NE] N01 sim at {"x":20.5,"y":-60,"z":60.5} gm=Survival
+r4.log:[2026-12-13 14:39:51:150 WARN] [Scripting] [NE] N15-default after r2: getRiders().length=2 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":0},"ridingOn":"ne:n15_veh"},{"r":"r2","off":{"x":0,"y":1,"z":1},"ridingOn":"ne:n15_veh"}]
+r4.log:[2026-12-13 14:39:52:150 WARN] [Scripting] [NE] N15-default addRider(r3) returned false
+r4.log:[2026-12-13 14:39:52:650 WARN] [Scripting] [NE] N15-default after r3: getRiders().length=2 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":0},"ridingOn":"ne:n15_veh"},{"r":"r2","off":{"x":0,"y":1,"z":1},"ridingOn":"ne:n15_veh"},{"r":"r3","off":{"x":5,"y":0,"z":0},"ridingOn":null}]
+r4.log:[2026-12-13 14:39:52:650 WARN] [Scripting] [NE] N01 ne:n01_ctl before pos={"x":20.5,"y":-60,"z":60.5} hunger=20 sel=0
+r4.log:[2026-12-13 14:39:52:650 WARN] [Scripting] [NE] N01 ne:n01_ctl useItemInSlot returned true
+r4.log:[2026-12-13 14:39:52:651 WARN] [Scripting] [NE] EVT itemStartUse SimBot ne:n01_ctl
+r4.log:[2026-12-13 14:39:52:751 WARN] [Scripting] [NE] EVT itemCompleteUse SimBot ne:n01_ctl
+r4.log:[2026-12-13 14:39:52:751 WARN] [Scripting] [NE] EVT itemStopUse SimBot ne:n01_ctl useDuration=0
+r4.log:[2026-12-13 14:39:54:651 WARN] [Scripting] [NE] N01 ne:n01_ctl after 40 ticks pos={"x":20.5,"y":-60,"z":60.5} slotItemAmount=1 hunger=20
+r4.log:[2026-12-13 14:39:55:650 WARN] [Scripting] [NE] N15-seatcount3 veh=ne:n15_veh_sc3 rideable comp=yes seatCount=3 controllingSeat=0 seats=[{},{},{}] familyTypes=undefined vehLoc={"x":20.5,"y":-60,"z":20.5} rot={"y":0,"x":0}
+r4.log:[2026-12-13 14:39:55:651 WARN] [Scripting] [NE] N01 ne:n01_ctl after 60 ticks pos={"x":20.5,"y":-60,"z":60.5} slotItemAmount=1
+r4.log:[2026-12-13 14:39:56:651 WARN] [Scripting] [NE] N15-seatcount3 addRider(r1) returned true
+r4.log:[2026-12-13 14:39:57:150 WARN] [Scripting] [NE] N15-seatcount3 after r1: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":0},"ridingOn":"ne:n15_veh_sc3"}]
+r4.log:[2026-12-13 14:39:58:151 WARN] [Scripting] [NE] N15-seatcount3 addRider(r2) returned true
+r4.log:[2026-12-13 14:39:58:651 WARN] [Scripting] [NE] N01 ne:n01_chorus before pos={"x":20.5,"y":-60,"z":60.5} hunger=19 sel=1
+r4.log:[2026-12-13 14:39:58:651 WARN] [Scripting] [NE] N01 ne:n01_chorus useItemInSlot returned true
+r4.log:[2026-12-13 14:39:58:651 WARN] [Scripting] [NE] N15-seatcount3 after r2: getRiders().length=2 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":0},"ridingOn":"ne:n15_veh_sc3"},{"r":"r2","off":{"x":0,"y":1,"z":1},"ridingOn":"ne:n15_veh_sc3"}]
+r4.log:[2026-12-13 14:39:59:651 WARN] [Scripting] [NE] N15-seatcount3 addRider(r3) returned true
+r4.log:[2026-12-13 14:40:00:150 WARN] [Scripting] [NE] N15-seatcount3 after r3: getRiders().length=3 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":0},"ridingOn":"ne:n15_veh_sc3"},{"r":"r2","off":{"x":0,"y":1,"z":1},"ridingOn":"ne:n15_veh_sc3"},{"r":"r3","off":{"x":0,"y":1,"z":2},"ridingOn":"ne:n15_veh_sc3"}]
+r4.log:[2026-12-13 14:40:00:650 WARN] [Scripting] [NE] N01 ne:n01_chorus after 40 ticks pos={"x":20.5,"y":-60,"z":60.5} slotItemAmount=2 hunger=14
+r4.log:[2026-12-13 14:40:01:150 WARN] [Scripting] [NE] N15-seatcount3 addRider(r4) returned false
+r4.log:[2026-12-13 14:40:01:650 WARN] [Scripting] [NE] N01 ne:n01_chorus after 60 ticks pos={"x":20.5,"y":-60,"z":60.5} slotItemAmount=2
+r4.log:[2026-12-13 14:40:01:650 WARN] [Scripting] [NE] N15-seatcount3 after r4: getRiders().length=3 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":0},"ridingOn":"ne:n15_veh_sc3"},{"r":"r2","off":{"x":0,"y":1,"z":1},"ridingOn":"ne:n15_veh_sc3"},{"r":"r3","off":{"x":0,"y":1,"z":2},"ridingOn":"ne:n15_veh_sc3"},{"r":"r4","off":{"x":6,"y":0,"z":0},"ridingOn":null}]
+r4.log:[2026-12-13 14:40:03:151 WARN] [Scripting] [NE] N16 veh=ne:n16_veh rideable comp=yes seatCount=2 controllingSeat=0 seats=[{},{},{}] familyTypes=undefined vehLoc={"x":40.5,"y":-60,"z":20.5} rot={"y":0,"x":0}
+r4.log:[2026-12-13 14:40:04:150 WARN] [Scripting] [NE] N16 addRider(r1) returned true
+r4.log:[2026-12-13 14:40:04:650 WARN] [Scripting] [NE] N01 ne:n01_cooldown before pos={"x":20.5,"y":-60,"z":60.5} hunger=11 sel=2
+r4.log:[2026-12-13 14:40:04:650 WARN] [Scripting] [NE] N01 ne:n01_cooldown useItemInSlot returned true
+r4.log:[2026-12-13 14:40:04:650 WARN] [Scripting] [NE] N16 after r1: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":0},"ridingOn":"ne:n16_veh"}]
+r4.log:[2026-12-13 14:40:05:651 WARN] [Scripting] [NE] N16 addRider(r2) returned true
+r4.log:[2026-12-13 14:40:06:152 WARN] [Scripting] [NE] N15-max2-fmt1160 veh=ne:n15_veh_max_1160 rideable comp=yes seatCount=1 controllingSeat=0 seats=[] familyTypes=undefined vehLoc={"x":50.5,"y":-60,"z":30.5} rot={"y":0,"x":0}
+r4.log:[2026-12-13 14:40:06:153 WARN] [Scripting] [NE] N15-max2-fmt1200 veh=ne:n15_veh_max_1200 rideable comp=yes seatCount=1 controllingSeat=0 seats=[] familyTypes=undefined vehLoc={"x":30.5,"y":-60,"z":30.5} rot={"y":0,"x":0}
+r4.log:[2026-12-13 14:40:06:153 WARN] [Scripting] [NE] N16 after r2: getRiders().length=2 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":1},"ridingOn":"ne:n16_veh"},{"r":"r2","off":{"x":0,"y":1,"z":-1},"ridingOn":"ne:n16_veh"}]
+r4.log:[2026-12-13 14:40:06:650 WARN] [Scripting] [NE] N01 ne:n01_cooldown after 40 ticks pos={"x":20.5,"y":-60,"z":60.5} slotItemAmount=2 hunger=6
+r4.log:[2026-12-13 14:40:07:150 WARN] [Scripting] [NE] N16 addRider(r3) returned false
+r4.log:[2026-12-13 14:40:07:151 WARN] [Scripting] [NE] N15-max2-fmt1160 addRider(r1) returned true
+r4.log:[2026-12-13 14:40:07:151 WARN] [Scripting] [NE] N15-max2-fmt1200 addRider(r1) returned true
+r4.log:[2026-12-13 14:40:07:650 WARN] [Scripting] [NE] N01 ne:n01_cooldown after 60 ticks pos={"x":20.5,"y":-60,"z":60.5} slotItemAmount=2
+r4.log:[2026-12-13 14:40:07:651 WARN] [Scripting] [NE] N16 after r3: getRiders().length=2 offsets=[{"r":"r1","off":{"x":0,"y":1,"z":1},"ridingOn":"ne:n16_veh"},{"r":"r2","off":{"x":0,"y":1,"z":-1},"ridingOn":"ne:n16_veh"},{"r":"r3","off":{"x":5,"y":0,"z":0},"ridingOn":null}]
+r4.log:[2026-12-13 14:40:07:651 WARN] [Scripting] [NE] N15-max2-fmt1160 after r1: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":0,"z":0},"ridingOn":"ne:n15_veh_max_1160"}]
+r4.log:[2026-12-13 14:40:07:651 WARN] [Scripting] [NE] N15-max2-fmt1200 after r1: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":0,"z":0},"ridingOn":"ne:n15_veh_max_1200"}]
+r4.log:[2026-12-13 14:40:08:651 WARN] [Scripting] [NE] N15-max2-fmt1160 addRider(r2) returned false
+r4.log:[2026-12-13 14:40:08:651 WARN] [Scripting] [NE] N15-max2-fmt1200 addRider(r2) returned false
+r4.log:[2026-12-13 14:40:09:150 WARN] [Scripting] [NE] N15-max2-fmt1160 after r2: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":0,"z":0},"ridingOn":"ne:n15_veh_max_1160"},{"r":"r2","off":{"x":4,"y":0,"z":0},"ridingOn":null}]
+r4.log:[2026-12-13 14:40:09:150 WARN] [Scripting] [NE] N15-max2-fmt1200 after r2: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":0,"z":0},"ridingOn":"ne:n15_veh_max_1200"},{"r":"r2","off":{"x":4,"y":0,"z":0},"ridingOn":null}]
+r4.log:[2026-12-13 14:40:10:152 WARN] [Scripting] [NE] N15-max2-fmt1160 addRider(r3) returned false
+r4.log:[2026-12-13 14:40:10:153 WARN] [Scripting] [NE] N15-max2-fmt1200 addRider(r3) returned false
+r4.log:[2026-12-13 14:40:10:650 WARN] [Scripting] [NE] N01 ne:n01_cooldown_chorus before pos={"x":20.5,"y":-60,"z":60.5} hunger=4 sel=3
+r4.log:[2026-12-13 14:40:10:650 WARN] [Scripting] [NE] N01 ne:n01_cooldown_chorus useItemInSlot returned true
+r4.log:[2026-12-13 14:40:10:651 WARN] [Scripting] [NE] N15-max2-fmt1160 after r3: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":0,"z":0},"ridingOn":"ne:n15_veh_max_1160"},{"r":"r2","off":{"x":4,"y":0,"z":0},"ridingOn":null},{"r":"r3","off":{"x":5,"y":0,"z":0},"ridingOn":null}]
+r4.log:[2026-12-13 14:40:10:651 WARN] [Scripting] [NE] N15-max2-fmt1200 after r3: getRiders().length=1 offsets=[{"r":"r1","off":{"x":0,"y":0,"z":0},"ridingOn":"ne:n15_veh_max_1200"},{"r":"r2","off":{"x":4,"y":0,"z":0},"ridingOn":null},{"r":"r3","off":{"x":5,"y":0,"z":0},"ridingOn":null}]
+r4.log:[2026-12-13 14:40:12:651 WARN] [Scripting] [NE] N01 ne:n01_cooldown_chorus after 40 ticks pos={"x":20.5,"y":-60,"z":60.5} slotItemAmount=2 hunger=0
+r4.log:[2026-12-13 14:40:13:152 WARN] [Scripting] [NE] N17 setblock cmd successCount=1
+r4.log:[2026-12-13 14:40:13:152 WARN] [Scripting] [NE] N17 placed sand at y=-40 ground block below=minecraft:grass_block
+r4.log:[2026-12-13 14:40:13:252 WARN] [Scripting] [NE] N17 tick=4815 n=2 y=-40.03000259399414 vy=-0.03920000046491623
+r4.log:[2026-12-13 14:40:13:300 WARN] [Scripting] [NE] N17 tick=4816 n=3 y=-40.10920333862305 vy=-0.07761599868535995
+r4.log:[2026-12-13 14:40:13:351 WARN] [Scripting] [NE] N17 tick=4817 n=4 y=-40.2268180847168 vy=-0.1152636781334877
+r4.log:[2026-12-13 14:40:13:400 WARN] [Scripting] [NE] N17 tick=4818 n=5 y=-40.382080078125 vy=-0.15215840935707092
+r4.log:[2026-12-13 14:40:13:450 WARN] [Scripting] [NE] N17 tick=4819 n=6 y=-40.57423782348633 vy=-0.1883152425289154
+r4.log:[2026-12-13 14:40:13:500 WARN] [Scripting] [NE] N17 tick=4820 n=7 y=-40.80255126953125 vy=-0.22374893724918365
+r4.log:[2026-12-13 14:40:13:550 WARN] [Scripting] [NE] N17 tick=4821 n=8 y=-41.06629943847656 vy=-0.2584739625453949
+r4.log:[2026-12-13 14:40:13:601 WARN] [Scripting] [NE] N17 tick=4822 n=9 y=-41.36477279663086 vy=-0.2925044894218445
+r4.log:[2026-12-13 14:40:13:650 WARN] [Scripting] [NE] N01 ne:n01_cooldown_chorus after 60 ticks pos={"x":20.5,"y":-60,"z":60.5} slotItemAmount=2
+r4.log:[2026-12-13 14:40:13:651 WARN] [Scripting] [NE] N17 tick=4823 n=10 y=-41.6972770690918 vy=-0.3258543908596039
+r4.log:[2026-12-13 14:40:13:700 WARN] [Scripting] [NE] N17 tick=4824 n=11 y=-42.063133239746094 vy=-0.35853731632232666
+r4.log:[2026-12-13 14:40:13:751 WARN] [Scripting] [NE] N17 tick=4825 n=12 y=-42.461669921875 vy=-0.39056655764579773
+r4.log:[2026-12-13 14:40:13:801 WARN] [Scripting] [NE] N17 tick=4826 n=13 y=-42.892234802246094 vy=-0.4219552278518677
+r4.log:[2026-12-13 14:40:13:852 WARN] [Scripting] [NE] N17 tick=4827 n=14 y=-43.354190826416016 vy=-0.4527161121368408
+r4.log:[2026-12-13 14:40:13:901 WARN] [Scripting] [NE] N17 tick=4828 n=15 y=-43.84690856933594 vy=-0.48286178708076477
+r4.log:[2026-12-13 14:40:13:950 WARN] [Scripting] [NE] N17 tick=4829 n=16 y=-44.36977005004883 vy=-0.5124045610427856
+r4.log:[2026-12-13 14:40:14:000 WARN] [Scripting] [NE] N17 tick=4830 n=17 y=-44.922176361083984 vy=-0.5413565039634705
+r4.log:[2026-12-13 14:40:14:051 WARN] [Scripting] [NE] N17 tick=4831 n=18 y=-45.50353240966797 vy=-0.5697293877601624
+r4.log:[2026-12-13 14:40:14:101 WARN] [Scripting] [NE] N17 tick=4832 n=19 y=-46.11326217651367 vy=-0.5975348353385925
+r4.log:[2026-12-13 14:40:14:150 WARN] [Scripting] [NE] N17 tick=4833 n=20 y=-46.750797271728516 vy=-0.6247841715812683
+r4.log:[2026-12-13 14:40:14:200 WARN] [Scripting] [NE] N17 tick=4834 n=21 y=-47.41558074951172 vy=-0.6514885425567627
+r4.log:[2026-12-13 14:40:14:251 WARN] [Scripting] [NE] N17 tick=4835 n=22 y=-48.10707092285156 vy=-0.6776587963104248
+r4.log:[2026-12-13 14:40:14:301 WARN] [Scripting] [NE] N17 tick=4836 n=23 y=-48.824729919433594 vy=-0.7033056616783142
+r4.log:[2026-12-13 14:40:14:351 WARN] [Scripting] [NE] N17 tick=4837 n=24 y=-49.56803512573242 vy=-0.7284395694732666
+r4.log:[2026-12-13 14:40:14:400 WARN] [Scripting] [NE] N17 tick=4838 n=25 y=-50.33647537231445 vy=-0.7530708312988281
+r4.log:[2026-12-13 14:40:14:451 WARN] [Scripting] [NE] N17 tick=4839 n=26 y=-51.129547119140625 vy=-0.777209460735321
+r4.log:[2026-12-13 14:40:14:500 WARN] [Scripting] [NE] N17 tick=4840 n=27 y=-51.94675827026367 vy=-0.8008652925491333
+r4.log:[2026-12-13 14:40:14:550 WARN] [Scripting] [NE] N17 tick=4841 n=28 y=-52.78762435913086 vy=-0.8240480422973633
+r4.log:[2026-12-13 14:40:14:600 WARN] [Scripting] [NE] N17 tick=4842 n=29 y=-53.65167236328125 vy=-0.8467671275138855
+r4.log:[2026-12-13 14:40:14:650 WARN] [Scripting] [NE] N17 tick=4843 n=30 y=-54.5384407043457 vy=-0.8690318465232849
+r4.log:[2026-12-13 14:40:14:700 WARN] [Scripting] [NE] N17 tick=4844 n=31 y=-55.447471618652344 vy=-0.8908512592315674
+r4.log:[2026-12-13 14:40:14:750 WARN] [Scripting] [NE] N17 tick=4845 n=32 y=-56.37832260131836 vy=-0.9122342467308044
+r4.log:[2026-12-13 14:40:14:801 WARN] [Scripting] [NE] N17 tick=4846 n=33 y=-57.33055877685547 vy=-0.9331896305084229
+r4.log:[2026-12-13 14:40:14:850 WARN] [Scripting] [NE] N17 tick=4847 n=34 y=-58 vy=0
+r4.log:[2026-12-13 14:40:14:901 WARN] [Scripting] [NE] N17 tick=4848 n=35 y=-58 vy=0
+r4.log:[2026-12-13 14:40:14:950 WARN] [Scripting] [NE] N17 tick=4849 n=36 y=-58 vy=0
+r4.log:[2026-12-13 14:40:15:001 WARN] [Scripting] [NE] N17 end n=37 seen=true sand at ground? minecraft:sand at start? minecraft:air
+r4.log:[2026-12-13 14:40:24:152 WARN] [Scripting] [NE] N18 cmd [give @s apple 1 0 {"minecraft:keep_on_death":{}}] successCount=1
+r4.log:[2026-12-13 14:40:24:152 WARN] [Scripting] [NE] N18 cmd [give @s stick 1 0 {"minecraft:item_lock":{"mode":"lock_in_inventory"}}] successCount=1
+r4.log:[2026-12-13 14:40:24:152 WARN] [Scripting] [NE] N18 cmd [give @s carrot 1] successCount=1
+r4.log:[2026-12-13 14:40:24:153 WARN] [Scripting] [NE] N18 cmd [give @s bread 1 0 {"minecraft:item_lock":{"mode":"lock_in_slot"}}] successCount=1
+r4.log:[2026-12-13 14:40:24:153 WARN] [Scripting] [NE] N18 dim cmd [give SimBot apple 1 0 {"minecraft:keep_on_death":{}}] successCount=1
+r4.log:[2026-12-13 14:40:24:153 WARN] [Scripting] [NE] N18 before death inventory=[{"slot":0,"id":"minecraft:apple","n":2,"keepOnDeath":true,"lockMode":"none"},{"slot":1,"id":"minecraft:stick","n":1,"keepOnDeath":false,"lockMode":"inventory"},{"slot":2,"id":"minecraft:carrot","n":1,"keepOnDeath":false,"lockMode":"none"},{"slot":3,"id":"minecraft:bread","n":1,"keepOnDeath":false,"lockMode":"slot"}]
+r4.log:[2026-12-13 14:40:25:151 WARN] [Scripting] [NE] N18 health before=17 pos={"x":20.5,"y":-60,"z":60.5}
+r4.log:[2026-12-13 14:40:25:152 WARN] [Scripting] [NE] N18 kill @s successCount=1
+r4.log:[2026-12-13 14:40:25:153 WARN] [Scripting] [NE] EVT entityDie minecraft:player SimBot
+r4.log:[2026-12-13 14:40:25:901 WARN] [Scripting] [NE] N18 after kill isValid=true health=0
+r4.log:[2026-12-13 14:40:25:901 WARN] [Scripting] [NE] N18 dropped item entities=["minecraft:bread x1","minecraft:carrot x1","minecraft:stick x1","minecraft:stick x1","minecraft:carrot x1"]
+r4.log:[2026-12-13 14:40:27:151 WARN] [Scripting] [NE] N18 players named SimBot=1 sim.isValid=true respawn fn=function
+r4.log:[2026-12-13 14:40:27:151 WARN] [Scripting] [NE] EVT playerSpawn SimBot initial=false
+r4.log:[2026-12-13 14:40:30:150 WARN] [Scripting] [NE] N18 after respawn attempt players=1
+r4.log:[2026-12-13 14:40:30:151 WARN] [Scripting] [NE] N18 after death/respawn inventory=[{"slot":0,"id":"minecraft:apple","n":2,"keepOnDeath":true,"lockMode":"none"}]
+r4.log:[2026-12-13 14:40:30:151 WARN] [Scripting] [NE] N18 sim health=20
+r4_client.log:ice ERROR: 2026/12/13 14:39:40 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+r4_client.log:SPAWNED
+r4_client.log:RECIPEINPUT ne:n05_ctl &protocol.DefaultItemDescriptor{Name:"minecraft:iron_axe", MetadataValue:32767}
+r4_client.log:RECIPEINPUT ne:n05_ctl &protocol.DefaultItemDescriptor{Name:"minecraft:stick", MetadataValue:32767}
+r4_client.log:RECIPEOUTPUT ne:n05_ctl item=minecraft:diamond_axe count=1 meta=0
+r4_client.log:RECIPEINPUT ne:n05_dur &protocol.DefaultItemDescriptor{Name:"minecraft:iron_pickaxe", MetadataValue:32767}
+r4_client.log:RECIPEINPUT ne:n05_dur &protocol.DefaultItemDescriptor{Name:"minecraft:stick", MetadataValue:32767}
+r4_client.log:RECIPEOUTPUT ne:n05_dur item=minecraft:diamond_pickaxe count=1 meta=0
+r4_client.log:RECIPEINPUT ne:n06_dup &protocol.DefaultItemDescriptor{Name:"minecraft:emerald", MetadataValue:32767}
+r4_client.log:RECIPEOUTPUT ne:n06_dup item=minecraft:apple count=1 meta=0
+r4_client.log:RECIPE protocol.ShapedRecipe {RecipeID:ne:n04_112 Width:2 Height:1 Input:[{Descriptor:0xc0003adf20 Count:1} {Descriptor:0xc0003adf38 Count:1}] Output:[{ItemType:{NetworkID:323 MetadataValue:0} BlockRuntimeID:0 Count:3 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:dacb0ced-181e-4763-954e-2a84d9fb2666 Block:crafting_table Priority:0 AssumeSymmetry:true UnlockRequirement:{set:true val:{Context:1 Ingredients:[]}} RecipeNetworkID:2874}
+r4_client.log:RECIPE protocol.ShapedRecipe {RecipeID:ne:n04_1200 Width:2 Height:1 Input:[{Descriptor:0xc0003adf50 Count:1} {Descriptor:0xc0003adf68 Count:1}] Output:[{ItemType:{NetworkID:323 MetadataValue:0} BlockRuntimeID:0 Count:3 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:289651d1-b58c-4e87-b2ee-272068315d80 Block:crafting_table Priority:0 AssumeSymmetry:true UnlockRequirement:{set:true val:{Context:1 Ingredients:[]}} RecipeNetworkID:2882}
+r4_client.log:RECIPE protocol.ShapedRecipe {RecipeID:ne:n04_2670_unlock Width:2 Height:1 Input:[{Descriptor:0xc0003b8000 Count:1} {Descriptor:0xc0003b8018 Count:1}] Output:[{ItemType:{NetworkID:323 MetadataValue:0} BlockRuntimeID:0 Count:4 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:3b710f17-0a09-47c2-9338-824fae2408c3 Block:crafting_table Priority:0 AssumeSymmetry:true UnlockRequirement:{set:true val:{Context:0 Ingredients:[{Descriptor:0xc0003b8048 Count:1}]}} RecipeNetworkID:2877}
+r4_client.log:RECIPE protocol.ShapedRecipe {RecipeID:ne:n05_ctl Width:2 Height:1 Input:[{Descriptor:0xc0003b8060 Count:1} {Descriptor:0xc0003b8078 Count:1}] Output:[{ItemType:{NetworkID:321 MetadataValue:0} BlockRuntimeID:0 Count:1 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:351d75d3-e9de-4933-9b25-9d3f2c876e31 Block:crafting_table Priority:0 AssumeSymmetry:true UnlockRequirement:{set:true val:{Context:0 Ingredients:[{Descriptor:0xc0003b80a8 Count:1}]}} RecipeNetworkID:2880}
+r4_client.log:RECIPE protocol.ShapedRecipe {RecipeID:ne:n05_dur Width:2 Height:1 Input:[{Descriptor:0xc0003b80c0 Count:1} {Descriptor:0xc0003b80d8 Count:1}] Output:[{ItemType:{NetworkID:320 MetadataValue:0} BlockRuntimeID:0 Count:1 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:152d379d-2a68-49ef-b4b8-0da54a02e9d5 Block:crafting_table Priority:0 AssumeSymmetry:true UnlockRequirement:{set:true val:{Context:0 Ingredients:[{Descriptor:0xc0003b8108 Count:1}]}} RecipeNetworkID:2878}
+r4_client.log:RECIPE protocol.ShapedRecipe {RecipeID:ne:n06_dup Width:1 Height:1 Input:[{Descriptor:0xc0003b8138 Count:1}] Output:[{ItemType:{NetworkID:901 MetadataValue:0} BlockRuntimeID:0 Count:1 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:ad13c534-5372-4931-b28c-ca3a3654e5ed Block:crafting_table Priority:0 AssumeSymmetry:true UnlockRequirement:{set:true val:{Context:0 Ingredients:[{Descriptor:0xc0003b8168 Count:1}]}} RecipeNetworkID:2876}
+r4_client.log:RECIPE protocol.ShapelessRecipe {RecipeID:ne:n07_count1 Input:[{Descriptor:0xc000517848 Count:1}] Output:[{ItemType:{NetworkID:-166 MetadataValue:0} BlockRuntimeID:-1903915334 Count:1 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:bc1eac61-cdef-42cd-a9b5-6dba25c26d23 Block:stonecutter Priority:0 UnlockRequirement:{set:true val:{Context:0 Ingredients:[{Descriptor:0xc000517878 Count:1}]}} RecipeNetworkID:2879}
+r4_client.log:RECIPE protocol.ShapelessRecipe {RecipeID:ne:n07_count2 Input:[{Descriptor:0xc000517890 Count:1} {Descriptor:0xc0005178a8 Count:1}] Output:[{ItemType:{NetworkID:-875 MetadataValue:0} BlockRuntimeID:1523363922 Count:1 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:440d84b5-9888-456f-95bc-53184feef8f0 Block:stonecutter Priority:0 UnlockRequirement:{set:true val:{Context:0 Ingredients:[{Descriptor:0xc0005178d8 Count:1}]}} RecipeNetworkID:2881}
+r4_client.log:RECIPE protocol.ShapelessRecipe {RecipeID:ne:n07_count2_112 Input:[{Descriptor:0xc0005178f0 Count:1} {Descriptor:0xc000517908 Count:1}] Output:[{ItemType:{NetworkID:109 MetadataValue:0} BlockRuntimeID:965355805 Count:1 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0}] UUID:00adc5b1-b7f2-42d8-be83-54cd7d49dfe9 Block:stonecutter Priority:0 UnlockRequirement:{set:true val:{Context:1 Ingredients:[]}} RecipeNetworkID:2873}
+r4_client.log:RECIPE protocol.SmithingTransformRecipe {RecipeNetworkID:2875 RecipeID:ne:n08_ctl Template:{Descriptor:0xc000ae27c8 Count:1} Base:{Descriptor:0xc000ae27e0 Count:1} Addition:{Descriptor:0xc000ae27f8 Count:1} Result:{ItemType:{NetworkID:318 MetadataValue:0} BlockRuntimeID:0 Count:1 NBTData:map[] CanBePlacedOn:[] CanBreak:[] BlockingTick:0} Block:smithing_table}
+r4_client.log:CRAFTINGDATA total=4831 ne_matches=10

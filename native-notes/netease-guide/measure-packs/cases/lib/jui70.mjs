@@ -1,0 +1,11 @@
+export const C = { r: [1, 0.2, 0.2], g: [0.2, 1, 0.2], b: [0.3, 0.5, 1], y: [1, 1, 0.2], k: [0.6, 0.6, 0.6], w: [1, 1, 1], d: [0, 0, 0], m: [1, 0.2, 1], o: [1, 0.6, 0.1], c: [0.2, 1, 1] };
+export const TL = { anchor_from: 'top_left', anchor_to: 'top_left' };
+export const WHITE = 'textures/ui/white_background';
+export const box = (color, size, extra = {}) => ({ type: 'image', texture: WHITE, color: C[color] ?? color, keep_ratio: false, size, ...TL, ...extra });
+export const img = (texture, size, extra = {}) => ({ type: 'image', texture, size, ...TL, ...extra });
+export const panel = (size, controls = [], extra = {}) => ({ type: 'panel', size, ...TL, controls, ...extra });
+export const lbl = (text, extra = {}) => ({ type: 'label', text, color: [1, 1, 1], layer: 1, ...TL, ...extra });
+export const kids = (obj) => Object.entries(obj).map(([k, v]) => ({ [k]: v }));
+export const root = (h, controls, extra = {}) => panel([220, h], kids(controls), extra);
+export const dark = (h) => box('d', [220, h], { layer: 0 });
+export const rows = (texts, step = 11, extra = {}) => Object.fromEntries(texts.map((t, i) => [`l${i}`, lbl(t, { offset: [0, i * step], ...extra })]));

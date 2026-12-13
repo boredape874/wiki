@@ -1,0 +1,14 @@
+# ne-9a
+00:15:20[Scripting][warning]-NE r19 placed 302,100,306 want=ne5:opq got=ne5:opq
+00:15:20[Scripting][warning]-NE r19 placed 303,100,306 want=ne5:cut got=ne5:cut
+00:15:20[Scripting][warning]-NE r19 placed 304,100,306 want=ne5:blend got=ne5:blend
+00:15:20[Scripting][warning]-NE r19 placed 302,100,338 want=ne5:opq got=ne5:opq
+00:15:20[Scripting][warning]-NE r19 placed 303,100,338 want=ne5:cut got=ne5:cut
+00:15:20[Scripting][warning]-NE r19 placed 304,100,338 want=ne5:blend got=ne5:blend
+# ne-9c
+00:18:35[Scripting][warning]-NE r19 back 302,100,306 want=ne5:opq got=ne5:opq
+00:18:35[Scripting][warning]-NE r19 back 303,100,306 want=ne5:cut got=ne5:cut
+00:18:35[Scripting][warning]-NE r19 back 304,100,306 want=ne5:blend got=ne5:blend
+00:18:35[Scripting][warning]-NE r19 back 302,100,338 want=ne5:opq got=ne5:opq
+00:18:35[Scripting][warning]-NE r19 back 303,100,338 want=ne5:cut got=ne5:cut
+00:18:35[Scripting][warning]-NE r19 back 304,100,338 want=ne5:blend got=ne5:blend
