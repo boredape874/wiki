@@ -7,6 +7,8 @@ sources:
   - bedrock-wiki
   - ms-learn
   - bedrock-samples
+  - netease-dev-guide
+
 ---
 
 # Add-on content
@@ -39,6 +41,16 @@ The common premises are as follows.
 | [Biomes and dimensions: community reports](./biomes-reports-dimensions.mdx) | Detailed reports on biomes, custom dimensions, limits and workarounds, changes per version, open questions |
 
 The in-game measurement records for this section are in [Content and rendering claim measurements](../design/content-rendering-claims.mdx).
+
+## NetEase China Edition only features
+
+The `netease:*` features in the NetEase China Edition guide do not exist on the international edition. The BDS 1.26.70.3 Linux binary contains no `netease` string `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). Using a `netease:*` component logs `this component was found in the input, but is not present in the Schema`, and the result differs by kind `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13).
+
+- Items: `netease:customtips`, `netease:fuel` and the description field `custom_item_type` only log errors and the item still registers (the field is ignored).
+- Blocks: `netease:render_layer` and `netease:aabb` leave the block unregistered.
+- Entities: `netease:custom_entity_type` makes the entity fail to load, so `spawnEntity` fails too.
+
+The `netease_*` folders and the ModSDK (Python) are also absent internationally. For the China Edition side and the differences, see [Paper doll and NetEase](../rendering/paper-doll-and-netease.mdx). Items re-measured against the NetEase guide carry (Source: netease-dev-guide) on each page.
 
 ## MS Learn reference excerpts (reference folder)
 

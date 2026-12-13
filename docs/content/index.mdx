@@ -7,6 +7,8 @@ sources:
   - bedrock-wiki
   - ms-learn
   - bedrock-samples
+  - netease-dev-guide
+
 ---
 
 # 애드온 콘텐츠
@@ -39,6 +41,16 @@ sources:
 | [바이옴과 차원: 커뮤니티 보고](./biomes-reports-dimensions.mdx) | 바이옴, 커스텀 차원, 제한과 우회법, 버전별 변화, 미해결 질문 보고 상세 |
 
 이 섹션의 게임 안 실측 기록은 [콘텐츠와 렌더링 주장 실측](../design/content-rendering-claims.mdx)에 있다.
+
+## 넷이즈 중국판 전용 기능
+
+넷이즈 중국판 가이드에 나오는 `netease:*` 기능은 국제판에 없다. BDS 1.26.70.3 Linux 바이너리에는 `netease` 문자열이 없다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). `netease:*` 컴포넌트를 쓰면 `this component was found in the input, but is not present in the Schema`가 로그에 남고, 결과는 종류마다 다르다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
+
+- 아이템: `netease:customtips`, `netease:fuel`, description의 `custom_item_type`은 오류만 남기고 아이템은 등록된다(필드는 무시).
+- 블록: `netease:render_layer`, `netease:aabb`는 블록이 등록되지 않는다.
+- 엔티티: `netease:custom_entity_type`은 엔티티가 로드에 실패해 `spawnEntity`도 실패한다.
+
+`netease_*` 폴더와 ModSDK(Python)도 국제판에는 없다. 중국판 쪽 기능과 차이는 [페이퍼돌과 넷이즈](../rendering/paper-doll-and-netease.mdx)를 본다. 넷이즈 가이드와 대조해 다시 잰 항목은 각 페이지에 (출처: netease-dev-guide)를 달았다.
 
 ## MS Learn 레퍼런스 발췌 (reference 폴더)
 

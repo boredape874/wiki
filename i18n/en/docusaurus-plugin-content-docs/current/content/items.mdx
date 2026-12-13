@@ -9,6 +9,8 @@ sources:
   - ms-learn
   - bedrock-samples
   - repo-guide
+  - netease-dev-guide
+
 ---
 
 # Items
@@ -96,6 +98,7 @@ A comment notes that `cooldown.duration` and `swing_duration.value` should be se
 - In an open world, custom items of development packs may not register even after reloading. Fully restart the game.
 - Item JSON goes in BP `items/`, and subfolders under it also work (the same for `recipes/`). A "minecraft:weapon ... 1.21.60" error can come from a different item file, not the one you are fixing now. If "elements not in the schema" appears on the stable release, suspect that you used a Preview-only key. Files made by MCTools may produce outdated keys. Put only one item in each file and do not repeat the `description` block in one file.
 - Do not use the reserved `minecraft:` namespace in identifiers. Giving the same identifier to an entity, attachable and item causes a clash. `worldedit:brush` seemed to clash with the vanilla brush, and renaming it to `brush2` worked normally.
+- An identifier without a namespace, `caomei` (format 1.26.70), is refused: `Item 'caomei' (format_version: 1.26.70) cannot be registered because no 1.16.100+ Vanilla format version exists!`. `ItemTypes.get` returned nothing for both `caomei` and `minecraft:caomei`, and `new ItemStack("caomei")` throws `Invalid item identifier 'caomei'.` `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). The message does not mention the missing namespace directly.
 
 ### Names and lore
 
@@ -177,6 +180,7 @@ The hooks that can be registered (`ItemCustomComponent`) are `onBeforeDurability
 - Store per-item data such as magazines in item dynamic properties. There is a bug report that the dynamic properties of a crossbow ItemStack disappear.
 - There is a report that the "book" item component opens an editable book. `{single report}`
 - Item locking gives the `item_lock` mode `lock_in_slot` (or `lock_in_inventory`) with commands or scripts. Turn off lock text spam with `gamerule showtags false`. For an adventure mode pickaxe, give an ItemStack that has the Can Destroy property.
+- `/give <player> apple 1 0 {"minecraft:keep_on_death":{}}` and `{"minecraft:item_lock":{"mode":"lock_in_inventory"}}` (same for `lock_in_slot`) all succeed. Script `ItemStack.keepOnDeath` read true and `lockMode` read `inventory`/`slot`. After `kill`, the keep_on_death item stayed and the others dropped (locked items dropped too) `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13).
 - Tool mining speed cannot be changed dynamically with scripts, and there is no jump height component either. Aim assist JSON categories go in `BP/aim_assist/categories/*.json` together with camera presets, and scripts decide when to turn it on.
 
 ## 6. Use time, food, cooldown
@@ -196,7 +200,7 @@ Basic form:
 "minecraft:use_modifiers": { "use_duration": 1.6, "movement_modifier": 0.35 }
 ```
 
-`saturation_modifier` must be a number (a string works only in old formats and gives `invalid numeric value` in 1.26.13). That number is the same as vanilla saturation. `cooldown_type`/`cooldown_time` are not members of food (the MS docs are wrong). The drinking sound comes from `use_animation: "drink"`.
+`saturation_modifier` must be a number (a string works only in old formats and gives `invalid numeric value` in 1.26.13). That number is the same as vanilla saturation. `cooldown_type`/`cooldown_time` are not members of food (the MS docs are wrong). In format 1.26.70, `on_use_action`, `on_use_range`, `cooldown_type` and `cooldown_time` are all rejected with `this member was found in the input, but is not present in the Schema`; the item still registers but these fields are ignored `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). The NetEase guide lists these four as food fields, which holds for the old format (Source: netease-dev-guide). The drinking sound comes from `use_animation: "drink"`.
 
 - Food effects: the old way is the `minecraft:food.effects` array of format 1.10 (name/chance/duration/amplifier), which still works without scripts (copying the vanilla golden apple). The modern way is format 1.21.90 or higher + a custom component that calls `player.addEffect(effect, durationTicks, {amplifier})` in `onConsume`. Convert seconds to ticks with `*20` and reuse one component for several items. Random effects loop over the effect array a random number of times. The new format has no food effects. To give an effect when eating vanilla food, use the `itemCompleteUse` event (the answer as of 2026-10).
 - `can_always_eat: false` is ignored. It is a game bug that lets you eat even when full (MCPE-178647) `{community confirmed}`. On 1.26.65 a format 1.26.30 item was still eaten at hunger 20/20 `{measured}` ([record](../design/content-rendering-claims.mdx#13-hardcoded-so-impossible-for-add-ons-claims)). In the 27.0.20 preview, food that also has `minecraft:use_modifiers` respects `can_always_eat: false` and cannot be eaten when full (MCPE-188410, changelog and a community test) `{community confirmed}`. The only workaround is to use `minecraft:food` (`can_always_eat:false`, `nutrition`, `saturation_modifier`) + `minecraft:use_duration` + `minecraft:use_animation: "eat"` on a format `1.20.40` item, but custom components and composting stop working (composting by script).

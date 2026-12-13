@@ -10,6 +10,8 @@ sources:
   - bedrock-samples
   - repo-guide
   - bedrock-dot-dev-docs
+  - netease-dev-guide
+
 ---
 
 # Entities (behavior side)
@@ -388,6 +390,8 @@ The responses an event can give are as follows (Source: bedrock-wiki, entity-eve
 - `can_power_jump` `{conflict}`: there is a report that it caused dismounting on jump and a report that a tank made with it worked.
 - The display of a custom saddle item disappears on rejoin and only `minecraft:saddle` is kept. If the saddle is not visible, check `minecraft:is_saddled` in the BP.
 - For an owner-only tamed mount there is no "rider is the owner" JSON filter, so use scripts. The Happy ghast/ghastling is a moving platform you can ride standing, and you can stand on top with `"minecraft:is_collidable": {}`.
+- The default rider capacity equals the seat count. With `seat_count` 2 and 2 seats `addRider` returned true, true, false, and with 3 seats (`seat_count` 3) up to 3 riders boarded `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). A top-level `max_rider_count` on `minecraft:rideable` is rejected in format 1.26.70 with `this member was found in the input, but is not present in the Schema` and the entity is not registered. The real fields are the per-seat `min_rider_count`/`max_rider_count` `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). The NetEase guide's "rideable `max_rider_count` defaults to 0" does not hold for current versions (Source: netease-dev-guide).
+- Seat activation depends on the rider count N. Only seats with `N >= min_rider_count` and `N <= max_rider_count` are used, and existing riders are reassigned. With seats s0 (min 0, max 1), s1 (min 2, max 2) and s2 (min 2, max 2), r1 first sat in s0 `(0,1,0)`, moved to s1 `(0,1,1)` when r2 joined, and r2 took s2 `(0,1,-1)`. The third `addRider` returned false `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13).
 
 ## 8. Projectiles
 
@@ -671,6 +675,7 @@ This is the result of reading the Windows 1.26.65.1 client code (member names an
 
 - A format 1.26.60 entity rejects an unknown member with `this member was found in the input, but is not present in the Schema` and an unknown component with `this component was found in the input, but is not present in the Schema`, and the entity does not load. It is an error, not an ignore `{measured}`.
 - The old parser of format 1.26.50 behaves differently. A bogus key in a rideable seat gave the error `child 're8_bogus' not valid here.`, while in panic and dweller of the same format a bogus key was silently ignored. So a key accepted by the old parser cannot be taken as a real member `{measured}`.
+- `minecraft:lookat` and `minecraft:behavior.peek` are rejected as not in the schema in format 1.26.70 and the entity does not load (`EntityTypes.get` returns nothing and `spawnEntity` gives `is not a valid entity type.`). `lookat` fails from format 1.21.100 and only warns in 1.21.50. `peek` also fails from 1.21.100, and in lower formats it loads with a warning `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13).
 
 ### New members
 

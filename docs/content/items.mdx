@@ -9,6 +9,8 @@ sources:
   - ms-learn
   - bedrock-samples
   - repo-guide
+  - netease-dev-guide
+
 ---
 
 # 아이템
@@ -96,6 +98,7 @@ block_placer 아이템은 `minecraft:icon`을 생략하면 블록의 3D 아이�
 - 열린 월드에서는 개발 팩의 커스텀 아이템이 다시 불러와도 등록되지 않을 수 있다. 게임을 완전히 재시작한다.
 - 아이템 JSON은 BP `items/`에 두며 그 아래 하위 폴더도 된다(`recipes/`도 같음). "minecraft:weapon ... 1.21.60" 오류는 지금 고치는 아이템이 아니라 다른 아이템 파일에서 올 수 있다. 정식판에서 "elements not in the schema"가 나면 프리뷰 전용 키를 썼는지 의심한다. MCTools가 만든 파일은 낡은 키를 낼 수 있다. 파일 하나에는 아이템 하나만 두고 `description` 블록을 한 파일에서 되풀이하지 않는다.
 - 식별자에는 예약된 `minecraft:` 네임스페이스를 쓰지 않는다. 엔티티, 어태처블, 아이템에 같은 식별자를 주면 충돌한다. `worldedit:brush`는 바닐라 brush와 충돌한 것으로 보이며 `brush2`로 바꾸니 정상이었다.
+- 네임스페이스 없는 식별자 `caomei`(format 1.26.70)는 등록이 거부된다: `Item 'caomei' (format_version: 1.26.70) cannot be registered because no 1.16.100+ Vanilla format version exists!`. `ItemTypes.get`은 `caomei`와 `minecraft:caomei` 모두 비었고 `new ItemStack("caomei")`는 `Invalid item identifier 'caomei'.`를 던진다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 메시지가 네임스페이스 부재를 직접 말하지는 않는다.
 
 ### 이름과 로어
 
@@ -177,6 +180,7 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
 - 아이템 다이나믹 프로퍼티로 탄창 같은 아이템별 데이터를 저장한다. 쇠뇌 ItemStack의 다이나믹 프로퍼티가 사라지는 버그 보고가 있다.
 - "book" 아이템 컴포넌트로 편집 가능한 책을 연다는 보고가 있다. `{단일 보고}`
 - 아이템 잠금은 `item_lock` 모드 `lock_in_slot`(또는 `lock_in_inventory`)을 명령이나 스크립트로 준다. 잠금 텍스트 도배는 `gamerule showtags false`로 끈다. 모험 모드 곡괭이는 Can Destroy 속성을 가진 ItemStack을 준다.
+- `/give <player> apple 1 0 {"minecraft:keep_on_death":{}}`와 `{"minecraft:item_lock":{"mode":"lock_in_inventory"}}`(`lock_in_slot`도 같음)는 모두 성공한다. 스크립트 `ItemStack.keepOnDeath`는 true, `lockMode`는 `inventory`/`slot`으로 읽혔다. `kill` 뒤 keep_on_death 아이템은 남고 나머지는 드롭됐다(잠금 아이템도 드롭) `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
 - 스크립트로 도구 채굴 속도를 동적으로 바꿀 수 없고 점프 높이 컴포넌트도 없다. 에임 어시스트 JSON 카테고리는 `BP/aim_assist/categories/*.json`에 카메라 프리셋과 함께 두고 켜는 시점은 스크립트가 정한다.
 
 ## 6. 사용 시간, 음식, 쿨다운
@@ -196,7 +200,7 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
 "minecraft:use_modifiers": { "use_duration": 1.6, "movement_modifier": 0.35 }
 ```
 
-`saturation_modifier`는 숫자여야 한다(문자열은 옛 format에서만 되고 1.26.13에서는 `invalid numeric value`). 그 숫자는 바닐라의 saturation과 같다. `cooldown_type`/`cooldown_time`은 food의 멤버가 아니다(MS 문서가 틀림). 마시는 소리는 `use_animation: "drink"`로 낸다.
+`saturation_modifier`는 숫자여야 한다(문자열은 옛 format에서만 되고 1.26.13에서는 `invalid numeric value`). 그 숫자는 바닐라의 saturation과 같다. `cooldown_type`/`cooldown_time`은 food의 멤버가 아니다(MS 문서가 틀림). format 1.26.70에서는 `on_use_action`, `on_use_range`, `cooldown_type`, `cooldown_time` 넷 모두 `this member was found in the input, but is not present in the Schema`로 거부되고, 아이템은 등록되지만 이 필드는 무시된다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 넷이즈 가이드는 이 넷을 food 필드로 적었는데 옛 format 기준이다 (출처: netease-dev-guide). 마시는 소리는 `use_animation: "drink"`로 낸다.
 
 - 음식 효과: 옛 방식은 format 1.10의 `minecraft:food.effects` 배열(name/chance/duration/amplifier)이며 스크립트 없이 아직 동작한다(바닐라 황금 사과 복사). 현대 방식은 format 1.21.90 이상 + `onConsume`에서 `player.addEffect(effect, durationTicks, {amplifier})`를 호출하는 커스텀 컴포넌트다. 초는 `*20`으로 틱으로 바꾸고 컴포넌트 하나를 여러 아이템에 재사용한다. 무작위 효과는 효과 배열에서 무작위 개수만큼 돈다. 새 format에는 food effects가 없다. 바닐라 음식을 먹을 때 효과를 주려면 `itemCompleteUse` 이벤트를 쓴다(2026-10 기준 답).
 - `can_always_eat: false`가 무시된다. 배가 불러도 먹을 수 있는 게임 버그다(MCPE-178647) `{커뮤니티 확인}`. 1.26.65에서 format 1.26.30 아이템은 허기 20/20에서도 먹혔다 `{실측}`([기록](../design/content-rendering-claims.mdx#13-하드코딩이라-애드온으로는-불가능-주장)). 27.0.20 프리뷰에서는 `minecraft:use_modifiers`를 함께 가진 음식도 `can_always_eat: false`를 지켜 배가 부르면 먹을 수 없다(MCPE-188410, 변경 기록과 커뮤니티 시험) `{커뮤니티 확인}`. 유일한 우회법은 format `1.20.40` 아이템에 `minecraft:food`(`can_always_eat:false`, `nutrition`, `saturation_modifier`) + `minecraft:use_duration` + `minecraft:use_animation: "eat"`을 쓰는 것인데 커스텀 컴포넌트와 퇴비화가 꺼진다(퇴비화는 스크립트로).

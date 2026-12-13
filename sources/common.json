@@ -99,5 +99,18 @@
   "commit": "2.11.0, 2.14.0-beta.1.27.0-preview.20",
   "accessed": "2026-12-07",
   "public": true
+ },
+ "netease-dev-guide": {
+  "title": "넷이즈 중국판 개발 가이드 (MCNeteaseDevs/netease-bedrock-wiki mcguide)",
+  "title_en": "NetEase China Edition developer guide (MCNeteaseDevs/netease-bedrock-wiki mcguide)",
+  "url": "https://github.com/MCNeteaseDevs/netease-bedrock-wiki",
+  "license": "저장소에 라이선스 표기 없음, 사실만 다시 씀",
+  "license_en": "No license stated in the repository; facts only, rewritten",
+  "redistribute": false,
+  "author": "NetEase (网易)",
+  "author_en": "NetEase",
+  "commit": "894160b (2026-08-26)",
+  "accessed": "2026-12-13",
+  "public": true
  }
 }

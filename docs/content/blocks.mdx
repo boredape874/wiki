@@ -10,6 +10,8 @@ sources:
   - bedrock-samples
   - repo-guide
   - bedrock-dot-dev-docs
+  - netease-dev-guide
+
 ---
 
 # 블록
@@ -88,6 +90,7 @@ tile.wiki:glow_block.name=Glow Block
 
 - `terrain_texture.json`(단수)과 `item_texture.json`은 `RP/textures/`에 둔다. 경로에 `.png` 확장자를 넣으면 PBR 텍스처 세트가 깨진다. 잘못된 JSON이나 UTF-8-SIG(BOM) 파일은 `failed to parse`가 된다.
 - lang 키는 `tile.<ns>:<id>.name`이다. 식별자에 대문자를 쓰지 않는다.
+- 월드에서 팩을 빼도 이미 놓인 커스텀 블록은 `getBlock().typeId`가 그대로 `ne:persist`로 나오고 `BlockTypes.get`은 아무것도 돌려주지 않는다(`isAir`는 false). `testforblock`은 `Unexpected "ne:persist"`를 단 `CommandError`를 던진다. 팩을 다시 넣으면 4곳 모두 복원됐고, 같은 서브청크 이웃에 블록 업데이트(스크립트 `setBlockType`으로 stone 2개)를 일으킨 위치도 복원됐다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 넷이즈 가이드는 알 수 없는 블록이 되고 그 서브청크에서 업데이트가 나면 영구히 사라진다고 적었는데 (출처: netease-dev-guide), BDS 1.26.70.3에서는 재현되지 않았다(클라이언트 표시는 확인하지 않았고 업데이트 방식은 한 가지만 시험했다).
 - `menu_category`는 `description` 바로 안에 둔다(`traits` 안이 아님). 값은 소문자다(`"Construction"`이나 `menu_catagory` 오타는 조용히 크리에이티브에서 숨긴다). 숨기려면 `"none"`을 쓰거나 생략한다(생략은 프리뷰 26.20.23부터 다시 허용). `replace_block_item`을 쓰면 아이템의 menu_category가 우선한다. `register_to_creative_menu`는 1.26.20에서 동작을 멈췄다. `traits`도 `description` 안에 둔다.
 
 ### 콘텐츠 로그 읽기
@@ -607,6 +610,7 @@ blocks.json의 `sound`는 여전히 유효하다. `default`는 음높이만 다�
 - `minecraft:chest_obstruction`은 상자, 엔더, 덫, 구리 상자에 적용되고 셜커에는 아니다. `"shape"` 모드는 충돌 박스를 쓰며 origin [-7,0,-7] size [14,8,14]와 겹치면 실패한다.
 - 태그: format 1.26.20 미만은 블록 태그를 `"tag:ns:name": {}` 컴포넌트로 쓰고, format 1.26.20부터는 `"minecraft:tags": ["ns:tag"]` 배열을 쓴다(`tag:` 키는 스키마 오류). 1.26.65에서 format 1.26.50 블록은 배열만, format 1.21.90 블록은 `tag:` 컴포넌트만 로드됐고, 맞지 않는 쪽은 블록 등록 자체가 실패했다 `{실측}`([기록](../design/content-rendering-claims.mdx#12-바닐라-팩에만-나오는-블록과-아이템-컴포넌트)). `query.block_neighbor_has_any_tag`/`block_has_any_tag`는 더 쓸 수 없다.
 - 몹 스폰: 오래된 형식의 커스텀 풀블록 위에는 몹이 스폰되지 않았지만 format 1.21.90 이상에서 고쳐졌다(한 사용자는 1.26.0 필요). 블록이 고체/불투명이어야 한다. 커스텀 블록을 바이옴 `top_material`로 쓰면 엔티티가 스폰되지 않는다는 보고가 있다.
+- format 1.26.70에서 블록의 `minecraft:max_stack_size`는 `-> components -> minecraft:max_stack_size: this component was found in the input, but is not present in the Schema`로 거부되고 블록이 등록되지 않는다(`BlockTypes.get`이 비었고 `new ItemStack`은 `Invalid item identifier`를 던짐) `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). `minecraft:part_visibility`도 최상위, permutations 안, geometry 없는 경우 모두 같은 문장으로 거부되고 블록이 등록되지 않는다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 리소스팩 geometry의 `bone_visibility`와 함께 쓰는 경우는 시험하지 않았다.
 - trial spawner는 자연 몹 스폰 규칙이 켜져 있어야 스폰한다. 우회법은 BP spawn_rules로 자연 적대 몹 스폰을 막는 것이다(format 1.8.0 `minecraft:spawns_on_block_filter: ["minecraft:deny"]` 또는 weight 0).
 - 컴포넌트 정리 순서(ciosciaa 제안): METADATA(display name, loot, transformation, random offset, tags), PRESENTATION(geometry, material instances, item visuals, embedded visuals, destruction particles, map color), PHYSICS(selection/collision box, friction, light dampening/emission, precipitation, destructible by mining/explosion, liquid detection, flammable, movable), RELATIONS(placement filter, replaceable, support, connection rule), FEATURES(redstone, crafting table, leashable, flower pottable), EVENTS(tick, fall-on) 순.
 
@@ -629,6 +633,7 @@ blocks.json의 `sound`는 여전히 유효하다. `default`는 음높이만 다�
 ## 16. 블록으로 불가능한 것과 엔티티 대안
 
 - 불가능(엔티티나 스크립트로 대체): 낙하/중력 블록(같은 텍스처의 커스텀 낙하 엔티티), 애니메이션 컨트롤러와 연속 애니메이션, 상자/컨테이너(26.50 block_entity 이전), 표지판/텍스트, 커스텀 유체, 방벽 가시성, 엔드 관문 효과, 벽 너머로 보이는 블록, 붙을 수 없는 비고체, 몹 경로 차단(엔티티 쪽 `behavior.avoid_block`이 결정), 바닐라 지도 색 설정, 바닐라 블록 수정/교체, 디스펜서 감지, 블록에서 XP 드롭(스크립트 필요), 26.60 안정 API의 이웃 변화 이벤트(`onNeighborChanged`는 beta API와 27.0.20 프리뷰에 있다, [훅](#훅)).
+- 바닐라 `falling_block`은 틱마다 `v' = v - 0.04; y += v'; v = v' * 0.98`로 움직인다(중력, 이동, 항력 순). 모래를 20칸 떨어뜨리며 매 틱 기록한 값과 속도 오차 최대 6.9e-08, 위치 오차 최대 1.9e-06으로 맞았고, `v = v * 0.98 - 0.04`로 가정하면 위치 오차가 1.9e-02까지 벌어졌다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 커스텀 낙하 엔티티가 이 식을 흉내 낼 수 있다. 넷이즈 가이드도 0.04와 0.98 상수를 준다 (출처: netease-dev-guide).
 - 엔티티 대안 패턴: 상호작용 가구, 아이템 진열대, 수납 서랍, 받침대는 보이지 않는 엔티티로 만든다(설치 시 소환, 파괴 시 제거, 충돌은 엔티티 컴포넌트). 인벤토리 블록 = 인벤토리 엔티티이며 `player.openInventory`는 없다. 엔티티 상자는 닫을 때 디스폰하고 인벤토리를 스크립트로 저장할 수 있지만 엔티티가 많으면 렉이 생긴다. `/kill @e`에서 지키려면 최소 체력 1을 준다. 가구 엔티티를 한 번 더 클릭해야 하는 것은 히트박스가 작아서이니 히트박스를 키운다. 자세한 엔티티 쪽 규칙은 [엔티티](./entities.mdx)의 16절에 있다.
 - 커스텀 머리는 16방향, 착용 가능하다. 충전된 크리퍼 드롭은 하드코딩이고 위더 해골 루트만 데이터 드리븐이다. 블록 지오메트리에 Molang이 없어 머리 뼈는 4개뿐이다.
 - 커스텀 나무 세트에 빠진 것(2026-02): 표지판 텍스트, 겹반블록 픽블록, 선반 아이템 표시/비교기, 소리 블록 소리, 용암 가연성(이후 1.26.20에서 추가).
