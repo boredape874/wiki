@@ -125,7 +125,7 @@ export function staleEnglishHits(repo, enRel = 'i18n/en/docusaurus-plugin-conten
   const hits = [];
   for (const [file, kt] of last) {
     if (!file.startsWith('docs/') || !/\.mdx?$/.test(file) || !fs.existsSync(path.join(repo, file))) continue;
-    const en = path.join(enRel, file.slice('docs/'.length));
+    const en = path.posix.join(enRel, file.slice('docs/'.length));
     const et = last.get(en);
     if (et !== undefined && kt > et) hits.push({ file: file.slice('docs/'.length), msg: `English twin last changed ${new Date(et * 1000).toISOString().slice(0, 10)}, Korean page ${new Date(kt * 1000).toISOString().slice(0, 10)}` });
   }
