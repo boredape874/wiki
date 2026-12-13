@@ -1011,7 +1011,7 @@ text_alignment right, center 사례는 화면 밖에 놓여 이번에 보지 못
 
 ## golden kit 1차 (2026-12-11)
 
-mcbe-json-ui-tester `feat/phase2` 커밋 26920c9의 `test/golden` 12개 사례.
+json-ui-tester `feat/phase2` 커밋 26920c9의 `test/golden` 12개 사례.
 
 | 사례 | 화면 결과 | 판정 |
 | --- | --- | --- |

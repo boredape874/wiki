@@ -23,8 +23,9 @@ jobs:
       - run: npm run check
       - run: npm run build
         env:
-          BASE_URL: /${{ github.event.repository.name }}/
-          SITE_URL: https://${{ github.repository_owner }}.github.io
+          # Served at the custom domain root (wiki.mcbe.dev), not under /<repo>/.
+          BASE_URL: /
+          SITE_URL: https://wiki.mcbe.dev
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
         with:

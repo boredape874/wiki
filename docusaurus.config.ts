@@ -9,7 +9,7 @@ import { loadRules } from './scripts/rules.mjs';
 
 const isEn = process.env.DOCUSAURUS_CURRENT_LOCALE === 'en';
 
-const repoUrl = 'https://github.com/PresentKim/bedrock-research';
+const repoUrl = 'https://github.com/mcbe-dev/wiki';
 const commit = process.env.GITHUB_SHA ?? execSync('git rev-parse HEAD', { cwd: __dirname, encoding: 'utf8' }).trim();
 const commitTime = (() => {
   try {
@@ -37,7 +37,7 @@ const config: Config = {
     ? 'Minecraft Bedrock JSON UI, add-ons, Script API and servers in one place'
     : '마인크래프트 배드락 JSON UI, 애드온, Script API, 서버 종합 정리',
   favicon: 'img/favicon.ico',
-  url: process.env.SITE_URL ?? 'https://example.invalid',
+  url: process.env.SITE_URL ?? 'https://wiki.mcbe.dev',
   baseUrl: process.env.BASE_URL ?? '/',
   future: { v4: { removeLegacyPostBuildHeadAttribute: true }, faster: true },
   onBrokenLinks: 'throw',
