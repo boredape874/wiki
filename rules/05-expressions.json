@@ -236,12 +236,12 @@
         "measured"
       ],
       "ko": {
-        "text": "엔진은 식 결과의 타입을 **생김새로** 정한다. 숫자처럼 생긴 문자열(`'0'`, `'3/17'`, `'12'`)은 숫자가 되어 문자열 비교가 틀어진다. 숫자로 해석되면 안 되는 값에는 글자 접두를 붙인다: 플래그는 `t`/`f`, 탭 번호 `Ta`, 진행도 `§f3/17`, 퍼센트 `P050`. 영문이 섞인 문자열(`'a123'`)은 산술을 해도 숫자가 되지 않는다. 원인: 연산 결과 문자열은 다시 해석된다(EXP-30). 빈 문자열을 붙여도 마찬가지다: `('' + 9)`의 결과 글자 `9`는 정수 9가 되어 label `text`에 쓰면 빈 글과 `expected a string.` 경고가 나온다(2026-12-11 Windows 1.26.70.3 실측, NB-722 대조표).",
-        "sources": "BC 4.1-(4), BA 3.1, BW-type, CN-run, 2026-12-11 Windows 1.26.70.3, NB-722, NB-737 (Windows 1.26.70.3)"
+        "text": "엔진은 식 결과의 타입을 **생김새로** 정한다. 숫자처럼 생긴 문자열(`'0'`, `'3/17'`, `'12'`)은 숫자가 되어 문자열 비교가 틀어진다. 숫자로 해석되면 안 되는 값에는 글자 접두를 붙인다: 플래그는 `t`/`f`, 탭 번호 `Ta`, 진행도 `§f3/17`, 퍼센트 `P050`. 영문이 섞인 문자열(`'a123'`)은 산술을 해도 숫자가 되지 않는다. 원인: 연산 결과 문자열은 다시 해석된다(EXP-30). 빈 문자열을 붙여도 마찬가지다: `('' + 9)`의 결과 글자 `9`는 정수 9가 되어 label `text`에 쓰면 빈 글과 `expected a string.` 경고가 나온다(2026-12-11 Windows 1.26.70.3 실측, NB-722 대조표). 숫자를 문자열로 남기려면 `(\"'\" + #num + \"'\")`처럼 따옴표로 감싼다: label `text`에 `(#num)`을 쓰면 빈 글이고 이 식의 결과는 `5`를 보였다. 그 결과를 다른 속성에 한 번 더 옮겨도 `5`가 보였다(2026-12-13).",
+        "sources": "BC 4.1-(4), BA 3.1, BW-type, CN-run, 2026-12-11 Windows 1.26.70.3, 2026-12-13 Windows 1.26.70.3, NB-722, NB-737 (Windows 1.26.70.3)"
       },
       "en": {
-        "text": "The engine decides the type of an expression result **by its appearance.** A string that looks like a number (`'0'`, `'3/17'`, `'12'`) becomes a number and string comparison goes wrong. Put a letter prefix on values that must not be interpreted as numbers: flags `t`/`f`, tab number `Ta`, progress `§f3/17`, percent `P050`. A string with letters mixed in (`'a123'`) does not become a number even with arithmetic. Cause: the result string of an operation is reinterpreted (EXP-30). Joining an empty string does not help: the result text `9` of `('' + 9)` becomes the integer 9, and used as a label `text` it gives empty text and the `expected a string.` warning (2026-12-11 Windows 1.26.70.3 measurement, NB-722 comparison table).",
-        "sources": "BC 4.1-(4), BA 3.1, BW-type, CN-run, 2026-12-11 Windows 1.26.70.3, NB-722, NB-737 (Windows 1.26.70.3)"
+        "text": "The engine decides the type of an expression result **by its appearance.** A string that looks like a number (`'0'`, `'3/17'`, `'12'`) becomes a number and string comparison goes wrong. Put a letter prefix on values that must not be interpreted as numbers: flags `t`/`f`, tab number `Ta`, progress `§f3/17`, percent `P050`. A string with letters mixed in (`'a123'`) does not become a number even with arithmetic. Cause: the result string of an operation is reinterpreted (EXP-30). Joining an empty string does not help: the result text `9` of `('' + 9)` becomes the integer 9, and used as a label `text` it gives empty text and the `expected a string.` warning (2026-12-11 Windows 1.26.70.3 measurement, NB-722 comparison table). To keep a number as a string, wrap it in quotes as in `(\"'\" + #num + \"'\")`: `(#num)` in a label `text` gives empty text, and the result of this expression showed `5`. It still showed `5` after being copied to another property (2026-12-13).",
+        "sources": "BC 4.1-(4), BA 3.1, BW-type, CN-run, 2026-12-11 Windows 1.26.70.3, 2026-12-13 Windows 1.26.70.3, NB-722, NB-737 (Windows 1.26.70.3)"
       }
     },
     {
@@ -389,12 +389,12 @@
         "code"
       ],
       "ko": {
-        "text": "동작하는 서식 지정자는 `'%.Ns'`(앞 N바이트)뿐이다. `printf` 꼴 패딩 서식(`'%N.Ms'`, `'%-N.Ms'`, `'%Ns'`, `'%-Ns'`, `'%0Ns'`)은 자르지도 채우지도 않고 입력을 그대로 돌려준다: Windows 1.26.65.1에서 `%7.4s`, `%-7.4s`, `%9s`, `%-9s`, `%09s`, `%4.2s`가 모두 그랬다([실측 기록](../design/json-ui-claims.mdx#23-ns-자르기)). Windows 1.26.70.3 코드는 왼쪽이 `%.`로 시작하고 `s`로 끝날 때만 자르고, 그 밖의 왼쪽 문자열은 오른쪽 글자를 그대로 돌려준다. 고정 폭 필드의 패딩은 인코더(스크립트)가 하고 UI는 자르기만 한다.",
-        "sources": "BW-intro \"Format Specifiers\", CN-run, 2026-11-18 Windows 1.26.65.1, NB-735 (Windows 1.26.70.3)"
+        "text": "동작하는 서식 지정자는 `'%.Ns'`(앞 N바이트)뿐이다. `printf` 꼴 패딩 서식(`'%N.Ms'`, `'%-N.Ms'`, `'%Ns'`, `'%-Ns'`, `'%0Ns'`)은 자르지도 채우지도 않고 입력을 그대로 돌려준다: Windows 1.26.65.1에서 `%7.4s`, `%-7.4s`, `%9s`, `%-9s`, `%09s`, `%4.2s`가 모두 그랬다([실측 기록](../design/json-ui-claims.mdx#23-ns-자르기)). Windows 1.26.70.3 코드는 왼쪽이 `%.`로 시작하고 `s`로 끝날 때만 자르고, 그 밖의 왼쪽 문자열은 오른쪽 글자를 그대로 돌려준다. 고정 폭 필드의 패딩은 인코더(스크립트)가 하고 UI는 자르기만 한다. 2026-12-13 Windows 1.26.70.3에서도 `%10.4s`, `%-10.4s`, `%10s`, `%-10s`, `%03s`, `%023s`가 `abcdef`를 그대로 냈다.",
+        "sources": "BW-intro \"Format Specifiers\", CN-run, 2026-11-18 Windows 1.26.65.1, 2026-12-13 Windows 1.26.70.3, NB-735 (Windows 1.26.70.3)"
       },
       "en": {
-        "text": "The only working format specifier is `'%.Ns'` (first N bytes). The `printf`-style padding formats (`'%N.Ms'`, `'%-N.Ms'`, `'%Ns'`, `'%-Ns'`, `'%0Ns'`) neither cut nor pad and return the input unchanged: on Windows 1.26.65.1 `%7.4s`, `%-7.4s`, `%9s`, `%-9s`, `%09s` and `%4.2s` all did ([measurement record](../design/json-ui-claims.mdx#23-ns-cuts)). The Windows 1.26.70.3 code cuts only when the left side starts with `%.` and ends with `s`; any other left string returns the right text unchanged. Padding of fixed-width fields is done by the encoder (script) and the UI only cuts.",
-        "sources": "BW-intro \"Format Specifiers\", CN-run, 2026-11-18 Windows 1.26.65.1, NB-735 (Windows 1.26.70.3)"
+        "text": "The only working format specifier is `'%.Ns'` (first N bytes). The `printf`-style padding formats (`'%N.Ms'`, `'%-N.Ms'`, `'%Ns'`, `'%-Ns'`, `'%0Ns'`) neither cut nor pad and return the input unchanged: on Windows 1.26.65.1 `%7.4s`, `%-7.4s`, `%9s`, `%-9s`, `%09s` and `%4.2s` all did ([measurement record](../design/json-ui-claims.mdx#23-ns-cuts)). The Windows 1.26.70.3 code cuts only when the left side starts with `%.` and ends with `s`; any other left string returns the right text unchanged. Padding of fixed-width fields is done by the encoder (script) and the UI only cuts. On Windows 1.26.70.3 (2026-12-13) `%10.4s`, `%-10.4s`, `%10s`, `%-10s`, `%03s` and `%023s` also returned `abcdef` unchanged.",
+        "sources": "BW-intro \"Format Specifiers\", CN-run, 2026-11-18 Windows 1.26.65.1, 2026-12-13 Windows 1.26.70.3, NB-735 (Windows 1.26.70.3)"
       }
     },
     {
@@ -874,6 +874,78 @@
       "en": {
         "text": "A lone `#` without quotes in an expression (no name after it) raises `JSON UI parse failure: The # sign cannot be used without quotes around it` (UI error). `#name` becomes a binding name token without a log. A string opened with `'` or `\"` inside an expression that is not closed by the end of the expression raises `JSON UI parse failure: Unterminated string in expression: '<whole expression>'`, and tokenizing stops at that point. To show a literal `#`, put it inside a string (`'#'`). The unterminated string error was followed by `Invalid expression.` and `Must define a source property name in the binding!`.",
         "sources": "NB-236, NB-237, messages.json (Windows 1.26.70.3), measured: jui70-ka3-1 (Windows 1.26.70.3, 2026-12-12)"
+      }
+    },
+    {
+      "id": "EXP-59",
+      "level": ["measured", "code"],
+      "ko": {
+        "text": "**값 바로 뒤의 `))`는 묶음 하나만 닫는다.** `#a`=1, `#b`=2, `#c`=3에서 `((#a + (#b * #c)) * 10)`은 70이 아니라 61이다: `* 10`이 바깥 묶음이 아니라 안쪽 묶음에 붙는다. `) )`처럼 띄어 써도 61이었다. 괄호 묶음을 식 끝에 둔 `(10 * (#a + (#b * #c)))`은 70이고, 뒤에 항이 없는 `(#a + (#b * #c))`와 `((#search))`는 정상 값을 냈다. 괄호 묶음을 식 끝에 두거나 중간 결과를 view 바인딩으로 나눠 담는다.",
+        "sources": "NB-722 (Windows 1.26.70.3), 2026-12-13 Windows 1.26.70.3"
+      },
+      "en": {
+        "text": "**A `))` right after a value closes only one group.** With `#a`=1, `#b`=2, `#c`=3, `((#a + (#b * #c)) * 10)` gives 61, not 70: `* 10` attaches to the inner group, not the outer one. Writing `) )` with a space still gave 61. `(10 * (#a + (#b * #c)))`, with the group at the end of the expression, gives 70, and `(#a + (#b * #c))` and `((#search))`, with no term after them, gave the normal values. Put the group at the end of the expression or split intermediate results into view bindings.",
+        "sources": "NB-722 (Windows 1.26.70.3), 2026-12-13 Windows 1.26.70.3"
+      }
+    },
+    {
+      "id": "EXP-60",
+      "level": ["measured"],
+      "ko": {
+        "text": "**boolean으로 문자열 둘 중 하나 고르기**는 `(('%.' + (not #a * 100) + 's') * #fail + ('%.' + (#a * 100) + 's') * #success)`로 한다. `#a`가 참이면 `#success`, 거짓이면 `#fail`이다. 100은 두 문자열의 바이트 길이 이상이어야 한다(EXP-09). `#calc0`, `#calc1`에 담고 `('#calc' + #a)`로 고르는 방법은 `#a`가 boolean이면 값이 나오지 않는다(이름이 `#calctrue`가 된다). `('#calc' + (#a * 1))`처럼 정수로 바꾸면 동작한다.",
+        "sources": "2026-12-13 Windows 1.26.70.3"
+      },
+      "en": {
+        "text": "**Choose one of two strings by a boolean** with `(('%.' + (not #a * 100) + 's') * #fail + ('%.' + (#a * 100) + 's') * #success)`: `#success` when `#a` is true, `#fail` when false. The 100 must be at least the byte length of both strings (EXP-09). Storing them in `#calc0` and `#calc1` and choosing with `('#calc' + #a)` gives no value when `#a` is a boolean (the name becomes `#calctrue`). Convert to an integer as in `('#calc' + (#a * 1))` and it works.",
+        "sources": "2026-12-13 Windows 1.26.70.3"
+      }
+    },
+    {
+      "id": "EXP-61",
+      "level": ["measured", "code"],
+      "ko": {
+        "text": "**정수 나눗셈으로 만든 floor와 round는 실수에 효과가 없다.** `(#x / 1)`은 실수 2.5와 2.7을 그대로 두고, `((#x + 0.5) / 1)`은 2.7을 그대로 둔다(`0.5`는 0, EXP-27). `((#x + .5) / 1)`도 3이 되지 않는다. 정수 `#x`에서는 두 식 모두 값을 바꾸지 않는다. 나머지 식(EXP-38)도 정수에서만 맞고 7.5를 2로 나눈 나머지는 1.5가 나오지 않았다. 실수의 정수부는 비교 합(EXP-22)으로 구하거나 서버에서 정수로 보낸다.",
+        "sources": "NB-736 (Windows 1.26.70.3), 2026-12-13 Windows 1.26.70.3"
+      },
+      "en": {
+        "text": "**floor and round built from integer division do nothing on floats.** `(#x / 1)` leaves the floats 2.5 and 2.7 unchanged, and `((#x + 0.5) / 1)` leaves 2.7 unchanged (`0.5` is 0, EXP-27). `((#x + .5) / 1)` does not become 3 either. On an integer `#x` neither expression changes the value. The remainder form (EXP-38) is also right only for integers: 7.5 by 2 did not give 1.5. Get the integer part of a float with a sum of comparisons (EXP-22) or send an integer from the server.",
+        "sources": "NB-736 (Windows 1.26.70.3), 2026-12-13 Windows 1.26.70.3"
+      }
+    },
+    {
+      "id": "EXP-62",
+      "level": ["measured", "code"],
+      "ko": {
+        "text": "**정수용 계산식**: 절댓값 `(#v * (1 - (#v < 0) * 2))`, 최솟값 `(#a + (#b - #a) * (#b < #a))`, 최댓값 `(#a + (#b - #a) * (#b > #a))`, 부호 `((#v > 0) - (#v < 0))`, 범위 제한 `(#v + (#min - #v) * (#v < #min) + (#max - #v) * (#v > #max))`, 짝수 판정 `(1 - (#v - 2 * ((#v / 2) / 1)))`. 짝수 판정은 짝수에 1, 0 이상의 홀수에 0, 음의 홀수에 2를 낸다. 범위 제한을 `(#min * (#v < #min) + #v * not((#v < #min) or (#v > #max)) + #max * (#v > #max))`로 쓰면 `))` 뒤에 항이 이어져(EXP-59) 1~10 범위에 -5, 5, 50을 넣었을 때 `true`, `false`, `true`가 나온다.",
+        "sources": "NB-722, NB-738 (Windows 1.26.70.3), 2026-12-13 Windows 1.26.70.3"
+      },
+      "en": {
+        "text": "**Formulas for integers**: absolute value `(#v * (1 - (#v < 0) * 2))`, minimum `(#a + (#b - #a) * (#b < #a))`, maximum `(#a + (#b - #a) * (#b > #a))`, sign `((#v > 0) - (#v < 0))`, clamp `(#v + (#min - #v) * (#v < #min) + (#max - #v) * (#v > #max))`, parity `(1 - (#v - 2 * ((#v / 2) / 1)))`. Parity gives 1 for even, 0 for odd values of 0 or more, and 2 for negative odd values. A clamp written as `(#min * (#v < #min) + #v * not((#v < #min) or (#v > #max)) + #max * (#v > #max))` has terms after `))` (EXP-59) and gave `true`, `false`, `true` for -5, 5 and 50 in the range 1 to 10.",
+        "sources": "NB-722, NB-738 (Windows 1.26.70.3), 2026-12-13 Windows 1.26.70.3"
+      }
+    },
+    {
+      "id": "EXP-63",
+      "level": ["measured"],
+      "ko": {
+        "text": "**문자열 반복과 구분자 자르기**는 자기 참조 view 바인딩(BND-30)으로 만든다. 반복은 `test` 9번, `ab` 3번, 한글 7글자 4번이 맞았다. 자르기는 첫 구분자에서 둘로 나누고(`ab|cd|ef`는 `ab`와 `cd|ef`), 구분자가 없으면 뒷부분이 빈다.",
+        "sources": "2026-12-13 Windows 1.26.70.3"
+      },
+      "en": {
+        "text": "**Repeating a string and splitting it at a separator** are built from self-referencing view bindings (BND-30). Repeating gave the right result for `test` 9 times, `ab` 3 times and 7 Hangul characters 4 times. Splitting cuts in two at the first separator (`ab|cd|ef` gives `ab` and `cd|ef`), and the second part is empty when there is no separator.",
+        "sources": "2026-12-13 Windows 1.26.70.3"
+      }
+    },
+    {
+      "id": "EXP-64",
+      "level": ["measured", "inferred"],
+      "ko": {
+        "text": "**문자열 반복 바인딩(EXP-63)에 숫자로 시작하는 문자열을 넣으면 클라이언트가 응답 없음이 된다.** `#text` `1a`, `#multiplier` 3에서 응답이 멈춰 강제 종료했고 콘텐츠 로그에는 `binding loop detected`가 45MB 넘게 쌓였다. 잘라낸 `1a`가 숫자 1로 다시 읽혀(EXP-30) 원래 문자열과 같아지지 않아 길이를 세는 반복이 끝나지 않는 것으로 보인다. 같은 비교를 쓰는 구분자 자르기에도 숫자로 시작하는 값을 넣지 않는다(재지 않음).",
+        "sources": "2026-12-13 Windows 1.26.70.3"
+      },
+      "en": {
+        "text": "**Feeding a string that starts with a digit into the string repeat bindings (EXP-63) leaves the client not responding.** With `#text` `1a` and `#multiplier` 3 it stopped responding and had to be killed, and the content log had collected more than 45 MB of `binding loop detected`. The likely cause is that the cut text `1a` is reread as the number 1 (EXP-30), never equals the original string, and the length-counting loop does not end. Do not feed values that start with a digit into the separator split either, which uses the same comparison (not measured).",
+        "sources": "2026-12-13 Windows 1.26.70.3"
       }
     }
   ]
