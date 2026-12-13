@@ -1,0 +1,23 @@
+# ne-5
+00:03:41[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_arr:1
+00:03:41[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_big:2147483648
+00:03:41[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_big
+00:03:41[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_y
+# ne-7
+00:19:23[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_arr:1
+00:19:23[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_big
+00:19:23[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_y
+# ne-12
+00:27:15[Json][error]- -> components -> minecraft:material_instances -> * -> texture:  Missing referenced asset ne5_arr:2147483648
+00:27:15[Json][error]- -> components -> minecraft:material_instances -> * -> texture:  Missing referenced asset ne5_arr:1
+00:27:15[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_arr:1
+00:27:15[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_big:2147483648
+00:27:15[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_big
+00:27:15[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_y
+# ne-13
+00:28:17[Json][error]- -> components -> minecraft:material_instances -> * -> texture:  Missing referenced asset ne5_arr:99999999999
+00:28:17[Json][error]- -> components -> minecraft:material_instances -> * -> texture:  Missing referenced asset ne5_arr:1
+00:28:17[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_arr:1
+00:28:17[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_big:2147483648
+00:28:17[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_big
+00:28:17[Json][error]- -> components -> minecraft:icon:  Missing referenced asset ne5_y

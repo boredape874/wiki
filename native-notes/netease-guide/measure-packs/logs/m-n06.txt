@@ -1,0 +1,70 @@
+# ne-4
+[close] r0 chest cmd-default: small_chest_screen -> small_chest_screen
+[close] r0 chest cmd-entity_attack: small_chest_screen -> hud_screen
+[close] r0 chest script-none: small_chest_screen -> small_chest_screen
+[close] r0 chest script-entityAttack: small_chest_screen -> small_chest_screen
+[close] r0 barrel cmd-default: barrel_screen -> barrel_screen
+[close] r0 barrel cmd-entity_attack: barrel_screen -> hud_screen
+[close] r0 barrel script-none: barrel_screen -> barrel_screen
+[close] r0 barrel script-entityAttack: barrel_screen -> barrel_screen
+[close] r0 shulker cmd-default: shulker_box_screen -> shulker_box_screen
+[close] r0 shulker cmd-entity_attack: shulker_box_screen -> shulker_box_screen
+[close] r0 shulker script-none: shulker_box_screen -> shulker_box_screen
+[close] r0 shulker script-entityAttack: shulker_box_screen -> shulker_box_screen
+[close] r0 ender cmd-default: ender_chest_screen -> ender_chest_screen
+[close] r0 ender cmd-entity_attack: ender_chest_screen -> ender_chest_screen
+[close] r0 ender script-none: ender_chest_screen -> ender_chest_screen
+[close] r0 ender script-entityAttack: ender_chest_screen -> ender_chest_screen
+[close] r1 chest cmd-default: small_chest_screen -> small_chest_screen
+[close] r1 chest cmd-entity_attack: small_chest_screen -> hud_screen
+[close] r1 chest script-none: small_chest_screen -> small_chest_screen
+[close] r1 chest script-entityAttack: small_chest_screen -> small_chest_screen
+[close] r1 barrel cmd-default: barrel_screen -> barrel_screen
+[close] r1 barrel cmd-entity_attack: barrel_screen -> hud_screen
+[close] r1 barrel script-none: barrel_screen -> barrel_screen
+[close] r1 barrel script-entityAttack: barrel_screen -> barrel_screen
+[close] r1 shulker cmd-default: shulker_box_screen -> shulker_box_screen
+[close] r1 shulker cmd-entity_attack: shulker_box_screen -> shulker_box_screen
+[close] r1 shulker script-none: shulker_box_screen -> shulker_box_screen
+[close] r1 shulker script-entityAttack: shulker_box_screen -> shulker_box_screen
+[close] r1 ender cmd-default: ender_chest_screen -> ender_chest_screen
+[close] r1 ender cmd-entity_attack: ender_chest_screen -> ender_chest_screen
+[close] r1 ender script-none: ender_chest_screen -> ender_chest_screen
+[close] r1 ender script-entityAttack: ender_chest_screen -> ender_chest_screen
+[husk] chest: small_chest_screen -> hud_screen
+[husk] barrel: barrel_screen -> hud_screen
+[husk] shulker: shulker_box_screen -> shulker_box_screen
+[husk] ender: ender_chest_screen -> ender_chest_screen
+# ne-8
+[cause] r0 none: small_chest_screen -> small_chest_screen
+[cause] r0 fall: small_chest_screen -> small_chest_screen
+[cause] r0 fire: small_chest_screen -> small_chest_screen
+[cause] r0 magic: small_chest_screen -> hud_screen
+[cause] r0 lava: small_chest_screen -> small_chest_screen
+[cause] r0 entity_attack: small_chest_screen -> hud_screen
+[cause] r0 projectile: small_chest_screen -> hud_screen
+[cause] r0 entity_explosion: small_chest_screen -> hud_screen
+[cause] r0 contact: small_chest_screen -> small_chest_screen
+[cause] r0 starve: small_chest_screen -> small_chest_screen
+[cause] r0 void: small_chest_screen -> small_chest_screen
+[cause] r0 thorns: small_chest_screen -> small_chest_screen
+[cause] r1 none: small_chest_screen -> small_chest_screen
+[cause] r1 fall: small_chest_screen -> small_chest_screen
+[cause] r1 fire: small_chest_screen -> small_chest_screen
+[cause] r1 magic: small_chest_screen -> hud_screen
+[cause] r1 lava: small_chest_screen -> small_chest_screen
+[cause] r1 entity_attack: small_chest_screen -> hud_screen
+[cause] r1 projectile: small_chest_screen -> hud_screen
+[cause] r1 entity_explosion: small_chest_screen -> hud_screen
+[cause] r1 contact: small_chest_screen -> small_chest_screen
+[cause] r1 starve: small_chest_screen -> small_chest_screen
+[cause] r1 void: small_chest_screen -> small_chest_screen
+[cause] r1 thorns: small_chest_screen -> small_chest_screen
+[form] r0 none: third_party_server_screen -> third_party_server_screen
+[form] r0 fall: third_party_server_screen -> third_party_server_screen
+[form] r0 entity_attack: third_party_server_screen -> hud_screen
+[form] r0 projectile: third_party_server_screen -> hud_screen
+[form] r1 none: third_party_server_screen -> third_party_server_screen
+[form] r1 fall: third_party_server_screen -> third_party_server_screen
+[form] r1 entity_attack: third_party_server_screen -> hud_screen
+[form] r1 projectile: third_party_server_screen -> hud_screen
