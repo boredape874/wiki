@@ -7,7 +7,6 @@ sources:
   - bedrock-wiki
   - ms-learn
   - bedrock-samples
-  - netease-dev-guide
 
 ---
 
@@ -41,16 +40,6 @@ The common premises are as follows.
 | [Biomes and dimensions: community reports](./biomes-reports-dimensions.mdx) | Detailed reports on biomes, custom dimensions, limits and workarounds, changes per version, open questions |
 
 The in-game measurement records for this section are in [Content and rendering claim measurements](../design/content-rendering-claims.mdx).
-
-## NetEase China Edition only features
-
-The `netease:*` features in the NetEase China Edition guide do not exist on the international edition. The BDS 1.26.70.3 Linux binary contains no `netease` string `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). Using a `netease:*` component logs `this component was found in the input, but is not present in the Schema`, and the result differs by kind `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). The client executable (Windows 1.26.65, 1.26.70.3) also contains no `netease` string, and the NetEase guide's `use_colormap`, `preload_textures_list` and `flipbook_textures_items` are absent too. By contrast, `water_fog_distance` and `water_surface_transparency` do exist in the client `{code (binary)}` (Windows 1.26.65, 1.26.70.3) (Source: netease-dev-guide).
-
-- Items: `netease:customtips`, `netease:fuel` and the description field `custom_item_type` only log errors and the item still registers (the field is ignored).
-- Blocks: `netease:render_layer` and `netease:aabb` leave the block unregistered.
-- Entities: `netease:custom_entity_type` makes the entity fail to load, so `spawnEntity` fails too.
-
-The `netease_*` folders and the ModSDK (Python) are also absent internationally. For the China Edition side and the differences, see [Paper doll and NetEase](../rendering/paper-doll-and-netease.mdx). In-game measurements on Windows 1.26.70.3 found NetEase descriptions that do not apply internationally as written: the effect of depth bias ([Materials and shaders](../rendering/materials-and-shaders.mdx)), `is_modal` defaulting to true ([Screen hosts and data](../json-ui/screen-hosts-and-data.mdx)), and permanent loss of blocks from a removed pack ([Blocks](./blocks.mdx)). Items re-measured against the NetEase guide carry (Source: netease-dev-guide) on each page.
 
 ## MS Learn reference excerpts (reference folder)
 

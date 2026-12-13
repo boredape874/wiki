@@ -6,7 +6,6 @@ sources:
   - repo-guide
   - bedrock-samples
   - private-research
-  - netease-dev-guide
 ---
 
 Giving `"renderer": "name"` to a `"type": "custom"` control makes the engine draw that area instead of a texture. Item icons, player models, the heart and hunger bars, progress bars and gradients are all renderers. A renderer takes only its size and position from the control, and takes what to draw from bindings or `property_bag` keys fixed per renderer.
@@ -89,7 +88,7 @@ These are the 43 kinds vanilla 1.26.50.4 uses as `renderer` values (Appendix B v
 
 ## `property_bag` keys per renderer (client code)
 
-These are the keys the client reads for each renderer, collected from the code `{code (binary)}` (Windows 1.26.65, 1.26.70.3). Both builds read the same keys. The on-screen effect of each key was not verified. The keys match those listed in the NetEase guide (Source: netease-dev-guide). Function addresses are in native-notes/netease-guide/results-reverse.md. Items, players and entities, and progress bars are listed on their own subpages.
+These are the keys the client reads for each renderer, collected from the code `{code (binary)}` (Windows 1.26.65, 1.26.70.3). Both builds read the same keys. The on-screen effect of each key was not verified. Items, players and entities, and progress bars are listed on their own subpages.
 
 | Renderer | Keys read |
 | --- | --- |
@@ -100,9 +99,8 @@ These are the keys the client reads for each renderer, collected from the code `
 | `bohr_model_renderer` | `proton_count`, `neutron_count`, `electron_count`, `init_model` |
 | `enchanting_book_renderer` | `#open` |
 
-The NetEase guide's `#item_mod_value`, `#item_mod_id` and `#item_micro_item_value` do not exist in either build.
 
-The in-game effects were measured as follows (Windows 1.26.70.3, single-player world, controls placed in the HUD) `{measured}` (Windows 1.26.70.3, 2026-12-13). The table above lists key names; below is what appeared on screen when the values were changed. This was compared against the NetEase guide, and keys not listed below had their effect left unmeasured (Source: netease-dev-guide).
+The in-game effects were measured as follows (Windows 1.26.70.3, single-player world, controls placed in the HUD) `{measured}` (Windows 1.26.70.3, 2026-12-13). The table above lists key names; below is what appeared on screen when the values were changed. Keys not listed below had their effect left unmeasured.
 
 - `qr_code_renderer` `#qr_code_content`: a QR code is drawn when there is a value, and nothing is drawn when the key is missing or an empty string.
 - `animated_gif_renderer` `#gif_path`: only absolute disk paths were drawn (both `/` and `\`). `textures/...` paths drew blank, with or without an extension. `#pause_gif: true` froze on the first frame.

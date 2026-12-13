@@ -7,7 +7,6 @@ sources:
   - bedrock-wiki
   - ms-learn
   - bedrock-samples
-  - netease-dev-guide
 
 ---
 
@@ -86,7 +85,6 @@ sources:
 
   구조물끼리 겹치지 않게 하려면 구조물마다 다른 noise 구역과 주파수를 쓰거나 지그소를 쓴다.
 - `query.get_level_seed_based_fraction`은 1.26.10 피처에서 `does not exist or not supported in this context`로 실패한다(애니메이션/파티클에서만 동작). 시드 비율 쿼리는 월드젠에서 쓸 수 없다(MCPE-240790 / 242120).
-- 피처 룰 distribution에서 `query.get_height_at(v.worldx, v.worldz)`와 `query.is_biome('plains')`(넷이즈 가이드 (출처: netease-dev-guide))는 국제판에서 `Failed to resolve query query.get_height_at.  Either the query does not exist or it is not supported in this context.`(`is_biome`도 같은 문장)로 로드 때 실패한다. `variable.originx`, `variable.worldx`는 로드 때 오류가 없었다(수용만 확인, 평지 월드라 실제 배치는 보지 못함) `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
 - `q.heightmap` 대 `q.above_top_solid`: 올바른 호출은 `q.heightmap(v.worldx, v.worldz)`다(잘못된 인자는 월드 로딩을 크래시시켰다). heightmap은 해수면과 동굴 입구를 포함한 월드 표면이다. `q.above_top_solid`는 그것을 무시하므로 커스텀 표면 블록 위에서 피처가 안 나오는 문제, 물 위 나무, 연못/동굴 문제를 고친다. 다만 above_top_solid는 잎을 포함한 모든 "고체"에 반응한다. `light_dampening`이 없는 커스텀 블록은 투명으로 취급돼 지형 생성에 영향을 준다. `q.above_top_solid` 오프셋 한도는 3청크(48 이상이면 생성이 깨짐)로 보고됐다.
 - 경사 검사는 구조물 전에 scatter의 iterations Molang으로 중심과 모서리의 `q.heightmap` 차이를 비교한다(모두 2 이하면 1, 아니면 0). y는 `q.above_top_solid(v.worldx, v.worldz) - 2`다. 구조물과 지그소에는 내장 평지 검사가 없어 이렇게 직접 검사한다.
 - `q.has_biome_tag`는 블록별 검사 `"iterations": "q.has_biome_tag('ocean')?1:0"`에 쓴다. 문서에 없지만 좌표를 받는다(`q.has_biome_tag(tag, x, y, z)`). 호출당 태그 하나이고 boolean을 돌려준다. 바이옴은 3D라 y가 중요하다. scatter 안에서는 grid spread 뒤(단일 블록 문맥)에서만 믿을 만하고 청크 가장자리 +15,+15 블록은 실제 바이옴을 돌려주지 않는다. 제대로 된 바이옴 필터링은 피처 룰을 쓴다. 바이옴 쿼리 3종은 conditional list 피처에서만 동작한다는 버그가 있다(MCPE-242119). 피처 룰과 커스텀 바이옴은 `minecraft:biome_filter`의 `has_biome_tag` 커스텀 태그로 연결한다.
@@ -114,7 +112,6 @@ sources:
 - 지형과 상관없이 자기 지지 블록 위에 식물 무리를 놓으려면 지지 블록과 식물을 담은 구조물을 y 오프셋 -1로 놓거나, aggregate 피처나 double-plant 피처를 쓴다.
 - 2칸 꽃은 `minecraft:multipart_block_column_feature`에 `tip_block`(`upper_block_bit: true`), `frustum_block`(`upper_block_bit: false`), `height_range` 2..2, `direction: "UP"`, `may_replace` air, `may_place_on` grass_block을 준다.
 - `cave_carver_feature`는 바이옴 의존이고 8방향이다. 물로 하려면 air 대신 water로 설정한다. y는 부모 피처/룰의 입력 좌표에 상대적이다. 동굴 크기는 `width_modifier`, 반경 배수, `y_scale`, `height_limit`으로 조절한다. 크레이터용 carver는 없다.
-- `minecraft:hell_cave_carver_feature`는 `The feature uses the feature type 'minecraft:hell_cave_carver_feature', which is considered internal and thus not compatible with this engine version of the game.`로 거부되고 `No definition found for feature`가 따라온다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13).
 - 기타: fossil 피처는 입력 위치에 놓이지 않는다(242159/242161). 수평 나무 장식에는 `cardinal_direction`과 `growth` 상태를 둘 다 가진 블록이 필요하다(242146). `minecraft:feature_pool_element`는 하드코딩된 바닐라 피처만 참조할 수 있다.
 - 이끼 번짐(뼛가루)은 바닐라 피처 `minecraft:moss_patch_bonemeal_feature`(`minecraft:vegetation_patch_feature`, format 1.16.0)의 `replaceable_blocks`가 정한다. `BP/features/`에 복사해 블록을 추가한다(식별자를 덮어쓰므로 피처 룰 불필요).
 - 나무 피처에서 잎을 없애려면 `leaf_blocks`를 공기로 한다. `branch_start_offset_from_top`의 `range_min`은 0 이하여야 한다.

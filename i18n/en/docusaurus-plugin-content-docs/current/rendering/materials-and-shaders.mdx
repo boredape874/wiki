@@ -2,7 +2,7 @@
 title: Materials and shaders
 description: .material syntax and inheritance, states, defines, blend, stencil and depth fields, recipes for emission, translucency, outlines and seeing through walls, materials under VV, material.bin shaders
 sidebar_position: 5
-sources: [private-research, bedrock-wiki, ms-learn, netease-dev-guide]
+sources: [private-research, bedrock-wiki, ms-learn]
 ---
 
 # Materials and shaders
@@ -91,9 +91,9 @@ The 10 names and bits of `states` are as follows. `states` sets the bits to 0 an
 
 The cull mode is none if `DisableCulling` is set, front-face culling if `InvertCulling` is set, and the default cull mode otherwise. The color write mask is 0 if `DisableColorWrite` is set; otherwise RGB, with alpha added only when `DisableAlphaWrite` is absent. `PolygonOffset` is an ignored name, so it only logs `Render state ... is ignored and will have no effect`.
 
-### Constructor defaults and unread fields `{code (binary)}`
+### Constructor defaults `{code (binary)}`
 
-These are the defaults the Windows 1.26.65 material constructor sets. They remain when the file has no such key (the `depthBias` fields are read the same way in 1.26.70.3). Combined with the `blendSrc`, `blendDst`, `alphaSrc`, `alphaDst` defaults above (SourceAlpha, OneMinusSrcAlpha, One, OneMinusSrcAlpha), this table matches the defaults the NetEase guide lists (Source: netease-dev-guide).
+These are the defaults the Windows 1.26.65 material constructor sets. They remain when the file has no such key (the `depthBias` fields are read the same way in 1.26.70.3).
 
 | Field | Default |
 |---|---|
@@ -107,10 +107,8 @@ These are the defaults the Windows 1.26.65 material constructor sets. They remai
 | `stencilReadMask`, `stencilWriteMask` | `0xffffffff` |
 | `stencilRefOverride` | `false`. Giving `stencilRef` sets it to `true` |
 
-- `geometryShader` is read alongside `vertexShader` and `fragmentShader`, as the NetEase guide describes (Source: netease-dev-guide).
-- `depthBiasOGL`, `slopeScaledDepthBiasOGL` and `vrGeometryShader` are not read by the international client (1.26.65, 1.26.70.3). They appear to be NetEase-only fields (Source: netease-dev-guide).
-- Whether the renderer uses the buffer's current value when `stencilRefOverride` is `false` is unknown, because the consuming code was not read. In-game, `stencilRefOverride` 0 and 1 looked the same, and when `stencilRef` was absent the comparison used 0 whatever this key was set to. NetEase's description that 0 uses the buffer's current value (Source: netease-dev-guide) was not matched in this setup `{measured}` (Windows 1.26.70.3, 2026-12-13).
-- Details such as function addresses are in native-notes/netease-guide/results-reverse.md.
+- `geometryShader` is read alongside `vertexShader` and `fragmentShader`.
+- Whether the renderer uses the buffer's current value when `stencilRefOverride` is `false` is unknown, because the consuming code was not read. In-game, `stencilRefOverride` 0 and 1 looked the same, and when `stencilRef` was absent the comparison used 0 whatever this key was set to. `{measured}` (Windows 1.26.70.3, 2026-12-13).
 
 ### Pack merging and applying defines `{code (binary)}` (Windows 1.26.65, 1.26.70.3)
 
@@ -118,12 +116,11 @@ These are the defaults the Windows 1.26.65 material constructor sets. They remai
 - Arrays are not unioned. The later array replaces the elements at the same indices, and only the extra tail elements of a longer earlier array are kept. So when two packs both write `+defines` for the same material, the earlier pack's values at the same indices are lost. That packs are merged from the end of the resource list toward the front, making the end the lowest-priority pack, is an inference.
 - `defines`, `+defines` and `-defines` are then applied once to the merged JSON. If `defines` exists, `+defines` and `-defines` are not read; otherwise `+defines` is applied and then `-defines`.
 - `samplerStates` uses the plain key if present and falls back to `+samplerStates`. No code reads `-samplerStates`.
-- The NetEase guide's order of "all overrides, then all adds, then all removes" does not match international behavior (Source: netease-dev-guide).
 - This comes from reading the code; it was not measured in game with two packs.
 
 ### The list file `materials/common.json` `{code (binary)}` (Windows 1.26.65)
 
-`materials/common.json` is always loaded, followed by `materials/fancy.json` or `materials/sad.json` depending on the graphics (fancy) setting. List entries read `path`, `defines`, `+defines` and `-defines`. Writing `tag` gives the message `key "%s" is no longer supported, please remove`. The on-screen effect was not verified (Source: netease-dev-guide).
+`materials/common.json` is always loaded, followed by `materials/fancy.json` or `materials/sad.json` depending on the graphics (fancy) setting. List entries read `path`, `defines`, `+defines` and `-defines`. Writing `tag` gives the message `key "%s" is no longer supported, please remove`. The on-screen effect was not verified.
 
 ### Example: linking an alpha test entity material to a client entity
 

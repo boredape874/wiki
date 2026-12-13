@@ -181,7 +181,7 @@ NPC 편집 화면의 외형 목록은 칸마다 NPC 외형을 이 렌더러로 �
 
 **`paper_doll_renderer`**
 - 그리는 것: 월드 엔티티가 아니라 스킨으로 만든 플레이어 모델이다. 월드가 없는 메뉴에서도 그린다.
-- 스킨 고르기: 컨트롤 속성 `use_selected_skin`(기본 참), `use_uuid`, `use_skin_by_name`과 `property_bag`의 `#skin_idx`, `#pack_id`, `#skin_name`. `#player_uuid`는 두 빌드에 없는 키다(`use_uuid`는 컨트롤 속성으로만 있다) `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3).
+- 스킨 고르기: 컨트롤 속성 `use_selected_skin`(기본 참), `use_uuid`, `use_skin_by_name`과 `property_bag`의 `#skin_idx`, `#pack_id`, `#skin_name`.
 - 회전: 컨트롤 속성 `rotation`이 `auto`(누적 시간 x 30도), `gesture_x`(끌기), `custom_y`(`#custom_rot_y` 값)를 고르고, `starting_rotation`, `camera_tilt_degrees`가 시작 각도와 카메라 기울기를 정한다. `#set_target_rotation`을 주면 그 각도까지 돌았다가 원래 방식으로 돌아간다. 바닐라는 `#skin_rotation`으로 `auto`를 켠다.
 - 애니메이션: `#animation_to_play`, `#animation_to_play_when_done`, `#sound_to_play`로 고른다. `#disable_head_follow_mouse`면 머리가 커서를 보지 않는다.
 

@@ -9,7 +9,6 @@ sources:
   - bedrock-wiki
   - private-research
   - netease-mcdocs
-  - netease-dev-guide
 ---
 
 Images are drawn by `image` controls. The basics are stretching one texture (`keep_ratio: false`), covering the control while keeping the ratio (`fill`, ANI-55), repeating it (`tiled`), stretching while preserving corners with 9-slice, and showing only part of it (`clip_ratio`). What the engine draws directly (item icons, player models, hearts) is the `custom` type + `renderer`, collected separately in the [Renderers](./renderers/index.mdx) category. What changes over time is animation (`anim_type`).
@@ -72,7 +71,7 @@ The full list of `easing` (NB-602): `linear`, `spring`, `in_quad`, `out_quad`, `
 
 Animation properties (NB-601): `anim_type`, `duration` (seconds), `next` (the animation to follow after it ends), `destroy_at_end`, `play_event`, `end_event`, `start_event`, `reset_event`, `easing`, `from`, `to`, `initial_uv`, `fps`, `frame_count`, `frame_step`, `reversible` (run backwards after ending), `resettable`, `scale_from_starting_alpha`, `activated`. Of these, the engine ignores `start_event` and `activated` (ANI-19), and it reads `frame_step` but does not use it in playback (ANI-09).
 
-The keys and defaults the `flip_book` parser reads are `fps` (0), `frame_count` (1), `frame_step` (1.0), `reversible` (false) and `looping` (true), and `initial_uv` is read separately `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The NetEase guide's `frame_count`, `fps` and `reversible` exist internationally too, and `initial_frame` does not exist in either build (Source: netease-dev-guide). The keys common to all animations are `duration`, `next`, `destroy_at_end`, `wait_until_rendered_to_play`, `play_event`, `end_event`, `reset_event`, `easing` and `resettable` `{code (binary)}` (Windows 1.26.65, 1.26.70.3). In-game tests (an 8-cell sheet, only with `uv` and `uv_size` on the image) show that `initial_frame` logs `Unknown property [initial_frame]`, and `initial_uv` is accepted silently but did not change the starting cell (values such as `[48, 0]` and `[0, 16]` still started at the first cell). `orientation: vertical` steps downward, and `frame_count: 1` draws the whole sheet rather than one cell `{measured}` (Windows 1.26.70.3, 2026-12-13). So do not expect `initial_uv` to pick the start frame.
+The keys and defaults the `flip_book` parser reads are `fps` (0), `frame_count` (1), `frame_step` (1.0), `reversible` (false) and `looping` (true), and `initial_uv` is read separately `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The keys common to all animations are `duration`, `next`, `destroy_at_end`, `wait_until_rendered_to_play`, `play_event`, `end_event`, `reset_event`, `easing` and `resettable` `{code (binary)}` (Windows 1.26.65, 1.26.70.3). In-game tests (an 8-cell sheet, only with `uv` and `uv_size` on the image) show that `initial_uv` is accepted silently but did not change the starting cell (values such as `[48, 0]` and `[0, 16]` still started at the first cell). `orientation: vertical` steps downward, and `frame_count: 1` draws the whole sheet rather than one cell `{measured}` (Windows 1.26.70.3, 2026-12-13). So do not expect `initial_uv` to pick the start frame.
 
 ## Images
 

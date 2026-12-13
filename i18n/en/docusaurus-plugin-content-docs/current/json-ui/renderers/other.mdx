@@ -6,7 +6,6 @@ sources:
   - repo-guide
   - bedrock-samples
   - private-research
-  - netease-dev-guide
 ---
 
 ## `gradient_renderer`
@@ -22,7 +21,7 @@ The keys of `progress_bar_renderer` were measured with a HUD probe pack (`UKP`).
 
 - **[ANI-43]** `progress_bar_renderer` also draws from static values in `property_bag` without bindings. The renderer reads its keys on every draw directly from the same property bag JSON that bindings write to. A bar with `#progress_bar_total_amount`, `#progress_bar_current_amount` and the visibility keys `#progress_bar_visible` and `#touch_progress_bar_visible` (both `true`) was drawn, and without the visibility keys it was not drawn (touch input device). The engine checks `#progress_bar_visible`, but when `is_storage_bar` is not set and `is_durability` is true or the input is touch, it checks only `#touch_progress_bar_visible`. So a durability bar needs that key set to `true` even with mouse input. The default look is a green fill on a gray background. With `is_durability: true` the background turned black and the fill color followed the ratio (orange at 37%, green at 90%). The fill color is the HSV color whose hue is one third of the ratio (0 is red, 1 is green). For `is_storage_bar`, used by the vanilla bundle bar, and `drop_shadow` and `round_value`, used by the durability bar, no difference could be judged on a 4px high bar. `{measured, vanilla, code (binary)}` ([Source](../../reference/source-abbreviations.mdx): UKP, VN ui_common.json `durability_bar`, NB-897 (Windows 1.26.70.3))
 
-The keys the code reads are `is_storage_bar`, `is_durability`, `drop_shadow`, `round_value`, `#touch_progress_bar_visible`, `#progress_bar_visible`, `#progress_bar_current_amount` and `#progress_bar_total_amount` `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The on-screen effect of `drop_shadow` and `round_value`, which ANI-43 above did not measure, was not verified (Source: netease-dev-guide).
+The keys the code reads are `is_storage_bar`, `is_durability`, `drop_shadow`, `round_value`, `#touch_progress_bar_visible`, `#progress_bar_visible`, `#progress_bar_current_amount` and `#progress_bar_total_amount` `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The on-screen effect of `drop_shadow` and `round_value`, which ANI-43 above did not measure, was not verified.
 
 In-game, a bar with `is_storage_bar: true` uses `primary_color` at half, the same as a normal bar, and switches to `full_storage_color` when full. A normal bar keeps its color when full `{measured}` (Windows 1.26.70.3, 2026-12-13).
 

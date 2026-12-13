@@ -2,7 +2,7 @@
 title: 머티리얼과 셰이더
 description: .material 문법과 상속, states·defines·블렌드·스텐실·깊이 필드, 발광·반투명·아웃라인·벽 너머 보이기 레시피, VV에서의 머티리얼, material.bin 셰이더
 sidebar_position: 5
-sources: [private-research, bedrock-wiki, ms-learn, netease-dev-guide]
+sources: [private-research, bedrock-wiki, ms-learn]
 ---
 
 # 머티리얼과 셰이더
@@ -91,9 +91,9 @@ Windows 1.26.65.1 클라이언트의 머티리얼 파서가 받는 값이다. �
 
 컬 모드는 `DisableCulling`이 켜져 있으면 없음, 아니면 `InvertCulling`이면 앞면 컬, 아니면 기본 컬 모드다. 색 쓰기 마스크는 `DisableColorWrite`면 0이고, 아니면 RGB에 `DisableAlphaWrite`가 없을 때만 알파를 더한다. `PolygonOffset`은 무시되는 이름이라 `Render state ... is ignored and will have no effect` 로그만 난다.
 
-### 생성자 기본값과 읽지 않는 필드 `{코드(바이너리)}`
+### 생성자 기본값 `{코드(바이너리)}`
 
-Windows 1.26.65의 머티리얼 생성자가 넣는 기본값이다. 파일에 키가 없으면 이 값이 남는다(1.26.70.3에서도 `depthBias` 계열 필드의 읽기는 같다). 위의 `blendSrc`, `blendDst`, `alphaSrc`, `alphaDst` 기본값(SourceAlpha, OneMinusSrcAlpha, One, OneMinusSrcAlpha)과 이 표를 합치면 넷이즈 가이드가 적은 기본값과 같다(출처: netease-dev-guide).
+Windows 1.26.65의 머티리얼 생성자가 넣는 기본값이다. 파일에 키가 없으면 이 값이 남는다(1.26.70.3에서도 `depthBias` 계열 필드의 읽기는 같다).
 
 | 필드 | 기본값 |
 |---|---|
@@ -107,10 +107,8 @@ Windows 1.26.65의 머티리얼 생성자가 넣는 기본값이다. 파일에 �
 | `stencilReadMask`, `stencilWriteMask` | `0xffffffff` |
 | `stencilRefOverride` | `false`. `stencilRef`를 주면 `true`가 된다 |
 
-- `geometryShader`는 `vertexShader`, `fragmentShader`와 함께 읽는다. 넷이즈 가이드의 설명과 같다(출처: netease-dev-guide).
-- `depthBiasOGL`, `slopeScaledDepthBiasOGL`, `vrGeometryShader`는 국제판 클라이언트(1.26.65, 1.26.70.3)가 읽지 않는다. 넷이즈 판에만 있는 필드로 보인다(출처: netease-dev-guide).
-- `stencilRefOverride`가 `false`일 때 렌더러가 버퍼의 현재 값을 쓰는지는 소비 코드를 읽지 못해 모른다. 게임에서 재 보면 `stencilRefOverride`를 0으로 준 것과 1로 준 것의 화면이 같았고, `stencilRef`가 없을 때는 이 키를 어떻게 주든 비교 값이 0으로 쓰였다. 0이면 버퍼의 현재 값을 쓴다는 넷이즈의 설명(출처: netease-dev-guide)은 이 구성에서 맞지 않았다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
-- 함수 주소 같은 세부는 native-notes/netease-guide/results-reverse.md에 있다.
+- `geometryShader`는 `vertexShader`, `fragmentShader`와 함께 읽는다.
+- `stencilRefOverride`가 `false`일 때 렌더러가 버퍼의 현재 값을 쓰는지는 소비 코드를 읽지 못해 모른다. 게임에서 재 보면 `stencilRefOverride`를 0으로 준 것과 1로 준 것의 화면이 같았고, `stencilRef`가 없을 때는 이 키를 어떻게 주든 비교 값이 0으로 쓰였다. `{실측}`(Windows 1.26.70.3, 2026-12-13).
 
 ### 팩 병합과 defines 적용 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3)
 
@@ -118,12 +116,11 @@ Windows 1.26.65의 머티리얼 생성자가 넣는 기본값이다. 파일에 �
 - 배열은 합집합이 아니다. 나중 배열이 같은 번호의 자리를 대체하고, 먼저 있던 배열이 더 길면 남는 뒷자리만 덧붙는다. 그래서 두 팩이 같은 머티리얼에 `+defines`를 적으면 같은 자리의 앞 팩 값은 사라진다. 팩을 합치는 차례가 리소스 목록의 끝에서 앞으로라는 점, 그래서 끝이 우선순위가 낮은 팩이라는 점은 추정이다.
 - 합친 JSON에 `defines`, `+defines`, `-defines`를 한 번만 적용한다. `defines`가 있으면 `+defines`, `-defines`는 읽지 않고, 없으면 `+defines`를 적용한 다음 `-defines`를 적용한다.
 - `samplerStates`는 그대로의 키가 있으면 그것을, 없으면 `+samplerStates`를 읽는다. `-samplerStates`를 읽는 코드는 없다.
-- 넷이즈 가이드의 "덮어쓰기 전부, 추가 전부, 삭제 전부" 순서는 국제판 동작과 맞지 않는다(출처: netease-dev-guide).
 - 읽은 코드로 확인한 것이고 게임에서 팩 두 개로 실측하지는 않았다.
 
 ### 목록 파일 `materials/common.json` `{코드(바이너리)}`(Windows 1.26.65)
 
-`materials/common.json`을 늘 읽고, 그래픽 설정(fancy)에 따라 `materials/fancy.json`이나 `materials/sad.json`을 이어 읽는다. 목록의 항목은 `path`, `defines`, `+defines`, `-defines`를 읽는다. `tag`를 적으면 `key "%s" is no longer supported, please remove` 문구가 난다. 화면 효과는 확인하지 않았다(출처: netease-dev-guide).
+`materials/common.json`을 늘 읽고, 그래픽 설정(fancy)에 따라 `materials/fancy.json`이나 `materials/sad.json`을 이어 읽는다. 목록의 항목은 `path`, `defines`, `+defines`, `-defines`를 읽는다. `tag`를 적으면 `key "%s" is no longer supported, please remove` 문구가 난다. 화면 효과는 확인하지 않았다.
 
 ### 예제: 알파 테스트 엔티티 머티리얼을 클라이언트 엔티티에 연결
 

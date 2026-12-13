@@ -7,7 +7,6 @@ sources:
   - bedrock-wiki
   - ms-learn
   - bedrock-samples
-  - netease-dev-guide
 
 ---
 
@@ -86,7 +85,6 @@ A feature decides "what is placed and how", and a feature rule decides "where an
 
   To keep structures from overlapping, use a different noise zone and frequency per structure or use jigsaw.
 - `query.get_level_seed_based_fraction` fails in 1.26.10 features with `does not exist or not supported in this context` (it works only in animations/particles). The seed fraction query cannot be used in worldgen (MCPE-240790 / 242120).
-- In feature rule distribution, `query.get_height_at(v.worldx, v.worldz)` and `query.is_biome('plains')` (NetEase guide (Source: netease-dev-guide)) fail at load on the international edition with `Failed to resolve query query.get_height_at.  Either the query does not exist or it is not supported in this context.` (same sentence for `is_biome`). `variable.originx` and `variable.worldx` loaded without an error (acceptance only; the world was flat, so real placement was not seen) `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13).
 - `q.heightmap` vs `q.above_top_solid`: the correct call is `q.heightmap(v.worldx, v.worldz)` (wrong arguments crashed world loading). The heightmap is the world surface including sea level and cave entrances. `q.above_top_solid` ignores that, so it fixes features not appearing on custom surface blocks, trees on water and pond/cave problems. However, above_top_solid reacts to every "solid" including leaves. A custom block without `light_dampening` is treated as transparent and affects terrain generation. The `q.above_top_solid` offset limit was reported as 3 chunks (48 or more breaks generation).
 - A slope check compares the `q.heightmap` difference between the center and the corners in the scatter's iterations Molang before the structure (1 if all are 2 or less, else 0). y is `q.above_top_solid(v.worldx, v.worldz) - 2`. Structures and jigsaw have no built-in flat-ground check, so this check is done by hand.
 - `q.has_biome_tag` is used in the per-block check `"iterations": "q.has_biome_tag('ocean')?1:0"`. It is not in the docs, but it accepts coordinates (`q.has_biome_tag(tag, x, y, z)`). It takes one tag per call and returns a boolean. Biomes are 3D, so y matters. Inside scatter it is reliable only after the grid spread (single-block context), and blocks at the chunk edge +15,+15 do not return the real biome. For proper biome filtering use feature rules. There is a bug that the three biome queries work only in conditional list features (MCPE-242119). Feature rules and custom biomes are linked with a custom tag in `has_biome_tag` of `minecraft:biome_filter`.
@@ -114,7 +112,6 @@ A feature decides "what is placed and how", and a feature rule decides "where an
 - To place a plant cluster on its own support block regardless of the terrain, place a structure holding the support block and the plant with y offset -1, or use an aggregate feature or a double-plant feature.
 - A 2-tall flower uses `minecraft:multipart_block_column_feature` with `tip_block` (`upper_block_bit: true`), `frustum_block` (`upper_block_bit: false`), `height_range` 2..2, `direction: "UP"`, `may_replace` air and `may_place_on` grass_block.
 - `cave_carver_feature` is biome-dependent and 8-directional. For water, set water instead of air. y is relative to the input coordinate of the parent feature/rule. Cave size is controlled with `width_modifier`, radius multiplier, `y_scale` and `height_limit`. There is no carver for craters.
-- `minecraft:hell_cave_carver_feature` is rejected with `The feature uses the feature type 'minecraft:hell_cave_carver_feature', which is considered internal and thus not compatible with this engine version of the game.`, followed by `No definition found for feature` `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13).
 - Other: the fossil feature is not placed at the input position (242159/242161). Horizontal tree decoration needs a block that has both `cardinal_direction` and `growth` states (242146). `minecraft:feature_pool_element` can reference only hardcoded vanilla features.
 - Moss spread (bone meal) is decided by `replaceable_blocks` of the vanilla feature `minecraft:moss_patch_bonemeal_feature` (`minecraft:vegetation_patch_feature`, format 1.16.0). Copy it into `BP/features/` and add blocks (it overrides the identifier, so no feature rule is needed).
 - To remove leaves from a tree feature, set `leaf_blocks` to air. The `range_min` of `branch_start_offset_from_top` must be 0 or less.

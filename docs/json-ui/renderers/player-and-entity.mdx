@@ -7,7 +7,6 @@ sources:
   - bedrock-samples
   - private-research
   - netease-mcdocs
-  - netease-dev-guide
 ---
 
 UI 안에 플레이어나 엔티티를 그리는 렌더러는 넷이다. 국제판 리소스 팩은 커스텀 모델을 UI에 그릴 수 없고, 이 렌더러들이 그리는 대상도 정해져 있다.
@@ -47,7 +46,7 @@ UI 안에 플레이어나 엔티티를 그리는 렌더러는 넷이다. 국제�
 
 ## 코드가 읽는 키 (플레이어 렌더러)
 
-클라이언트 코드가 읽는 키를 모은 것이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 키마다 화면에 나타나는 효과는 확인하지 않았다(출처: netease-dev-guide). 함수 주소는 native-notes/netease-guide/results-reverse.md에 있다.
+클라이언트 코드가 읽는 키를 모은 것이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 키마다 화면에 나타나는 효과는 확인하지 않았다.
 
 | 렌더러 | 읽는 키 |
 | --- | --- |
@@ -56,6 +55,5 @@ UI 안에 플레이어나 엔티티를 그리는 렌더러는 넷이다. 국제�
 | `name_tag_renderer` | `#playername`, `#x_padding`, `#y_padding` |
 | `actor_portrait_renderer` | `actor_id`, `scale_x/y/z`, `rotate_x/y/z`, `translate_x/y/z`, `use_live_animation`, `rotate_mode`(값 `auto`), `skin`. `skin` 안의 `variant`, `mark_variant`도 읽는다 |
 
-넷이즈 가이드의 `#player_uuid`는 두 빌드에 없다. 컨트롤 속성 `use_uuid`만 있다.
 
 게임에서 재 보면 `paper_doll_renderer`의 `#animation_to_play`는 값이 `animation.react_confirm_1`일 때만 한 번 재생하고 기본 자세로 돌아왔다. `react_confirm_1`(접두사 없음), `animation.success`, `animation.player.attack.rotations`, `animation.player.move.legs`는 변화가 없었다 `{실측}`(Windows 1.26.70.3, 2026-12-13).

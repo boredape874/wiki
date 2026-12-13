@@ -181,7 +181,7 @@ This compares the other renderers that draw entities or characters. The keys and
 
 **`paper_doll_renderer`**
 - Draws: a player model built from a skin, not a world entity. It draws even in menus without a world.
-- Skin choice: the control properties `use_selected_skin` (default true), `use_uuid`, `use_skin_by_name`, and `#skin_idx`, `#pack_id`, `#skin_name` in `property_bag`. `#player_uuid` is not a key in either build (`use_uuid` exists only as a control property) `{code (binary)}` (Windows 1.26.65, 1.26.70.3).
+- Skin choice: the control properties `use_selected_skin` (default true), `use_uuid`, `use_skin_by_name`, and `#skin_idx`, `#pack_id`, `#skin_name` in `property_bag`.
 - Rotation: the control property `rotation` picks `auto` (accumulated time x 30 degrees), `gesture_x` (drag) or `custom_y` (the `#custom_rot_y` value), and `starting_rotation` and `camera_tilt_degrees` set the start angle and camera tilt. Given `#set_target_rotation`, it turns to that angle and then goes back to its previous mode. Vanilla turns on `auto` with `#skin_rotation`.
 - Animation: picked with `#animation_to_play`, `#animation_to_play_when_done` and `#sound_to_play`. With `#disable_head_follow_mouse` the head does not follow the cursor.
 

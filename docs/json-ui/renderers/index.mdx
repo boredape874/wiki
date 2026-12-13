@@ -6,7 +6,6 @@ sources:
   - repo-guide
   - bedrock-samples
   - private-research
-  - netease-dev-guide
 ---
 
 `"type": "custom"` 컨트롤에 `"renderer": "이름"`을 주면 텍스처 대신 엔진이 그 자리를 그린다. 아이템 아이콘, 플레이어 모델, 하트와 배고픔 막대, 진행 막대, 그라데이션이 모두 렌더러다. 렌더러는 크기와 위치만 컨트롤에서 받고, 무엇을 그릴지는 렌더러마다 정해진 바인딩이나 `property_bag` 키로 받는다.
@@ -89,7 +88,7 @@ ANI-46과 ANI-47은 Windows 1.26.65.1 클라이언트를 역컴파일해 읽은 
 
 ## 렌더러별 `property_bag` 키 (클라이언트 코드)
 
-클라이언트가 렌더러마다 읽는 키를 코드에서 모은 것이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 두 빌드에서 같은 키를 읽는다. 키마다 화면에 나타나는 효과는 확인하지 않았다. 넷이즈 가이드가 적은 키와 맞는다(출처: netease-dev-guide). 함수 주소는 native-notes/netease-guide/results-reverse.md에 있다. 아이템, 플레이어와 엔티티, 진행 막대는 각 하위 페이지에 따로 적었다.
+클라이언트가 렌더러마다 읽는 키를 코드에서 모은 것이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 두 빌드에서 같은 키를 읽는다. 키마다 화면에 나타나는 효과는 확인하지 않았다. 아이템, 플레이어와 엔티티, 진행 막대는 각 하위 페이지에 따로 적었다.
 
 | 렌더러 | 읽는 키 |
 | --- | --- |
@@ -100,9 +99,8 @@ ANI-46과 ANI-47은 Windows 1.26.65.1 클라이언트를 역컴파일해 읽은 
 | `bohr_model_renderer` | `proton_count`, `neutron_count`, `electron_count`, `init_model` |
 | `enchanting_book_renderer` | `#open` |
 
-넷이즈 가이드의 `#item_mod_value`, `#item_mod_id`, `#item_micro_item_value`는 두 빌드에 없다.
 
-게임에서 잰 효과는 다음과 같다(Windows 1.26.70.3, 싱글 월드, HUD에 올린 컨트롤) `{실측}`(Windows 1.26.70.3, 2026-12-13). 위 표는 키 이름이고, 아래는 그 값을 바꿨을 때 화면에 나온 것이다. 넷이즈 가이드와 대조한 것이며 아래에 적지 않은 키는 효과를 재지 않았다(출처: netease-dev-guide).
+게임에서 잰 효과는 다음과 같다(Windows 1.26.70.3, 싱글 월드, HUD에 올린 컨트롤) `{실측}`(Windows 1.26.70.3, 2026-12-13). 위 표는 키 이름이고, 아래는 그 값을 바꿨을 때 화면에 나온 것이다. 아래에 적지 않은 키는 효과를 재지 않았다.
 
 - `qr_code_renderer`의 `#qr_code_content`: 값이 있으면 QR이 그려지고, 키가 없거나 빈 문자열이면 아무것도 그려지지 않는다.
 - `animated_gif_renderer`의 `#gif_path`: 디스크 절대 경로만 그려졌다(`/`와 `\` 둘 다). `textures/...` 꼴은 확장자가 있어도 없어도 비었다. `#pause_gif: true`는 첫 장에서 멈췄다.

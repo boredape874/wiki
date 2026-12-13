@@ -7,7 +7,6 @@ sources:
   - bedrock-samples
   - private-research
   - netease-mcdocs
-  - netease-dev-guide
 ---
 
 Four renderers draw a player or an entity inside UI. An international resource pack cannot draw custom models in UI, and what these renderers draw is fixed.
@@ -47,7 +46,7 @@ Why `actor_id` cannot be bound at run time is in BND-38 (bindings cut integers t
 
 ## Keys the code reads (player renderers)
 
-These are the keys the client code reads `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The on-screen effect of each key was not verified (Source: netease-dev-guide). Function addresses are in native-notes/netease-guide/results-reverse.md.
+These are the keys the client code reads `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The on-screen effect of each key was not verified.
 
 | Renderer | Keys read |
 | --- | --- |
@@ -56,6 +55,5 @@ These are the keys the client code reads `{code (binary)}` (Windows 1.26.65, 1.2
 | `name_tag_renderer` | `#playername`, `#x_padding`, `#y_padding` |
 | `actor_portrait_renderer` | `actor_id`, `scale_x/y/z`, `rotate_x/y/z`, `translate_x/y/z`, `use_live_animation`, `rotate_mode` (value `auto`), `skin`. It also reads `variant` and `mark_variant` inside `skin` |
 
-The NetEase guide's `#player_uuid` does not exist in either build. Only the control property `use_uuid` does.
 
 In-game, `#animation_to_play` on `paper_doll_renderer` played once and returned to the default pose only when the value was `animation.react_confirm_1`. `react_confirm_1` (no prefix), `animation.success`, `animation.player.attack.rotations` and `animation.player.move.legs` made no change `{measured}` (Windows 1.26.70.3, 2026-12-13).

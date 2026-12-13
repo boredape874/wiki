@@ -91,7 +91,7 @@ my_pack.title=§l나의 팩
 
 TXT-26~TXT-29는 네이티브 클라이언트(Windows 1.26.65.1, 일부는 Android 1.26.52.3)를 역컴파일해 읽은 코드를 Windows 1.26.65.1 게임에서 확인한 것이다(2026-11-20). 시험 창은 애드온 `addons/json-ui-claims`의 `juc_tester.json`이다. 크기는 `ui_tree`의 사각형(GUI 단위)으로, 글자 모양은 스크린숏으로 판정했다.
 
-중국어와 한글이 섞인 한 줄(`Ag1 中文测试 한글`)을 `font_type`별로 그리면 `font_type`이 없거나 `default`, `rune`, `MinecraftTen`이면 줄 전체가 unicode 글꼴로 바뀌고, `smooth`는 줄 전체를 자기 글꼴로 유지하며, `unicode`는 그대로 unicode다. 영문만 있는 줄은 모두 자기 글꼴이다. 그래서 중국어가 들어가면 무조건 unicode 글꼴로 바뀐다는 넷이즈 가이드의 설명은 `smooth`에는 맞지 않다(출처: netease-dev-guide). 글꼴에 그 글자가 있는지로 갈린다는 TXT-03과 맞는다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
+중국어와 한글이 섞인 한 줄(`Ag1 中文测试 한글`)을 `font_type`별로 그리면 `font_type`이 없거나 `default`, `rune`, `MinecraftTen`이면 줄 전체가 unicode 글꼴로 바뀌고, `smooth`는 줄 전체를 자기 글꼴로 유지하며, `unicode`는 그대로 unicode다. 영문만 있는 줄은 모두 자기 글꼴이다. 중국어가 들어가도 무조건 unicode 글꼴로 바뀌는 것은 아니다. 글꼴에 그 글자가 있는지로 갈린다는 TXT-03과 맞는다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
 
 ## 글자 폭과 줄 배치
 

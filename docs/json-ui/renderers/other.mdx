@@ -6,7 +6,6 @@ sources:
   - repo-guide
   - bedrock-samples
   - private-research
-  - netease-dev-guide
 ---
 
 ## `gradient_renderer`
@@ -22,7 +21,7 @@ sources:
 
 - **[ANI-43]** `progress_bar_renderer`는 바인딩 없이 `property_bag`의 정적 값으로도 그린다. 렌더러가 그리기마다 바인딩이 쓰는 것과 같은 property bag JSON에서 키를 직접 읽기 때문이다. `#progress_bar_total_amount`, `#progress_bar_current_amount`와 보이기 키 `#progress_bar_visible`, `#touch_progress_bar_visible`(둘 다 `true`)를 적은 막대가 그려졌고, 보이기 키를 빼면 그리지 않았다(터치 입력 기기). 엔진은 `#progress_bar_visible`을 보되, `is_storage_bar`가 아니고 `is_durability`가 참이거나 입력이 터치면 `#touch_progress_bar_visible`만 본다. 그래서 내구도 막대는 마우스 입력에서도 이 키가 `true`여야 그려진다. 기본 모양은 회색 바탕에 초록 채움이다. `is_durability: true`면 바탕이 검정이 되고 채움 색이 비율을 따랐다(37%는 주황, 90%는 초록). 채움 색은 비율의 1/3을 색상으로 하는 HSV 색이다(0은 빨강, 1은 초록). 바닐라 꾸러미 막대가 쓰는 `is_storage_bar`, 내구도 막대가 쓰는 `drop_shadow`, `round_value`는 높이 4px 막대에서 차이를 판정하지 못했다. `{실측, 바닐라, 코드(바이너리)}` ([출처](../../reference/source-abbreviations.mdx): UKP, VN ui_common.json `durability_bar`, NB-897 (Windows 1.26.70.3))
 
-코드가 읽는 키는 `is_storage_bar`, `is_durability`, `drop_shadow`, `round_value`, `#touch_progress_bar_visible`, `#progress_bar_visible`, `#progress_bar_current_amount`, `#progress_bar_total_amount`다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 위 ANI-43의 실측과 겹치지 않는 `drop_shadow`, `round_value`의 화면 효과는 확인하지 않았다(출처: netease-dev-guide).
+코드가 읽는 키는 `is_storage_bar`, `is_durability`, `drop_shadow`, `round_value`, `#touch_progress_bar_visible`, `#progress_bar_visible`, `#progress_bar_current_amount`, `#progress_bar_total_amount`다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 위 ANI-43의 실측과 겹치지 않는 `drop_shadow`, `round_value`의 화면 효과는 확인하지 않았다.
 
 게임에서 재 보면 `is_storage_bar: true`인 막대는 절반일 때는 일반 막대와 같은 `primary_color`이고 가득 차면 `full_storage_color`로 바뀐다. 일반 막대는 가득 차도 색이 그대로다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
 
