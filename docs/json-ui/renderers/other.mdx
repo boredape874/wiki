@@ -24,6 +24,8 @@ sources:
 
 코드가 읽는 키는 `is_storage_bar`, `is_durability`, `drop_shadow`, `round_value`, `#touch_progress_bar_visible`, `#progress_bar_visible`, `#progress_bar_current_amount`, `#progress_bar_total_amount`다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 위 ANI-43의 실측과 겹치지 않는 `drop_shadow`, `round_value`의 화면 효과는 확인하지 않았다(출처: netease-dev-guide).
 
+게임에서 재 보면 `is_storage_bar: true`인 막대는 절반일 때는 일반 막대와 같은 `primary_color`이고 가득 차면 `full_storage_color`로 바뀐다. 일반 막대는 가득 차도 색이 그대로다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
+
 ## `profile_image_renderer`와 아이템 트림 글로 URL 그림 그리기
 
 아이템의 갑옷 트림 재료에 주소 글을 넣고 칸마다 그 주소의 그림을 그리는 시험 팩(`UII`)을 Windows에서 실측한 것이다(2026-11-16, 게임 판은 기록하지 않았다). 칸 컨트롤은 `common.item_renderer`의 `controls`에 `modifications`로 넣어 인벤토리, 상자, HUD 핫바 칸이 모두 받는다.

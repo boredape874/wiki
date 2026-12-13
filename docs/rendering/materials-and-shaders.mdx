@@ -49,7 +49,7 @@ sources: [private-research, bedrock-wiki, ms-learn, netease-dev-guide]
 | `samplerStates` | 샘플러별 `textureFilter`, `textureWrap`, `shaderStage`. 값은 아래 열거값 표 |
 | `msaaSupport` | 멀티샘플링 지원: `NonMSAA`, `MSAA`, `Both` `{코드}` |
 | `stencilRefOverride` | 불리언. `stencilRef`를 주면 앞면과 뒷면 기준값에 같은 값이 들어가고 이 플래그도 켜진다 `{코드}` |
-| `depthBias`, `slopeScaledDepthBias` | 실수. 깊이 편향 값. 범위 검사가 없고, 부호를 뒤집은 값이 래스터라이저 상태에 저장된다. 기본값은 둘 다 0이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 값 `5.0`, `-5.0`, `1000000.0`, `-1000000.0`과 `slopeScaledDepthBias` `100000.0`, `-100000.0`을 준 머티리얼은 오류 로그 없이 받아들여졌다. 큐브 11개 중 `5.0`과 `-5.0`을 준 둘만 보이지 않았고 이유는 모른다. 같은 위치에 기본 머티리얼 엔티티(빨강)와 머티리얼을 바꾼 엔티티(파랑)를 겹쳐 소환하고 `depthBias`를 1000, -1000, 50000, -50000, 1000000, -1000000으로, `slopeScaledDepthBias`를 1000, -1000으로 바꿨을 때는 소환 순서를 둘 다 해 봐도 파랑만 보였다. 크기와 부호가 z 순서를 바꾸지 않았고 효과가 보이지 않았다. 바이어스가 안 먹는 것인지 구성이 부족한 것인지는 가르지 못했다 `{실측}` |
+| `depthBias`, `slopeScaledDepthBias` | 실수. 깊이 편향 값. 범위 검사가 없고, 부호를 뒤집은 값이 래스터라이저 상태에 저장된다. 기본값은 둘 다 0이다 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3). 값 `5.0`, `-5.0`, `1000000.0`, `-1000000.0`과 `slopeScaledDepthBias` `100000.0`, `-100000.0`을 준 머티리얼은 오류 로그 없이 받아들여졌다. 큐브 11개 중 `5.0`과 `-5.0`을 준 둘만 보이지 않았고 이유는 모른다. 같은 위치에 기본 머티리얼 엔티티(빨강)와 머티리얼을 바꾼 엔티티(파랑)를 겹쳐 소환하고 `depthBias`를 1000, -1000, 50000, -50000, 1000000, -1000000으로, `slopeScaledDepthBias`를 1000, -1000으로 바꿨을 때는 소환 순서를 둘 다 해 봐도 파랑만 보였다. 크기와 부호가 z 순서를 바꾸지 않았고 효과가 보이지 않았다. 바이어스가 안 먹는 것인지 구성이 부족한 것인지는 가르지 못했다 `{실측}`. 면이 같은 평면에 있는 빨간 상자와 파란 상자를 겹쳐 다시 재 보니 `slopeScaledDepthBias` 0.1, 10, -10과 `slopeScaledDepthBiasOGL` 0.5를 더한 경우 모두 이 값을 안 준 것과 다른 픽셀이 0개였다(650x340 영역, 채널 차이 24 초과). 면 싸움(z-fighting)을 없앤 것은 `depthFunc: Always`뿐이었고, 이것은 뒷면까지 앞에 그린다 `{실측}`(Windows 1.26.70.3, 2026-12-13) |
 | `primitiveMode` | 문자열 열거. `None`, `QuadList`, `TriangleList`, `TriangleStrip`, `LineList`, `Line`. 대소문자를 구분하고 모르는 값은 로그 없이 넘어간다 `{코드}`. `LineList`와 `Line`을 준 머티리얼은 로드와 소환에서 크래시나 로그 줄이 없었고, 그려진 모양은 엔티티가 땅에 반쯤 묻혀 선인지 가르지 못했다 `{실측}` |
 | `renderTargetFormats` | 배열 안의 배열(렌더 타깃 하나당 문자열 배열). 값 이름 28개는 아래 표. 틀린 항목은 `UNKNOWN_TEXTURE_FORMAT`(0)이 들어간다 `{코드}` |
 | `samplerStates`의 `samplerIndex`, `vertexFields`의 `field` | 샘플러 번호(0에서 7만 받고 8 이상인 항목은 로그 없이 통째로 건너뛴다. 키가 없으면 0), 정점 필드 이름 `{코드}` |
@@ -109,7 +109,7 @@ Windows 1.26.65의 머티리얼 생성자가 넣는 기본값이다. 파일에 �
 
 - `geometryShader`는 `vertexShader`, `fragmentShader`와 함께 읽는다. 넷이즈 가이드의 설명과 같다(출처: netease-dev-guide).
 - `depthBiasOGL`, `slopeScaledDepthBiasOGL`, `vrGeometryShader`는 국제판 클라이언트(1.26.65, 1.26.70.3)가 읽지 않는다. 넷이즈 판에만 있는 필드로 보인다(출처: netease-dev-guide).
-- `stencilRefOverride`가 `false`일 때 렌더러가 버퍼의 현재 값을 쓰는지는 소비 코드를 읽지 못해 모른다.
+- `stencilRefOverride`가 `false`일 때 렌더러가 버퍼의 현재 값을 쓰는지는 소비 코드를 읽지 못해 모른다. 게임에서 재 보면 `stencilRefOverride`를 0으로 준 것과 1로 준 것의 화면이 같았고, `stencilRef`가 없을 때는 이 키를 어떻게 주든 비교 값이 0으로 쓰였다. 0이면 버퍼의 현재 값을 쓴다는 넷이즈의 설명(출처: netease-dev-guide)은 이 구성에서 맞지 않았다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
 - 함수 주소 같은 세부는 native-notes/netease-guide/results-reverse.md에 있다.
 
 ### 팩 병합과 defines 적용 `{코드(바이너리)}`(Windows 1.26.65, 1.26.70.3)
@@ -232,7 +232,7 @@ Mojang식 아웃라인 예:
 - 다른 변형: (1) `outline_main:outline_base`에 `depthFunc Always`, `-defines [lighting, ENABLE_LIGHTING]`, `+states [DisableDepthWrite, DisableCulling]`, 스텐실 `NotEqual`/`Keep`. `-defines FANCY`를 빼자 깜빡임이 줄었다(2026-08-18). (2) outline_base는 EnableStencilTest, StencilWrite, DisableCulling, stencilRef 6이고 outline_main은 depthFunc Always, stencilFunc Greater다. 1인칭 변형은 z-fighting을 막으려 DisableDepthWrite를 더하지만 VV 하늘에서 실패한다. (3) 기본 머티리얼(`InvertCulling`, `DisableDepthWrite`, `EnableStencilTest`, `depthFunc LessEqual`, stencilFunc `NotEqual`)이 기본 엔티티가 쓴 곳을 건너뛴다. 기본에는 Blending을 쓸 수 없어서 기본은 불투명(`entity` 상속)으로, 아웃라인은 `entity_alphatest`로 하고 기본에 `DisableColorWrite`와 `DisableAlphaWrite`를 더해 숨긴다. (4) 전역 아웃라인 시도에서는 아웃라인이 모델 위에 그려지는 문제가 미해결이었다. `entity_glow_base`와 `entity_glow_outline` 스타일로 렌더 컨트롤러 2개를 쓰는 구성도 있다.
 - 아웃라인이 블록과 엔티티를 뚫고 보이면 `depthFunc: Always`를 끈다. 블록만 뚫고 엔티티는 뚫지 않는 아웃라인은 모든 엔티티에 커스텀 머티리얼을 주지 않는 한 불가능하다. 클라이언트 엔티티 구성 예: materials `outline_base`와 `outline`, 아웃라인 텍스처 `textures/ui/White`, 지오메트리 2개, `controller.render.default`와 아웃라인 컨트롤러.
 - 트레이드오프: 교차하는 여러 엔티티를 처리하는 아웃라인은 투명할 수 없고, 투명 아웃라인은 겹침을 처리하지 못한다. 둘 다 원하면 기본·아웃라인 엔티티를 따로 둔다. 1인칭에서는 스텐실 버퍼가 다음 프레임에 리셋되지 않고, 3인칭에서는 투명 처리 전에 지워진다.
-- **stencilRef 레이어**: `stencilRef`는 레이어 번호다. 높은 레이어는 바닐라 머티리얼(조준점, 문, Ore UI 화면)과 섞이므로 32를 넘기지 않는다. 바닐라 엔티티 그림자가 `stencilRef` 1을 쓰므로 2를 쓴다. 아웃라인을 여러 개 쓰려면 `outline_base`를 더 높은 `stencilRef`로 복제하고, 아웃라인 위에 다른 것(이름·체력바)을 그리려면 아웃라인 머티리얼을 복사해 그 엔티티의 레이어를 낮춘다.
+- **stencilRef 레이어**: `stencilRef`는 레이어 번호다. 높은 레이어는 바닐라 머티리얼(조준점, 문, Ore UI 화면)과 섞이므로 32를 넘기지 않는 편이 안전하다. 다만 실측에서 `stencilRef` 117의 아웃라인은 20과 똑같이 그려졌고 월드, 서바이벌 인벤토리(플레이어 미리보기), 채팅에서 화면 부품이 깨지지 않았다. 문, Ore UI 화면, 조준점과 겹치는 경우는 보지 않았으므로 이 조언을 뒤집는 근거는 아니다 `{실측}`(Windows 1.26.70.3, 2026-12-13). 바닐라 엔티티 그림자가 `stencilRef` 1을 쓰므로 2를 쓴다. 아웃라인을 여러 개 쓰려면 `outline_base`를 더 높은 `stencilRef`로 복제하고, 아웃라인 위에 다른 것(이름·체력바)을 그리려면 아웃라인 머티리얼을 복사해 그 엔티티의 레이어를 낮춘다.
 - 렌더 순서: 스텐실을 쓰는 엔티티의 렌더 순서는 머티리얼 이름이 아니라 엔티티 **파일 이름**(알파벳 로드 순서)에 달릴 수 있다. 블렌드 모드 등이 여전히 우선한다. `WriteMask`는 믿을 수 없고, 어태처블에서는 스텐실이 읽기 전용이다. 순서에 의존하기 전에 다른 플랫폼에서 테스트한다.
 - 스텐실이 안 되는 곳: 파티클에는 스텐실이 동작하지 않는다(엔티티를 쓴다). 블록에는 아웃라인을 쓸 수 없다(엔티티·어태처블 머티리얼 필요). 일반 손 아이템(다이아몬드, 주괴 등 어태처블 없는 것)은 접근할 수 없는 하드코딩 머티리얼을 써서 아웃라인할 수 없으니 어태처블과 커스텀 머티리얼, 별도 아웃라인 모델과 텍스처가 필요하다.
 

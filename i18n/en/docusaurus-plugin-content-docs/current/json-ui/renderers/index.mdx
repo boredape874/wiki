@@ -102,6 +102,20 @@ These are the keys the client reads for each renderer, collected from the code `
 
 The NetEase guide's `#item_mod_value`, `#item_mod_id` and `#item_micro_item_value` do not exist in either build.
 
+The in-game effects were measured as follows (Windows 1.26.70.3, single-player world, controls placed in the HUD) `{measured}` (Windows 1.26.70.3, 2026-12-13). The table above lists key names; below is what appeared on screen when the values were changed. This was compared against the NetEase guide, and keys not listed below had their effect left unmeasured (Source: netease-dev-guide).
+
+- `qr_code_renderer` `#qr_code_content`: a QR code is drawn when there is a value, and nothing is drawn when the key is missing or an empty string.
+- `animated_gif_renderer` `#gif_path`: only absolute disk paths were drawn (both `/` and `\`). `textures/...` paths drew blank, with or without an extension. `#pause_gif: true` froze on the first frame.
+- `panorama_renderer` `#texture`: a value written directly in `property_bag` did not draw in any of 13 variants tried. Putting the value in a differently named property and passing it through a `view` binding into `#texture` and `#texture_file_system` drew. The combinations that drew are a `textures/...` path (for example `textures/ne2/pano`) with `InUserPackage`, and an absolute path including the extension with `RawPath` (both with `rotation: gesture_x`, `bilinear: true`).
+
+```json
+"property_bag": { "#t": "textures/ne2/pano", "#f": "InUserPackage" },
+"bindings": [
+  { "binding_type": "view", "source_property_name": "#t", "target_property_name": "#texture" },
+  { "binding_type": "view", "source_property_name": "#f", "target_property_name": "#texture_file_system" }
+]
+```
+
 ## Names seen only in the binary
 
 The Windows 1.26.65 client does not hold most renderer names as one string. Names of 17 characters or more are compared as two 16-byte pieces, so a string search does not even find `inventory_item_renderer`. Of the names rebuilt by joining the pieces, the only one outside the 43 vanilla kinds was `background_renderer`. As ANI-05 says, it drew nothing on the HUD and the pause screen. `{code (binary), measured}`

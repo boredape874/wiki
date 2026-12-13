@@ -90,7 +90,7 @@ tile.wiki:glow_block.name=Glow Block
 
 - `terrain_texture.json`(단수)과 `item_texture.json`은 `RP/textures/`에 둔다. 경로에 `.png` 확장자를 넣으면 PBR 텍스처 세트가 깨진다. 잘못된 JSON이나 UTF-8-SIG(BOM) 파일은 `failed to parse`가 된다.
 - lang 키는 `tile.<ns>:<id>.name`이다. 식별자에 대문자를 쓰지 않는다.
-- 월드에서 팩을 빼도 이미 놓인 커스텀 블록은 `getBlock().typeId`가 그대로 `ne:persist`로 나오고 `BlockTypes.get`은 아무것도 돌려주지 않는다(`isAir`는 false). `testforblock`은 `Unexpected "ne:persist"`를 단 `CommandError`를 던진다. 팩을 다시 넣으면 4곳 모두 복원됐고, 같은 서브청크 이웃에 블록 업데이트(스크립트 `setBlockType`으로 stone 2개)를 일으킨 위치도 복원됐다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 넷이즈 가이드는 알 수 없는 블록이 되고 그 서브청크에서 업데이트가 나면 영구히 사라진다고 적었는데 (출처: netease-dev-guide), BDS 1.26.70.3에서는 재현되지 않았다(클라이언트 표시는 확인하지 않았고 업데이트 방식은 한 가지만 시험했다).
+- 월드에서 팩을 빼도 이미 놓인 커스텀 블록은 `getBlock().typeId`가 그대로 `ne:persist`로 나오고 `BlockTypes.get`은 아무것도 돌려주지 않는다(`isAir`는 false). `testforblock`은 `Unexpected "ne:persist"`를 단 `CommandError`를 던진다. 팩을 다시 넣으면 4곳 모두 복원됐고, 같은 서브청크 이웃에 블록 업데이트(스크립트 `setBlockType`으로 stone 2개)를 일으킨 위치도 복원됐다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-13). 넷이즈 가이드는 알 수 없는 블록이 되고 그 서브청크에서 업데이트가 나면 영구히 사라진다고 적었는데 (출처: netease-dev-guide), BDS 1.26.70.3에서는 재현되지 않았다(업데이트 방식은 한 가지만 시험했다). 클라이언트에서는 팩을 빼면 커스텀 블록 여섯 개가 모두 흙과 비슷한 갈색 블록으로 보이고 `/testforblock`이 그 자리를 `%tile.ne5:opq.name`이라고 답한다. 팩을 다시 넣으면 갱신한 서브청크의 블록을 포함해 여섯 개가 모두 원래 모양으로 돌아왔다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
 - `menu_category`는 `description` 바로 안에 둔다(`traits` 안이 아님). 값은 소문자다(`"Construction"`이나 `menu_catagory` 오타는 조용히 크리에이티브에서 숨긴다). 숨기려면 `"none"`을 쓰거나 생략한다(생략은 프리뷰 26.20.23부터 다시 허용). `replace_block_item`을 쓰면 아이템의 menu_category가 우선한다. `register_to_creative_menu`는 1.26.20에서 동작을 멈췄다. `traits`도 `description` 안에 둔다.
 
 ### 콘텐츠 로그 읽기

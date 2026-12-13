@@ -91,6 +91,8 @@ These are the properties the engine's label parser reads (NB-413). Defaults are 
 
 TXT-26~TXT-29 are code read by decompiling the native client (Windows 1.26.65.1, partly Android 1.26.52.3) and checked in the Windows 1.26.65.1 game (2026-11-20). The test window is `juc_tester.json` in the add-on `addons/json-ui-claims`. Sizes were judged from the `ui_tree` rectangles (GUI units) and the look of the text from screenshots.
 
+Drawing a line that mixes Chinese and Korean (`Ag1 中文测试 한글`) for each `font_type`: with no `font_type`, `default`, `rune` or `MinecraftTen`, the whole line switches to the unicode font; `smooth` keeps the whole line in its own font; and `unicode` stays unicode. Lines with only English stay in their own font in every case. So the NetEase guide's claim that Chinese always forces the unicode font does not hold for `smooth` (Source: netease-dev-guide). This matches TXT-03, where it depends on whether the font has the glyph `{measured}` (Windows 1.26.70.3, 2026-12-13).
+
 ## Glyph widths and line placement
 
 - **[TXT-32]** ASCII advance widths of the default font (`normal`): `! ' , . : ; i |` 2, `` ` `` and `l` 3, space and `" ( ) * I [ ] t { }` 4, `< > f k` 5, `@ ~` 7, every other printable ASCII 6. A label's measured width is the plain sum of advance widths (`AAAA` 24, `iiii` 8, `WWWW` 24). Bold (the `l` format code of TXT-29) adds 1 per character, Unicode characters included (bold `AAAA` is 28). The advance width includes a 1 px gap after the glyph. `{measured, code (binary)}` ([Source](../reference/source-abbreviations.mdx): 2026-12-11 Windows 1.26.70.3 measurement r2, jui70-txtuni, NB-525, NB-529 (Windows 1.26.70.3))

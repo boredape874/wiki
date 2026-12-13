@@ -24,6 +24,8 @@ The keys of `progress_bar_renderer` were measured with a HUD probe pack (`UKP`).
 
 The keys the code reads are `is_storage_bar`, `is_durability`, `drop_shadow`, `round_value`, `#touch_progress_bar_visible`, `#progress_bar_visible`, `#progress_bar_current_amount` and `#progress_bar_total_amount` `{code (binary)}` (Windows 1.26.65, 1.26.70.3). The on-screen effect of `drop_shadow` and `round_value`, which ANI-43 above did not measure, was not verified (Source: netease-dev-guide).
 
+In-game, a bar with `is_storage_bar: true` uses `primary_color` at half, the same as a normal bar, and switches to `full_storage_color` when full. A normal bar keeps its color when full `{measured}` (Windows 1.26.70.3, 2026-12-13).
+
 ## `profile_image_renderer` and URL images from item trim text
 
 These were measured on Windows with a test pack (`UII`) that puts an address text into an item's armor trim material and draws the image at that address in each slot (2026-11-16; the game version was not recorded). The slot control is put into the `controls` of `common.item_renderer` with `modifications`, so inventory, chest and HUD hotbar slots all receive it.

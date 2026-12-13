@@ -144,11 +144,11 @@
         "measured"
       ],
       "ko": {
-        "text": "애니메이션 필드: `from`, `to`, `duration`, `easing`, `next`(다음 애니메이션 참조), `destroy_at_end`, `play_event`, `end_event`, `reset_event`, `reversible`, `resettable`, `looping`, 플립북용 `initial_uv`, `frame_count`, `frame_step`, `fps`. 코드에서 `initial_uv`는 `flip_book`과 `aseprite_flip_book` 속성 참조의 처음 uv다. 1.26.70.3 파서는 이 밖에 `wait_until_rendered_to_play`(기본 false)와 flip_book의 `orientation`도 읽고, `frame_step`은 저장만 하고 재생에 쓰지 않는다.",
+        "text": "애니메이션 필드: `from`, `to`, `duration`, `easing`, `next`(다음 애니메이션 참조), `destroy_at_end`, `play_event`, `end_event`, `reset_event`, `reversible`, `resettable`, `looping`, 플립북용 `initial_uv`, `frame_count`, `frame_step`, `fps`. 코드에서 `initial_uv`는 `flip_book`과 `aseprite_flip_book` 속성 참조의 처음 uv다. 1.26.70.3 파서는 이 밖에 `wait_until_rendered_to_play`(기본 false)와 flip_book의 `orientation`도 읽고, `frame_step`은 저장만 하고 재생에 쓰지 않는다. 실측에서는 `initial_uv`를 줘도 시작 칸이 바뀌지 않았다(이미지에 `uv`와 `uv_size`를 준 경우만, Windows 1.26.70.3, 2026-12-13).",
         "sources": "VN 필드별 집계, 2026-11-24 Windows 1.26.65.1 역컴파일, NB-601, NB-610 (Windows 1.26.70.3), 실측: jui70-kb-2 (Windows 1.26.70.3, 2026-12-12)"
       },
       "en": {
-        "text": "Animation fields: `from`, `to`, `duration`, `easing`, `next` (a reference to the next animation), `destroy_at_end`, `play_event`, `end_event`, `reset_event`, `reversible`, `resettable`, `looping`, and for flipbooks `initial_uv`, `frame_count`, `frame_step` and `fps`. In the code `initial_uv` is the first uv of a `flip_book` or `aseprite_flip_book` property reference. The 1.26.70.3 parser also reads `wait_until_rendered_to_play` (default false) and the flip_book `orientation`, and `frame_step` is stored but not used in playback.",
+        "text": "Animation fields: `from`, `to`, `duration`, `easing`, `next` (a reference to the next animation), `destroy_at_end`, `play_event`, `end_event`, `reset_event`, `reversible`, `resettable`, `looping`, and for flipbooks `initial_uv`, `frame_count`, `frame_step` and `fps`. In the code `initial_uv` is the first uv of a `flip_book` or `aseprite_flip_book` property reference. The 1.26.70.3 parser also reads `wait_until_rendered_to_play` (default false) and the flip_book `orientation`, and `frame_step` is stored but not used in playback. In a measurement, giving `initial_uv` did not change the starting cell (only with `uv` and `uv_size` on the image; Windows 1.26.70.3, 2026-12-13).",
         "sources": "VN per-field tally, 2026-11-24 Windows 1.26.65.1 decompilation, NB-601, NB-610 (Windows 1.26.70.3), measured: jui70-kb-2 (Windows 1.26.70.3, 2026-12-12)"
       }
     },

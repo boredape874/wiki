@@ -60,6 +60,7 @@ Of the biome tags listed in the in-game docs (1.26.70.3), four were missing from
 - Cave biomes: replace lush caves/dripstone/deep dark, or make a custom "X-cave" biome matched to the surface. A cave biome only tags the area, so decorate it directly with features (cave_carver, snap_to_surface, ore, growing_plant, vegetation_patch).
 - Grass side color: the top of grass in a custom biome uses the colormap, but the sides are fixed in terrain_textures so the color does not match (an old bug). A workaround of giving `overlay_color` to `grass_side` in `terrain_texture.json` (`{"textures":[{"overlay_color":"#2eabf9","path":"textures/blocks/grass_side"}]}`) worked for one person and not for another.
 - Weather is global, so an always-raining biome is impossible (fake rain with script checks or collision particles). Negative fog values tint the screen. To remove the snow layer of a replaced ice plains, change temperature/downfall. A modified swamp biome did not work on Realms (unresolved).
+- In the resource pack `biomes_client.json`, `water_surface_color` and `water_surface_transparency` take effect (a higher transparency value is more opaque). `water_fog_color` and `water_fog_distance` did not (the underwater fog looked the same regardless of them). The `client_biome` component was not tested `{measured}` (Windows 1.26.70.3, 2026-12-13).
 - For extra biomes, duplicate all files and rename them. Superflat + biomes still works in 2026 except for the tree problem.
 
 ## 2. Custom dimensions
