@@ -1,0 +1,24 @@
+n19_run3.log:[2026-12-13 14:48:47:194 WARN] [Scripting] [NE19] chk pack loaded run=3
+n19_run3.log:[2026-12-13 14:48:51:956 WARN] [Scripting] [NE19] n19pack before-place P1 {"x":100,"y":-60,"z":100} block=ne:persist placed=true
+n19_run3.log:[2026-12-13 14:48:51:956 WARN] [Scripting] [NE19] n19pack before-place P2 {"x":200,"y":-60,"z":100} block=ne:persist placed=true
+n19_run3.log:[2026-12-13 14:48:51:956 WARN] [Scripting] [NE19] n19pack before-place P3 {"x":300,"y":-60,"z":100} block=ne:persist placed=true
+n19_run3.log:[2026-12-13 14:48:51:956 WARN] [Scripting] [NE19] n19pack before-place P4 {"x":202,"y":-60,"z":102} block=ne:persist placed=true
+n19_run3.log:[2026-12-13 14:48:51:958 WARN] [Scripting] [NE19] chk run=3 t+100 P1 {"x":100,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run3.log:[2026-12-13 14:48:51:958 WARN] [Scripting] [NE19] chk run=3 t+100 P2 {"x":200,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:stone,minecraft:stone
+n19_run3.log:[2026-12-13 14:48:51:959 WARN] [Scripting] [NE19] chk run=3 t+100 P3 {"x":300,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run3.log:[2026-12-13 14:48:51:959 WARN] [Scripting] [NE19] chk run=3 t+100 P4 {"x":202,"y":-60,"z":102} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run3.log:[2026-12-13 14:48:56:956 WARN] [Scripting] [NE19] n19pack t+200 P1 block=ne:persist
+n19_run3.log:[2026-12-13 14:48:56:956 WARN] [Scripting] [NE19] n19pack t+200 P2 block=ne:persist
+n19_run3.log:[2026-12-13 14:48:56:956 WARN] [Scripting] [NE19] n19pack t+200 P3 block=ne:persist
+n19_run3.log:[2026-12-13 14:48:56:956 WARN] [Scripting] [NE19] n19pack t+200 P4 block=ne:persist
+n19_run3.log:[2026-12-13 14:48:56:957 WARN] [Scripting] [NE19] chk run=3 t+200 P1 {"x":100,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run3.log:[2026-12-13 14:48:56:957 WARN] [Scripting] [NE19] chk run=3 t+200 P2 {"x":200,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:stone,minecraft:stone
+n19_run3.log:[2026-12-13 14:48:56:957 WARN] [Scripting] [NE19] chk run=3 t+200 P3 {"x":300,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run3.log:[2026-12-13 14:48:56:957 WARN] [Scripting] [NE19] chk run=3 t+200 P4 {"x":202,"y":-60,"z":102} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run3_client.log:ice ERROR: 2026/12/13 14:48:50 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run3_client.log:ice ERROR: 2026/12/13 14:48:53 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run3_client.log:ice ERROR: 2026/12/13 14:48:56 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run3_client.log:ice ERROR: 2026/12/13 14:48:59 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run3_client.log:ice ERROR: 2026/12/13 14:49:02 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run3_client.log:ice ERROR: 2026/12/13 14:49:05 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run3_client.log:DIAL ERROR: signal offer: Post "http://127.0.0.1:19132/v1/join/1045850049991231160": dial tcp 127.0.0.1:19132: connect: connection refused

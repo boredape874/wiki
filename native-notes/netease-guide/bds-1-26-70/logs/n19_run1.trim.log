@@ -1,0 +1,28 @@
+n19_run1.log:[2026-12-13 14:47:20:238 WARN] [Scripting] [NE19] chk pack loaded run=1
+n19_run1.log:[2026-12-13 14:47:25:050 WARN] [Scripting] [NE19] n19pack before-place P1 {"x":100,"y":-60,"z":100} block=minecraft:air placed=undefined
+n19_run1.log:[2026-12-13 14:47:25:050 WARN] [Scripting] [NE19] placed P1 -> ne:persist
+n19_run1.log:[2026-12-13 14:47:25:050 WARN] [Scripting] [NE19] n19pack before-place P2 {"x":200,"y":-60,"z":100} block=minecraft:air placed=undefined
+n19_run1.log:[2026-12-13 14:47:25:050 WARN] [Scripting] [NE19] placed P2 -> ne:persist
+n19_run1.log:[2026-12-13 14:47:25:050 WARN] [Scripting] [NE19] n19pack before-place P3 {"x":300,"y":-60,"z":100} block=minecraft:air placed=undefined
+n19_run1.log:[2026-12-13 14:47:25:050 WARN] [Scripting] [NE19] placed P3 -> ne:persist
+n19_run1.log:[2026-12-13 14:47:25:050 WARN] [Scripting] [NE19] n19pack before-place P4 {"x":202,"y":-60,"z":102} block=minecraft:air placed=undefined
+n19_run1.log:[2026-12-13 14:47:25:050 WARN] [Scripting] [NE19] placed P4 -> ne:persist
+n19_run1.log:[2026-12-13 14:47:25:053 WARN] [Scripting] [NE19] chk run=1 t+100 P1 {"x":100,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run1.log:[2026-12-13 14:47:25:053 WARN] [Scripting] [NE19] chk run=1 t+100 P2 {"x":200,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run1.log:[2026-12-13 14:47:25:053 WARN] [Scripting] [NE19] chk run=1 t+100 P3 {"x":300,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run1.log:[2026-12-13 14:47:25:053 WARN] [Scripting] [NE19] chk run=1 t+100 P4 {"x":202,"y":-60,"z":102} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run1.log:[2026-12-13 14:47:30:050 WARN] [Scripting] [NE19] n19pack t+200 P1 block=ne:persist
+n19_run1.log:[2026-12-13 14:47:30:050 WARN] [Scripting] [NE19] n19pack t+200 P2 block=ne:persist
+n19_run1.log:[2026-12-13 14:47:30:050 WARN] [Scripting] [NE19] n19pack t+200 P3 block=ne:persist
+n19_run1.log:[2026-12-13 14:47:30:050 WARN] [Scripting] [NE19] n19pack t+200 P4 block=ne:persist
+n19_run1.log:[2026-12-13 14:47:30:050 WARN] [Scripting] [NE19] chk run=1 t+200 P1 {"x":100,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run1.log:[2026-12-13 14:47:30:050 WARN] [Scripting] [NE19] chk run=1 t+200 P2 {"x":200,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run1.log:[2026-12-13 14:47:30:050 WARN] [Scripting] [NE19] chk run=1 t+200 P3 {"x":300,"y":-60,"z":100} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run1.log:[2026-12-13 14:47:30:051 WARN] [Scripting] [NE19] chk run=1 t+200 P4 {"x":202,"y":-60,"z":102} typeId=ne:persist registered(BlockTypes.get)=yes isAir=false permType=ne:persist testforblock=1 neighbours=minecraft:air,minecraft:air
+n19_run1_client.log:ice ERROR: 2026/12/13 14:47:23 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run1_client.log:ice ERROR: 2026/12/13 14:47:26 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run1_client.log:ice ERROR: 2026/12/13 14:47:29 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run1_client.log:ice ERROR: 2026/12/13 14:47:32 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run1_client.log:ice ERROR: 2026/12/13 14:47:35 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run1_client.log:ice ERROR: 2026/12/13 14:47:38 Failed to enable mDNS over IPv6: (listen udp6 [ff02::]:5353: socket: address family not supported by protocol)
+n19_run1_client.log:DIAL ERROR: signal offer: Post "http://127.0.0.1:19132/v1/join/402855425789545014": dial tcp 127.0.0.1:19132: connect: connection refused
