@@ -223,6 +223,7 @@ The responses an event can give are as follows (Source: bedrock-wiki, entity-eve
 
 ### damage_sensor
 
+- Put the `event` to fire inside `on_damage` (`"on_damage": {"event": "ns:launch"}`), not directly under the trigger. Directly under the trigger it logs a content log error and the event does not fire `{single report}`.
 - Put `deals_damage` and `cause` beside `on_damage`, not inside it. Wrong nesting gives `unknown child schema option type. Allowed types: 'string'`. `any_of` is OR and `all_of` is AND. Joining two different causes with `has_damage` `all_of` is never true.
 - `deals_damage` value form: only strings are accepted `{measured}`(BDS 1.26.70.3 Linux, 2026-12-10). Formats 1.21.40, 1.21.50, 1.26.30 and 1.26.70 all behaved the same.
   - `false`/`true` log `deals_damage | unknown child schema option type.  Allowed types:  'string'` and the value is ignored. The entity still registers but takes damage as usual. The report that "`false` worked in 1.26.30" did not reproduce.

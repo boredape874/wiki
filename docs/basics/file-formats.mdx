@@ -119,6 +119,7 @@ wiki.example_translation.multiline=The first line!\nThe second line!
 - **스크립트에서 함수 호출**: `player.runCommand('function name')`. tick.json 폴링은 이벤트 기반 스크립트보다 느리다. 스크립트에서 허용되지 않는 명령(`/place`)을 담은 함수는 스크립트로 실행해도 돌지 않는다. `/op`, `/connect`는 스크립트 엔진에서 실패한다.
 - **NPC/대화 JSON의 명령 문자열**은 내부 따옴표를 이스케이프: `"on_open_commands": ["/tellraw @a {\"rawtext\":[{\"text\":\"hi\"}]}"]`. 2026-01에 NPC 대화 텍스트의 `{"selector":"@initiator"}`/`score` rawtext가 동작하지 않는다는 보고.
 - **아이템 사용 트리거 함수가 조용히 실패**한 원인은 잘못된 `execute` 문법이었다.
+- **한 축의 범위로 엔티티 고르기**: 엔티티마다 자기 위치로 옮긴 뒤 그 축의 부피 인자만 준다. z 1000~1500에 있는 플레이어 아닌 엔티티를 지우는 예는 `execute as @e[type=!player] positioned as @s if entity @s[z=1000, dz=500] run kill @s`이고, x와 y는 쓰지 않는다 `{미검증}`.
 
 ## 텍스처·사운드 정의 파일 위치
 

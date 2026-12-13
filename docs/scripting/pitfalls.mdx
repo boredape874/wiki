@@ -68,6 +68,7 @@ world.afterEvents.playerLeave.subscribe(({ playerId }) => lastUse.delete(playerI
 ### 패턴 레시피 모음
 
 - **`not a function` 오류**: 플레이어 배열을 `for (const player in players)`로 돌면 `player`가 인덱스 문자열이라 메서드 호출이 실패한다. `for (const player of players)`로 쓴다 `{커뮤니티 확인}`. 피해 이벤트에서는 `damageSource`가 아니라 `damageSource.damagingEntity`에서 `getEntitiesFromViewDirection()` 같은 엔티티 메서드를 부른다.
+- **이벤트 콜백 안에서 다시 구독하지 않기**: `dataDrivenEntityTrigger` 콜백 안에서 `entitySpawn`을 구독하면 바깥 이벤트가 날 때마다 구독이 하나씩 늘어 안쪽 코드가 여러 번 실행된다. 구독은 모두 최상위에서 한 번만 한다 `{커뮤니티 확인}`.
 - **명령 블록 없는 반복**: 24000틱마다 실행하려면 `system.runInterval` 또는 tick.json 함수 + 스코어 카운터. 가장 느린 틱 속도에서 매 틱 인터벌이 약 3초에 한 번 돌았다는 관찰.
 - **게임모드 플래그로 머티리얼 고르기**: `player.getGameMode()`(enum 대소문자 주의) + `addTag`/`removeTag`를 폴링하거나 `world.afterEvents.playerGameModeChange`(입장 시 이미 그 모드인 플레이어는 놓침), RP player.json에서 `query.all_tags('tag')`로 머티리얼 선택. 필터: `world.getPlayers({gameMode: "Survival"})`, `GameMode.Creative`.
 - **들고 있으면 효과**: `runInterval(..., 20)`에서 주손 확인 후 `addEffect('speed', 30, {amplifier:1, showParticles:false})`. 이벤트식: `playerHotbarSelectedSlotChange` + `playerInventoryItemChange`(빈 슬롯 드롭은 슬롯 변경 이벤트가 없으므로 둘 다)로 플레이어별 인터벌을 시작/`clearRun`, run id는 WeakMap. 태그로 아이템 제한은 인벤토리 변경 후 드롭/배출(갑옷은 폴링).

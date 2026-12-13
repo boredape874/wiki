@@ -223,6 +223,7 @@ BP 엔티티 파일(`BP/entities/*.json`)은 `minecraft:entity` 아래에 `descr
 
 ### damage_sensor
 
+- 발동할 `event`는 트리거 바로 아래가 아니라 `on_damage` 안에 둔다(`"on_damage": {"event": "ns:launch"}`). 트리거 바로 아래에 두면 콘텐츠 로그에 오류가 나고 이벤트가 발동하지 않는다 `{단일 보고}`.
 - `deals_damage`와 `cause`는 `on_damage` 안이 아니라 옆에 둔다. 잘못 중첩하면 `unknown child schema option type. Allowed types: 'string'`이 난다. `any_of`는 OR, `all_of`는 AND다. 서로 다른 두 원인을 `has_damage` `all_of`로 묶으면 절대 참이 되지 않는다.
 - `deals_damage` 값 형식: 문자열만 받는다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-10). format 1.21.40, 1.21.50, 1.26.30, 1.26.70 네 가지가 모두 같았다.
   - `false`/`true`는 `deals_damage | unknown child schema option type.  Allowed types:  'string'` 오류를 내고 그 값이 무시된다. 엔티티는 등록되지만 피해를 그대로 받는다. "1.26.30에서 `false`가 동작했다"는 보고는 재현되지 않았다.
