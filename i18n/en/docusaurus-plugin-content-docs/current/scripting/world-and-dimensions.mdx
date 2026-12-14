@@ -70,6 +70,12 @@ The debug shapes of `@minecraft/debug-utilities` draw spatial information in the
 
 Custom dimensions are registered with `dimensionRegistry` in `system.beforeEvents.startup`, and were stabilized around 26.30 (there is also a report that it was 1.26.20). The notes below summarize the registration method and limits.
 
+## Querying entities immediately after structure placement
+
+On Windows 1.26.70.3, a memory structure with one armor stand was placed in a loaded chunk with `includeEntities: true` and `includeBlocks: false`. A location-filtered `dimension.getEntities()` query returned 0 before placement, 1 immediately afterward in the same tick, and 1 on the next tick. This case did not need a delay. In other setups, filter by location and entity type and retry with a bounded wait only if the entity is missing. [Measurements](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+
+On Windows 1.26.70.3 with stable server 2.6.0 declared, `typeof dimension.getWeather` did not report a function. For an API described in Preview docs, first confirm it is available under the version pinned by the manifest.
+
 ## Community notes
 
 Below are details and workarounds on blocks, chunks, structures and effects gathered from the community research.

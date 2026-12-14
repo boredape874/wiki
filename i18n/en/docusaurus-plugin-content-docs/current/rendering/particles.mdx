@@ -122,6 +122,8 @@ This table is the result of the Particle Jester repository comparing the documen
 - Block break particle template: `Math.random(15,30)` in `emitter_rate_instant`, `emitter_lifetime_once`, `particle_motion_dynamic` (acceleration -9.8 and drag), `particle_motion_collision`, a random UV within 16x16, `particle_appearance_lighting`.
 - Event timing: `creation_event` of `minecraft:emitter_lifetime_events` was unstable and it was solved with `"timeline": {"0.0": "ring"}` of `minecraft:particle_lifetime_events`. A pack setting toggle is made with `"num_particles": "(1) * q.is_pack_setting_enabled('hooked:ding')"` and manifest `settings`. `sound_effect.event_name` must be a name in individual_event_sounds.
 
+On Windows 1.26.70.3, the particle with `expire_on_contact: true` disappeared on hitting a wall, and a cyan emitter linked by `expiration_event` appeared on that side. The otherwise identical control stayed visible and emitted its marker after natural expiration. Compare both cases with the `particles` probe in the [RE12 example pack](https://github.com/mcbe-dev/wiki/tree/HEAD/addons/re12-probes).
+
 ## Linking entities and particles
 
 **Concept**: A particle attached to an entity is linked in this order: (1) a locator in the geometry, (2) a particle keyframe in an animation or controller, (3) a short name in the client entity `particle_effects`, (4) the real particle identifier. Keyframes use the alias, while `/particle` and scripts use the identifier. The file name is not the identifier.

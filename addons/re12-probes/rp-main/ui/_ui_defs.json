@@ -1,0 +1,6 @@
+{
+  "ui_defs": [
+    "ui/re12_ui.json",
+    "ui/hud_screen.json"
+  ]
+}

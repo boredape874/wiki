@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]re12-probes-bp_v1.0.1",
+    "description": "v1.0.1 - Command and UI behavior probes",
+    "uuid": "e1c61c90-3426-4d06-928f-520297ad1202",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e1c61c90-3426-4d06-928f-520297ad1211",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "e1c61c90-3426-4d06-928f-520297ad1212",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e1c61c90-3426-4d06-928f-520297ad1201",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

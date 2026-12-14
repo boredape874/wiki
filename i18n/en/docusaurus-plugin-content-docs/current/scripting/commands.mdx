@@ -101,6 +101,10 @@ system.beforeEvents.startup.subscribe((init) => {
 });
 ```
 
+## Built-in command results and errors
+
+[`Dimension.runCommand()`](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension#runcommand) synchronously returns a `CommandResult`, not a `Promise`. Read `successCount` for the number of successful operations. Wrap the call in `try…catch` to handle exceptions; do not attach `.catch()` to its return value.
+
 ## Community notes
 
 Below are permission bugs, Realms limits and subcommand workarounds gathered from the community research.

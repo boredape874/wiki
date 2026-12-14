@@ -98,6 +98,16 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
 
 After events that occur in the same tick are delivered in a fixed order decided by the engine. Mojang's order table (`engine-after-events-ordering.json` in bedrock-samples) is a list per module version. For example, in 1.3.0 the order is `ButtonPush`, `LeverAction`, `PlayerJoin`, `PlayerSpawn`, `PlayerLeave`, and in 1.4.0 `ScriptEventCommandMessage` comes first, followed by `EntityHitEntity`, `EntityHurt`, `EntityHealthChanged`, `EntityDie`, the item use family, `PlayerJoin/Spawn/Leave`, `PressurePlatePush/Pop`, `TargetBlockHit` and `TripWireTrip` (Source: bedrock-samples).
 
+## Stable before events and reading loot
+
+On Windows 1.26.70.3, a world with experiments off and stable `@minecraft/server` 2.6.0 subscribed to `world.beforeEvents.entityHurt`, `entityItemPickup`, and `explosion`. Each handler fired once for its corresponding test action.
+
+In a separate control, `world.getLootTableManager().generateLootFromBlock(block, tool)` returned one cobblestone from the same stone block and iron pickaxe both in normal execution and inside a `beforeEvents.explosion` callback. This verifies that loot query only; it does not authorize writing to the world in a before callback. [Measurements](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+
+### Type filter control for `entityHitEntity`
+
+On Windows 1.26.70.3 with server 2.6.0, when a player struck a sheep once, an unfiltered `world.afterEvents.entityHitEntity` subscription and one with `entityTypes: ["minecraft:player"]` each fired once. The sheep-only filter did not fire for the same hit. Do not assume this filter refers to the target; check `hitEntity.typeId` in the callback when that is what you need. Verify the filter separately for other event signals.
+
 ## Community notes
 
 Below are details and pitfalls of event and combat behavior gathered from the community research.

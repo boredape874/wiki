@@ -73,6 +73,9 @@ playsound random.glass @a ~ ~ ~
 - Game rule facts: turning off `dofiretick` also stops fire caused by lightning, and turning off `showtags` hides the locked item indicator. A day is 24000 ticks.
 - `/spreadplayers` makes a safe random teleport. The result placed by `/place feature minecraft:coal_ore_feature` sometimes does not show until the world is reopened. Commands alone cannot make particles that look different per player.
 
+- In Bedrock, `c=-1` selects the farthest matching entity from the command's execution position. Narrow the candidates first with `type` or `tag`. The [1.21.111 changelog](https://www.minecraft.net/en-us/article/the-copper-age---minecraft--bedrock-edition-1-21-111-changelog) records the fix for selecting the wrong entity.
+- Count both ends on every axis when calculating a `/fill` volume. On Windows 1.26.70.3, the command changed all 32,768 blocks at the limit and changed none for a 32,769-block volume. Both regions were loaded. For larger operations, check chunk loading and the volume limit separately before splitting the region. [Measurements](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+
 ## 4. Case study: drawing damage numbers with particles
 
 An analysis of an add-on that shows hit numbers with scripts + particles, not commands/functions (Source: repo-damage-indicator). That add-on uses no JSON UI at all and consists of a BP script, one RP particle and one PNG. The key techniques are as follows.

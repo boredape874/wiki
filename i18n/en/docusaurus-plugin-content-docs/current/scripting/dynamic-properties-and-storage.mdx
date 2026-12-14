@@ -28,6 +28,10 @@ world.setDynamicProperty("samplelibrary:longerjson", JSON.stringify(paint));
 
 The key limits are 32,767 bytes per string and a sandbox per pack UUID (if you change the UUID, the previous data is no longer visible). So when updating, keep the pack UUID and raise only `version`.
 
+This limit counts UTF-8 bytes rather than JavaScript's `string.length`. On Windows 1.26.70.3, test strings made from ASCII, Korean characters, and emoji all round-tripped at 32,767 bytes and were rejected at 32,768. [Measurements](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+
+[`world.clearDynamicProperties()`](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world#cleardynamicproperties) clears world dynamic properties belonging to the calling behavior pack. To remove just one key, use `setDynamicProperty(id, undefined)`.
+
 ## Storage on entities and players
 
 ```javascript

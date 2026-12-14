@@ -1,0 +1,52 @@
+---
+title: An AI-assisted add-on verification loop
+description: Separate MCP tools, task prompts, and reusable skills to build and verify a Bedrock add-on
+sidebar_position: 17
+sources:
+  - ms-learn
+  - bedrock-samples
+---
+
+Quality comes from shortening the loop between an expected behavior and a measured one. Start with **one observable, one control, and one game build**.
+
+## Separate MCP tools by role
+
+| Role | First choice | Evidence |
+| --- | --- | --- |
+| Public docs and schemas | [Microsoft Learn MCP](https://learn.microsoft.com/en-us/training/support/mcp-developer-reference), [Mojang schemas](https://github.com/Mojang/bedrock-schemas) | API version, stable versus Preview, vanilla sample commit |
+| Build and static analysis | Use the repository CLI first; add a reviewed, pinned local binary reader only when needed | Build log, target build and hash, function location, limits of inference |
+| JSON UI prediction | [JSON UI Tester](https://github.com/mcbe-dev/json-ui-tester) with a local browser tool | Expected coordinates and states with matching pack order, input, resolution, and GUI scale |
+| In-game measurement | Approved local game adapter or manual test | Pack load signal, Content Log, actual coordinates, responses, or frames |
+| Change review | Local Git; use the read-only scope of the [official GitHub MCP](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md) only for collaboration context | Diff, tests, approved publication scope |
+
+[Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) uses `command` and `args` for a STDIO server, or `url` for a Streamable HTTP server. Check the server's tool names before adding a narrow allowlist. The example below searches public documentation only; game adapter tool names vary.
+
+```toml
+[mcp_servers.microsoft_learn]
+url = "https://learn.microsoft.com/api/mcp"
+enabled_tools = ["microsoft_docs_search", "microsoft_docs_fetch"]
+default_tools_approval_mode = "prompt"
+```
+
+Do not send private paths, tokens, or unpublished material to a public docs server. Prefer a game adapter on the same PC, bound to loopback and restricted to the disposable world. A cloud task's `localhost` is not the desktop PC. The MCP allowlist does not replace OS or workspace permissions. Review and pin the server, and separate screenshot/log access from world mutation and Git publication. If browser automation is useful, use an isolated [Playwright MCP](https://github.com/microsoft/playwright-mcp) profile for the local tester only.
+
+## Example prompt
+
+```text
+Create files only under addons/probe-offset/ in this worktree.
+Use the official schema and make new solid-color assets. Compare an X-offset block with a zero-offset control.
+Build both packs. Verify that both load in a disposable single-player world. Measure three positions from a fixed camera and repeat after rejoining.
+Record the game build, renderer, observations and limits in the README. Keep display outlines separate from physical collision.
+Mark unobserved behavior as unmeasured. Do not change other worlds or global settings. Do not install, delete, or push without approval.
+```
+
+Put recurring procedures in a skill, such as the repository's `skills/bedrock-addon-probe/SKILL.md`. `AGENTS.md` holds repository conventions, a prompt defines the current job and scope, and a skill packages a repeatable workflow. MCP connects tools; it is not an instruction file.
+
+## Acceptance criteria
+
+1. Confirm both packs actually load, not just that files were installed.
+2. Separate expectations, static evidence, tester output, and game observations. Use a screen, Content Log entry, or Script API return value that directly observes the behavior.
+3. When results differ, check the first diverging layer: pack load, host data, binding, layout/rendering, then input response.
+4. Document new assets and reproducible results. Preserve public-source attribution or license terms where required, and confirm cleanup scope first.
+
+See the [debugging guide](../scripting/debugging-and-tooling.mdx) and [pack delivery and debugging](./pack-delivery-debugging.mdx).

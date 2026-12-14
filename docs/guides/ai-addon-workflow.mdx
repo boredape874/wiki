@@ -1,0 +1,52 @@
+---
+title: AI와 함께 만드는 애드온 검증 루프
+description: MCP 도구, 작업 프롬프트, 재사용 스킬을 나눠 애드온을 만들고 실측하는 절차
+sidebar_position: 17
+sources:
+  - ms-learn
+  - bedrock-samples
+---
+
+애드온의 품질은 프롬프트 길이보다 **예상과 실측을 얼마나 빨리 대조할 수 있는지**에 달려 있다. 한 번에 관찰할 동작 하나, 대조군 하나, 게임 빌드 하나를 정한다.
+
+## MCP는 검증 경로별로 나눈다
+
+| 경로 | 첫 선택 | 기록할 증거 |
+| --- | --- | --- |
+| 공개 문서·스키마 | [Microsoft Learn MCP](https://learn.microsoft.com/en-us/training/support/mcp-developer-reference), [Mojang 스키마](https://github.com/Mojang/bedrock-schemas) | 안정판과 Preview를 구분한 API 버전, 바닐라 샘플 커밋 |
+| 빌드·정적 분석 | 저장소 CLI를 우선한다. 필요할 때만 검토·고정한 로컬 바이너리 읽기 도구를 붙인다. | 빌드 로그, 대상 빌드/해시, 함수 위치, 추론의 한계 |
+| JSON UI 사전 비교 | [JSON UI Tester](https://github.com/mcbe-dev/json-ui-tester)와 로컬 브라우저 도구 | 같은 팩 순서·입력·해상도·GUI 배율의 예상 좌표와 상태 |
+| 인게임 실측 | 승인된 로컬 게임 어댑터 또는 직접 테스트 | 팩 로드 신호, Content Log, 실제 좌표·선택값·프레임 |
+| 변경 검토 | 로컬 Git. 협업 정보가 필요할 때만 [공식 GitHub MCP](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md)의 읽기 전용 범위 | diff, 테스트, 담당자가 승인한 공개 범위 |
+
+[Codex MCP 설정](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)에서는 STDIO 서버에 `command`와 `args`, Streamable HTTP 서버에 `url`을 쓴다. 서버 목록과 도구 이름을 확인한 다음 허용 목록을 좁힌다. 아래는 공개 문서만 찾는 예다. 실제 게임 어댑터는 이름과 도구 목록이 설치마다 다르므로 여기에 복사해 넣지 않는다.
+
+```toml
+[mcp_servers.microsoft_learn]
+url = "https://learn.microsoft.com/api/mcp"
+enabled_tools = ["microsoft_docs_search", "microsoft_docs_fetch"]
+default_tools_approval_mode = "prompt"
+```
+
+공개 문서 서버에는 개인 파일명·토큰·비공개 입력을 보내지 않는다. 게임 어댑터는 가능하면 게임과 같은 PC의 루프백에 두고, 실측용 월드만 조작하도록 제한한다. 클라우드의 `localhost`는 데스크톱 PC가 아니다. MCP 도구 허용 목록은 OS 권한·작업 폴더 제한과 별개다. 설치 원본과 버전을 확인하고, 화면·로그 읽기와 월드 쓰기·원격 푸시에 같은 권한을 주지 않는다. 브라우저 자동화가 꼭 필요하면 [Playwright MCP](https://github.com/microsoft/playwright-mcp)의 격리 프로필로 로컬 테스터만 연다.
+
+## 바로 쓸 프롬프트
+
+```text
+이 작업 폴더의 addons/probe-offset/에만 파일을 만든다.
+공식 스키마와 새로 만든 단색 에셋을 사용한다. X축 오프셋 블록과 오프셋 0인 대조군을 비교한다.
+빌드하고, 별도 싱글플레이 월드에서 팩 두 개의 로드를 확인한다. 고정 카메라로 세 좌표를 잰 뒤 재입장해서 반복한다.
+게임 빌드·그래픽 모드·결과·제한을 README에 표로 적는다. 렌더링 외곽선과 물리 충돌 판정은 따로 기록한다.
+테스트하지 못한 동작은 미실측으로 적는다. 다른 월드·전역 설정은 바꾸지 말고, 설치·삭제·원격 푸시는 승인 전에 하지 않는다.
+```
+
+반복하는 절차는 저장소의 `skills/bedrock-addon-probe/SKILL.md` 예제처럼 묶는다. `AGENTS.md`에는 여러 작업에 공통인 저장소 규칙, 프롬프트에는 이번 목표와 허용 범위, 스킬에는 반복 검증 절차를 둔다. MCP는 모델 지침이 아니라 데이터를 읽거나 동작하는 연결이다.
+
+## 합격 기준
+
+1. 동작 팩과 리소스 팩을 각각 실제로 로드했음을 확인한다. 설치 파일만 생긴 것은 로드가 아니다.
+2. 기대값, 정적 코드 근거, 테스터 예측, 게임 관측을 구분한다. 성공 신호는 게임 화면·Content Log·스크립트 반환값 중 해당 동작을 직접 보여주는 것으로 잡는다.
+3. 실측이 예상과 다르면 처음 갈라지는 층을 찾는다. 팩 로드 → 호스트 데이터 → 바인딩 → 배치/렌더 → 입력 응답 순서로 좁힌다.
+4. 새로 작성한 코드·에셋과 재현 가능한 수치만 문서화한다. 공개 자료의 인용·라이선스 표기는 유지한다. 전용 월드와 임시 팩을 지우기 전에 범위를 확인한다.
+
+[기존 디버깅 가이드](../scripting/debugging-and-tooling.mdx)와 [팩 전달·디버깅 가이드](./pack-delivery-debugging.mdx)도 참고한다.

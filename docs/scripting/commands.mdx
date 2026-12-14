@@ -101,6 +101,10 @@ system.beforeEvents.startup.subscribe((init) => {
 });
 ```
 
+## 내장 명령의 결과와 오류
+
+[`Dimension.runCommand()`](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension#runcommand)는 `Promise`가 아니라 `CommandResult`를 동기 반환한다. 성공 건수는 `successCount`로 읽는다. 실행 중 발생하는 예외는 호출을 `try…catch`로 감싸 처리하고, 반환값에는 `.catch()`를 붙이지 않는다.
+
 ## 커뮤니티 노트
 
 아래는 커뮤니티 조사로 모은 권한 버그, Realms 제한, 하위 커맨드 우회법이다.
