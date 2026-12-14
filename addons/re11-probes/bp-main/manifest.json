@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]re11-probes-bp_v1.0.1",
+    "description": "v1.0.1 - Round 11 probe driver",
+    "uuid": "9c1e5d04-7508-4b20-9394-99de92cd7102",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9c1e5d04-7508-4b20-9394-99de92cd7111",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "9c1e5d04-7508-4b20-9394-99de92cd7112",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9c1e5d04-7508-4b20-9394-99de92cd7101",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.re11.marker": {
+      "arrays": {
+        "materials": {
+          "Array.blends": [
+            "Material.b00",
+            "Material.b01",
+            "Material.b02",
+            "Material.b03",
+            "Material.b04",
+            "Material.b05",
+            "Material.b06",
+            "Material.b07",
+            "Material.b08",
+            "Material.b10",
+            "Material.b11",
+            "Material.b12",
+            "Material.b13",
+            "Material.b14",
+            "Material.b15",
+            "Material.b16",
+            "Material.b17",
+            "Material.b18",
+            "Material.b20",
+            "Material.b21",
+            "Material.b22",
+            "Material.b23",
+            "Material.b24",
+            "Material.b25",
+            "Material.b26",
+            "Material.b27",
+            "Material.b28",
+            "Material.b30",
+            "Material.b31",
+            "Material.b32",
+            "Material.b33",
+            "Material.b34",
+            "Material.b35",
+            "Material.b36",
+            "Material.b37",
+            "Material.b38",
+            "Material.b40",
+            "Material.b41",
+            "Material.b42",
+            "Material.b43",
+            "Material.b44",
+            "Material.b45",
+            "Material.b46",
+            "Material.b47",
+            "Material.b48",
+            "Material.b50",
+            "Material.b51",
+            "Material.b52",
+            "Material.b53",
+            "Material.b54",
+            "Material.b55",
+            "Material.b56",
+            "Material.b57",
+            "Material.b58",
+            "Material.b60",
+            "Material.b61",
+            "Material.b62",
+            "Material.b63",
+            "Material.b64",
+            "Material.b65",
+            "Material.b66",
+            "Material.b67",
+            "Material.b68",
+            "Material.b70",
+            "Material.b71",
+            "Material.b72",
+            "Material.b73",
+            "Material.b74",
+            "Material.b75",
+            "Material.b76",
+            "Material.b77",
+            "Material.b78",
+            "Material.b80",
+            "Material.b81",
+            "Material.b82",
+            "Material.b83",
+            "Material.b84",
+            "Material.b85",
+            "Material.b86",
+            "Material.b87",
+            "Material.b88"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "q.property('re11:mask') ? Material.mask : (q.property('re11:use_blend') ? Array.blends[q.property('re11:blend')] : Material.default)"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "client": {
+    "version": "1.26.70.3",
+    "platform": "Windows",
+    "gui": [
+      480,
+      270
+    ],
+    "client": [
+      1920,
+      1080
+    ],
+    "experiments": false,
+    "multiplayer": false
+  },
+  "layout": {
+    "parent": [
+      160,
+      100
+    ],
+    "offsets": {
+      "top_left": [
+        40,
+        20
+      ],
+      "top_right": [
+        -40,
+        20
+      ],
+      "bottom_left": [
+        40,
+        -20
+      ],
+      "bottom_right": [
+        -40,
+        -20
+      ],
+      "left_middle": [
+        40,
+        0
+      ],
+      "top_middle": [
+        0,
+        20
+      ],
+      "center": [
+        0,
+        0
+      ]
+    },
+    "singleAxis": {
+      "x": [
+        40,
+        0
+      ],
+      "y": [
+        0,
+        25
+      ]
+    },
+    "size": {
+      "control": [
+        156,
+        20
+      ],
+      "bound": [
+        160,
+        10
+      ]
+    }
+  },
+  "strings": {
+    "hangulFirstCompleteAt": 4,
+    "accentFirstCompleteAt": 3,
+    "emojiFirstGlyphAt": 5,
+    "visibilityLatch": [
+      "r11:amber",
+      "r11:amber",
+      "r11:violet"
+    ]
+  },
+  "api": {
+    "explicitManifest": {
+      "server": "2.6.0",
+      "serverUi": "2.1.0"
+    },
+    "dduiCallback": true,
+    "beforeEvents": {
+      "entityHurt": 1,
+      "entityItemPickup": 1,
+      "explosion": 1
+    },
+    "beforeExplosionLoot": {
+      "baseline": [
+        "minecraft:cobblestone",
+        1
+      ],
+      "inside": [
+        "minecraft:cobblestone",
+        1
+      ]
+    },
+    "structureEntities": {
+      "before": 0,
+      "sameTick": 1,
+      "nextTick": 1,
+      "afterFive": 1
+    },
+    "dynamicProperty": {
+      "inputFamilies": [
+        "ascii",
+        "hangul",
+        "emoji"
+      ],
+      "exactBytes": 32767,
+      "rejectedBytes": 32768
+    }
+  },
+  "commands": {
+    "fill": [
+      {
+        "requested": 32768,
+        "changed": 32768
+      },
+      {
+        "requested": 32769,
+        "changed": 0
+      }
+    ]
+  },
+  "collision": {
+    "minMaxHeights": [
+      7,
+      7.5,
+      8
+    ],
+    "observedFeetDelta": [
+      1,
+      1,
+      1
+    ],
+    "legacySeven": 0.4375,
+    "none": -1
+  },
+  "clientPose": {
+    "sameTick": "angle retained",
+    "eightTicksApart": "angle increased"
+  },
+  "particle": {
+    "speedOnly": "stationary",
+    "dynamicSpeedThree": "moved",
+    "dynamicSpeedZero": "stationary",
+    "precision": {
+      "distinctBelowBoundary": true,
+      "boundaryAndNextSameX": true,
+      "wideInput": 1037149213,
+      "widePositionConsistentWithBinary32Value": 1037149184
+    }
+  }
+}

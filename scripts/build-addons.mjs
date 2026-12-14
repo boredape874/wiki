@@ -1,4 +1,4 @@
-// Packs each addons/<id> that has both bp and rp folders into static/downloads/[mcbe-dev-wiki]<id>_v<version>.mcaddon and lists them in src/data/addons.json.
+// Packs addons/<id> with bp/rp, or an opted-in bp-main/rp-main pair into static/downloads/[mcbe-dev-wiki]<id>_v<version>.mcaddon and lists them in src/data/addons.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -6,6 +6,13 @@ import { zipSync } from 'fflate';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PACKS = ['bp', 'rp'];
+function packLayout(dir) {
+  const hasPair = (suffix) => PACKS.every((kind) => fs.existsSync(path.join(dir, kind + suffix, 'manifest.json')));
+  if (hasPair('')) return '';
+  // Older experimental folders are not implicitly published by the site build.
+  const optIn = path.join(dir, 'build.json');
+  if (fs.existsSync(optIn) && readJson(optIn).packLayout === 'main' && hasPair('-main')) return '-main';
+}
 const ZIP_MTIME = new Date('2026-01-01T00:00:00Z');
 const LAUNCHER_TAG = 'bwiki:test_launcher';
 
@@ -23,13 +30,16 @@ function listFiles(dir, base = dir) {
 
 export function readAddon(dir) {
   const id = path.basename(dir);
-  const packs = Object.fromEntries(PACKS.map((p) => [p, readJson(path.join(dir, p, 'manifest.json'))]));
-  const script = path.join(dir, 'bp', 'scripts', 'main.js');
-  const itemsDir = path.join(dir, 'bp', 'items');
+  const layout = packLayout(dir);
+  if (layout === undefined) throw new Error(id + ': no complete behavior/resource pack pair');
+  const packs = Object.fromEntries(PACKS.map((p) => [p, readJson(path.join(dir, p + layout, 'manifest.json'))]));
+  const script = path.join(dir, 'bp' + layout, 'scripts', 'main.js');
+  const itemsDir = path.join(dir, 'bp' + layout, 'items');
   const items = fs.existsSync(itemsDir) ? listFiles(itemsDir).map((f) => readJson(path.join(itemsDir, f))['minecraft:item']) : [];
   return {
     id,
     dir,
+    layout,
     packs,
     scriptVersion: fs.existsSync(script) ? fs.readFileSync(script, 'utf8').match(/PACK_VERSION = "([^"]+)"/)?.[1] : undefined,
     items: items.map((it) => it.description.identifier),
@@ -72,7 +82,7 @@ export function validate(addons) {
 export function pack(addon) {
   const entries = {};
   for (const p of PACKS) {
-    const root = path.join(addon.dir, p);
+    const root = path.join(addon.dir, p + addon.layout);
     for (const rel of listFiles(root)) entries[`${addon.id}_${p}/${rel}`] = [fs.readFileSync(path.join(root, rel)), { mtime: ZIP_MTIME }];
   }
   return zipSync(entries, { level: 9 });
@@ -81,7 +91,7 @@ export function pack(addon) {
 export function build(addonsDir, outDir, dataFile) {
   const addons = fs
     .readdirSync(addonsDir, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && PACKS.every((p) => fs.existsSync(path.join(addonsDir, d.name, p, 'manifest.json'))))
+    .filter((d) => d.isDirectory() && packLayout(path.join(addonsDir, d.name)) !== undefined)
     .map((d) => readAddon(path.join(addonsDir, d.name)));
   const errors = validate(addons);
   if (errors.length) throw new Error(errors.join('\n'));

@@ -1,0 +1,121 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "re11:marker",
+      "materials": {
+        "default": "entity_alphatest",
+        "mask": "re11_mask",
+        "b00": "re11_b00",
+        "b01": "re11_b01",
+        "b02": "re11_b02",
+        "b03": "re11_b03",
+        "b04": "re11_b04",
+        "b05": "re11_b05",
+        "b06": "re11_b06",
+        "b07": "re11_b07",
+        "b08": "re11_b08",
+        "b10": "re11_b10",
+        "b11": "re11_b11",
+        "b12": "re11_b12",
+        "b13": "re11_b13",
+        "b14": "re11_b14",
+        "b15": "re11_b15",
+        "b16": "re11_b16",
+        "b17": "re11_b17",
+        "b18": "re11_b18",
+        "b20": "re11_b20",
+        "b21": "re11_b21",
+        "b22": "re11_b22",
+        "b23": "re11_b23",
+        "b24": "re11_b24",
+        "b25": "re11_b25",
+        "b26": "re11_b26",
+        "b27": "re11_b27",
+        "b28": "re11_b28",
+        "b30": "re11_b30",
+        "b31": "re11_b31",
+        "b32": "re11_b32",
+        "b33": "re11_b33",
+        "b34": "re11_b34",
+        "b35": "re11_b35",
+        "b36": "re11_b36",
+        "b37": "re11_b37",
+        "b38": "re11_b38",
+        "b40": "re11_b40",
+        "b41": "re11_b41",
+        "b42": "re11_b42",
+        "b43": "re11_b43",
+        "b44": "re11_b44",
+        "b45": "re11_b45",
+        "b46": "re11_b46",
+        "b47": "re11_b47",
+        "b48": "re11_b48",
+        "b50": "re11_b50",
+        "b51": "re11_b51",
+        "b52": "re11_b52",
+        "b53": "re11_b53",
+        "b54": "re11_b54",
+        "b55": "re11_b55",
+        "b56": "re11_b56",
+        "b57": "re11_b57",
+        "b58": "re11_b58",
+        "b60": "re11_b60",
+        "b61": "re11_b61",
+        "b62": "re11_b62",
+        "b63": "re11_b63",
+        "b64": "re11_b64",
+        "b65": "re11_b65",
+        "b66": "re11_b66",
+        "b67": "re11_b67",
+        "b68": "re11_b68",
+        "b70": "re11_b70",
+        "b71": "re11_b71",
+        "b72": "re11_b72",
+        "b73": "re11_b73",
+        "b74": "re11_b74",
+        "b75": "re11_b75",
+        "b76": "re11_b76",
+        "b77": "re11_b77",
+        "b78": "re11_b78",
+        "b80": "re11_b80",
+        "b81": "re11_b81",
+        "b82": "re11_b82",
+        "b83": "re11_b83",
+        "b84": "re11_b84",
+        "b85": "re11_b85",
+        "b86": "re11_b86",
+        "b87": "re11_b87",
+        "b88": "re11_b88"
+      },
+      "textures": {
+        "default": "textures/re11/marker"
+      },
+      "geometry": {
+        "default": "geometry.re11.marker"
+      },
+      "animations": {
+        "angle": "animation.re11.angle",
+        "counter": "animation.re11.counter",
+        "pose": "controller.animation.re11.pose"
+      },
+      "scripts": {
+        "initialize": [
+          "v.roll_entries=0;",
+          "v.rx=0;"
+        ],
+        "animate": [
+          "pose",
+          "counter"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.re11.marker"
+      ],
+      "spawn_egg": {
+        "base_color": "#40B0FF",
+        "overlay_color": "#FF4088"
+      }
+    }
+  }
+}

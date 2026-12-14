@@ -81,3 +81,15 @@ test('skips folders without bp and rp packs', () => {
   const data = build(path.join(root, 'addons'), path.join(root, 'out'), path.join(root, 'data.json'));
   assert.deepEqual(Object.keys(data), ['demo']);
 });
+
+test('packs a matched bp-main and rp-main pair using the normal archive layout', () => {
+  const root = tmp();
+  const dir = addon(path.join(root, 'addons'), 'probe');
+  fs.writeFileSync(path.join(dir, 'build.json'), JSON.stringify({ packLayout: 'main' }));
+  for (const kind of ['bp', 'rp']) fs.renameSync(path.join(dir, kind), path.join(dir, kind + '-main'));
+  const data = build(path.join(root, 'addons'), path.join(root, 'out'), path.join(root, 'data.json'));
+  const archive = unzipSync(fs.readFileSync(path.join(root, 'out', data.probe.file)));
+  assert.ok(archive['probe_bp/scripts/main.js']);
+  assert.ok(archive['probe_rp/manifest.json']);
+  assert.deepEqual(data.probe.items, ['t:probe']);
+});

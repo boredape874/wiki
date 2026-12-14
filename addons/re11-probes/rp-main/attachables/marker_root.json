@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "re11:marker_root",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/re11/marker"
+      },
+      "geometry": {
+        "default": "geometry.re11.marker_root"
+      },
+      "render_controllers": [
+        "controller.render.re11.held"
+      ]
+    }
+  }
+}

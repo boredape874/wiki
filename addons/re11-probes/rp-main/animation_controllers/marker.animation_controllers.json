@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.re11.pose": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "roll": "q.property('re11:pose') == 'roll'"
+            }
+          ]
+        },
+        "roll": {
+          "on_entry": [
+            "v.roll_entries = v.roll_entries + 1;"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('re11:pose') == 'idle'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

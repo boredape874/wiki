@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]re11-probes-rp_v1.0.1",
+    "description": "v1.0.1 - Round 11 visual probes",
+    "uuid": "9c1e5d04-7508-4b20-9394-99de92cd7101",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9c1e5d04-7508-4b20-9394-99de92cd7113",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ]
+}
