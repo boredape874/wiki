@@ -406,3 +406,7 @@ An add-on that holds the resource pack files above (the code with the card) unch
 v1.1.0 measurement video (Windows 1.26.70.3, 2026-12-13). Using the item shows only the card, not the vanilla title. Using it while sneaking shows only the vanilla title `Plain title` `{measured}`. Typing `/title @s title hudlabel_demo:Welcome` in chat showed the card too.
 
 The UI files are the code above as is (v1.1.0). The resource pack manifest uses `format_version` 2 like the other example add-ons, and its UUIDs differ from the example above.
+
+The vanilla title alpha chain reads separate fade-in, stay and fade-out durations. The actionbar label reads `$actionbar_text`. [Mojang HUD definition](https://github.com/Mojang/bedrock-samples/blob/46ba6ea985fb5a92d79a9419198f10dda14c199d/resource_pack/ui/hud_screen.json)
+
+At 480×270, Tester `5615b8d` produced 735 controls for an empty HUD host, 737 for actionbar only, 742 for title only and 744 for both. Each supplied string appeared in its corresponding factory label. Each run built a fresh screen. Fade timing and updates to existing controls remain unmeasured.

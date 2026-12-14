@@ -43,3 +43,7 @@ node cli.mjs --vanilla ../bedrock-samples/resource_pack --pack ../wiki-re12-prob
 배포 파일을 ZIP으로 열고 각 리소스 경로의 `swatch.png`를 RGBA로 디코딩하면 [서브팩별 픽셀값](./results/packaged-swatches-1-0-4.json)을 대조할 수 있다.
 
 BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 루트에서 `node addons/re12-probes/results/check-vanilla-font-archives.mjs <vanilla-resource-pack-directory>`로 검사한다. [검사 결과](./results/vanilla-font-archives-1-26-65-1.json).
+
+[게임 HUD 측정](./results/hud-subpack-ingame-1-0-4.json)에서는 Blue와 TRUE 대조색을 캡처했다. FALSE·SIN90·SIN0은 레이블만 트리에 남았다. Amber 요청 후 퇴장 시 Blue로 저장되어 Amber 발색은 미확인이다.
+
+`node addons/re12-probes/results/check-hud-factories.mjs <vanilla-resource-pack> <tester-directory>`로 [팩토리 입력 조합](./results/hud-factory-model.json)을 재검사한다. 공식 샘플과 Tester 커밋은 위와 같다.

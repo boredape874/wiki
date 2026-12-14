@@ -406,3 +406,7 @@ hud_label_example/
 v1.1.0 실측 영상(Windows 1.26.70.3, 2026-12-13). 아이템을 쓰면 카드만 뜨고 바닐라 타이틀은 뜨지 않는다. 웅크린 채 쓰면 바닐라 타이틀 `Plain title`만 뜬다 `{실측}`. 채팅에 `/title @s title hudlabel_demo:Welcome`을 직접 쳐도 카드가 떴다.
 
 UI 파일은 위 코드 그대로다(v1.1.0). 리소스 팩 manifest는 다른 예제 애드온과 같은 `format_version` 2 형식이고 UUID도 위 예와 다르다.
+
+바닐라 HUD의 타이틀 알파는 진입·유지·퇴장 시간을 각각 별도 변수에서 읽는다. 액션바 레이블은 `$actionbar_text`를 읽는다. [Mojang HUD 정의](https://github.com/Mojang/bedrock-samples/blob/46ba6ea985fb5a92d79a9419198f10dda14c199d/resource_pack/ui/hud_screen.json)
+
+Tester `5615b8d`의 480×270 HUD에서 입력 없음·액션바만·타이틀만·둘 다의 컨트롤 수는 각각 735·737·742·744였다. 각 입력 문자열은 해당 팩토리의 레이블에서만 관찰했다. 이 검사는 새 화면을 매번 만들기 때문에 프레임별 페이드와 화면 갱신 시점은 미검증이다.

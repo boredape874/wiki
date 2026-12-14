@@ -1,0 +1,79 @@
+{
+  "pack": "1.0.4",
+  "world": "RE12 Lab",
+  "screen": "hud_screen",
+  "screenshotSize": [
+    1280,
+    720
+  ],
+  "swatch": {
+    "clientRect": [
+      1732,
+      120,
+      96,
+      48
+    ],
+    "sample": [
+      1187,
+      96
+    ]
+  },
+  "trueControl": {
+    "clientRect": [
+      1780,
+      188,
+      48,
+      40
+    ],
+    "sample": [
+      1203,
+      139
+    ]
+  },
+  "runs": [
+    {
+      "requested": "hudlab_blue",
+      "swatchRGB": [
+        28,
+        116,
+        240
+      ],
+      "trueRGB": [
+        48,
+        228,
+        130
+      ]
+    },
+    {
+      "requested": "hudlab_amber",
+      "swatchRGB": [
+        28,
+        116,
+        240
+      ],
+      "trueRGB": [
+        48,
+        228,
+        130
+      ],
+      "savedAfterExit": "hudlab_blue",
+      "amberRendered": "unverified"
+    }
+  ],
+  "blueTree": {
+    "imagePresent": [
+      "hudlab_swatch",
+      "hudlab_true"
+    ],
+    "imageAbsent": [
+      "hudlab_false",
+      "hudlab_sin90",
+      "hudlab_sin0"
+    ],
+    "labelPresent": [
+      "hudlab_false_label",
+      "hudlab_sin90_label",
+      "hudlab_sin0_label"
+    ]
+  }
+}
