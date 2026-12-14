@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "re12:no_consumer"
+    },
+    "components": {
+      "minecraft:custom_components": [
+        "re12:root"
+      ]
+    }
+  }
+}

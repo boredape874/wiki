@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "re12:registered_control"
+    },
+    "components": {
+      "minecraft:custom_components": [
+        "re12:registered"
+      ]
+    }
+  }
+}

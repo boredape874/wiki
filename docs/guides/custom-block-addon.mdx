@@ -292,3 +292,9 @@ BP 블록의 `components`에서 지오메트리를 바꾸고 박스를 모양에
 - [모델과 지오메트리](../rendering/models-and-geometry.mdx#폴더와-식별자): 지오메트리 폴더와 식별자
 - [엔티티, 아이템, 커스텀 컴포넌트](../scripting/entities-and-components.mdx#커스텀-컴포넌트): 핸들러 목록, 매개변수
 - [콘텐츠와 렌더링 주장 실측](../design/content-rendering-claims.mdx#11-위키-예제-실측): 최소 예제의 실측 기록
+
+## 파괴 직전 상태와 레드스톤 콜백
+
+Windows BDS 1.26.65.1, 서버 API 2.6.0, GameTest 1.0.0-beta에서 모의 플레이어가 블록을 파괴했다. `onBreak`에서 `event.block`은 이미 공기였고 `event.brokenBlockPermutation`은 파괴 전 불리언 상태를 반환했다. 두 격리 실행에서 각각 기본·변형·변형·기본 순서로 시험했다. 블록 형식 1.26.0에서 기본 상태는 루트 콜백만, 변형 상태는 루트와 permutation에 추가한 콜백 모두 호출했다.
+
+`min_power: 0`인 소비자 옆에 레드스톤 블록을 놓았다가 치우자 활성 콜백마다 `powerLevel`이 0 → 15 → 0이었다. 별도 대조 블록에서 소비자 없이 `onRedstoneUpdate`를 구독하면 Blocks ERROR가 기록됐다. 블록 형식 1.21.50의 `minecraft:custom_components` 목록에서 미등록 이름만 참조한 경우에는 Scripting WARN이 기록됐다. 등록한 빈 컴포넌트 대조에는 해당 경고가 없었다. 클라이언트 화면은 측정하지 않았다. [Microsoft의 redstone_consumer 정의](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_redstone_consumer)
