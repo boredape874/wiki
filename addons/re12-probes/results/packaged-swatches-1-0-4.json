@@ -1,0 +1,29 @@
+{
+  "packVersion": "1.0.4",
+  "pixelFormat": "RGBA8",
+  "imageSize": [
+    1,
+    1
+  ],
+  "pixels": {
+    "re12-probes_rp/subpacks/hudlab_amber/textures/ui/re12_hudlab/swatch.png": [
+      247,
+      160,
+      24,
+      255
+    ],
+    "re12-probes_rp/subpacks/hudlab_blue/textures/ui/re12_hudlab/swatch.png": [
+      28,
+      116,
+      240,
+      255
+    ],
+    "re12-probes_rp/textures/ui/re12_hudlab/swatch.png": [
+      93,
+      93,
+      93,
+      255
+    ]
+  },
+  "inGameMeasured": false
+}

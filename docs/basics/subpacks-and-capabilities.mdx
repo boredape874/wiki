@@ -159,3 +159,5 @@ if (settings["wiki:show_text"] === true) {
 - **VV 팩은 셰이더가 아니라 리소스팩**이다. MS Learn의 Mojang VV 팩 템플릿에서 시작.
 - **물 파일 편집 팩이 "No ZIP found"로 로드되지 않던** 문제는 mcpack을 `development_resource_packs`에 수동으로 풀어 해결. 서브팩 변경 시 팩이 사라지는 문제, 대기(atmospherics) 오류는 콘텐츠 로그 확인.
 - **재질 문서**(.material.bin 아닌 종류): https://learn.microsoft.com/en-us/minecraft/creator/documents/material-files?view=minecraft-bedrock-stable ("몇 군데 틀림"). 26.0 프리뷰(2026-02-03 무렵)부터 RP의 `materials.index.json` 로딩이 제거되었다.
+
+RE12 1.0.4 배포 파일에서 같은 경로의 1×1 PNG를 디코딩했다. 기본색은 `#5D5D5D`, Blue는 `#1C74F0`, Amber는 `#F7A018`이며 모두 불투명하다. 게임에서 옵션을 바꿨을 때의 표시 색상은 미검증이다.

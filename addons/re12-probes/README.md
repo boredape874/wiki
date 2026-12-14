@@ -39,3 +39,5 @@ node cli.mjs --vanilla ../bedrock-samples/resource_pack --pack ../wiki-re12-prob
 이 버전은 공통 HUD와 색상 PNG만 다른 Blue·Amber 서브팩을 포함한다. 두 옵션에서 같은 위치의 사각형 색만 바뀌는지 비교한다. 산술 대조는 TRUE 행의 초록 사각형만 보여야 한다. `SINE 90`과 `SINE 0`의 사각형은 뷰 바인딩에서 `math.sin`을 읽는지 비교한다. 같은 카메라 거리에서 `re12:hudlab_molang_sine`과 `re12:hudlab_molang_constant` 파티클의 크기를 대조해 Molang 자체가 동작하는지도 따로 확인한다.
 
 [Tester 예측값](./results/json-ui-tester-1-0-4.json)의 좌표와 사각형 가시성은 480×270 화면에서 얻었다. 인게임의 서브팩 전환·파티클·가시성은 아직 대조하지 않았다. 타이틀 페이드 대조는 기본 HUD에서 활성화하지 않았다.
+
+배포 파일을 ZIP으로 열고 각 리소스 경로의 `swatch.png`를 RGBA로 디코딩하면 [서브팩별 픽셀값](./results/packaged-swatches-1-0-4.json)을 대조할 수 있다.
