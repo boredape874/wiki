@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:cubemap_settings": {
+    "description": { "identifier": "re10:cube_a" },
+    "lighting": {
+      "ambient_light_illuminance": { "0.0": 100.0, "0.5": 0.1 },
+      "sky_light_contribution": 0.0,
+      "directional_light_contribution": 1.0,
+      "affected_by_atmospheric_scattering": true,
+      "affected_by_volumetric_scattering": true
+    }
+  }
+}

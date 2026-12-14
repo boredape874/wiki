@@ -1,0 +1,27 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "re10 bp main",
+    "description": "round 10 probes",
+    "uuid": "1cf5b7e2-cda6-49c0-92dd-9f5262ea1080",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 60]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ccd6a4e0-18d8-4f3f-94e6-1b5c37d1020e",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "6be22ce5-9401-444d-9bd3-f09867ba9ac6",
+      "entry": "scripts/main.js",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "2.4.0" }
+  ]
+}

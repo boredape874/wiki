@@ -1,0 +1,17 @@
+{
+  "format_version": "1.17",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "re10_probe",
+        "npc_name": "Probe NPC",
+        "text": "V-01 line one\nV-01 line two",
+        "on_open_commands": ["/scriptevent re10:npc on_open_commands"],
+        "on_close_commands": ["/scriptevent re10:npc on_close_commands"],
+        "buttons": [
+          { "name": "Run button", "commands": ["/scriptevent re10:npc button_commands"] }
+        ]
+      }
+    ]
+  }
+}
