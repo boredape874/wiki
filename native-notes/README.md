@@ -16,5 +16,6 @@ Docusaurus는 `docs/`만 빌드하므로 이 폴더는 사이트에 나오지 �
 | [structure-renderer.md](./structure-renderer.md) | `docs/design/structure-renderer.mdx` "2. 속성 전체" |
 | [client-1-26-65-findings.md](./client-1-26-65-findings.md) | `docs/json-ui/files-and-definitions.mdx` 1.11절, `docs/ore-ui/overview.mdx`, `docs/scripting/versions-and-beta.mdx`, `docs/basics/manifest.mdx`, `docs/content/functions-and-commands.mdx` 7절, `docs/rendering/` 머티리얼과 Molang 절 |
 | [client-1-26-70-findings.md](./client-1-26-70-findings.md) | `docs/content/entities.mdx` 기본값 차이 표, 커스텀 블록 위 스폰, 엔더 드래곤, damage_sensor, trail, `docs/json-ui/input-buttons-toggles.mdx` 상자 칸과 폼 슬라이더, `docs/server/server-software.mdx` |
+| [re10-probes-1-26-70.md](./re10-probes-1-26-70.md) | 사이트 페이지가 아니라 시험 팩 `addons/re10-probes/README.md`의 결과표. V-01 NPC 대화, V-02 `hasitem`, V-03 책 한도, V-04 `/controlscheme` |
 | [pack-access-strategies.md](./pack-access-strategies.md) | `docs/basics/pack-delivery-and-encryption.mdx`, `docs/ore-ui/modifying-pages.mdx`, ALT-11 |
 | [netease-guide/](./netease-guide/tasks-reverse.md) | 넷이즈 중국판 개발 가이드 대조: 과제, 식별자 목록, BDS 1.26.70.3 실측 원자료. |
