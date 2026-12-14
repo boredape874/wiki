@@ -38,7 +38,11 @@ for (const skeleton of overworld.getEntities({ type: "minecraft:skeleton" })) {
 }
 ```
 
+One tick after removing an armor stand, `isValid` returned `false` and `id` and `typeId` remained readable. `location`, `nameTag`, and `dimension` each threw `InvalidEntityError`. Check validity again before reusing an entity on a later tick. [Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable).
+
 ## ItemStack and containers
+
+With four items in a barrel slot, mutating the `ItemStack` returned by `getItem(0)` did not change the slot. A fresh read showed the original count and name until `setItem(0, item)` wrote back the new count (`2`) and name (Windows 1.26.70.3, `@minecraft/server` 2.6.0). [Container API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/container?view=minecraft-bedrock-stable).
 
 An `ItemStack` is a copy of a stack of items. Create one with `new ItemStack("minecraft:diamond", 3)`, its properties are `typeId`, `amount`, `maxAmount`, `nameTag`, `lockMode` and `keepOnDeath`, and its methods are `getLore/setLore`, `getComponent`, `getDynamicProperty/setDynamicProperty`, `clone`, `isStackableWith` and so on (Source: ms-learn, `ItemStack.md`). Because it is a copy, after editing you must write it back to the container or slot for it to take effect. The name length limit is 255 bytes in UTF-8 (`Name tag length (256) is longer than maximum length (255).`, up to 85 Korean characters). A 255-byte name is drawn to the end in the HUD popup and in `#hover_text`. Durability is a 16-bit signed integer, so `max_durability` works as is up to 32767, and 100000 wraps to -31072, so `damage` cannot be used. Name, lore, `lockMode`, `keepOnDeath`, `canPlaceOn`/`canDestroy`, enchantments and durability can all be read and carried over to a `new ItemStack` `{measured}`(Windows 1.26.70.3, 2026-12-09).
 

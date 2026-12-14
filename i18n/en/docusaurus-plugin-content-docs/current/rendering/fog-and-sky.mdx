@@ -45,6 +45,10 @@ The VV format (format 1.21.90) adds `volumetric` to the same file.
 
 The vanilla fog samples are in bedrock-samples `resource_pack/fogs`. Below are rules gathered from the community research (Source: private research).
 
+## Overworld sky cubemap
+
+Put `cubemap_0.png` through `cubemap_5.png` in the resource pack's `textures/environment/overworld_cubemap/` folder to replace the Overworld sky. A numbered square texture on each face confirmed this order on Windows 1.26.70.3: **north, east, south, west, up, down**. The sampled face colors did not change between noon and midnight in Fast and Fancy. Vibrant Visuals used the same orientation but tone-mapped the colors. [RE10 measurements and screenshots](https://github.com/mcbe-dev/wiki/tree/main/addons/re10-probes).
+
 ## VV volumetric fog
 
 - **fog JSON structure** (format_version 1.21.90): `distance` (air, water, weather: `fog_start`, `fog_end`, `fog_color`, `render_distance_type: "render"`), `volumetric.density` (air: `max_density`, `uniform`, `max_density_height`, `zero_density_height`. water: `max_density`, `uniform`. weather), `volumetric.media_coefficients` (air, water, cloud: scattering[rgb], absorption[rgb]), `henyey_greenstein_g` (air, water). Example: air `max_density` 1.5, `max_density_height` 80, `zero_density_height` 130, `uniform` false. A thicker variant: `max_density` 0.15, `zero_density_height` 87, `max_density_height` 30. If high Y is thick, lower `max_density`.

@@ -1,5 +1,5 @@
-import { world, system, WeatherType } from "@minecraft/server";
-const PACK_VERSION = "v1.0.1";
+import { world, system, WeatherType, ItemStack, MolangVariableMap } from "@minecraft/server";
+const PACK_VERSION = "v1.0.2";
 const later = (ticks=1) => new Promise(resolve => system.runTimeout(resolve,ticks));
 const emit=(player,k,o)=>player.sendMessage("RE12:"+k+" "+JSON.stringify(o));
 const cleanError=e=>String(e?.message??e).slice(0,125);
@@ -89,7 +89,77 @@ async function offsets(p,mode) {
  for(const [p0,n] of spots)d.getBlock(p0)?.setType(n);
  emit(p,"offsets",{mode:mode||"base",columns:7,rows:[o.z+8,o.z+11]});
 }
-const routes={particles,offsets,version:p=>emit(p,"version",{pack:PACK_VERSION}),selector,command,weather,impulse,swing:armSwing,hit:armFilter};
+
+async function runtime(p) {
+ const d=p.dimension,pos=p.location;
+ const result={};
+ const measure=async (name,f)=>{try{result[name]=await f();}catch(e){result[name]={error:cleanError(e)};}};
+ const loc={x:Math.floor(pos.x)+2,y:Math.floor(pos.y)+3,z:Math.floor(pos.z)};
+ await measure("item_copy",()=>{
+  const b=d.getBlock(loc);
+  if(!b?.isAir)throw Error("test cell not air");
+  b.setType("minecraft:barrel");
+  try{
+   const c=b.getComponent("minecraft:inventory").container;
+   c.setItem(0,new ItemStack("minecraft:stick",4));
+   const item=c.getItem(0);
+   item.amount=2;item.nameTag="Probe copy";
+   const snapshot=()=>{const s=c.getItem(0);return [s.amount,s.nameTag??null];};
+   const beforeWrite=snapshot();
+   c.setItem(0,item);
+   return {beforeWrite,afterWrite:snapshot()};
+  }finally{b.getComponent("minecraft:inventory").container.clearAll();b.setType("minecraft:air");}
+ });
+ await measure("invalid_entity",async ()=>{
+  const e=d.spawnEntity("minecraft:armor_stand",pos);
+  const original=e.id;
+  e.remove();await later();
+  const out={};
+  for(const k of ["id","typeId","isValid","location","nameTag","dimension"]){
+   try{const v=e[k];out[k]=k==="id"?v===original:k==="dimension"?v.id:v;}
+   catch(err){out[k]={throws:err.name};}
+  }
+  return out;
+ });
+ await measure("item_entity_property",()=>{
+  const e=d.spawnItem(new ItemStack("minecraft:stick"),{x:pos.x,y:pos.y+3,z:pos.z});
+  try{
+   e.setDynamicProperty("re12:runtime_value","probe");
+   return {type:e.typeId,value:e.getDynamicProperty("re12:runtime_value")};
+  }finally{if(e.isValid)e.remove();}
+ });
+ await measure("molang_methods",()=>{
+  const map=new MolangVariableMap();
+  return Object.fromEntries(["setRGBA","setColorRGB","setColorRGBA","setVector3"].map(k=>[k,typeof map[k]]));
+ });
+ await measure("sign_text",()=>{
+  const b=d.getBlock(loc);
+  if(!b?.isAir)throw Error("test cell not air");
+  b.setType("minecraft:standing_sign");
+  try{
+   const s=b.getComponent("minecraft:sign");
+   const line="\u00a7aA".repeat(9),sample=Array(4).fill(line).join("\n");
+   s.setText(sample);
+   return {visible:36,characters:sample.length,exact:s.getText()===sample};
+  }finally{b.setType("minecraft:air");}
+ });
+ await measure("distant_facing",()=>{
+  const e=d.spawnEntity("minecraft:armor_stand",pos); const tag="re12_facing_test";
+  try{
+   e.addTag(tag);const dest=[pos.x,pos.y,pos.z].join(" ");
+   const tail=" run tp @e[tag="+tag+",c=1] "+dest+" ~ ~";
+   const rows=[];
+   for(const yaw of [0,90]){
+    const run=(dist)=>{const r=d.runCommand("execute positioned "+dest+" rotated "+yaw+" 0 positioned ^ ^ ^"+dist+" facing "+dest+tail); return {success:r.successCount,rotation:e.getRotation()};};
+    rows.push({yaw,near:run(10),far:run(100000)});
+   }
+   return rows;
+  }finally{if(e.isValid)e.remove();}
+ });
+ for(const [k,v] of Object.entries(result))emit(p,k,v);
+}
+
+const routes={runtime,particles,offsets,version:p=>emit(p,"version",{pack:PACK_VERSION}),selector,command,weather,impulse,swing:armSwing,hit:armFilter};
 system.afterEvents.scriptEventReceive.subscribe(e=>{
  if(e.id!=="re12:run"||e.sourceEntity?.typeId!=="minecraft:player")return;
  const p=e.sourceEntity,k=e.message.trim().split(/\s+/)[0],fn=routes[k];

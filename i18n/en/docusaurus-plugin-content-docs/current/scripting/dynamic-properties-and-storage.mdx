@@ -36,6 +36,8 @@ This limit counts UTF-8 bytes rather than JavaScript's `string.length`. On Windo
 
 [`world.clearDynamicProperties()`](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world#cleardynamicproperties) clears world dynamic properties belonging to the calling behavior pack. To remove just one key, use `setDynamicProperty(id, undefined)`.
 
+On Windows 1.26.70.3 with API 2.6.0, the `minecraft:item` entity returned by `Dimension.spawnItem()` accepted a string dynamic property and returned it immediately. This measures the dropped entity, not whether the `ItemStack` preserves the value through pickup or merging.
+
 ## Storage on entities and players
 
 ```javascript

@@ -45,6 +45,10 @@ VV 형식(format 1.21.90)은 같은 파일에 `volumetric`을 더한다.
 
 바닐라 fog 샘플은 bedrock-samples `resource_pack/fogs`에 있다. 아래는 커뮤니티 조사에서 모은 규칙이다(출처: 비공개 조사).
 
+## 오버월드 스카이 큐브맵
+
+리소스 팩의 `textures/environment/overworld_cubemap/`에 `cubemap_0.png`부터 `cubemap_5.png`까지 넣으면 오버월드 하늘이 바뀐다. Windows 1.26.70.3에서 번호를 그린 정사각형 이미지로 확인한 순서는 **북, 동, 남, 서, 위, 아래**다. Fast·Fancy에서 정오와 자정의 얼굴색 샘플이 같았고, Vibrant Visuals에서도 방향은 같았지만 색에 톤 매핑이 적용됐다. [RE10 측정과 스크린샷](https://github.com/mcbe-dev/wiki/tree/main/addons/re10-probes).
+
 ## VV volumetric fog
 
 - **fog JSON 구조**(format_version 1.21.90): `distance`(air, water, weather: `fog_start`, `fog_end`, `fog_color`, `render_distance_type: "render"`), `volumetric.density`(air: `max_density`, `uniform`, `max_density_height`, `zero_density_height`. water: `max_density`, `uniform`. weather), `volumetric.media_coefficients`(air, water, cloud: scattering[rgb], absorption[rgb]), `henyey_greenstein_g`(air, water). 예: air `max_density` 1.5, `max_density_height` 80, `zero_density_height` 130, `uniform` false. 더 짙은 변형: `max_density` 0.15, `zero_density_height` 87, `max_density_height` 30. 높은 Y가 짙으면 `max_density`를 낮춘다.

@@ -29,3 +29,7 @@ Windows 1.26.70.3, 안정판 server 2.6.0, 실험과 멀티플레이를 끈 전�
 ```sh
 node cli.mjs --vanilla ../bedrock-samples/resource_pack --pack ../wiki-re12-probes/addons/re12-probes/rp-main --root hud.hud_screen --host hud --w 480 --h 270 --json
 ```
+
+## Script API 재현 (1.0.2)
+
+`/scriptevent re12:run runtime`은 빈 시험 위치에서 통, 표지판, 방어구 거치대와 드롭 아이템을 잠깐 만든 뒤 정리한다. [원시 결과](./results/windows-1-26-70-3-runtime.json)의 `cases`에서 여섯 검증을 읽을 수 있다. `distant_facing`은 두 수평 방향에서만 10칸과 100,000칸을 대조했다. 임의의 각도에서의 오차 상한을 구한 것은 아니다.

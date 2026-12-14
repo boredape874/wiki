@@ -38,7 +38,11 @@ for (const skeleton of overworld.getEntities({ type: "minecraft:skeleton" })) {
 }
 ```
 
+엔티티를 제거하고 한 틱 뒤, 방어구 거치대에서 `isValid`는 `false`였고 `id`와 `typeId`는 여전히 읽혔다. `location`, `nameTag`, `dimension`은 각각 `InvalidEntityError`를 던졌다. 엔티티를 나중에 다시 사용할 때는 유효성을 다시 확인한다. [Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable).
+
 ## ItemStack과 컨테이너
+
+처음 4개가 든 통에서 `getItem(0)`으로 꺼낸 `ItemStack`의 수량과 이름을 바꿔도, `getItem(0)`을 다시 읽으면 원래 값이 나왔다. `setItem(0, item)`을 호출한 뒤에만 `2`와 새 이름이 반영됐다(Windows 1.26.70.3, `@minecraft/server` 2.6.0). [Container API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/container?view=minecraft-bedrock-stable).
 
 `ItemStack`은 아이템 한 묶음의 복사본이다. 생성은 `new ItemStack("minecraft:diamond", 3)`이고, 속성은 `typeId`, `amount`, `maxAmount`, `nameTag`, `lockMode`, `keepOnDeath`이며 메서드는 `getLore/setLore`, `getComponent`, `getDynamicProperty/setDynamicProperty`, `clone`, `isStackableWith` 등이다(출처: ms-learn, `ItemStack.md`). 복사본이므로 고친 뒤에는 컨테이너나 슬롯에 다시 써 넣어야 반영된다. 이름 길이 한도는 UTF-8 255바이트다(`Name tag length (256) is longer than maximum length (255).`, 한글은 85자까지). 255바이트 이름도 HUD 팝업과 `#hover_text`에 끝까지 그려진다. 내구도는 16비트 부호 있는 정수라 `max_durability` 32767까지 그대로이고, 100000은 -31072로 접혀 `damage`를 쓸 수 없다. 이름, lore, `lockMode`, `keepOnDeath`, `canPlaceOn`/`canDestroy`, 인챈트, 내구도는 모두 읽어서 `new ItemStack`으로 옮길 수 있다 `{실측}`(Windows 1.26.70.3, 2026-12-09).
 
