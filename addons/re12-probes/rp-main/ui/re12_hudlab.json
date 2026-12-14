@@ -1,0 +1,334 @@
+{
+  "namespace": "re12_hudlab",
+  "board": {
+    "type": "panel",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [
+      -12,
+      18
+    ],
+    "size": [
+      155,
+      74
+    ],
+    "layer": 112,
+    "controls": [
+      {
+        "hudlab_header": {
+          "type": "label",
+          "text": "RE12 HUD LAB",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            151,
+            11
+          ],
+          "layer": 2,
+          "localize": false
+        }
+      },
+      {
+        "hudlab_swatch_label": {
+          "type": "label",
+          "text": "SUBPACK SWATCH",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            13
+          ],
+          "size": [
+            151,
+            11
+          ],
+          "layer": 2,
+          "localize": false
+        }
+      },
+      {
+        "hudlab_swatch": {
+          "type": "image",
+          "texture": "textures/ui/re12_hudlab/swatch",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            120,
+            12
+          ],
+          "size": [
+            24,
+            12
+          ],
+          "layer": 3,
+          "keep_ratio": false
+        }
+      },
+      {
+        "hudlab_true_label": {
+          "type": "label",
+          "text": "ARITHMETIC TRUE",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            29
+          ],
+          "size": [
+            151,
+            11
+          ],
+          "layer": 2,
+          "localize": false
+        }
+      },
+      {
+        "hudlab_true": {
+          "type": "image",
+          "texture": "textures/ui/re12_hudlab/signal",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            132,
+            29
+          ],
+          "size": [
+            12,
+            10
+          ],
+          "layer": 3,
+          "keep_ratio": false,
+          "visible": false,
+          "property_bag": {
+            "#n": 1
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((#n + 1) = 2)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "hudlab_false_label": {
+          "type": "label",
+          "text": "ARITHMETIC FALSE",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            40
+          ],
+          "size": [
+            151,
+            11
+          ],
+          "layer": 2,
+          "localize": false
+        }
+      },
+      {
+        "hudlab_false": {
+          "type": "image",
+          "texture": "textures/ui/re12_hudlab/signal",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            132,
+            40
+          ],
+          "size": [
+            12,
+            10
+          ],
+          "layer": 3,
+          "keep_ratio": false,
+          "visible": false,
+          "property_bag": {
+            "#n": 1
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((#n + 1) = 3)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "hudlab_sin90_label": {
+          "type": "label",
+          "text": "SINE 90",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            51
+          ],
+          "size": [
+            151,
+            11
+          ],
+          "layer": 2,
+          "localize": false
+        }
+      },
+      {
+        "hudlab_sin90": {
+          "type": "image",
+          "texture": "textures/ui/re12_hudlab/signal",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            132,
+            51
+          ],
+          "size": [
+            12,
+            10
+          ],
+          "layer": 3,
+          "keep_ratio": false,
+          "visible": false,
+          "property_bag": {
+            "#n": 1
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((math.sin(90.0) * #n) > 0.9)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "hudlab_sin0_label": {
+          "type": "label",
+          "text": "SINE 0",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            62
+          ],
+          "size": [
+            151,
+            11
+          ],
+          "layer": 2,
+          "localize": false
+        }
+      },
+      {
+        "hudlab_sin0": {
+          "type": "image",
+          "texture": "textures/ui/re12_hudlab/signal",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            132,
+            62
+          ],
+          "size": [
+            12,
+            10
+          ],
+          "layer": 3,
+          "keep_ratio": false,
+          "visible": false,
+          "property_bag": {
+            "#n": 1
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((math.sin(0.0) * #n) > 0.9)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "fade_factory": {
+    "type": "panel",
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "size": [
+      1,
+      1
+    ],
+    "layer": 116,
+    "factory": {
+      "name": "hud_title_text_factory",
+      "control_ids": {
+        "hud_title_text": "hud_title_text@re12_hudlab.fade_cell"
+      }
+    }
+  },
+  "fade_cell": {
+    "type": "panel",
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "size": [
+      80,
+      22
+    ],
+    "offset": [
+      0,
+      62
+    ],
+    "controls": [
+      {
+        "hudlab_title_dynamic": {
+          "type": "image",
+          "texture": "textures/ui/re12_hudlab/fade",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            32,
+            16
+          ],
+          "layer": 3,
+          "keep_ratio": false,
+          "alpha": "@hud.anim_title_text_alpha_in"
+        }
+      },
+      {
+        "hudlab_title_fixed": {
+          "type": "image",
+          "texture": "textures/ui/re12_hudlab/fixed",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            42,
+            0
+          ],
+          "size": [
+            32,
+            16
+          ],
+          "layer": 3,
+          "keep_ratio": false,
+          "alpha": 1
+        }
+      }
+    ]
+  }
+}

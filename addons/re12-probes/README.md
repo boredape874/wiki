@@ -33,3 +33,9 @@ node cli.mjs --vanilla ../bedrock-samples/resource_pack --pack ../wiki-re12-prob
 ## Script API 재현 (1.0.2)
 
 `/scriptevent re12:run runtime`은 빈 시험 위치에서 통, 표지판, 방어구 거치대와 드롭 아이템을 잠깐 만든 뒤 정리한다. [원시 결과](./results/windows-1-26-70-3-runtime.json)의 `cases`에서 여섯 검증을 읽을 수 있다. `distant_facing`은 두 수평 방향에서만 10칸과 100,000칸을 대조했다. 임의의 각도에서의 오차 상한을 구한 것은 아니다.
+
+## HUD 서브팩·뷰 바인딩 대조 (1.0.4)
+
+이 버전은 공통 HUD와 색상 PNG만 다른 Blue·Amber 서브팩을 포함한다. 두 옵션에서 같은 위치의 사각형 색만 바뀌는지 비교한다. 산술 대조는 TRUE 행의 초록 사각형만 보여야 한다. `SINE 90`과 `SINE 0`의 사각형은 뷰 바인딩에서 `math.sin`을 읽는지 비교한다. 같은 카메라 거리에서 `re12:hudlab_molang_sine`과 `re12:hudlab_molang_constant` 파티클의 크기를 대조해 Molang 자체가 동작하는지도 따로 확인한다.
+
+[Tester 예측값](./results/json-ui-tester-1-0-4.json)의 좌표와 사각형 가시성은 480×270 화면에서 얻었다. 인게임의 서브팩 전환·파티클·가시성은 아직 대조하지 않았다. 타이틀 페이드 대조는 기본 HUD에서 활성화하지 않았다.

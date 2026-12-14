@@ -7,6 +7,9 @@
         "value": [
           {
             "re12_board@re12_ui.board": {}
+          },
+          {
+            "re12_hudlab_board@re12_hudlab.board": {}
           }
         ]
       }

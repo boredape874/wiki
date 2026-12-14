@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "[mcbe-dev-wiki]re12-probes-rp_v1.0.2",
-    "description": "v1.0.2 - Command and UI behavior probes",
+    "name": "[mcbe-dev-wiki]re12-probes-rp_v1.0.4",
+    "description": "v1.0.4 - Command and UI behavior probes",
     "uuid": "e1c61c90-3426-4d06-928f-520297ad1201",
     "version": [
       1,
       0,
-      2
+      4
     ],
     "min_engine_version": [
       1,
@@ -22,8 +22,20 @@
       "version": [
         1,
         0,
-        2
+        4
       ]
+    }
+  ],
+  "subpacks": [
+    {
+      "folder_name": "hudlab_blue",
+      "name": "HUD Lab Blue",
+      "memory_tier": 1
+    },
+    {
+      "folder_name": "hudlab_amber",
+      "name": "HUD Lab Amber",
+      "memory_tier": 2
     }
   ]
 }

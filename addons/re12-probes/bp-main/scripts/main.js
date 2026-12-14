@@ -1,5 +1,5 @@
 import { world, system, WeatherType, ItemStack, MolangVariableMap } from "@minecraft/server";
-const PACK_VERSION = "v1.0.2";
+const PACK_VERSION = "v1.0.4";
 const later = (ticks=1) => new Promise(resolve => system.runTimeout(resolve,ticks));
 const emit=(player,k,o)=>player.sendMessage("RE12:"+k+" "+JSON.stringify(o));
 const cleanError=e=>String(e?.message??e).slice(0,125);
