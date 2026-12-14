@@ -58,6 +58,38 @@
       ],
       "savedAfterExit": "hudlab_blue",
       "amberRendered": "unverified"
+    },
+    {
+      "requested": "hudlab_amber",
+      "selectionMethod": "in-game resource pack settings slider, right endpoint",
+      "screen": "hud_screen",
+      "screenshotSize": [
+        1280,
+        720
+      ],
+      "swatchRGB": [
+        247,
+        160,
+        24
+      ],
+      "trueRGB": [
+        48,
+        228,
+        130
+      ],
+      "swatchClientRect": [
+        1732,
+        120,
+        96,
+        48
+      ],
+      "trueClientRect": [
+        1780,
+        188,
+        48,
+        40
+      ],
+      "savedAfterExit": "hudlab_amber"
     }
   ],
   "blueTree": {

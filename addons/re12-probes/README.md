@@ -44,6 +44,6 @@ node cli.mjs --vanilla ../bedrock-samples/resource_pack --pack ../wiki-re12-prob
 
 BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 루트에서 `node addons/re12-probes/results/check-vanilla-font-archives.mjs <vanilla-resource-pack-directory>`로 검사한다. [검사 결과](./results/vanilla-font-archives-1-26-65-1.json).
 
-[게임 HUD 측정](./results/hud-subpack-ingame-1-0-4.json)에서는 Blue와 TRUE 대조색을 캡처했다. FALSE·SIN90·SIN0은 레이블만 트리에 남았다. Amber 요청 후 퇴장 시 Blue로 저장되어 Amber 발색은 미확인이다.
+[게임 HUD 측정](./results/hud-subpack-ingame-1-0-4.json)에서는 Blue와 TRUE 대조색을 캡처했다. FALSE·SIN90·SIN0은 레이블만 트리에 남았다. 선택 파일만 바꾼 시도에서는 Blue가 남았다. 세계 편집 → 리소스 팩 → 사용 중인 1.0.4 팩 설정에서 슬라이더를 오른쪽 끝으로 옮긴 다음 닫고 다시 입장하면 Amber가 표시됐다. hud_screen을 확인하고 캡처 중앙 표본 (1187, 96)을 비교했다.
 
 `node addons/re12-probes/results/check-hud-factories.mjs <vanilla-resource-pack> <tester-directory>`로 [팩토리 입력 조합](./results/hud-factory-model.json)을 재검사한다. 공식 샘플과 Tester 커밋은 위와 같다.
