@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "re10 rp main",
+    "description": "round 10 probes",
+    "uuid": "5fa75da9-c000-41b7-b567-efca2083fbff",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 60]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6477499d-26bc-444d-bda7-489ed1a1df01",
+      "version": [1, 0, 0]
+    }
+  ],
+  "capabilities": ["pbr"]
+}

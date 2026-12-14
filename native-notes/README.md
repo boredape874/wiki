@@ -18,5 +18,6 @@ Docusaurus는 `docs/`만 빌드하므로 이 폴더는 사이트에 나오지 �
 | [re12-probes-1-26-70.md](./re12-probes-1-26-70.md) | RE12 문자열 식 평가와 실측 대조 |
 | [re11-probes-1-26-70.md](./re11-probes-1-26-70.md) | RE11 앵커·크기 바인딩과 실측 대조 |
 | [client-1-26-70-findings.md](./client-1-26-70-findings.md) | `docs/content/entities.mdx` 기본값 차이 표, 커스텀 블록 위 스폰, 엔더 드래곤, damage_sensor, trail, `docs/json-ui/input-buttons-toggles.mdx` 상자 칸과 폼 슬라이더, `docs/server/server-software.mdx` |
+| [re10-probes-1-26-70.md](./re10-probes-1-26-70.md) | 사이트 페이지가 아니라 시험 팩 `addons/re10-probes/README.md`의 결과표. V-01 NPC 대화, V-02 `hasitem`, V-03 책 한도, V-04 `/controlscheme` |
 | [pack-access-strategies.md](./pack-access-strategies.md) | `docs/basics/pack-delivery-and-encryption.mdx`, `docs/ore-ui/modifying-pages.mdx`, ALT-11 |
 | [netease-guide/](./netease-guide/tasks-reverse.md) | 넷이즈 중국판 개발 가이드 대조: 과제, 식별자 목록, BDS 1.26.70.3 실측 원자료. |
