@@ -90,49 +90,51 @@ If the claim holds: plains is bright at noon and dark at midnight with an orange
 
 Fill in one copy per device. Leave a cell empty if not measured.
 
-Device / OS: ______  Game version: ______  Graphics mode: ______  Date: ______
+Device / OS: PC (RTX 3070) / Windows 11 Home  Game version: 1.26.70.3  Graphics mode: per row (`graphics_mode` 0 = Fast, 1 = Fancy, 2 = Vibrant Visuals)  Date: 2026-12-14
+
+Screenshots are in [results/](./results/). The game language was Korean and the window was 1920x1080. Both packs were copied into the development pack folders and attached to a new world, because `.mcaddon` has no file association on this PC. Input was sent by an automation tool. On joining the world, chat showed "one or more resource packs or behavior packs failed to load", with no matching line in the content log; every probe still ran.
 
 | Item | Check | Expected if claim holds | Result | Notes |
 | --- | --- | --- | --- | --- |
-| V-01 a | `/dialogue open @s @s re10_probe` opens window with player in NPC slot | opens, successCount 1 | | |
-| V-01 a2 | on_open / button / on_close commands ran, `source=` | all three lines appear | | |
-| V-01 b | second player right-clicks first player | NPC dialogue window opens | | |
-| V-01 c | same with `re10:v01block on` | nothing opens | | |
-| V-01 d | `/dialogue open` with block on | still opens | | |
-| V-02 | summary line | all PASS | | |
-| V-02 | FAIL lines (copy) | none | | |
-| V-02 | VALUE: slot without location / air mainhand / `/clear` lines | (no expectation) | | |
-| V-03 | component on `written_book`, setContents, signBook | ok | | |
-| V-03 | ASCII title 16 / 17 | ok / ExceedsTitleLength | | |
-| V-03 | longest accepted Hangul title (chars, reason of first failure) | under 16 (claim) | | |
-| V-03 | 15-Hangul title | throws | | |
-| V-03 | pages: 256/257 ASCII, 85/86/256 Hangul, 50/51 pages | ok/throw, ?, ok/throw | | |
-| V-03 | colours, bold, line breaks render in the book | render | | |
-| V-04 | `minecraft:first_person` line | only LPRS (o) (implied) | | |
-| V-04 | `minecraft:third_person` line | only LPRS (o) (implied) | | |
-| V-04 | `minecraft:third_person_front` line | only LPRS (o) (implied) | | |
-| V-04 | `minecraft:free` line | all five o | | |
-| V-04 | `minecraft:follow_orbit` line | LPRS CR PR o; CRS PRS x | | |
-| V-04 | `minecraft:fixed_boom` line | all five o | | |
-| V-04 | `re10:free_tilt` line (inherits free) | same as free | | |
-| V-04 | `clear->` value | LPRS on every preset | | |
-| V-04 | mouse/swipe turns view only in LPRS | yes | | |
-| V-04 | cursor appears in `*_strafe` (PC); second joystick (mobile) | yes | | |
-| V-04 | rx fixed at 0 outside LPRS | yes | | |
-| V-05 | NORTH / EAST / SOUTH / WEST digit | 0 / 1 / 2 / 3 | | |
-| V-05 | UP / DOWN digit | 4 / 5 | | |
-| V-05 | label at screen top per view, mirrored text? | TOP on side faces, not mirrored (seen from inside) | | |
-| V-05 | clouds drawn over cubemap | yes | | |
-| V-05 | cubemap covers horizon fog | yes | | |
-| V-05 | noon vs midnight brightness (Fancy / Fast) | same | | |
-| V-05 | faces shown under VV | (record) | | |
-| V-06 plains | noon / sunset / midnight / sunrise | bright / orange / dark / - | | |
-| V-06 plains | horizon visible | yes | | |
-| V-06 desert | noon / sunset / midnight / sunrise | dark / not orange / bright / - | | |
-| V-06 desert | horizon visible | no | | |
-| V-06 control | looks vanilla | yes | | |
-| V-06 | hand and clouds brightness follow cubemap | no | | |
-| V-06 | content log errors | none | | |
+| V-01 a | `/dialogue open @s @s re10_probe` opens window with player in NPC slot | opens, successCount 1 | successCount 1. Survival: the "Probe NPC" dialogue window opens. Creative: the NPC editor window opens instead | Survival window: title "Probe NPC", two text lines, "Run button", portrait is the player's own model. `hasComponent("minecraft:npc")` is false in both modes. `v01-survival-dialogue.png`, `v01-creative-npc-editor.png` |
+| V-01 a2 | on_open / button / on_close commands ran, `source=` | all three lines appear | Survival: all three, `source=minecraft:player KimPresent`. Creative editor: none | "Run button" also closes the window, so `on_close` follows it at once |
+| V-01 b | second player right-clicks first player | NPC dialogue window opens | n/a | no second client |
+| V-01 c | same with `re10:v01block on` | nothing opens | n/a | no second client |
+| V-01 d | `/dialogue open` with block on | still opens | still opens | Survival; on_open and on_close lines appear too |
+| V-02 | summary line | all PASS | 24/24 PASS | |
+| V-02 | FAIL lines (copy) | none | none | `data=0..5` and `data=!0` are syntax errors; `data=-1` parses and does not match |
+| V-02 | VALUE: slot without location / air mainhand / `/clear` lines | (no expectation) | E / F / both successCount=1 | the slot error says that `location` is not specified |
+| V-03 | component on `written_book`, setContents, signBook | ok | all ok, `isSigned=true`, 2 pages | |
+| V-03 | ASCII title 16 / 17 | ok / ExceedsTitleLength | ok / ExceedsTitleLength | the script as committed does not measure the limit rows: `sign()` and the page checks keep only the component, and every call throws "ItemStack being invalid". The limit rows come from an installed copy whose `fresh()` keeps each ItemStack in an array |
+| V-03 | longest accepted Hangul title (chars, reason of first failure) | under 16 (claim) | 5 chars (15 UTF-8 bytes); 6 throws ExceedsTitleLength | "스크립트" (4) is accepted |
+| V-03 | 15-Hangul title | throws | throws ExceedsTitleLength | |
+| V-03 | pages: 256/257 ASCII, 85/86/256 Hangul, 50/51 pages | ok/throw, ?, ok/throw | ok/ExceedsMaxPageLength, ok/ExceedsMaxPageLength/ExceedsMaxPageLength, ok/ExceedsMaxPages | 85 Hangul are 255 UTF-8 bytes, 86 are 258 |
+| V-03 | colours, bold, line breaks render in the book | render | all render, the blank line too | the Hangul title and page render. `v03-*.png` |
+| V-04 | `minecraft:first_person` line | only LPRS (o) (implied) | `LPRS=o CR=x0 PR=x0 CRS=x0 PRS=x0` | a refused scheme gives successCount 0, not a thrown error |
+| V-04 | `minecraft:third_person` line | only LPRS (o) (implied) | `LPRS=o CR=x0 PR=x0 CRS=x0 PRS=x0` | |
+| V-04 | `minecraft:third_person_front` line | only LPRS (o) (implied) | `LPRS=o CR=x0 PR=x0 CRS=x0 PRS=x0` | |
+| V-04 | `minecraft:free` line | all five o | `LPRS=o CR=o PR=o CRS=o PRS=o` | |
+| V-04 | `minecraft:follow_orbit` line | LPRS CR PR o; CRS PRS x | `LPRS=o CR=o PR=o CRS=x0 PRS=x0` | |
+| V-04 | `minecraft:fixed_boom` line | all five o | `LPRS=o CR=o PR=o CRS=o PRS=o` | |
+| V-04 | `re10:free_tilt` line (inherits free) | same as free | `LPRS=o CR=o PR=o CRS=o PRS=o` | |
+| V-04 | `clear->` value | LPRS on every preset | LPRS on all seven | |
+| V-04 | mouse/swipe turns view only in LPRS | yes | yes, in the sense of relative mouse turning | hands-on rows use `minecraft:free`. The camera stays still in every scheme. LPRS turns the player by mouse movement, CR and PR ignore the mouse, CRS and PRS turn the player to face the cursor |
+| V-04 | cursor appears in `*_strafe` (PC); second joystick (mobile) | yes | PC: cursor shown in CRS and PRS, hidden in LPRS, CR and PR. Mobile: n/a | W and D with the camera facing south: CR and CRS move south and west (camera axes); CR also turns the player that way. LPRS and PRS move along the player's own axes. PR: W walks forward, D only turns the player |
+| V-04 | rx fixed at 0 outside LPRS | yes | CRS and PRS: 0 at once. CR and PR: the old rx (20) stays until the first movement key, then 0 | at rx 0 a left click breaks only the block at eye height, not the ones above or below it, and a right click places only at eye height (placing checked in CRS) |
+| V-05 | NORTH / EAST / SOUTH / WEST digit | 0 / 1 / 2 / 3 | 0 / 1 / 2 / 3 | same in the `low` tour. Fancy, clouds off |
+| V-05 | UP / DOWN digit | 4 / 5 | 4 / 5 | |
+| V-05 | label at screen top per view, mirrored text? | TOP on side faces, not mirrored (seen from inside) | side faces upright, UP has TOP at the screen top (south), DOWN upright with north up. Nothing mirrored | the cube is not centred on the camera: at pitch 0 the screen centre is near BOTTOM and TOP is out of view, and face 4 looks smaller than face 5 |
+| V-05 | clouds drawn over cubemap | yes | yes | Fancy at y 202 (`v05-fancy-noon-clouds-low-*`), Fast and VV in the DOWN view |
+| V-05 | cubemap covers horizon fog | yes | yes (Fancy) | distant terrain takes the fog colour, the sky right behind it is the plain cubemap. `v05-fancy-noon-ground-fog.png` |
+| V-05 | noon vs midnight brightness (Fancy / Fast) | same | same / same | sampled face colours are identical, for example (200, 40, 40) on NORTH |
+| V-05 | faces shown under VV | (record) | same faces, same orientation | colours are tone mapped |
+| V-06 plains | noon / sunset / midnight / sunrise | bright / orange / dark / - | bright / pink-orange haze / dim / fairly bright | face lettering at y 100: (251,241,241) / (243,222,212) / (150,147,156) / (235,227,230). VV, clouds on, view to the west |
+| V-06 plains | horizon visible | yes | yes, a haze band over the cubemap | band: light blue at noon, pink-orange at sunset, near black at midnight. `v06-y100-plains-*` |
+| V-06 desert | noon / sunset / midnight / sunrise | dark / not orange / bright / - | a little dimmer / orange tint / brightest / orange tint | lettering: (233,209,186) / (242,206,169) / (250,221,189) / (244,207,167). Noon is dimmer than midnight but not dark. The tint is there at midnight and sunrise too, so it is not a sunset colour |
+| V-06 desert | horizon visible | no | no | the face reaches the terrain. `v06-y100-desert-*` |
+| V-06 control | looks vanilla | yes | no: the pack's cubemap also covers the sky in forest | forest has no haze band, dims at midnight and has no strong tint. `v06-y100-control-forest-*` |
+| V-06 | hand and clouds brightness follow cubemap | no | no | desert hand: (210,121,73) at noon, (82,53,31) at midnight while the sky is brightest; clouds darken at midnight as well |
+| V-06 | content log errors | none | none | complete log read after closing the game |
 
 ## Not covered
 
