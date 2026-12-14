@@ -247,3 +247,5 @@ JsonEncryptor(제작 pipa_ngry, StarLibV2와 GrimUI와 함께 쓰임)는 리소�
 | `ui/server_form.json`, `ui/chest_screen.json`, `ui/data_driven_container_screen.json` | 바닐라 파일에 거는 `modifications` 훅 |
 
 바닐라 파일 수정은 같은 경로 파일의 `modifications`만 쓰므로 여러 애드온의 modifications가 팩 순서대로 쌓여 공존한다. 바닐라 파일에 **정의**를 쓰면 다른 팩의 것을 덮어쓴다.
+
+BDS 1.26.65.1의 바닐라 리소스 팩에서 일본어·번체 중국어 텍스트 아카이브는 각각 항목 0개, 16바이트였다. 첫 8바이트 뒤의 두 32비트 리틀엔디언 값은 항목 수와 형식 값 1이었다. 두 글꼴 아카이브에서는 256바이트 항목 표가 끝나는 위치에 각 오프셋을 더하면 120개와 118개 항목 모두 PNG 시그니처를 가리켰다. 마지막 항목은 각각 파일 끝에서 끝났다.

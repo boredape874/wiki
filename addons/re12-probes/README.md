@@ -41,3 +41,5 @@ node cli.mjs --vanilla ../bedrock-samples/resource_pack --pack ../wiki-re12-prob
 [Tester 예측값](./results/json-ui-tester-1-0-4.json)의 좌표와 사각형 가시성은 480×270 화면에서 얻었다. 인게임의 서브팩 전환·파티클·가시성은 아직 대조하지 않았다. 타이틀 페이드 대조는 기본 HUD에서 활성화하지 않았다.
 
 배포 파일을 ZIP으로 열고 각 리소스 경로의 `swatch.png`를 RGBA로 디코딩하면 [서브팩별 픽셀값](./results/packaged-swatches-1-0-4.json)을 대조할 수 있다.
+
+BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 루트에서 `node addons/re12-probes/results/check-vanilla-font-archives.mjs <vanilla-resource-pack-directory>`로 검사한다. [검사 결과](./results/vanilla-font-archives-1-26-65-1.json).

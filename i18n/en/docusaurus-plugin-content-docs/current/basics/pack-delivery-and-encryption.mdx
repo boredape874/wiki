@@ -247,3 +247,5 @@ The `@bedrock-core/ui` compiler (MIT, author DrAv0011) turns JSX screens into st
 | `ui/server_form.json`, `ui/chest_screen.json`, `ui/data_driven_container_screen.json` | `modifications` hooks attached to vanilla files |
 
 Modifying vanilla files uses only `modifications` in the same-path file, so the modifications of several add-ons stack in pack order and coexist. Writing a **definition** in a vanilla file overwrites those of other packs.
+
+In the BDS 1.26.65.1 vanilla resource pack, the Japanese and Traditional Chinese text archives each contained zero entries and occupied 16 bytes. After the first eight bytes, two little-endian 32-bit fields held the entry count and a format value of 1. In the corresponding font archives, offsets measured from the end of the 256-byte-per-entry table pointed to PNG signatures for all 120 and 118 entries respectively. The last entry in each archive ended at EOF.
