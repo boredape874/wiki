@@ -49,3 +49,5 @@ BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 
 `node addons/re12-probes/results/check-hud-factories.mjs <vanilla-resource-pack> <tester-directory>`로 [팩토리 입력 조합](./results/hud-factory-model.json)을 재검사한다. 공식 샘플과 Tester 커밋은 위와 같다.
 
 [명령 상태 시험 팩](./fixtures/command-state/manifest.json)은 독립 행동 팩이다. 공식 BDS 1.26.65.1의 격리 월드에 활성화하고 치트와 콘솔 콘텐츠 로그를 켠다. 콘솔에 `scriptevent re12:commands run`을 입력하고 `RE12_COMMAND_ORDER [3,312]` 출력 후 `scriptevent re12:commands reverse`를 입력한다. 임시 점수판 `re12_cmd_probe`가 이미 있으면 실행을 건너뛴다. [BDS 연산·예약 결과](./results/bds-command-state-1-26-65-1.json).
+
+[블록 취소 대조 팩](./fixtures/block-cancel/manifest.json)은 Beta APIs와 치트를 켠 일회용 BDS 월드에서 활성화한다. 좌표 (2, 200, 1)과 (2, 201, 2)가 공기인 상태에서 콘솔에 `scriptevent re12:block run`을 입력한다. `RE12_BLOCK`은 before 이벤트 수와 8틱 뒤 블록을 기록한다. 함수 한도 대조는 별도 `.mcfunction` 두 개에 `scoreboard players add result re12_limit 1`을 각각 3줄과 10005줄 작성한 뒤 `re12_limit` dummy 점수판에서 매번 result를 0으로 초기화하고 실행한다. [격리 BDS 측정 결과](./results/bds-block-cancel-1-26-65-1.json).

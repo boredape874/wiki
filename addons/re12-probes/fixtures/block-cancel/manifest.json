@@ -1,0 +1,50 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 block cancellation controls",
+    "description": "Disposable BDS test world only",
+    "uuid": "c485e2c8-e71e-4093-a499-f0619fe29db1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      65
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7c09238b-055f-477e-943e-be926cf98bdf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "65bd172b-eabd-4813-9034-e59b012bbb40",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-gametest",
+      "version": "1.0.0-beta"
+    }
+  ]
+}

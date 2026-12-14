@@ -1,0 +1,113 @@
+{
+  "runtime": "Windows BDS 1.26.65.1",
+  "experiment": "Beta APIs",
+  "block": "minecraft:dirt",
+  "actor": "GameTest simulated creative player",
+  "observationTicks": 8,
+  "blockRunsIdentical": 2,
+  "blockColumns": [
+    "mode",
+    "breakBlockReturn",
+    "beforeEvents",
+    "deferredCallbacks",
+    "blockAtCallback",
+    "finalBlock"
+  ],
+  "blockRowsPerRun": [
+    [
+      "none",
+      true,
+      1,
+      0,
+      null,
+      "air"
+    ],
+    [
+      "immediate",
+      true,
+      8,
+      0,
+      null,
+      "dirt"
+    ],
+    [
+      "deferred",
+      true,
+      1,
+      1,
+      "air",
+      "air"
+    ],
+    [
+      "deferred",
+      true,
+      1,
+      1,
+      "air",
+      "air"
+    ],
+    [
+      "immediate",
+      true,
+      8,
+      0,
+      null,
+      "dirt"
+    ],
+    [
+      "none",
+      true,
+      1,
+      0,
+      null,
+      "air"
+    ]
+  ],
+  "functionLimit": {
+    "runs": 2,
+    "defaultValue": 10000,
+    "entriesRequested": [
+      3,
+      10005
+    ],
+    "reportedExecuted": [
+      3,
+      10000
+    ],
+    "scoreAfter": [
+      3,
+      10000
+    ]
+  },
+  "particle": {
+    "consoleRequestsAcceptedInBothRuns": [
+      "minecraft:basic_smoke_particle",
+      "re12:missing_effect"
+    ],
+    "successCountSecondRun": [
+      1,
+      1
+    ],
+    "connectedPlayers": 0,
+    "renderingMeasured": false
+  },
+  "square": {
+    "columns": [
+      "operand",
+      "leftAfter",
+      "successCount"
+    ],
+    "secondRun": [
+      [
+        46340,
+        2147395600,
+        1
+      ],
+      [
+        46341,
+        46341,
+        0
+      ]
+    ]
+  }
+}
