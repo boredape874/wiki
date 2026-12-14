@@ -21,3 +21,11 @@ Windows 1.26.70.3, 안정판 server 2.6.0, 실험과 멀티플레이를 끈 전�
 | `offsets` (1.0.1) | 두 행의 배치와 재설치는 로그에서 확인했다. 캡처에 대조군이 충분히 들어오지 않아 렌더 위치의 반복성·선택 상자·충돌은 미확정이다. |
 
 [측정값](./results/windows-1-26-70-3.json), [클라이언트 코드 대조](../../native-notes/re12-probes-1-26-70.md).
+
+## JSON UI Tester 대조
+
+[JSON UI Tester](https://github.com/mcbe-dev/json-ui-tester) `5615b8d`, 바닐라 리소스 `46ba6ea`. 전체 `hud.hud_screen`을 480×270으로 실행했고 진단은 0건이었다. RE12 보드의 양성 라벨 6개가 게임과 Tester 모두에서 보였고, 음성 대조 2개는 두 곳 모두 보이지 않았다. 라벨 가시성 대조이며 글꼴·픽셀 위치·애니메이션까지 일치한다는 뜻은 아니다.
+
+```sh
+node cli.mjs --vanilla ../bedrock-samples/resource_pack --pack ../wiki-re12-probes/addons/re12-probes/rp-main --root hud.hud_screen --host hud --w 480 --h 270 --json
+```

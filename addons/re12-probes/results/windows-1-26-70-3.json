@@ -80,5 +80,15 @@
     "placedAndReset": true,
     "visualComparison": "inconclusive",
     "selectionAndCollisionMeasured": false
+  },
+  "tester": {
+    "revision": "5615b8d761d491e5f0d3602d8e1443b122c14f20",
+    "vanillaRevision": "46ba6ea985fb5a92d79a9419198f10dda14c199d",
+    "root": "hud.hud_screen",
+    "diagnostics": 0,
+    "visibleMatches": 6,
+    "hiddenMatches": 2,
+    "comparison": "label visibility",
+    "pixelParityMeasured": false
   }
 }
