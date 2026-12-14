@@ -47,3 +47,5 @@ BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 
 [게임 HUD 측정](./results/hud-subpack-ingame-1-0-4.json)에서는 Blue와 TRUE 대조색을 캡처했다. FALSE·SIN90·SIN0은 레이블만 트리에 남았다. 선택 파일만 바꾼 시도에서는 Blue가 남았다. 세계 편집 → 리소스 팩 → 사용 중인 1.0.4 팩 설정에서 슬라이더를 오른쪽 끝으로 옮긴 다음 닫고 다시 입장하면 Amber가 표시됐다. hud_screen을 확인하고 캡처 중앙 표본 (1187, 96)을 비교했다.
 
 `node addons/re12-probes/results/check-hud-factories.mjs <vanilla-resource-pack> <tester-directory>`로 [팩토리 입력 조합](./results/hud-factory-model.json)을 재검사한다. 공식 샘플과 Tester 커밋은 위와 같다.
+
+[명령 상태 시험 팩](./fixtures/command-state/manifest.json)은 독립 행동 팩이다. 공식 BDS 1.26.65.1의 격리 월드에 활성화하고 치트와 콘솔 콘텐츠 로그를 켠다. 콘솔에 `scriptevent re12:commands run`을 입력하고 `RE12_COMMAND_ORDER [3,312]` 출력 후 `scriptevent re12:commands reverse`를 입력한다. 임시 점수판 `re12_cmd_probe`가 이미 있으면 실행을 건너뛴다. [BDS 연산·예약 결과](./results/bds-command-state-1-26-65-1.json).
