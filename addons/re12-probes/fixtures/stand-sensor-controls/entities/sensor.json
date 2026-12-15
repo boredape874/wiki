@@ -1,0 +1,116 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vh:sensor",
+      "is_summonable": true,
+      "properties": {
+        "vh:seen": {
+          "type": "bool",
+          "default": false
+        },
+        "vh:empty": {
+          "type": "bool",
+          "default": false
+        },
+        "vh:occupied": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:entity_sensor": {
+        "subsensors": [
+          {
+            "range": [
+              3,
+              3
+            ],
+            "minimum_count": 1,
+            "event_filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "vh_probe_target"
+                }
+              ]
+            },
+            "event": "vh:seen"
+          },
+          {
+            "range": [
+              3,
+              3
+            ],
+            "minimum_count": 1,
+            "event_filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "vh_probe_target"
+                },
+                {
+                  "test": "all_slots_empty",
+                  "subject": "other",
+                  "operator": "equals",
+                  "value": "hand"
+                }
+              ]
+            },
+            "event": "vh:empty"
+          },
+          {
+            "range": [
+              3,
+              3
+            ],
+            "minimum_count": 1,
+            "event_filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "vh_probe_target"
+                },
+                {
+                  "test": "all_slots_empty",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "hand"
+                }
+              ]
+            },
+            "event": "vh:occupied"
+          }
+        ]
+      }
+    },
+    "events": {
+      "vh:seen": {
+        "set_property": {
+          "vh:seen": true
+        }
+      },
+      "vh:empty": {
+        "set_property": {
+          "vh:empty": true
+        }
+      },
+      "vh:occupied": {
+        "set_property": {
+          "vh:occupied": true
+        }
+      }
+    }
+  }
+}

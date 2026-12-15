@@ -1,0 +1,40 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vh:bounds",
+      "is_summonable": true,
+      "properties": {
+        "vh:value": {
+          "type": "float",
+          "range": [
+            30.0,
+            34.0
+          ],
+          "default": 32.0
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    },
+    "events": {
+      "vh:full": {
+        "set_property": {
+          "vh:value": "math.random(30, 34)"
+        }
+      },
+      "vh:inset": {
+        "set_property": {
+          "vh:value": "math.random(30.1, 33.9)"
+        }
+      }
+    }
+  }
+}

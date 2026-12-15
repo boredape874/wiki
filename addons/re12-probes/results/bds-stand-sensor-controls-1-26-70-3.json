@@ -1,0 +1,918 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "boundsRetry": "scriptevent re12:batch bounds",
+  "initial": [
+    {
+      "fixture": "stand-sensor-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "hands": {
+            "rows": [
+              {
+                "label": "empty",
+                "requested": [
+                  null,
+                  null
+                ],
+                "error": "Error: Vanilla stand has no Script equipment component"
+              },
+              {
+                "label": "main_only",
+                "requested": [
+                  "minecraft:stick",
+                  null
+                ],
+                "write": 1,
+                "error": "Error: Vanilla stand has no Script equipment component"
+              },
+              {
+                "label": "off_only",
+                "requested": [
+                  null,
+                  "minecraft:shield"
+                ],
+                "write": 1,
+                "error": "Error: Vanilla stand has no Script equipment component"
+              }
+            ],
+            "marker": "FAIL",
+            "error": "Error: One or more equipment or sensor controls failed"
+          },
+          "bounds": {
+            "rows": [
+              {
+                "label": "default"
+              }
+            ],
+            "marker": "FAIL",
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. Property \"vh:value\" does not exist on Entity of type \"vh:bounds\"."
+          },
+          "melee": {
+            "rows": [
+              {
+                "present": false,
+                "start": 68,
+                "hurt": [],
+                "trace": [
+                  {
+                    "tick": 68,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 69,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 70,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 71,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 72,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 73,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 74,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 75,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 76,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 77,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 78,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 79,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 80,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 81,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 82,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 83,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 84,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 85,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 86,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 87,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 88,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 89,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 90,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 91,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 92,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 93,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 94,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 95,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 96,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 97,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 98,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 99,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 100,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 101,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 102,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 103,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 104,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 105,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 106,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 107,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 108,
+                    "attackEvent": false
+                  }
+                ]
+              },
+              {
+                "present": true,
+                "start": 108,
+                "hurt": [
+                  {
+                    "tick": 133,
+                    "damage": 3
+                  }
+                ],
+                "trace": [
+                  {
+                    "tick": 108,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 109,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 110,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 111,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 112,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 113,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 114,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 115,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 116,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 117,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 118,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 119,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 120,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 121,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 122,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 123,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 124,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 125,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 126,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 127,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 128,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 129,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 130,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 131,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 132,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 133,
+                    "attackEvent": true,
+                    "health": 17
+                  },
+                  {
+                    "tick": 134,
+                    "attackEvent": true,
+                    "health": 17
+                  }
+                ]
+              }
+            ],
+            "marker": "DONE"
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:25:53:140 INFO] Pack Stack - [00] Stand Sensor Controls (id: ed8c39d5-8260-4bd7-ae78-d2ece4ab8a25, version: 1.0.0) @ behavior_packs/vh70-1-137ff0b1"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "stand-sensor-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "hands": {
+            "rows": [
+              {
+                "label": "empty",
+                "requested": [
+                  null,
+                  null
+                ],
+                "error": "Error: Vanilla stand has no Script equipment component"
+              },
+              {
+                "label": "main_only",
+                "requested": [
+                  "minecraft:stick",
+                  null
+                ],
+                "write": 1,
+                "error": "Error: Vanilla stand has no Script equipment component"
+              },
+              {
+                "label": "off_only",
+                "requested": [
+                  null,
+                  "minecraft:shield"
+                ],
+                "write": 1,
+                "error": "Error: Vanilla stand has no Script equipment component"
+              }
+            ],
+            "marker": "FAIL",
+            "error": "Error: One or more equipment or sensor controls failed"
+          },
+          "bounds": {
+            "rows": [
+              {
+                "label": "default"
+              }
+            ],
+            "marker": "FAIL",
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. Property \"vh:value\" does not exist on Entity of type \"vh:bounds\"."
+          },
+          "melee": {
+            "rows": [
+              {
+                "present": false,
+                "start": 68,
+                "hurt": [],
+                "trace": [
+                  {
+                    "tick": 68,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 69,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 70,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 71,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 72,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 73,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 74,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 75,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 76,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 77,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 78,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 79,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 80,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 81,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 82,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 83,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 84,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 85,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 86,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 87,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 88,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 89,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 90,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 91,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 92,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 93,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 94,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 95,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 96,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 97,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 98,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 99,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 100,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 101,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 102,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 103,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 104,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 105,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 106,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 107,
+                    "attackEvent": false
+                  },
+                  {
+                    "tick": 108,
+                    "attackEvent": false
+                  }
+                ]
+              },
+              {
+                "present": true,
+                "start": 108,
+                "hurt": [
+                  {
+                    "tick": 133,
+                    "damage": 3
+                  }
+                ],
+                "trace": [
+                  {
+                    "tick": 108,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 109,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 110,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 111,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 112,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 113,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 114,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 115,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 116,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 117,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 118,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 119,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 120,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 121,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 122,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 123,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 124,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 125,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 126,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 127,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 128,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 129,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 130,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 131,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 132,
+                    "attackEvent": false,
+                    "health": 20
+                  },
+                  {
+                    "tick": 133,
+                    "attackEvent": true,
+                    "health": 17
+                  },
+                  {
+                    "tick": 134,
+                    "attackEvent": true,
+                    "health": 17
+                  }
+                ]
+              }
+            ],
+            "marker": "DONE"
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:26:02:709 INFO] Pack Stack - [00] Stand Sensor Controls (id: ed8c39d5-8260-4bd7-ae78-d2ece4ab8a25, version: 1.0.0) @ behavior_packs/vh70-1-137ff0b1"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ],
+  "boundsRetryRuns": [
+    {
+      "trial": 1,
+      "row": {
+        "source": "Server",
+        "cases": {
+          "bounds": {
+            "rows": [
+              {
+                "label": "default",
+                "value": 32
+              },
+              {
+                "label": "floor",
+                "value": 30
+              },
+              {
+                "label": "ceiling",
+                "value": 34
+              },
+              {
+                "label": "interior",
+                "value": 32
+              },
+              {
+                "mode": "full",
+                "values": [
+                  32.89493179321289,
+                  30.853649139404297,
+                  30.65823745727539,
+                  32.7672119140625,
+                  30.961854934692383,
+                  30.428009033203125,
+                  30.842782974243164,
+                  31.33594512939453,
+                  30.25679588317871,
+                  30.73637580871582,
+                  32.423851013183594,
+                  33.21923065185547,
+                  32.591285705566406,
+                  32.21147155761719,
+                  30.315288543701172,
+                  33.56597900390625
+                ]
+              },
+              {
+                "mode": "inset",
+                "values": [
+                  33.8680305480957,
+                  30.89360809326172,
+                  31.238651275634766,
+                  31.753446578979492,
+                  31.380338668823242,
+                  33.2592658996582,
+                  30.895326614379883,
+                  31.12782096862793,
+                  30.514415740966797,
+                  31.569995880126953,
+                  33.745033264160156,
+                  31.06288719177246,
+                  30.136995315551758,
+                  31.50810432434082,
+                  33.2056770324707,
+                  31.535694122314453
+                ]
+              }
+            ],
+            "marker": "DONE"
+          }
+        }
+      },
+      "stack": [
+        "[2026-12-15 19:26:56:553 INFO] Pack Stack - [00] Stand Sensor Controls (id: ed8c39d5-8260-4bd7-ae78-d2ece4ab8a25, version: 1.0.1) @ behavior_packs/vh70-bounds-91f8d144"
+      ],
+      "stop": true,
+      "diagnostics": []
+    },
+    {
+      "trial": 2,
+      "row": {
+        "source": "Server",
+        "cases": {
+          "bounds": {
+            "rows": [
+              {
+                "label": "default",
+                "value": 32
+              },
+              {
+                "label": "floor",
+                "value": 30
+              },
+              {
+                "label": "ceiling",
+                "value": 34
+              },
+              {
+                "label": "interior",
+                "value": 32
+              },
+              {
+                "mode": "full",
+                "values": [
+                  32.89493179321289,
+                  30.853649139404297,
+                  30.65823745727539,
+                  32.7672119140625,
+                  30.961854934692383,
+                  30.428009033203125,
+                  30.842782974243164,
+                  31.33594512939453,
+                  30.25679588317871,
+                  30.73637580871582,
+                  32.423851013183594,
+                  33.21923065185547,
+                  32.591285705566406,
+                  32.21147155761719,
+                  30.315288543701172,
+                  33.56597900390625
+                ]
+              },
+              {
+                "mode": "inset",
+                "values": [
+                  33.8680305480957,
+                  30.89360809326172,
+                  31.238651275634766,
+                  31.753446578979492,
+                  31.380338668823242,
+                  33.2592658996582,
+                  30.895326614379883,
+                  31.12782096862793,
+                  30.514415740966797,
+                  31.569995880126953,
+                  33.745033264160156,
+                  31.06288719177246,
+                  30.136995315551758,
+                  31.50810432434082,
+                  33.2056770324707,
+                  31.535694122314453
+                ]
+              }
+            ],
+            "marker": "DONE"
+          }
+        }
+      },
+      "stack": [
+        "[2026-12-15 19:27:06:067 INFO] Pack Stack - [00] Stand Sensor Controls (id: ed8c39d5-8260-4bd7-ae78-d2ece4ab8a25, version: 1.0.1) @ behavior_packs/vh70-bounds-91f8d144"
+      ],
+      "stop": true,
+      "diagnostics": []
+    }
+  ]
+}

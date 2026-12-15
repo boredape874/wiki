@@ -430,3 +430,11 @@ Three fresh worlds with seed `743519` ran stable API 2.12.0 with experiments off
 The common column `(8, 8)` was readable at Y=64 in all three worlds. In the documented variant, Y=-16, 255, and 256 returned air, while Y=-17 and 257 threw `LocationOutOfWorldBoundariesError`. The baseline and void control also returned air at Y=320. These are `getBlock` observations. Placement and storage remain unmeasured. Existing and previously ungenerated chunks were outside this trial.
 
 A separate integer control multiplied `0` and `±12345.678` by 1000. For these inputs both `Math.round` and `Math.trunc` produced `0` and `±12345678`, and the scoreboard returned the explicitly assigned integers. See `bds-overworld-height-smoke-1-26-70-3.json`.
+
+### Equipment, property, and melee controls on Windows BDS 1.26.70.3
+
+The `stand-sensor-controls` fixture declared stable API 2.12.0. Run `scriptevent re12:batch` from the server console. Raw observations from two isolated worlds are in `bds-stand-sensor-controls-1-26-70-3.json`.
+
+- **Hand filter.** `/replaceitem` reported success for a mainhand stick and an offhand shield on an armor stand. The stand exposed no Script API equipment component in the empty, main-only, or off-only conditions. Equipment readback, the tag sensor control, and `all_slots_empty` remained unmeasured.
+- **Property bounds.** The loader rejected the integer-form default `32` in the initial float declaration. With a decimal-form default `32.0`, the default and explicit endpoints 30 and 34 read back successfully. Each world ran 16 calls per interval for `math.random(30, 34)` and `math.random(30.1, 33.9)`. The observed ranges were about 30.257–33.566 and 30.137–33.868 respectively. The sequences matched between worlds. These finite samples do not settle endpoint inclusion.
+- **Melee attack.** Over 40 ticks without a target, there was no damage or `on_attack` flag. With a target one block away, the flag written by `on_attack` was first read on the tick that recorded 3 damage in both worlds, and target health fell from 20 to 17. Ordering within the tick was outside the trial.
