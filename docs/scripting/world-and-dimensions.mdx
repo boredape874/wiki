@@ -447,3 +447,12 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연�
 - **대상 선택.** `(8.5, 200.5, 8.5)`에서 +X 방향 레이 한 번과, 같은 방향으로 1블록 간격의 반경 1 선택자 18개를 `/tag`로 비교했다. 축 위 두 대상은 양쪽에서, 축에서 0.75칸 벗어난 대상은 반경에서만 선택됐다. 3칸 벗어난 대조는 두 방법 모두 선택하지 않았다. 실제 피해·무적 시간·사망은 시험하지 않았다.
 
 두 월드의 원시 결과는 `bds-controller-and-target-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 타이머와 이동 쿼리
+
+새 평지 월드 두 곳에서 안정 API 2.12.0과 `entity-timer-delta-controls`를 사용했다. 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- **공격과 타이머.** 처음부터 `minecraft:attack`이 있는 엔티티는 시험 시작 +26틱에 3 피해를 주었고 타이머 플래그는 +101틱에 처음 읽혔다. 공격 컴포넌트가 없는 대조에서는 피해가 없었다. 타이머가 공격 컴포넌트를 추가하는 조건에서는 +120틱에 3 피해를 주었다. 두 월드에서 동일했다. 이 수치는 테스트 엔티티 소환 이후의 틱이며 공격이 즉시 실행된다는 뜻은 아니다.
+- **이동량.** 서버 엔티티 이벤트 `set_property`의 `query.position_delta(0..2)`를 로더가 해석하지 못했고 이벤트도 호출되지 않았다. 정지와 이동의 쿼리 결과 및 단위는 미측정이다. [공식 쿼리 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_position_delta?view=minecraft-bedrock-stable)는 플레이어 애니메이션에서의 사용을 설명한다.
+
+원시 결과는 `bds-entity-timer-delta-controls-1-26-70-3.json`에 있다.

@@ -447,3 +447,12 @@ The `bp-check` fixture ran under stable API 2.12.0 in two fresh flat worlds with
 - **Target selection.** From `(8.5, 200.5, 8.5)`, one +X ray was compared with 18 radius-1 selectors spaced one block apart, using `/tag` for instrumentation. Both methods selected both on-axis targets. Only the radius selectors selected the target 0.75 blocks off axis. Neither selected the control 3 blocks off axis. Damage, immunity frames, and death were outside the trial.
 
 See `bds-controller-and-target-controls-1-26-70-3.json` for raw observations from both worlds.
+
+### Timers and movement queries on Windows BDS 1.26.70.3
+
+Run `scriptevent re12:batch` with the `entity-timer-delta-controls` fixture. Two fresh flat worlds used stable API 2.12.0.
+
+- **Attack and timer.** With `minecraft:attack` present from spawn, the entity dealt 3 damage at +26 ticks, before the timer flag was first read at +101. The control without the attack component dealt no damage. When the timer added the attack component, the entity dealt 3 damage at +120. Both worlds agreed. These times are relative to the start of the trial.
+- **Movement delta.** The loader could not resolve `query.position_delta(0..2)` in a server entity `set_property` event, and the event could not be triggered. Stationary and moving query values and their units remain unmeasured. The [official query reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_position_delta?view=minecraft-bedrock-stable) describes its use in player animation.
+
+See `bds-entity-timer-delta-controls-1-26-70-3.json` for the raw results.
