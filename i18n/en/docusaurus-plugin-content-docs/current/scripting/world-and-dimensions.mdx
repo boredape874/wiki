@@ -513,3 +513,11 @@ Both fresh flat worlds used stable API 2.12.0. Before installing `structure-data
 - **Chest slot:** The empty chest had an empty slot 0. Both a regular stone item with `Name` alone and the same stone with a `Block` tag read back as one `minecraft:stone` in slot 0. Unobtainable items were outside the trial.
 
 See `bds-structure-data-controls-1-26-70-3.json` for the raw observations.
+
+### Server clock controls on Windows BDS 1.26.70.3
+
+Two dedicated worlds ran `server-clock-controls` under stable API 2.12.0 using `scriptevent sdcheck:clock`. Numeric requests `18000`, `0`, `6000`, and `12000` read back unchanged from `getTimeOfDay()`. The official `TimeOfDay` enum exposed `Midnight=18000`, `Sunrise=23000`, `Noon=6000`, and `Sunset=12000`, each of which read back at its requested value. [TimeOfDay API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/timeofday?view=minecraft-bedrock-stable)
+
+The first run used the wrong capitalization for the daylight cycle property and advanced one tick after setting the clock. The corrected run used `doDayLightCycle`, held the requested time steady, and verified restoration of the initial absolute time, time of day, and cycle setting.
+
+The loader failed to resolve `query.time_of_day` in the entity `set_property` event in both worlds, and `sdcheck:read` was unavailable. The MoLang return value and the subchunk disk format remain unmeasured. See `bds-server-clock-controls-1-26-70-3.json` for raw values and errors.

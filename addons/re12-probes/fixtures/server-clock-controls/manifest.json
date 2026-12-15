@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Server Clock Controls",
+    "description": "World time and server Molang clock observations",
+    "uuid": "a9eadba5-26ba-4d46-b95a-e705c1b9be12",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "5f67e357-365e-4268-8eae-fe38eee0be58",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "753f1714-7979-4e03-9f1b-90f86ec29f5c",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

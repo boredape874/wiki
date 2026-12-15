@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sdcheck:clock",
+      "is_summonable": true,
+      "properties": {
+        "sdcheck:value": {
+          "type": "int",
+          "range": [
+            -1,
+            10000
+          ],
+          "default": -1
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    },
+    "events": {
+      "sdcheck:read": {
+        "set_property": {
+          "sdcheck:value": "math.round(query.time_of_day * 10000)"
+        }
+      }
+    }
+  }
+}
