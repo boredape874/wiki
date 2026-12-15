@@ -360,3 +360,15 @@ Two isolated worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0 returne
 - With entity format 1.21.80, three points of incoming damage changed health from 20 to 17 with `deals_damage: "yes"`. The `"no"` control stayed at 20. Boolean `true` also left health at 17 after the hit, although the loader reported that the allowed type was a string. Equal health outcomes do not establish that the Boolean is valid.
 
 Load `addons/re12-probes/fixtures/mixed-controls` in an isolated world and run `scriptevent re12:batch`. Raw results and loader diagnostics are in `addons/re12-probes/results/bds-mixed-controls-1-26-65-1.json`.
+
+### Direction of fence connection rules
+
+The official reference describes `components.minecraft:connection_rule.accepts_connections_from` as controlling incoming connections from neighboring blocks. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_connection_rule?view=minecraft-bedrock-stable)
+
+Four custom variants shared the same connection trait and placed successfully in two isolated worlds on Windows BDS 1.26.65.1, stable Script API 2.6.0, and block format 1.26.60. Both blocks were sampled five ticks after changing the east neighbor.
+
+- The custom block's east state was false for all four variants with air or oak fence to the east. It was true for all four variants with stone.
+- The east oak fence's west state was true when the custom block specified `only_fences`, `all`, or omitted the rule. It was false with `none`.
+- With a custom block that omitted the rule as the east neighbor, its west state was true only when the west block also omitted the rule. These results cover the state reads for this pair. Collision and rendering were outside the test.
+
+Load `addons/re12-probes/fixtures/fence-rules` in a dedicated world and run `scriptevent re12:batch` in the console. Positions and states are in `addons/re12-probes/results/bds-fence-rules-1-26-65-1.json`.

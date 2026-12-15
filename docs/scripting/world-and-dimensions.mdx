@@ -360,3 +360,15 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 두 격리 월드의 결과
 - 엔티티 형식 1.21.80에서 3 피해를 준 뒤 `deals_damage: "yes"`의 체력은 20에서 17로 줄었고, `"no"`는 20을 유지했다. 불리언 `true`에서도 체력이 17이 됐지만 보고된 허용 형식은 문자열이었다. 같은 체력 결과만으로 불리언이 유효한 설정이라고 볼 수 없다.
 
 격리 월드에 `addons/re12-probes/fixtures/mixed-controls`를 연결하고 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 결과와 로더 진단은 `addons/re12-probes/results/bds-mixed-controls-1-26-65-1.json`에 있다.
+
+### 울타리 연결 규칙의 방향
+
+공식 문서는 블록의 `components.minecraft:connection_rule.accepts_connections_from`이 주변 블록으로부터 받는 연결을 제어한다고 설명한다. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_connection_rule?view=minecraft-bedrock-stable)
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연결 트레이트를 공유하는 사용자 블록 네 변형을 두 격리 월드에서 읽었다. 네 변형 모두 배치됐으며, 동쪽 이웃을 바꾸고 5틱 후 양쪽 상태를 조회했다.
+
+- 동쪽이 공기 또는 참나무 울타리이면 사용자 블록의 동쪽 상태는 네 변형에서 모두 false였다. 동쪽이 돌인 경우는 모두 true였다.
+- 동쪽 참나무 울타리의 서쪽 상태는 사용자 블록의 규칙이 `only_fences`, `all`, 미지정일 때 true였고, `none`일 때 false였다.
+- 동쪽 이웃도 규칙 없는 사용자 블록이면 그 이웃의 서쪽 상태는 서쪽 블록의 규칙도 미지정인 경우에만 true였다. 이 결과는 시험한 두 블록의 상태에 한정된다. 충돌과 렌더는 미측정이다.
+
+전용 월드에 `addons/re12-probes/fixtures/fence-rules`를 연결하고 콘솔에서 `scriptevent re12:batch`를 실행한다. 좌표와 양쪽 상태는 `addons/re12-probes/results/bds-fence-rules-1-26-65-1.json`에 있다.

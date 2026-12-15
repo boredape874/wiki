@@ -1,0 +1,696 @@
+{
+  "version": "1.26.65.1",
+  "api": "2.6.0",
+  "runs": [
+    {
+      "run": 1,
+      "rows": [
+        {
+          "mode": "only",
+          "z": 2,
+          "neighbor": "minecraft:air",
+          "probe": {
+            "type": "re12:fence_only",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:air",
+            "states": {}
+          }
+        },
+        {
+          "mode": "only",
+          "z": 2,
+          "neighbor": "minecraft:oak_fence",
+          "probe": {
+            "type": "re12:fence_only",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:oak_fence",
+            "states": {
+              "wood_type": "oak",
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": true,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "only",
+          "z": 2,
+          "neighbor": "minecraft:stone",
+          "probe": {
+            "type": "re12:fence_only",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            }
+          }
+        },
+        {
+          "mode": "only",
+          "z": 2,
+          "neighbor": "re12:fence_unset",
+          "probe": {
+            "type": "re12:fence_only",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "all",
+          "z": 5,
+          "neighbor": "minecraft:air",
+          "probe": {
+            "type": "re12:fence_all",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:air",
+            "states": {}
+          }
+        },
+        {
+          "mode": "all",
+          "z": 5,
+          "neighbor": "minecraft:oak_fence",
+          "probe": {
+            "type": "re12:fence_all",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:oak_fence",
+            "states": {
+              "wood_type": "oak",
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": true,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "all",
+          "z": 5,
+          "neighbor": "minecraft:stone",
+          "probe": {
+            "type": "re12:fence_all",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            }
+          }
+        },
+        {
+          "mode": "all",
+          "z": 5,
+          "neighbor": "re12:fence_unset",
+          "probe": {
+            "type": "re12:fence_all",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "none",
+          "z": 8,
+          "neighbor": "minecraft:air",
+          "probe": {
+            "type": "re12:fence_none",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:air",
+            "states": {}
+          }
+        },
+        {
+          "mode": "none",
+          "z": 8,
+          "neighbor": "minecraft:oak_fence",
+          "probe": {
+            "type": "re12:fence_none",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:oak_fence",
+            "states": {
+              "wood_type": "oak",
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "none",
+          "z": 8,
+          "neighbor": "minecraft:stone",
+          "probe": {
+            "type": "re12:fence_none",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            }
+          }
+        },
+        {
+          "mode": "none",
+          "z": 8,
+          "neighbor": "re12:fence_unset",
+          "probe": {
+            "type": "re12:fence_none",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "unset",
+          "z": 11,
+          "neighbor": "minecraft:air",
+          "probe": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:air",
+            "states": {}
+          }
+        },
+        {
+          "mode": "unset",
+          "z": 11,
+          "neighbor": "minecraft:oak_fence",
+          "probe": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:oak_fence",
+            "states": {
+              "wood_type": "oak",
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": true,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "unset",
+          "z": 11,
+          "neighbor": "minecraft:stone",
+          "probe": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            }
+          }
+        },
+        {
+          "mode": "unset",
+          "z": 11,
+          "neighbor": "re12:fence_unset",
+          "probe": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": true,
+              "minecraft:connection_south": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "rows": [
+        {
+          "mode": "only",
+          "z": 2,
+          "neighbor": "minecraft:air",
+          "probe": {
+            "type": "re12:fence_only",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:air",
+            "states": {}
+          }
+        },
+        {
+          "mode": "only",
+          "z": 2,
+          "neighbor": "minecraft:oak_fence",
+          "probe": {
+            "type": "re12:fence_only",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:oak_fence",
+            "states": {
+              "wood_type": "oak",
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": true,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "only",
+          "z": 2,
+          "neighbor": "minecraft:stone",
+          "probe": {
+            "type": "re12:fence_only",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            }
+          }
+        },
+        {
+          "mode": "only",
+          "z": 2,
+          "neighbor": "re12:fence_unset",
+          "probe": {
+            "type": "re12:fence_only",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "all",
+          "z": 5,
+          "neighbor": "minecraft:air",
+          "probe": {
+            "type": "re12:fence_all",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:air",
+            "states": {}
+          }
+        },
+        {
+          "mode": "all",
+          "z": 5,
+          "neighbor": "minecraft:oak_fence",
+          "probe": {
+            "type": "re12:fence_all",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:oak_fence",
+            "states": {
+              "wood_type": "oak",
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": true,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "all",
+          "z": 5,
+          "neighbor": "minecraft:stone",
+          "probe": {
+            "type": "re12:fence_all",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            }
+          }
+        },
+        {
+          "mode": "all",
+          "z": 5,
+          "neighbor": "re12:fence_unset",
+          "probe": {
+            "type": "re12:fence_all",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "none",
+          "z": 8,
+          "neighbor": "minecraft:air",
+          "probe": {
+            "type": "re12:fence_none",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:air",
+            "states": {}
+          }
+        },
+        {
+          "mode": "none",
+          "z": 8,
+          "neighbor": "minecraft:oak_fence",
+          "probe": {
+            "type": "re12:fence_none",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:oak_fence",
+            "states": {
+              "wood_type": "oak",
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "none",
+          "z": 8,
+          "neighbor": "minecraft:stone",
+          "probe": {
+            "type": "re12:fence_none",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            }
+          }
+        },
+        {
+          "mode": "none",
+          "z": 8,
+          "neighbor": "re12:fence_unset",
+          "probe": {
+            "type": "re12:fence_none",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "unset",
+          "z": 11,
+          "neighbor": "minecraft:air",
+          "probe": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:air",
+            "states": {}
+          }
+        },
+        {
+          "mode": "unset",
+          "z": 11,
+          "neighbor": "minecraft:oak_fence",
+          "probe": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:oak_fence",
+            "states": {
+              "wood_type": "oak",
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": true,
+              "minecraft:connection_south": false
+            }
+          }
+        },
+        {
+          "mode": "unset",
+          "z": 11,
+          "neighbor": "minecraft:stone",
+          "probe": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            }
+          }
+        },
+        {
+          "mode": "unset",
+          "z": 11,
+          "neighbor": "re12:fence_unset",
+          "probe": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            }
+          },
+          "east": {
+            "type": "re12:fence_unset",
+            "states": {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": true,
+              "minecraft:connection_south": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
