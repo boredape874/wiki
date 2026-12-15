@@ -1,0 +1,75 @@
+{
+  "client": "Minecraft for Windows 1.26.70.3",
+  "world": "Dedicated test world",
+  "apiDeclaration": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ],
+  "pack": {
+    "name": "JSON Loader Controls",
+    "description": "Console probes for block material keys and item placement metadata",
+    "uuid": "7bc07cde-dfce-4d5c-93b5-935ae3545426",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "evidence": "Transcription of the client tester report. The pack UUID appeared in the runtime loader log. No original screen or log file is included.",
+  "textures": [
+    {
+      "custom": "jsoncheck:material_control",
+      "texture": "chiseled_packed_ice",
+      "control": "vanilla ice block",
+      "sample": "corresponding side on the same screen",
+      "observation": "same visible pattern"
+    },
+    {
+      "custom": "jsoncheck:material_oak",
+      "texture": "dark_oak_planks",
+      "control": "vanilla dark oak plank control",
+      "sample": "corresponding side on the same screen",
+      "observation": "same visible pattern"
+    }
+  ],
+  "textureLimits": [
+    "No pixel hashes",
+    "No all-face comparison"
+  ],
+  "placement": [
+    {
+      "attempt": 1,
+      "item": "jsoncheck:placer_control",
+      "useOn": null,
+      "target": "stone top face",
+      "beforeBlock": "air",
+      "afterBlock": "dirt",
+      "beforeCount": 2,
+      "afterCount": 1
+    },
+    {
+      "attempt": 2,
+      "status": "positive control submitted; expected block not confirmed"
+    },
+    {
+      "attempt": 3,
+      "status": "positive control submitted; expected block not confirmed"
+    },
+    {
+      "attempt": 4,
+      "status": "not executed"
+    }
+  ],
+  "restored": [
+    "Test cells",
+    "First hotbar slot",
+    "Original world behavior-pack binding bytes"
+  ]
+}

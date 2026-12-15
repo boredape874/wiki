@@ -595,3 +595,9 @@ Two dedicated worlds on Windows BDS 1.26.70.3 saved an oak stair and its east-ad
 Two dedicated worlds on Windows BDS 1.26.70.3 used a pack declaring stable `@minecraft/server` 2.12.0 to compare independently authored chest structures. `minecraft:stone` and `minecraft:farmland` passed item lookup and the `replaceitem block` control. `minecraft:lit_furnace` was absent from item lookup, and argument parsing in both `give` and `replaceitem block` rejected that identifier.
 
 The structure chest slot read back as one `minecraft:lit_furnace` with `Name` alone and with both `Name` and `Block` supplied. The dedicated server had no players connected. The comparison covers argument parsing and chest readback. Display, equipping, and use remain unmeasured.
+
+### Vanilla texture references in the Windows client
+
+In a dedicated Windows Bedrock 1.26.70.3 world, the loader log showed the UUID for `JSON Loader Controls` 1.0.0, and the tester confirmed the IDs of two custom blocks and two vanilla controls. On the same screen and corresponding side, the custom block referencing `chiseled_packed_ice` showed the same pattern as the vanilla ice control. The one referencing `dark_oak_planks` showed the same pattern as the vanilla plank control. The test pack provides no definitions for those textures. This was a visual comparison of the sampled sides. Pixel hashes and equivalence on every face remain unverified. The earlier BDS record covers registration and ID readback.
+
+In one placement attempt with the control item that omits `use_on`, use on the top face of stone changed air to dirt and reduced the stack from two to one. The expected block was not confirmed in two subsequent positive controls, and a fourth attempt was not run. Placement enforcement by `use_on` remains undetermined.
