@@ -320,3 +320,13 @@ The probe ran in two independent worlds on Windows BDS 1.26.65.1 with stable Scr
 - The `in_block` condition in `minecraft:environment_sensor` triggered only for the entity positioned inside the named custom block. Stone and air were negative controls. This sampled detection at fixed starting positions.
 
 Load `addons/re12-probes/fixtures/entity-signals` in a dedicated world and run `scriptevent re12:batch` from the console. Raw positions, velocities, and properties are in `addons/re12-probes/results/bds-entity-signals-1-26-65-1.json`.
+
+### Ground pursuit after changing a movement component group
+
+The component reference describes the `minecraft:movement` value as the entity's movement speed. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/entitycomponents/minecraftcomponent_movement)
+
+In two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0, a custom entity pursued an armor stand on flat ground. The group installed by `re12:speed_up` changed only `minecraft:movement` from 0.1 to 0.2. The API read about 0.1 at tick 0 and 0.2 at tick 5 for the treated entity.
+
+After 40 ticks in both worlds, X displacement was about 0.553 blocks for the baseline and 2.300 for the treatment. The entity in the lane without a target stayed still. From tick 35 to tick 40 the two X displacements were about 0.108 and 0.432 blocks, so the measured displacement in this pursuit setup did not scale by the component's factor of two. Player sprinting was outside the test.
+
+Load `addons/re12-probes/fixtures/movement-groups` in a dedicated world and run `scriptevent re12:batch`. Raw coordinates and component reads are in `addons/re12-probes/results/bds-movement-groups-1-26-65-1.json`.

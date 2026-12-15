@@ -320,3 +320,13 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 독립 월드 두 곳으로
 - `minecraft:environment_sensor`의 `in_block`에 커스텀 블록 식별자를 주자 해당 블록 안에서만 센서 이벤트가 기록됐다. 돌과 공기는 각각 음성 대조였다. 시험은 진입 여부가 아닌 시작 위치에서의 감지를 관찰했다.
 
 전용 월드에서 `addons/re12-probes/fixtures/entity-signals`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 좌표와 속도, 속성은 `addons/re12-probes/results/bds-entity-signals-1-26-65-1.json`에 있다.
+
+### 컴포넌트 그룹으로 바꾼 지상 추적 이동
+
+공식 컴포넌트 문서는 `minecraft:movement`의 `value`를 엔티티 이동 속도로 정의한다. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/entitycomponents/minecraftcomponent_movement)
+
+Windows BDS 1.26.65.1과 안정 Script API 2.6.0의 독립 월드 두 곳에서 커스텀 엔티티가 평지의 갑옷 거치대를 추적하게 했다. `re12:speed_up` 이벤트가 추가하는 그룹은 `minecraft:movement`만 0.1에서 0.2로 바꿨다. 처리군의 API 조회값은 0틱에 약 0.1, 5틱에 약 0.2였다.
+
+두 월드 모두 40틱 후 기본군은 X 방향으로 약 0.553칸, 처리군은 약 2.300칸 이동했다. 표적이 없는 칸의 엔티티는 제자리에 있었다. 35~40틱 사이의 X 이동량도 약 0.108칸과 0.432칸으로, 이 추적 설정에서 관측한 이동량은 컴포넌트 값의 2배 비율과 달랐다. 플레이어 달리기는 측정 범위 밖이다.
+
+전용 월드에서 `addons/re12-probes/fixtures/movement-groups`를 사용하고 `scriptevent re12:batch`를 실행한다. 시점별 좌표와 컴포넌트 조회값은 `addons/re12-probes/results/bds-movement-groups-1-26-65-1.json`에 있다.
