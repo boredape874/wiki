@@ -37,10 +37,12 @@ Create files only under addons/probe-offset/ in this worktree.
 Use the official schema and make new solid-color assets. Compare an X-offset block with a zero-offset control.
 Build both packs. Verify that both load in a disposable single-player world. Measure three positions from a fixed camera and repeat after rejoining.
 Record the game build, renderer, observations and limits in the README. Keep display outlines separate from physical collision.
-Mark unobserved behavior as unmeasured. Do not change other worlds or global settings. Do not install, delete, or push without approval.
+If the Tester predicts the expected result but none of the target controls appears in the game HUD, record the test pack as unconfirmed and the behavior as unmeasured, not as a mismatch.
 ```
 
-Put recurring procedures in a skill, such as the repository's `skills/bedrock-addon-probe/SKILL.md`. `AGENTS.md` holds repository conventions, a prompt defines the current job and scope, and a skill packages a repeatable workflow. MCP connects tools; it is not an instruction file.
+For the handoff, assign repeated runs and simple file edits to a lightweight model. Reserve a stronger model for tracing disagreements and reviewing evidence. Give both the same raw results and scope limits.
+
+Put recurring procedures in a skill, such as the repository's `skills/bedrock-addon-probe/SKILL.md`. `AGENTS.md` holds repository conventions, a prompt defines the current job and scope, and a skill packages a repeatable workflow. MCP connects tools; it is not an instruction file. Reuse the verified client and BDS folder, changing only the approved isolated world and test pack connection. See the [debugging guide](../scripting/debugging-and-tooling.mdx) for server setup and log checks.
 
 ## Acceptance criteria
 
@@ -50,3 +52,4 @@ Put recurring procedures in a skill, such as the repository's `skills/bedrock-ad
 4. Document new assets and reproducible results. Preserve public-source attribution or license terms where required, and confirm cleanup scope first.
 
 See the [debugging guide](../scripting/debugging-and-tooling.mdx) and [pack delivery and debugging](./pack-delivery-debugging.mdx).
+
