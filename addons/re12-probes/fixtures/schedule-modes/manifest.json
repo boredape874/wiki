@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 scheduler mode comparison",
+    "description": "Isolated command semantics probe",
+    "uuid": "c2b24b76-e676-4ded-866c-cbbf071b6cd1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e260414c-9bef-4fb7-bd10-fe55a0b69a8f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "18617623-9c9d-46b9-930b-97549e3c64e7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

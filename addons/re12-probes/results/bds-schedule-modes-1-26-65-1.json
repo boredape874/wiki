@@ -1,0 +1,104 @@
+{
+  "server": "Windows BDS 1.26.65.1",
+  "api": "2.6.0",
+  "worlds": [
+    [
+      {
+        "kind": "submit",
+        "mode": "append",
+        "delay": 4,
+        "successCount": 1,
+        "tick": 2
+      },
+      {
+        "kind": "submit",
+        "mode": "append",
+        "delay": 8,
+        "successCount": 1,
+        "tick": 2
+      },
+      {
+        "kind": "hit",
+        "mode": "append",
+        "tick": 6
+      },
+      {
+        "kind": "hit",
+        "mode": "append",
+        "tick": 10
+      },
+      {
+        "kind": "submit",
+        "mode": "replace",
+        "delay": 4,
+        "successCount": 1,
+        "tick": 22
+      },
+      {
+        "kind": "submit",
+        "mode": "replace",
+        "delay": 8,
+        "successCount": 1,
+        "tick": 22
+      },
+      {
+        "kind": "hit",
+        "mode": "replace",
+        "tick": 30
+      },
+      {
+        "kind": "done",
+        "tick": 42
+      }
+    ],
+    [
+      {
+        "kind": "submit",
+        "mode": "append",
+        "delay": 4,
+        "successCount": 1,
+        "tick": 2
+      },
+      {
+        "kind": "submit",
+        "mode": "append",
+        "delay": 8,
+        "successCount": 1,
+        "tick": 2
+      },
+      {
+        "kind": "hit",
+        "mode": "append",
+        "tick": 6
+      },
+      {
+        "kind": "hit",
+        "mode": "append",
+        "tick": 10
+      },
+      {
+        "kind": "submit",
+        "mode": "replace",
+        "delay": 4,
+        "successCount": 1,
+        "tick": 22
+      },
+      {
+        "kind": "submit",
+        "mode": "replace",
+        "delay": 8,
+        "successCount": 1,
+        "tick": 22
+      },
+      {
+        "kind": "hit",
+        "mode": "replace",
+        "tick": 30
+      },
+      {
+        "kind": "done",
+        "tick": 42
+      }
+    ]
+  ]
+}
