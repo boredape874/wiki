@@ -1,0 +1,315 @@
+{
+  "server": "Windows BDS 1.26.65.1",
+  "api": "2.6.0",
+  "rows": [
+    {
+      "name": "empty_0",
+      "result": {
+        "before": 0,
+        "after": 0,
+        "block": "minecraft:gold_block",
+        "success": 1
+      }
+    },
+    {
+      "name": "empty_1",
+      "result": {
+        "before": 0,
+        "after": 1,
+        "block": "minecraft:gold_block",
+        "success": 1
+      }
+    },
+    {
+      "name": "stone_0",
+      "result": {
+        "before": 0,
+        "after": 0,
+        "block": "minecraft:stone",
+        "success": 1
+      }
+    },
+    {
+      "name": "stone_1",
+      "result": {
+        "before": 0,
+        "after": 1,
+        "block": "minecraft:stone",
+        "success": 1
+      }
+    },
+    {
+      "name": "title16",
+      "result": {
+        "error": null,
+        "memory": {
+          "title": "AAAAAAAAAAAAAAAA",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "AAAAAAAAAAAAAAAA",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "title17",
+      "result": {
+        "error": {
+          "type": "BookError",
+          "reason": "ExceedsTitleLength"
+        },
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "hangul5",
+      "result": {
+        "error": null,
+        "memory": {
+          "title": "\uac00\uac00\uac00\uac00\uac00",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "\uac00\uac00\uac00\uac00\uac00",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "hangul6",
+      "result": {
+        "error": {
+          "type": "BookError",
+          "reason": "ExceedsTitleLength"
+        },
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "mixedTitle16",
+      "result": {
+        "error": null,
+        "memory": {
+          "title": "\uac00\uac00\uac00\uac00\uac00a",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "\uac00\uac00\uac00\uac00\uac00a",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "mixedTitle17",
+      "result": {
+        "error": {
+          "type": "BookError",
+          "reason": "ExceedsTitleLength"
+        },
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "mixedPage256",
+      "result": {
+        "error": null,
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "mixedPage257",
+      "result": {
+        "error": {
+          "type": "BookPageContentError",
+          "reason": "ExceedsMaxPageLength"
+        },
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 0,
+          "exactPages": false
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 0,
+          "exactPages": false
+        }
+      }
+    },
+    {
+      "name": "page256",
+      "result": {
+        "error": null,
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "page257",
+      "result": {
+        "error": {
+          "type": "BookPageContentError",
+          "reason": "ExceedsMaxPageLength"
+        },
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 0,
+          "exactPages": false
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 0,
+          "exactPages": false
+        }
+      }
+    },
+    {
+      "name": "page85ko",
+      "result": {
+        "error": null,
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 1,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "page86ko",
+      "result": {
+        "error": {
+          "type": "BookPageContentError",
+          "reason": "ExceedsMaxPageLength"
+        },
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 0,
+          "exactPages": false
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 0,
+          "exactPages": false
+        }
+      }
+    },
+    {
+      "name": "count50",
+      "result": {
+        "error": null,
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 50,
+          "exactPages": true
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 50,
+          "exactPages": true
+        }
+      }
+    },
+    {
+      "name": "count51",
+      "result": {
+        "error": {
+          "type": "BookError",
+          "reason": "ExceedsMaxPages"
+        },
+        "memory": {
+          "title": "",
+          "signed": true,
+          "count": 0,
+          "exactPages": false
+        },
+        "slot": {
+          "title": "",
+          "signed": true,
+          "count": 0,
+          "exactPages": false
+        }
+      }
+    }
+  ]
+}

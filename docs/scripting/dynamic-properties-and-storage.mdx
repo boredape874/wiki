@@ -173,3 +173,9 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
 빈 무염색 셜커와 막대기 3개를 담은 셜커를 각각 `setblock … air destroy`로 부쉈다. 드롭을 위쪽 발사기로 다시 놓자 첫 슬롯은 각각 비어 있거나 막대기 3개였다. 상자 수레에 셜커와 내구성 I 곡괭이를 넣고 `structure save … true disk false`로 저장한 뒤 빈 위치에 불러왔다. 수레는 하나 생겼고 원본 아래의 돌은 복원되지 않았다. 곡괭이의 손상값·로어·마법부여와, 복원된 셜커를 다시 놓아 읽은 첫 슬롯이 원본과 일치했다. 명령 인수의 순서는 [공식 structure 문서](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/structure?view=minecraft-bedrock-stable)에서 확인할 수 있다.
 
 월드 동적 속성은 ASCII와 한글 혼합 문자열 모두 UTF-8 32767바이트를 그대로 저장했다. 32768바이트에서는 `ArgumentOutOfBoundsError`가 발생했고 기존 대조값이 남았다. 엔티티·아이템 속성과 재시작 후 보존은 이 시험에서 측정하지 않았다.
+
+## 빈 구조물 팔레트와 책 슬롯 대조
+
+Windows BDS 1.26.65.1에서 1×1×1 구조물 네 개를 금 블록 위에 각각 불러왔다. 파일에서 다시 읽은 블록 팔레트 길이는 0 또는 1, 갑옷 거치대 엔티티 수는 0 또는 1이었다. 빈 팔레트와 블록 인덱스 -1 조합은 대상 금 블록을 보존했다. 돌 팔레트와 인덱스 0은 금을 돌로 바꿨다. 두 경우 모두 엔티티 목록에 거치대를 넣었을 때만 한 대 생겼다.
+
+서버 API 2.6.0의 `written_book`을 변수로 유지하고 제목과 페이지를 설정한 뒤 통 슬롯 0에 넣어 다시 읽었다. ASCII와 한글 혼합 문자열 모두 제목 16바이트와 페이지 256바이트가 그대로 저장됐다. 17바이트 제목은 `ExceedsTitleLength`, 257바이트 페이지는 `ExceedsMaxPageLength`, 51페이지는 `ExceedsMaxPages`로 거절됐다. 50페이지 대조는 모두 원문과 일치했다. 실패한 제목은 빈 제목과 기존 한 페이지, 실패한 페이지 입력은 0페이지로 읽혔다. 메모리와 슬롯에서 읽은 값은 14개 조건 모두 같았다. [공식 책 컴포넌트 API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/itembookcomponent?view=minecraft-bedrock-stable)
