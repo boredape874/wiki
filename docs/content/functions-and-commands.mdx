@@ -329,3 +329,13 @@ EMPTY [ALPHA][BRAVO][CHARLIE][%4]
 ```
 
 결과는 이 빌드의 인라인 형식과 객체형 `with`에 한정한다. 번역 키나 배열형 `with`는 별도로 검증하지 않았다.
+
+### 인라인 rawtext의 0번 자리표시자
+
+Windows Bedrock 1.26.70.3의 채팅에서 다음 세 명령을 같은 문자열 배열로 비교했다. 출력은 차례대로 `IDX0 [%0]`, `IDX1 [ALPHA]`, `IDX2 [BRAVO]`였다. `%%0`은 인자를 선택하지 않았고, 퍼센트 하나가 남은 `%0`이 그대로 표시됐다. 이 시험의 입력은 고정된 인라인 문자열이었다. 점수로 인덱스를 조립하는 경로는 미측정이다. [Microsoft Learn rawtext 형식](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson)
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"IDX0 [%%0]","with":["ALPHA","BRAVO"]}]}
+/tellraw @s {"rawtext":[{"translate":"IDX1 [%%1]","with":["ALPHA","BRAVO"]}]}
+/tellraw @s {"rawtext":[{"translate":"IDX2 [%%2]","with":["ALPHA","BRAVO"]}]}
+```

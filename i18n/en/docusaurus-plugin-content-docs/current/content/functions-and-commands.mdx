@@ -329,3 +329,13 @@ EMPTY [ALPHA][BRAVO][CHARLIE][%4]
 ```
 
 The observation covers this build's inline format and object-form `with`. Translation keys and array-form `with` remain untested.
+
+### Index zero in an inline rawtext format
+
+In Windows Bedrock 1.26.70.3 chat, the three commands below used the same string array. The outputs were `IDX0 [%0]`, `IDX1 [ALPHA]`, and `IDX2 [BRAVO]`, respectively. The zero index selected no argument and displayed the literal single-percent token `%0`. This test used fixed inline strings. Building an index from a scoreboard value remains unmeasured. [Microsoft Learn rawtext format](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson)
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"IDX0 [%%0]","with":["ALPHA","BRAVO"]}]}
+/tellraw @s {"rawtext":[{"translate":"IDX1 [%%1]","with":["ALPHA","BRAVO"]}]}
+/tellraw @s {"rawtext":[{"translate":"IDX2 [%%2]","with":["ALPHA","BRAVO"]}]}
+```
