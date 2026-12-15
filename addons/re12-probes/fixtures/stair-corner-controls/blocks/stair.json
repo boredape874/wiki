@@ -1,0 +1,33 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:block": {
+    "description": {
+      "identifier": "cornerprobe:stair",
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:vertical_half"
+          ]
+        },
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:corner_and_cardinal_direction"
+          ],
+          "blocks_to_corner_with": [
+            {
+              "tags": "q.any_tag('minecraft:cornerable_stairs')"
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:tags": [
+        "minecraft:cornerable_stairs"
+      ],
+      "minecraft:support": {
+        "shape": "stair"
+      }
+    }
+  }
+}

@@ -404,6 +404,8 @@ The `direction-controls` fixture ran in two fresh flat worlds under stable API 2
 
 With only east enabled, the eastern oak fence alone reported `connection_west: true` at both 0° and 90° Y rotation. Keeping 90° and enabling north instead made only the northern fence report `connection_south: true`. Air and the custom neighbor control showed no true connection state. The stable world could not resolve the custom stair permutation, so no corner behavior was measured. Coordinates and states are in `bds-direction-controls-1-26-70-3.json`.
 
+**Corner-state follow-up.** A fresh flat Windows BDS 1.26.70.3 world ran stable Script API 2.12.0 with experiments off. A north-facing bottom custom stair declared `minecraft:cornerable_stairs` in the `minecraft:tags` array. Air and stone each left `minecraft:corner` at `none` in all eight arrangements. An identical custom stair and a vanilla oak stair gave matching results across eight arrangements each. Four perpendicular arrangements changed the state to `outer_right`, `outer_left`, `inner_right`, or `inner_left`. The other four stayed `none`. This test read server states. Client appearance and player placement remain unmeasured. See the `stair-corner-controls` fixture and `bds-stair-corner-controls-1-26-70-3.json`.
+
 ### Damage context and command controls on Windows BDS 1.26.70.3
 
 The `bds-three-controls` fixture ran in two fresh flat worlds with stable API 2.12.0. Generate functions with `python generate-functions.py <pack path>` before installation, then issue `scriptevent re12:batch` from the server console.

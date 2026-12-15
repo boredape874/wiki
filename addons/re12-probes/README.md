@@ -115,3 +115,7 @@ In an isolated Windows BDS 1.26.70.3 world, activate both packs and preload the 
 | `renderpair:cull_off` | `13 80 8` |
 
 The RP was linked to the world. Client RP loading, geometry appearance, UV material assignment, and culling were unmeasured.
+
+### Stair corner connections
+
+Enable the standalone behavior pack in `fixtures/stair-corner-controls` in a new flat Windows BDS 1.26.70.3 world with cheats and stable Script API 2.12.0. Preload the cells with `tickingarea add 8 80 5 39 80 23 cornerprobe true` and run `scriptevent cornerprobe:run` from the server console. The probe runs once and compares air, stone, tagged custom stairs, and vanilla oak stairs. [Recorded server states](results/bds-stair-corner-controls-1-26-70-3.json)
