@@ -1,0 +1,96 @@
+{
+  "format_version": "1.17.30",
+  "animation_controllers": {
+    "controller.animation.tc.quarter": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "entered": "1.0"
+            }
+          ]
+        },
+        "entered": {
+          "on_entry": [
+            "/scriptevent tc:quarter entered"
+          ],
+          "transitions": [
+            {
+              "never": "0.0"
+            },
+            {
+              "near_one": "query.time_of_day >= 0.9985 && query.time_of_day <= 0.9995"
+            },
+            {
+              "midnight": "query.time_of_day >= 0.0 && query.time_of_day < 0.0005"
+            },
+            {
+              "after_wrap": "query.time_of_day >= 0.0005 && query.time_of_day < 0.0015"
+            },
+            {
+              "sunrise_quarter": "query.time_of_day >= 0.2495 && query.time_of_day < 0.2505"
+            },
+            {
+              "noon": "query.time_of_day >= 0.4995 && query.time_of_day < 0.5005"
+            },
+            {
+              "sunset": "query.time_of_day >= 0.7495 && query.time_of_day < 0.7505"
+            },
+            {
+              "enum_sunrise": "query.time_of_day >= 0.2078 && query.time_of_day <= 0.2089"
+            },
+            {
+              "outside": "1.0"
+            }
+          ]
+        },
+        "never": {
+          "on_entry": [
+            "/scriptevent tc:quarter never"
+          ]
+        },
+        "near_one": {
+          "on_entry": [
+            "/scriptevent tc:quarter near_one"
+          ]
+        },
+        "midnight": {
+          "on_entry": [
+            "/scriptevent tc:quarter midnight"
+          ]
+        },
+        "after_wrap": {
+          "on_entry": [
+            "/scriptevent tc:quarter after_wrap"
+          ]
+        },
+        "sunrise_quarter": {
+          "on_entry": [
+            "/scriptevent tc:quarter sunrise_quarter"
+          ]
+        },
+        "noon": {
+          "on_entry": [
+            "/scriptevent tc:quarter noon"
+          ]
+        },
+        "sunset": {
+          "on_entry": [
+            "/scriptevent tc:quarter sunset"
+          ]
+        },
+        "enum_sunrise": {
+          "on_entry": [
+            "/scriptevent tc:quarter enum_sunrise"
+          ]
+        },
+        "outside": {
+          "on_entry": [
+            "/scriptevent tc:quarter outside"
+          ]
+        }
+      }
+    }
+  }
+}

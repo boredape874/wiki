@@ -1,0 +1,754 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "time-transition-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "time": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "input": 17976,
+                "before": 17976,
+                "after": 17976,
+                "start": 63,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 64
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "near_one",
+                    "tick": 65
+                  }
+                ]
+              },
+              {
+                "input": 18000,
+                "before": 18000,
+                "after": 18000,
+                "start": 72,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 73
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "midnight",
+                    "tick": 74
+                  }
+                ]
+              },
+              {
+                "input": 18024,
+                "before": 18024,
+                "after": 18024,
+                "start": 81,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 82
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "after_wrap",
+                    "tick": 83
+                  }
+                ]
+              },
+              {
+                "input": 0,
+                "before": 0,
+                "after": 0,
+                "start": 90,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 91
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "sunrise_quarter",
+                    "tick": 92
+                  }
+                ]
+              },
+              {
+                "input": 6000,
+                "before": 6000,
+                "after": 6000,
+                "start": 99,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 100
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "noon",
+                    "tick": 101
+                  }
+                ]
+              },
+              {
+                "input": 12000,
+                "before": 12000,
+                "after": 12000,
+                "start": 108,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 109
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "sunset",
+                    "tick": 110
+                  }
+                ]
+              },
+              {
+                "input": 23000,
+                "before": 23000,
+                "after": 23000,
+                "start": 117,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 118
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "enum_sunrise",
+                    "tick": 119
+                  }
+                ]
+              }
+            ],
+            "original": {
+              "absolute": 63,
+              "time": 63,
+              "cycle": true
+            },
+            "restored": {
+              "absolute": 63,
+              "time": 63,
+              "cycle": true
+            }
+          },
+          "timeline": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "wanted": 18000,
+                "start": 126,
+                "window": 12,
+                "before": 18000,
+                "after": 18000,
+                "elapsed": [
+                  {
+                    "kind": "tc:timeline",
+                    "value": "early",
+                    "tick": 129
+                  },
+                  {
+                    "kind": "tc:timeline",
+                    "value": "late",
+                    "tick": 134
+                  }
+                ],
+                "day": []
+              },
+              {
+                "wanted": 0,
+                "start": 138,
+                "window": 5,
+                "before": 0,
+                "after": 0,
+                "elapsed": [],
+                "day": [
+                  {
+                    "kind": "tc:timeline",
+                    "value": "early",
+                    "tick": 139
+                  }
+                ]
+              },
+              {
+                "wanted": 6000,
+                "start": 143,
+                "window": 5,
+                "before": 6000,
+                "after": 6000,
+                "elapsed": [],
+                "day": [
+                  {
+                    "kind": "tc:timeline",
+                    "value": "late",
+                    "tick": 144
+                  }
+                ]
+              }
+            ],
+            "original": {
+              "absolute": 63,
+              "time": 63,
+              "cycle": true
+            },
+            "restored": {
+              "absolute": 63,
+              "time": 63,
+              "cycle": true
+            }
+          },
+          "cosine": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "i": 0,
+                "issued": 148,
+                "readTick": 149,
+                "value": 0,
+                "linear": 0
+              },
+              {
+                "i": 1,
+                "issued": 149,
+                "readTick": 150,
+                "value": 62,
+                "linear": 500
+              },
+              {
+                "i": 2,
+                "issued": 150,
+                "readTick": 151,
+                "value": 245,
+                "linear": 1000
+              },
+              {
+                "i": 3,
+                "issued": 151,
+                "readTick": 152,
+                "value": 545,
+                "linear": 1500
+              },
+              {
+                "i": 4,
+                "issued": 152,
+                "readTick": 153,
+                "value": 955,
+                "linear": 2000
+              },
+              {
+                "i": 5,
+                "issued": 153,
+                "readTick": 154,
+                "value": 1464,
+                "linear": 2500
+              },
+              {
+                "i": 6,
+                "issued": 154,
+                "readTick": 155,
+                "value": 2061,
+                "linear": 3000
+              },
+              {
+                "i": 7,
+                "issued": 155,
+                "readTick": 156,
+                "value": 2730,
+                "linear": 3500
+              },
+              {
+                "i": 8,
+                "issued": 156,
+                "readTick": 157,
+                "value": 3455,
+                "linear": 4000
+              },
+              {
+                "i": 9,
+                "issued": 157,
+                "readTick": 158,
+                "value": 4218,
+                "linear": 4500
+              },
+              {
+                "i": 10,
+                "issued": 158,
+                "readTick": 159,
+                "value": 5000,
+                "linear": 5000
+              },
+              {
+                "i": 11,
+                "issued": 159,
+                "readTick": 160,
+                "value": 5782,
+                "linear": 5500
+              },
+              {
+                "i": 12,
+                "issued": 160,
+                "readTick": 161,
+                "value": 6545,
+                "linear": 6000
+              },
+              {
+                "i": 13,
+                "issued": 161,
+                "readTick": 162,
+                "value": 7270,
+                "linear": 6500
+              },
+              {
+                "i": 14,
+                "issued": 162,
+                "readTick": 163,
+                "value": 7939,
+                "linear": 7000
+              },
+              {
+                "i": 15,
+                "issued": 163,
+                "readTick": 164,
+                "value": 8536,
+                "linear": 7500
+              },
+              {
+                "i": 16,
+                "issued": 164,
+                "readTick": 165,
+                "value": 9045,
+                "linear": 8000
+              },
+              {
+                "i": 17,
+                "issued": 165,
+                "readTick": 166,
+                "value": 9455,
+                "linear": 8500
+              },
+              {
+                "i": 18,
+                "issued": 166,
+                "readTick": 167,
+                "value": 9755,
+                "linear": 9000
+              },
+              {
+                "i": 19,
+                "issued": 167,
+                "readTick": 168,
+                "value": 9938,
+                "linear": 9500
+              },
+              {
+                "i": 20,
+                "issued": 168,
+                "readTick": 169,
+                "value": 10000,
+                "linear": 10000
+              }
+            ],
+            "initial": -1
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 20:07:10:744 INFO] Pack Stack - [00] Time Transition Controls (id: 8190a0de-1f18-4163-b68d-455964269b82, version: 1.0.0) @ behavior_packs/tc70-1-5b8ff57d"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "time-transition-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "time": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "input": 17976,
+                "before": 17976,
+                "after": 17976,
+                "start": 63,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 64
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "near_one",
+                    "tick": 65
+                  }
+                ]
+              },
+              {
+                "input": 18000,
+                "before": 18000,
+                "after": 18000,
+                "start": 72,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 73
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "midnight",
+                    "tick": 74
+                  }
+                ]
+              },
+              {
+                "input": 18024,
+                "before": 18024,
+                "after": 18024,
+                "start": 81,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 82
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "after_wrap",
+                    "tick": 83
+                  }
+                ]
+              },
+              {
+                "input": 0,
+                "before": 0,
+                "after": 0,
+                "start": 90,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 91
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "sunrise_quarter",
+                    "tick": 92
+                  }
+                ]
+              },
+              {
+                "input": 6000,
+                "before": 6000,
+                "after": 6000,
+                "start": 99,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 100
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "noon",
+                    "tick": 101
+                  }
+                ]
+              },
+              {
+                "input": 12000,
+                "before": 12000,
+                "after": 12000,
+                "start": 108,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 109
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "sunset",
+                    "tick": 110
+                  }
+                ]
+              },
+              {
+                "input": 23000,
+                "before": 23000,
+                "after": 23000,
+                "start": 117,
+                "signals": [
+                  {
+                    "kind": "tc:quarter",
+                    "value": "entered",
+                    "tick": 118
+                  },
+                  {
+                    "kind": "tc:quarter",
+                    "value": "enum_sunrise",
+                    "tick": 119
+                  }
+                ]
+              }
+            ],
+            "original": {
+              "absolute": 63,
+              "time": 63,
+              "cycle": true
+            },
+            "restored": {
+              "absolute": 63,
+              "time": 63,
+              "cycle": true
+            }
+          },
+          "timeline": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "wanted": 18000,
+                "start": 126,
+                "window": 12,
+                "before": 18000,
+                "after": 18000,
+                "elapsed": [
+                  {
+                    "kind": "tc:timeline",
+                    "value": "early",
+                    "tick": 129
+                  },
+                  {
+                    "kind": "tc:timeline",
+                    "value": "late",
+                    "tick": 134
+                  }
+                ],
+                "day": []
+              },
+              {
+                "wanted": 0,
+                "start": 138,
+                "window": 5,
+                "before": 0,
+                "after": 0,
+                "elapsed": [],
+                "day": [
+                  {
+                    "kind": "tc:timeline",
+                    "value": "early",
+                    "tick": 139
+                  }
+                ]
+              },
+              {
+                "wanted": 6000,
+                "start": 143,
+                "window": 5,
+                "before": 6000,
+                "after": 6000,
+                "elapsed": [],
+                "day": [
+                  {
+                    "kind": "tc:timeline",
+                    "value": "late",
+                    "tick": 144
+                  }
+                ]
+              }
+            ],
+            "original": {
+              "absolute": 63,
+              "time": 63,
+              "cycle": true
+            },
+            "restored": {
+              "absolute": 63,
+              "time": 63,
+              "cycle": true
+            }
+          },
+          "cosine": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "i": 0,
+                "issued": 148,
+                "readTick": 149,
+                "value": 0,
+                "linear": 0
+              },
+              {
+                "i": 1,
+                "issued": 149,
+                "readTick": 150,
+                "value": 62,
+                "linear": 500
+              },
+              {
+                "i": 2,
+                "issued": 150,
+                "readTick": 151,
+                "value": 245,
+                "linear": 1000
+              },
+              {
+                "i": 3,
+                "issued": 151,
+                "readTick": 152,
+                "value": 545,
+                "linear": 1500
+              },
+              {
+                "i": 4,
+                "issued": 152,
+                "readTick": 153,
+                "value": 955,
+                "linear": 2000
+              },
+              {
+                "i": 5,
+                "issued": 153,
+                "readTick": 154,
+                "value": 1464,
+                "linear": 2500
+              },
+              {
+                "i": 6,
+                "issued": 154,
+                "readTick": 155,
+                "value": 2061,
+                "linear": 3000
+              },
+              {
+                "i": 7,
+                "issued": 155,
+                "readTick": 156,
+                "value": 2730,
+                "linear": 3500
+              },
+              {
+                "i": 8,
+                "issued": 156,
+                "readTick": 157,
+                "value": 3455,
+                "linear": 4000
+              },
+              {
+                "i": 9,
+                "issued": 157,
+                "readTick": 158,
+                "value": 4218,
+                "linear": 4500
+              },
+              {
+                "i": 10,
+                "issued": 158,
+                "readTick": 159,
+                "value": 5000,
+                "linear": 5000
+              },
+              {
+                "i": 11,
+                "issued": 159,
+                "readTick": 160,
+                "value": 5782,
+                "linear": 5500
+              },
+              {
+                "i": 12,
+                "issued": 160,
+                "readTick": 161,
+                "value": 6545,
+                "linear": 6000
+              },
+              {
+                "i": 13,
+                "issued": 161,
+                "readTick": 162,
+                "value": 7270,
+                "linear": 6500
+              },
+              {
+                "i": 14,
+                "issued": 162,
+                "readTick": 163,
+                "value": 7939,
+                "linear": 7000
+              },
+              {
+                "i": 15,
+                "issued": 163,
+                "readTick": 164,
+                "value": 8536,
+                "linear": 7500
+              },
+              {
+                "i": 16,
+                "issued": 164,
+                "readTick": 165,
+                "value": 9045,
+                "linear": 8000
+              },
+              {
+                "i": 17,
+                "issued": 165,
+                "readTick": 166,
+                "value": 9455,
+                "linear": 8500
+              },
+              {
+                "i": 18,
+                "issued": 166,
+                "readTick": 167,
+                "value": 9755,
+                "linear": 9000
+              },
+              {
+                "i": 19,
+                "issued": 167,
+                "readTick": 168,
+                "value": 9938,
+                "linear": 9500
+              },
+              {
+                "i": 20,
+                "issued": 168,
+                "readTick": 169,
+                "value": 10000,
+                "linear": 10000
+              }
+            ],
+            "initial": -1
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 20:07:22:347 INFO] Pack Stack - [00] Time Transition Controls (id: 8190a0de-1f18-4163-b68d-455964269b82, version: 1.0.0) @ behavior_packs/tc70-1-5b8ff57d"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

@@ -541,3 +541,13 @@ The `loader-boundary-controls` fixture uses stable API 2.12.0. Attach either `al
 - **Vertical speed:** The query could not be resolved in `set_property`. A separate `vertical-query-transitions` fixture used predicates without assignment in the same two dedicated worlds. A stationary entity only emitted `zero`; falling and rising entities emitted `falling` and `rising` after the initial `zero`. The branches agreed with the separately sampled API velocity signs. This trial did not read the query's numerical magnitude. [Official vertical speed query reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_vertical_speed)
 
 See `bds-loader-boundary-controls-1-26-70-3.json` for raw observations.
+
+### BP clock transitions and animation timing on Windows BDS 1.26.70.3
+
+Run `scriptevent re12:batch` with `time-transition-controls` under stable API 2.12.0. Both fresh flat worlds held the requested times and restored initial absolute time, time of day, and daylight cycle after each clock case.
+
+- **Clock query:** The BP transition conditions placed numeric times `18000`, `0`, `6000`, and `12000` in MoLang intervals `[0, 0.0005)`, `[0.2495, 0.2505)`, `[0.4995, 0.5005)`, and `[0.7495, 0.7505)` respectively. `17976` and `18024` fell near `0.999` and `0.001`, while API `Sunrise=23000` fell near `0.2083`. Each reading followed the entry marker, and the false branch did not fire. These are interval observations. The earlier `set_property` context rejected the same query at load time.
+- **Animation time:** A default BP timeline with markers at `0.125` and `0.375` signaled at +3 and +8 ticks after spawn while the world clock held midnight. With `anim_time_update: query.time_of_day`, the same timeline emitted neither marker in that 12-tick window. Setting the world clock to `0` and `6000` yielded the first and second markers on the next receipt tick respectively. This trial compares fixed times and manual changes.
+- **Cosine interpolation:** Evaluating `0.5 × (1 − cos(180 × progress))` in 20 steps from 0 to 1 yielded scaled integer values of `0`, `5000`, and `10000` at the first, middle, and last samples. The first increment was `62` and the increment into the midpoint was `782`. First and last reads were separated by 20 server ticks. Client interpolation and wall-clock duration remain unmeasured.
+
+See `bds-time-transition-controls-1-26-70-3.json` for raw intervals, receipt ticks, and restoration checks.
