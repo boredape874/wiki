@@ -201,3 +201,9 @@ The `"format_version"` at the top of a file is not the game version but the synt
 - [Resource pack delivery](../server/resource-pack-delivery.mdx): [Server-side pack processing](../server/resource-pack-delivery.mdx#server-side-pack-processing), [Pack encryption and CDN](../server/resource-pack-delivery.mdx#pack-encryption-and-cdn-community)
 - [Version scheme and releases](../basics/versions.mdx): [Windows GDK paths](../basics/versions.mdx#windows-gdk-transition-121120), [Stable combinations](../basics/versions.mdx#recommended-stable-combinations-by-period)
 - [Debugging, validation and version management](../json-ui/debugging-and-versions.mdx#reading-logs): DBG-18, DBG-33
+
+### World-local behavior pack folders and dependencies
+
+Two fresh dedicated worlds on Windows BDS 1.26.70.3 stored the test behavior packs inside their own world folders. Of the two packs listed in `world_behavior_packs.json`, the primary pack under `behavior_packs/` appeared in the startup pack stack and its script started. The listed pack under `behavior_pack/` produced a warning that it could not be found and was ignored. The primary manifest declared stable `@minecraft/server` 2.12.0.
+
+A data pack under `behavior_packs/` appeared in the stack and its block ID resolved when the primary pack declared its UUID and version as a dependency. The data pack had no separate world-list entry. A block from an unlisted, unreferenced pack in the same folder did not resolve. These observations cover BDS world-folder loading. Client `.mcworld` import remains unmeasured.

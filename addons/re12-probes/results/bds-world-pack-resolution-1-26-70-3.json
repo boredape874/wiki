@@ -1,0 +1,166 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "pack": {
+    "primary": {
+      "header": {
+        "name": "World Pack Resolution primary",
+        "description": "Dedicated world pack resolution controls",
+        "uuid": "f2e4b0f7-b95f-4acd-bf09-2c306ee321e6",
+        "version": [
+          1,
+          0,
+          0
+        ],
+        "min_engine_version": [
+          1,
+          26,
+          70
+        ]
+      },
+      "dependencies": [
+        {
+          "module_name": "@minecraft/server",
+          "version": "2.12.0"
+        },
+        {
+          "uuid": "0e9bc1b7-ccde-4c7c-9649-af37db460c2d",
+          "version": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "manifestSha256": "6c00a97ff5b6656ebb6ca760909d3e81bc652bb962e6f9b20c5c2f018f92c7a6",
+      "worldFolder": "behavior_packs",
+      "listedInWorld": true
+    },
+    "singular": {
+      "header": {
+        "name": "World Pack Resolution singular",
+        "description": "Dedicated world pack resolution controls",
+        "uuid": "69929563-2bdc-4efb-a529-5542ed0dbef2",
+        "version": [
+          1,
+          0,
+          0
+        ],
+        "min_engine_version": [
+          1,
+          26,
+          70
+        ]
+      },
+      "dependencies": [
+        {
+          "module_name": "@minecraft/server",
+          "version": "2.12.0"
+        }
+      ],
+      "manifestSha256": "2dc9df913f3e446c326b24a287de59e50c692ddfc66d8566d96122a0fad0a5ec",
+      "worldFolder": "behavior_pack",
+      "listedInWorld": true
+    },
+    "dependency": {
+      "header": {
+        "name": "World Pack Resolution dependency",
+        "description": "Dedicated world pack resolution controls",
+        "uuid": "0e9bc1b7-ccde-4c7c-9649-af37db460c2d",
+        "version": [
+          1,
+          0,
+          0
+        ],
+        "min_engine_version": [
+          1,
+          26,
+          70
+        ]
+      },
+      "dependencies": [],
+      "manifestSha256": "876a218f3fc037f2dae8d6e295c730809b0f8933f37c0fc2099b58c5a41667e5",
+      "worldFolder": "behavior_packs",
+      "listedInWorld": false
+    },
+    "unlinked": {
+      "header": {
+        "name": "World Pack Resolution unlinked",
+        "description": "Dedicated world pack resolution controls",
+        "uuid": "fe9c206b-c45d-4092-ab28-967f876740e9",
+        "version": [
+          1,
+          0,
+          0
+        ],
+        "min_engine_version": [
+          1,
+          26,
+          70
+        ]
+      },
+      "dependencies": [],
+      "manifestSha256": "2a6f523d8cf0019bfa4aa99ff349099087a6a59341a7629cb1de5b4c5c512a6f",
+      "worldFolder": "behavior_packs",
+      "listedInWorld": false
+    }
+  },
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "rows": [
+        {
+          "id": "minecraft:stone",
+          "resolved": "minecraft:stone"
+        },
+        {
+          "id": "wpr:dependency",
+          "resolved": "wpr:dependency"
+        },
+        {
+          "id": "wpr:unlinked",
+          "error": "Error: Failed to resolve block \"wpr:unlinked\"."
+        }
+      ],
+      "proof": [
+        "[2026-12-15 20:57:46:333 INFO] Version: 1.26.70.3",
+        "[2026-12-15 20:57:47:064 WARN] Configured pack (id: 69929563-2bdc-4efb-a529-5542ed0dbef2, version: 1.0.0) was not found and was ignored",
+        "[2026-12-15 20:57:47:178 INFO] Pack Stack - [00] World Pack Resolution primary (id: f2e4b0f7-b95f-4acd-bf09-2c306ee321e6, version: 1.0.0) @ worlds/run-1/behavior_packs/primary",
+        "[2026-12-15 20:57:47:178 INFO] Pack Stack - [01] World Pack Resolution dependency (id: 0e9bc1b7-ccde-4c7c-9649-af37db460c2d, version: 1.0.0) @ worlds/run-1/behavior_packs/dependency",
+        "[2026-12-15 20:57:47:252 WARN] [Scripting] WPR_PRIMARY_BOOT",
+        "[2026-12-15 20:57:48:841 INFO] Server started.",
+        "Quit correctly"
+      ],
+      "stop": true,
+      "version": "1.26.70.3"
+    },
+    {
+      "rows": [
+        {
+          "id": "minecraft:stone",
+          "resolved": "minecraft:stone"
+        },
+        {
+          "id": "wpr:dependency",
+          "resolved": "wpr:dependency"
+        },
+        {
+          "id": "wpr:unlinked",
+          "error": "Error: Failed to resolve block \"wpr:unlinked\"."
+        }
+      ],
+      "proof": [
+        "[2026-12-15 20:57:49:390 INFO] Version: 1.26.70.3",
+        "[2026-12-15 20:57:50:097 WARN] Configured pack (id: 69929563-2bdc-4efb-a529-5542ed0dbef2, version: 1.0.0) was not found and was ignored",
+        "[2026-12-15 20:57:50:210 INFO] Pack Stack - [00] World Pack Resolution primary (id: f2e4b0f7-b95f-4acd-bf09-2c306ee321e6, version: 1.0.0) @ worlds/run-2/behavior_packs/primary",
+        "[2026-12-15 20:57:50:210 INFO] Pack Stack - [01] World Pack Resolution dependency (id: 0e9bc1b7-ccde-4c7c-9649-af37db460c2d, version: 1.0.0) @ worlds/run-2/behavior_packs/dependency",
+        "[2026-12-15 20:57:50:291 WARN] [Scripting] WPR_PRIMARY_BOOT",
+        "[2026-12-15 20:57:51:850 INFO] Server started.",
+        "Quit correctly"
+      ],
+      "stop": true,
+      "version": "1.26.70.3"
+    }
+  ]
+}
