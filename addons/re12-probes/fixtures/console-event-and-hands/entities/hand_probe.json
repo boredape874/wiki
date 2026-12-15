@@ -1,0 +1,81 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "eh:hand_probe",
+      "is_summonable": true,
+      "properties": {
+        "eh:ran": {
+          "type": "bool",
+          "default": false
+        },
+        "eh:result": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:equippable": {
+        "slots": [
+          {
+            "slot": 0,
+            "accepted_items": [
+              "minecraft:stick"
+            ]
+          },
+          {
+            "slot": 1,
+            "accepted_items": [
+              "minecraft:shield"
+            ]
+          }
+        ]
+      }
+    },
+    "events": {
+      "eh:check": {
+        "sequence": [
+          {
+            "set_property": {
+              "eh:ran": true
+            }
+          },
+          {
+            "filters": {
+              "test": "all_slots_empty",
+              "subject": "self",
+              "operator": "equals",
+              "value": "hand"
+            },
+            "set_property": {
+              "eh:result": 1
+            }
+          },
+          {
+            "filters": {
+              "test": "all_slots_empty",
+              "subject": "self",
+              "operator": "not",
+              "value": "hand"
+            },
+            "set_property": {
+              "eh:result": 2
+            }
+          }
+        ]
+      }
+    }
+  }
+}

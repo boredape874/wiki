@@ -411,3 +411,14 @@ The `bds-three-controls` fixture ran in two fresh flat worlds with stable API 2.
 - In the `damage_sensor` event triggered by attributed `applyDamage`, the `queue_command` target `self` added 11 to the sensor and `other` added 37 to the attacker. Omitting the attacker produced only the sensor's 11 points.
 - Flat and tree dispatch selected the same result for six inputs across a 1,000-score domain. Source lines counted from instrumented node visits were 1,001 for flat, including 1,000 comparisons, and 29–32 for tree, including 18–20 comparisons. Engine counters and timing were outside the trial.
 - For the tested angles, `rym=179,ry=-179` matched the union of `179..180` and `-180..-179`. The API read a requested yaw of `180` back as `-180`. See `bds-three-controls-1-26-70-3.json`.
+
+### Coordinate, property, and event controls on Windows BDS 1.26.70.3
+
+Both packs, `roundtrip-controls` and `console-event-and-hands`, declared stable API 2.12.0. Run `scriptevent re12:batch` from the server console of an isolated world. Both fresh flat worlds produced matching observations.
+
+- **Coordinates.** After confirming the destination chunks were readable, teleporting to X `±12345.678` yielded `±12345.677734375` immediately and two ticks later. Origin and return both read X 0. Scoreboard conversion was outside this trial.
+- **Properties.** The one- and 32-property definitions returned the declared defaults. The tested properties returned the previous value immediately after a write and the requested `0`, `262142`, `262143`, or `1` two ticks later. This covers server reads with both settings of `client_sync`. Client reconstruction and the definition limit remain unmeasured.
+- **Event call.** Direct `subscribe` returned its callback and fired once for the console event. Calling the same method through a transparent Proxy raised `ReferenceError` and produced no callback.
+- **Hand filter.** The custom entity did not expose a Script API equipment component in any of the three conditions. Slot contents and filter results remain unmeasured.
+
+See `bds-roundtrip-event-hands-1-26-70-3.json` for raw results.
