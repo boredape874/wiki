@@ -27,6 +27,8 @@ sources: [private-research, bedrock-wiki, ms-learn, bedrock-notebook, mcbe-web-t
 
 지오메트리의 면별 UV에 `"material_instance": "rim"`을 지정했다면, 블록 정의의 `minecraft:material_instances`에서 같은 이름인 `rim`에 텍스처와 렌더 방식을 지정한다. 면에 대응할 재질 이름은 본 이름과 별도로 지정할 수 있다. 컬링은 블록 정의의 `minecraft:geometry.culling`에 리소스 팩의 `block_culling` 규칙 식별자를 지정한다. Microsoft Learn의 초밥 예제는 `test:sushi_cull`을 참조하며 규칙 쪽에서 본, 큐브, 면을 지정한다. 이 연결은 공개 스키마와 예제에서 확인했다. 실제 화면에서 빠지는 면과 재질 출력은 미측정이다. [고정 26.70.3 재질 문서](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/documentation/Blocks.html#L340-L343) · [컬링 예제](https://learn.microsoft.com/en-us/minecraft/creator/documents/customblockoversized?view=minecraft-bedrock-stable)
 
+**RenderPair 1.0.0 클라이언트 실측.** 새 평지 Windows Bedrock 1.26.70.3 월드에서 같은 칸을 같은 북동쪽 시점으로 보았다. `uv_keys`는 북쪽 면이 빨강, 동쪽 면이 파랑, 윗면이 회색이었고 `uv_base` 대조는 세 면 모두 회색이었다. `cull_a`의 동쪽 면은 공기나 다른 ID인 `cull_b`가 이웃이면 보였다. 같은 `cull_a`가 이웃이면 가까운 칸 경계의 면이 사라졌고 먼 쪽 바깥 면은 그대로 보였다. 지오메트리에서 컬링 규칙을 뺀 `cull_off` 쌍은 두 면 모두 보였다. 화면에서 분리해 판독할 수 있는 면만 비교했다. 하단은 화면 밖이었다. 픽스처와 화면 관측 기록 `client-renderpair-1-26-70-3.json`은 `addons/re12-probes`에 있다.
+
 ## render method 선택
 
 - `opaque`: 불투명. 투명 픽셀이 필요하면 투명 픽셀을 불투명 색으로 바꾼다.

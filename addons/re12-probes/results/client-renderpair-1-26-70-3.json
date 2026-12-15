@@ -1,0 +1,88 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.70.3",
+  "fixture": "RenderPair 1.0.0",
+  "fixtureArchiveSha256": "d80af6898e76d00851f6a7bc3572a9d49e8e5699da443ff37770c0322eb45de8",
+  "world": "fresh flat client test world",
+  "evidence": "Client visual observations with block ID readbacks. PNG frame hashes checked against the capture receipt.",
+  "comparisons": [
+    {
+      "block": "renderpair:uv_keys",
+      "neighbor": "minecraft:air",
+      "view": "north-east, matching test cell and camera",
+      "faces": {
+        "north": "red",
+        "east": "blue",
+        "top": "gray"
+      },
+      "frameSha256": "8a63e6f76e1f61061b0a323cf2c48371dd7f186920587f3d78aacd38d7c3d930"
+    },
+    {
+      "block": "renderpair:uv_base",
+      "neighbor": "minecraft:air",
+      "view": "north-east, matching test cell and camera",
+      "faces": {
+        "north": "gray",
+        "east": "gray",
+        "top": "gray"
+      },
+      "frameSha256": "3f2ab818d99b6f15677e21c2e4576e404c62c605adfdd285f83761594a8b1d4d"
+    },
+    {
+      "block": "renderpair:cull_a",
+      "neighbor": "minecraft:air",
+      "nearEastFace": "visible",
+      "frameSha256": "404a1a3060f161329df2ed5e25e66bddee6d35a881f4864848770f439896aefe"
+    },
+    {
+      "block": "renderpair:cull_a",
+      "neighbor": "renderpair:cull_b",
+      "nearEastFace": "visible",
+      "frameSha256": "138a04259c497dfd5c0afe8caec8eb4ec689f67e1c9a1e95108d5de68739ebeb"
+    },
+    {
+      "block": "renderpair:cull_a",
+      "neighbor": "renderpair:cull_a",
+      "nearEastFace": "absent at near cell boundary",
+      "farOuterEastFace": "visible",
+      "frameSha256": "c275912296cddf39a4404f8713bb9f53f42faac08be19851fb7c94eddc18bc4f"
+    },
+    {
+      "block": "renderpair:cull_off",
+      "neighbor": "renderpair:cull_off",
+      "nearEastFace": "visible",
+      "farOuterEastFace": "visible",
+      "frameSha256": "dd20547b4eb8e6f712baf6c0d3cf3d83c5a22810a0da52867966c0fa0f65be2c"
+    }
+  ],
+  "scope": [
+    "Only visible, separable face areas were scored. The lower area was outside the frame.",
+    "Colors and face visibility are visual readings; no bulk pixel comparison was made."
+  ],
+  "cleanup": {
+    "fixtureCells": [
+      "minecraft:air",
+      "minecraft:air"
+    ],
+    "hudRestored": true,
+    "normalSaveAndExit": true,
+    "existingWorldTouched": false
+  },
+  "dispositions": [
+    {
+      "claim": "Per-face geometry material_instance selects a custom material key",
+      "status": "measured-scoped",
+      "scope": "The tested north and east faces; gray top and three-gray base are the controls."
+    },
+    {
+      "claim": "A same_block culling condition omits a touching face for the same custom block ID",
+      "status": "measured-scoped",
+      "scope": "Only the visible east-face area in the tested alpha-test geometry and paired controls."
+    },
+    {
+      "claim": "A geometry culling identifier is required for application of a rule",
+      "status": "partial",
+      "scope": "The reference and no-rule control distinguish this fixture; the experiment did not establish a universal requirement."
+    }
+  ]
+}

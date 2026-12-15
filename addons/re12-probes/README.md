@@ -114,7 +114,16 @@ In an isolated Windows BDS 1.26.70.3 world, activate both packs and preload the 
 | `renderpair:cull_b` | `12 80 8` |
 | `renderpair:cull_off` | `13 80 8` |
 
-The RP was linked to the world. Client RP loading, geometry appearance, UV material assignment, and culling were unmeasured.
+The RP was linked to the world. This server run measured BP registration and block IDs.
+
+### RenderPair client appearance
+
+In a fresh flat Windows Bedrock 1.26.70.3 world, activate the same RenderPair 1.0.0 BP/RP. Use one cell for the test block and its east neighbor as the second cell. Read both IDs before each capture.
+
+- Compare isolated `uv_keys` and `uv_base` from the same north-east view at the same cell. The observed north/east/top colors were red/blue/gray and gray/gray/gray, respectively.
+- Compare `cull_a` beside air, `cull_b`, and another `cull_a`, then compare a no-rule `cull_off` pair. The near east face disappeared only in the `cull_a` pair, where the far outer face stayed visible. Both faces remained visible for the no-rule pair. Score only visible, separable face areas. The lower area stayed outside the captured view.
+
+Restore both cells and the HUD. The observed run restored both cells to air and saved and exited normally. [Client visual receipt](results/client-renderpair-1-26-70-3.json)
 
 ### Stair corner connections
 
