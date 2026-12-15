@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BDS Three Controls",
+    "description": "Damage context, dispatch, and yaw",
+    "uuid": "816c4341-318b-4bcf-9554-096833295e81",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "fe953ecc-e52d-423c-8cb4-043653c3c85a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "694c2d50-dce8-4608-aaab-44f2922ce523",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

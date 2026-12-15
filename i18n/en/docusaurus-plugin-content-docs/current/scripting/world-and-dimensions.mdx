@@ -403,3 +403,11 @@ A torch set immediately above the default south-facing bottom block with `minecr
 The `direction-controls` fixture ran in two fresh flat worlds under stable API 2.6.0. All six `minecraft:facing_direction` values assigned by `/setblock` read back as assigned. Player placement and rendered `down` rotation remain unmeasured.
 
 With only east enabled, the eastern oak fence alone reported `connection_west: true` at both 0° and 90° Y rotation. Keeping 90° and enabling north instead made only the northern fence report `connection_south: true`. Air and the custom neighbor control showed no true connection state. The stable world could not resolve the custom stair permutation, so no corner behavior was measured. Coordinates and states are in `bds-direction-controls-1-26-70-3.json`.
+
+### Damage context and command controls on Windows BDS 1.26.70.3
+
+The `bds-three-controls` fixture ran in two fresh flat worlds with stable API 2.12.0. Generate functions with `python generate-functions.py <pack path>` before installation, then issue `scriptevent re12:batch` from the server console.
+
+- In the `damage_sensor` event triggered by attributed `applyDamage`, the `queue_command` target `self` added 11 to the sensor and `other` added 37 to the attacker. Omitting the attacker produced only the sensor's 11 points.
+- Flat and tree dispatch selected the same result for six inputs across a 1,000-score domain. Source lines counted from instrumented node visits were 1,001 for flat, including 1,000 comparisons, and 29–32 for tree, including 18–20 comparisons. Engine counters and timing were outside the trial.
+- For the tested angles, `rym=179,ry=-179` matched the union of `179..180` and `-180..-179`. The API read a requested yaw of `180` back as `-180`. See `bds-three-controls-1-26-70-3.json`.
