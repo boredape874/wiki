@@ -1,0 +1,501 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "pack": {
+    "header": {
+      "name": "Container Method Controls",
+      "description": "Console controls for container transfer and contains",
+      "uuid": "21130fe2-bf83-4e6b-850b-f2e4c5fd5ad6",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "min_engine_version": [
+        1,
+        26,
+        70
+      ]
+    },
+    "modules": [
+      {
+        "type": "script",
+        "language": "javascript",
+        "entry": "scripts/main.js",
+        "uuid": "61c4f4fc-1d6b-45ef-8de9-a3130692948e",
+        "version": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "data",
+        "uuid": "fc77fea5-95aa-457e-9920-328049fc2777",
+        "version": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "module_name": "@minecraft/server",
+        "version": "2.12.0"
+      }
+    ],
+    "manifestSha256": "04ce5856d036ab3078ce09f21e12e9d108492da6be4e57366cc52e3ad8c59496",
+    "engineResolvedModuleVersion": null
+  },
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "container-method-controls",
+      "rows": {
+        "transfer": [
+          {
+            "label": "empty",
+            "before": {
+              "tick": 62,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": null,
+              "emptySlots": 27
+            },
+            "returned": null,
+            "immediate": {
+              "tick": 62,
+              "source": null,
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "emptySlots": 26
+            },
+            "next": {
+              "tick": 63,
+              "source": null,
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "emptySlots": 26
+            }
+          },
+          {
+            "label": "partial",
+            "before": {
+              "tick": 63,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 62,
+                "name": null
+              },
+              "emptySlots": 0
+            },
+            "returned": {
+              "type": "minecraft:stone",
+              "amount": 3,
+              "name": null
+            },
+            "immediate": {
+              "tick": 63,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 3,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            },
+            "next": {
+              "tick": 64,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 3,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            }
+          },
+          {
+            "label": "full",
+            "before": {
+              "tick": 64,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            },
+            "returned": {
+              "type": "minecraft:stone",
+              "amount": 5,
+              "name": null
+            },
+            "immediate": {
+              "tick": 64,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            },
+            "next": {
+              "tick": 65,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            }
+          }
+        ],
+        "contains": [
+          {
+            "label": "same",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 5,
+              "name": "Marked"
+            },
+            "contains": true
+          },
+          {
+            "label": "lower",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 1,
+              "name": "Marked"
+            },
+            "contains": true
+          },
+          {
+            "label": "above_stack",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 6,
+              "name": "Marked"
+            },
+            "contains": true
+          },
+          {
+            "label": "above_total",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 11,
+              "name": "Marked"
+            },
+            "contains": true
+          },
+          {
+            "label": "unnamed",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 5,
+              "name": null
+            },
+            "contains": false
+          },
+          {
+            "label": "other_name",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 5,
+              "name": "Other"
+            },
+            "contains": false
+          },
+          {
+            "label": "other_present",
+            "wanted": {
+              "type": "minecraft:dirt",
+              "amount": 4,
+              "name": null
+            },
+            "contains": true
+          },
+          {
+            "label": "absent",
+            "wanted": {
+              "type": "minecraft:stick",
+              "amount": 1,
+              "name": null
+            },
+            "contains": false
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:31:11:437 INFO] Pack Stack - [00] Container Method Controls (id: 21130fe2-bf83-4e6b-850b-f2e4c5fd5ad6, version: 1.0.0) @ behavior_packs/containermethod70-1-93d28825"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:31:11:532 WARN] [Scripting] CMC_BOOT Container Method Controls 1.0.0"
+      ]
+    },
+    {
+      "fixture": "container-method-controls",
+      "rows": {
+        "transfer": [
+          {
+            "label": "empty",
+            "before": {
+              "tick": 62,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": null,
+              "emptySlots": 27
+            },
+            "returned": null,
+            "immediate": {
+              "tick": 62,
+              "source": null,
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "emptySlots": 26
+            },
+            "next": {
+              "tick": 63,
+              "source": null,
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "emptySlots": 26
+            }
+          },
+          {
+            "label": "partial",
+            "before": {
+              "tick": 63,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 62,
+                "name": null
+              },
+              "emptySlots": 0
+            },
+            "returned": {
+              "type": "minecraft:stone",
+              "amount": 3,
+              "name": null
+            },
+            "immediate": {
+              "tick": 63,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 3,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            },
+            "next": {
+              "tick": 64,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 3,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            }
+          },
+          {
+            "label": "full",
+            "before": {
+              "tick": 64,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            },
+            "returned": {
+              "type": "minecraft:stone",
+              "amount": 5,
+              "name": null
+            },
+            "immediate": {
+              "tick": 64,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            },
+            "next": {
+              "tick": 65,
+              "source": {
+                "type": "minecraft:stone",
+                "amount": 5,
+                "name": null
+              },
+              "destination": {
+                "type": "minecraft:stone",
+                "amount": 64,
+                "name": null
+              },
+              "emptySlots": 0
+            }
+          }
+        ],
+        "contains": [
+          {
+            "label": "same",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 5,
+              "name": "Marked"
+            },
+            "contains": true
+          },
+          {
+            "label": "lower",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 1,
+              "name": "Marked"
+            },
+            "contains": true
+          },
+          {
+            "label": "above_stack",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 6,
+              "name": "Marked"
+            },
+            "contains": true
+          },
+          {
+            "label": "above_total",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 11,
+              "name": "Marked"
+            },
+            "contains": true
+          },
+          {
+            "label": "unnamed",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 5,
+              "name": null
+            },
+            "contains": false
+          },
+          {
+            "label": "other_name",
+            "wanted": {
+              "type": "minecraft:stone",
+              "amount": 5,
+              "name": "Other"
+            },
+            "contains": false
+          },
+          {
+            "label": "other_present",
+            "wanted": {
+              "type": "minecraft:dirt",
+              "amount": 4,
+              "name": null
+            },
+            "contains": true
+          },
+          {
+            "label": "absent",
+            "wanted": {
+              "type": "minecraft:stick",
+              "amount": 1,
+              "name": null
+            },
+            "contains": false
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:31:17:582 INFO] Pack Stack - [00] Container Method Controls (id: 21130fe2-bf83-4e6b-850b-f2e4c5fd5ad6, version: 1.0.0) @ behavior_packs/containermethod70-1-93d28825"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:31:17:656 WARN] [Scripting] CMC_BOOT Container Method Controls 1.0.0"
+      ]
+    }
+  ]
+}
