@@ -466,3 +466,13 @@ Two fresh flat worlds used stable API 2.12.0 and `molang-query-controls`. Run `s
 - **Negation and comparison.** With input 0, `!v == 2` and `(!v) == 2` returned 0, while `!(v == 2)` returned 1. `!v == 0` returned 0 as well, but that expression alone does not distinguish the two groupings. Here `v` abbreviates the property lookup expression.
 
 See `bds-molang-query-controls-1-26-70-3.json` for raw observations and the missing-key diagnostics.
+
+### Score and command controls on Windows BDS 1.26.70.3
+
+Two fresh flat worlds ran `score-command-controls` with stable API 2.12.0. Use `bds-three-controls/generate-functions.py` to generate functions into this pack directory, then run `scriptevent re12:batch` from the server console.
+
+- **Dispatch call.** Flat and tree dispatch used the same 1,000-value domain and six representative inputs, alternating call order. Selected values and visit counters matched the controls. `Date.now()` around the synchronous call measured 3–5 ms for flat and 0–1 ms for tree. `system.currentTick` was unchanged within each call. A 0 ms reading is below the clock resolution. This is call elapsed time; whole-server tick time remains unmeasured.
+- **Actual coordinate to score.** Two ticks after requesting X `±12345.678`, the server read back `±12345.677734375`. Scaling the observed position by 1000 and using `Math.round` produced `±12345678`; `Math.trunc` produced `±12345677`. The scoreboard returned those exact integers. Origin and return controls read zero.
+- **Negative subtraction.** With vanilla `/scoreboard players operation` and `-=`, `8 - (-5)` yielded 13 and `-8 - (-5)` yielded -3. Positive and zero operand controls passed. The result is scoped to this command.
+
+See `bds-score-command-controls-1-26-70-3.json` for results from both worlds.
