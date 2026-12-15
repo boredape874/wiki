@@ -302,3 +302,11 @@ On a separate entity, adding a group with a one-second, non-looping `minecraft:t
 Single chests in two Windows BDS 1.26.70.3 worlds compared stacks of three and two of the same custom item using stable `@minecraft/server` 2.12.0. When the names matched or both were absent, `isStackableWith` returned true in both directions and the chest merged the items into a stack of five. Different names or lore returned false in both directions and left stacks of three and two in separate slots.
 
 In a separate control, `setDynamicProperty` threw `UnsupportedFunctionalityError` for an item whose maximum stack size was 64, even with a current amount of one. An item defined with a maximum stack size of one returned the value immediately after the write. Persistence after reload remains unmeasured.
+
+### Observed button and close hook order on an actual NPC
+
+A dedicated Minecraft for Windows 1.26.70.3 world used a test pack declaring stable `@minecraft/server` 2.12.0. The tester assigned the scene to the probe NPC with `/dialogue change` and opened it by right-clicking the NPC. In the button trial, the window closed automatically and chat showed `OPEN → BUTTON → CLOSE`. The script received the events at ticks 271549, 271761, and 271767. In the separate ESC trial, with no button press, chat showed `OPEN → CLOSE` and the script received the events at ticks 271948 and 272137. All five events reported the source type `NPCDialogue`.
+
+The ticks are script callback receipt times. The internal command execution ticks and the exact UI close tick were not measured. A separate `/dialogue open` attempt returned a scene packet while the screen stayed in chat, so it was excluded from the UI result. The tester confirmed removal of the single probe NPC and restoration of the original world behavior-pack binding bytes and SHA-256.
+
+The [official scene properties](https://learn.microsoft.com/en-us/minecraft/creator/documents/npcdialogue?view=minecraft-bedrock-stable#scene-properties) define the condition for each hook. [RE10 V-01 a2](https://github.com/mcbe-dev/wiki/blob/a653cb9/addons/re10-probes/README.md#v-01-npc-dialogue-with-the-player-as-npc) observed automatic button close in the same build using a player in the NPC argument. The follow-up adds a right-clicked NPC and a separate ESC-only control.

@@ -302,3 +302,11 @@ Windows BDS 1.26.70.3의 두 전용 월드에서 안정 `@minecraft/server` 2.12
 Windows BDS 1.26.70.3과 안정 `@minecraft/server` 2.12.0으로 두 월드의 단일 상자에서 같은 커스텀 아이템의 3개·2개 스택을 비교했다. 두 스택의 이름이 같거나 둘 다 이름이 없으면 `isStackableWith`는 양방향에서 참이었고 상자에는 5개가 한 칸에 합쳐졌다. 이름 또는 로어가 다르면 양방향에서 거짓이었고 3개와 2개가 다른 칸에 남았다.
 
 별도 대조에서 현재 수량이 1이어도 최대 스택 크기가 64인 정의에는 `setDynamicProperty`가 `UnsupportedFunctionalityError`를 냈다. 최대 스택 크기 1인 정의에는 같은 값을 쓴 직후 읽을 수 있었다. 저장 후 재로드는 미측정이다.
+
+### 실제 NPC에서 버튼과 닫기 훅의 관측 순서
+
+Minecraft for Windows 1.26.70.3의 전용 월드에서 안정 `@minecraft/server` 2.12.0을 선언한 시험 팩을 사용했다. 시험용 NPC에 `/dialogue change`로 장면을 지정한 뒤 NPC를 우클릭해 열었다. 버튼이 대화를 자동으로 닫은 회차의 채팅은 `OPEN → BUTTON → CLOSE`였다. 스크립트 이벤트 수신 틱은 각각 271549, 271761, 271767이었다. 버튼을 건드리지 않고 ESC로 닫은 회차의 채팅은 `OPEN → CLOSE`였고 수신 틱은 271948, 272137이었다. 다섯 이벤트의 출처는 모두 `NPCDialogue`였다.
+
+틱은 스크립트 콜백이 신호를 받은 시점이다. 명령의 엔진 내부 실행 시각이나 화면이 닫힌 정확한 틱은 이 값으로 판정하지 않는다. 별도 `/dialogue open` 시도에서는 장면 패킷이 돌아왔지만 화면이 채팅에 머물렀으므로 UI 판정에 포함하지 않았다. 시험용 NPC 한 개를 제거했고 월드의 행동 팩 연결은 원래 바이트와 SHA-256 일치를 확인했다.
+
+[공식 장면 속성](https://learn.microsoft.com/en-us/minecraft/creator/documents/npcdialogue?view=minecraft-bedrock-stable#scene-properties)은 각 훅의 조건을 정의한다. [RE10 V-01 a2](https://github.com/mcbe-dev/wiki/blob/a653cb9/addons/re10-probes/README.md#v-01-npc-dialogue-with-the-player-as-npc)는 같은 빌드에서 플레이어를 NPC 인자로 사용한 버튼 자동 닫힘 대조이며, 위 관측은 실제 NPC의 우클릭과 버튼 없는 ESC 대조를 추가한다.
