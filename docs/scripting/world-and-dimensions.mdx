@@ -242,3 +242,13 @@ Windows BDS 1.26.65.1, Script API 2.6.0의 격리 월드 두 곳에서 같은 �
 ### 구조물 저장 시 엔티티 포함 범위
 
 Windows BDS 1.26.65.1과 Script API 2.6.0의 독립 월드 두 곳에서 `createFromWorld`의 `includeEntities`만 바꿨다. 선택 상자 안팎에 서로 다른 태그의 갑옷 거치대를 두고, 두 배치 모두 블록을 제외했다. 목적지에서 배치 전 태그 수는 각각 0이었다. 배치 5틱 뒤 `true`로 저장한 구조물에서는 내부 태그가 1개, 외부 태그가 0개였다. `false`로 저장한 구조물에서는 둘 다 0개였다. [측정값](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-structure-capture-1-26-65-1.json)
+
+### BDS 레이캐스트·전리품·보트 대조
+
+Windows BDS 1.26.65.1과 Script API 2.6.0에서 새 월드 두 곳을 각각 시험했다. 200칸 아래의 돌을 찾는 하향 레이캐스트와 블록 순회는 모두 128회씩 같은 블록을 찾았다. 실행 순서를 번갈아 측정한 16쌍에서 `Date.now()` 기준 레이캐스트는 4–7ms, 순회는 192–263ms였다. 이 값은 공기로 비운 수직 기둥과 해당 서버의 측정값이다.
+
+막대기 하나를 내도록 설정한 커스텀 블록 두 개에 `fill … air destroy`를 실행하자 두 월드에서 각각 막대기 두 개가 나왔다. `replace`에서는 드롭이 없었고, 돌을 파괴한 대조에서는 조약돌 두 개가 나왔다. 두 파괴 조건에서 명령의 `successCount`는 0이었다.
+
+수조에서 빈 보트에 매 틱 Y축으로 −0.03의 충격량을 60회 적용하자 보트의 Y가 두 월드에서 약 1.45칸 내려갔다. 충격량을 주지 않은 보트의 Y는 약 0.05–0.07칸 올라갔다. 이 시험은 서버 좌표만 기록했다.
+
+[Raw data](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-ordinary-bds-1-26-65-1.json)

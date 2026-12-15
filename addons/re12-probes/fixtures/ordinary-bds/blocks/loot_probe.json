@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "re12:loot_probe"
+    },
+    "components": {
+      "minecraft:loot": "loot_tables/blocks/re12_loot_probe.json"
+    }
+  }
+}

@@ -242,3 +242,13 @@ For an armor stand at yaw 0° and 90°, targets placed with local coordinates ah
 ### Entity inclusion when saving structures
 
 In two independent worlds on Windows BDS 1.26.65.1 with Script API 2.6.0, the probe varied `includeEntities` on `createFromWorld`. Differently tagged armor stands were placed inside and outside the selection. Both placements excluded blocks, and both tag counts at each destination started at zero. Five ticks after placement, the structure saved with `true` yielded one inside tag and zero outside tags. The structure saved with `false` yielded zero of either tag. [Recorded results](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-structure-capture-1-26-65-1.json)
+
+### BDS raycast, loot, and boat controls
+
+The probes ran in two fresh worlds on Windows BDS 1.26.65.1 with Script API 2.6.0. A downward raycast and a block scan both found the same stone 200 blocks below on all 128 calls per batch. Across 16 pairs of batches with alternating order, `Date.now()` recorded 4–7 ms for raycasting and 192–263 ms for scanning. These timings describe one cleared vertical column and the server used for the probes.
+
+With two custom blocks configured to drop one stick each, `fill … air destroy` dropped two sticks in each world. The `replace` control dropped nothing and the stone destruction control dropped two cobblestone. The command returned `successCount: 0` in both destruction conditions.
+
+After 60 ticks of applying a Y impulse of −0.03 per tick to an empty boat in a tank, its Y fell about 1.45 blocks in both worlds. The boat without the impulse rose about 0.05–0.07 blocks. The probe recorded server positions.
+
+[Raw data](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-ordinary-bds-1-26-65-1.json)
