@@ -4,7 +4,7 @@ const record = (name, result) => console.warn("STATE_RESULT " + JSON.stringify({
 const wait = ticks => new Promise(resolve => system.runTimeout(resolve, ticks));
 
 world.afterEvents.weatherChange.subscribe(event => {
-  record("weatherChange", { dimension: event.dimension, previous: event.previousWeather, current: event.newWeather });
+  record("weatherChange", { tick: system.currentTick, dimension: event.dimension, previous: event.previousWeather, current: event.newWeather });
 });
 
 system.afterEvents.scriptEventReceive.subscribe(async event => {
@@ -15,27 +15,36 @@ system.afterEvents.scriptEventReceive.subscribe(async event => {
     try { record("command", { command, successCount: run(command).successCount }); }
     catch (error) { record("command", { command, error: error.name, message: error.message }); }
   }
-  const cycle = event.message === "cycle";
-  if (cycle) commandResult("gamerule doWeatherCycle false");
-  record("weatherStart", {
-    mode: cycle ? "doWeatherCycle=false" : "default",
-    tick: system.currentTick,
-    durationSeconds: 60
-  });
-  for (const [index, weather] of ["clear", "rain", "thunder", "clear"].entries()) {
-    const commandTick = system.currentTick;
-    commandResult("weather " + weather + " 60");
-    record("weatherCommand", { mode: cycle ? "doWeatherCycle=false" : "default", index, requested: weather, commandTick, durationSeconds: 60 });
-    await wait(2);
-    const query = run("weather query");
-    record("weather", { mode: cycle ? "doWeatherCycle=false" : "default", requested: weather, getter: typeof dim.getWeather, queryCount: query.successCount, observedTick: system.currentTick });
+  const cycle = event.message === "cycle-true" || event.message === "cycle-false" || event.message === "cycle";
+  const requestedRule = event.message === "cycle-true";
+  const mode = cycle ? "doWeatherCycle=" + requestedRule : "default";
+  const rules = cycle ? world.gameRules : undefined;
+  const originalRule = rules?.doWeatherCycle;
+  if (cycle && typeof originalRule !== "boolean") throw Error("Cannot read doWeatherCycle");
+
+  try {
+    if (rules) rules.doWeatherCycle = requestedRule;
+    record("weatherStart", { mode, originalRule, tick: system.currentTick, durationSeconds: 60 });
+    for (const [index, weather] of ["clear", "rain", "thunder", "clear"].entries()) {
+      const commandTick = system.currentTick;
+      commandResult("weather " + weather + " 60");
+      record("weatherCommand", { mode, index, requested: weather, commandTick, durationSeconds: 60 });
+      await wait(2);
+      const query = run("weather query");
+      record("weather", { mode, requested: weather, getter: typeof dim.getWeather, queryCount: query.successCount, observedTick: system.currentTick });
+    }
+    if (cycle) {
+      record("weatherWindow", { mode, startTick: system.currentTick, durationTicks: 1200 });
+      await wait(1200);
+      record("weatherWindowEnd", { mode, tick: system.currentTick });
+    }
+  } finally {
+    if (rules) {
+      rules.doWeatherCycle = originalRule;
+      record("weatherRuleRestored", { mode, value: rules.doWeatherCycle, tick: system.currentTick });
+    }
   }
-  if (cycle) {
-    record("weatherWindow", { mode: "doWeatherCycle=false", startTick: system.currentTick, durationTicks: 1200 });
-    await wait(1200);
-    record("weatherWindowEnd", { mode: "doWeatherCycle=false", tick: system.currentTick });
-    commandResult("gamerule doWeatherCycle true");
-  }
+  if (cycle) return;
   run("scoreboard objectives add re12_state dummy");
   run("scoreboard players set probe re12_state 1");
   for (const condition of [1, 2]) commandResult("execute if score probe re12_state matches " + condition + " run scoreboard players add probe re12_state 0");
