@@ -1,0 +1,25 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ehc:scaled_without_flag",
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:collision_box": {
+        "width": 0.8,
+        "height": 1
+      },
+      "minecraft:scale": {
+        "value": 9
+      }
+    }
+  }
+}
