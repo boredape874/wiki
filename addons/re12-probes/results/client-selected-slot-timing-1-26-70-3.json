@@ -1,0 +1,111 @@
+{
+  "client": "Minecraft for Windows 1.26.70.3",
+  "api": "2.12.0",
+  "pack": {
+    "header": {
+      "name": "Selected Slot Timing Probe",
+      "description": "Measures selected slot and mainhand visibility in a dedicated test world",
+      "uuid": "ac2c80d1-15aa-459c-a655-db0cec772145",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "min_engine_version": [
+        1,
+        26,
+        70
+      ]
+    },
+    "modules": [
+      {
+        "type": "script",
+        "language": "javascript",
+        "entry": "scripts/main.js",
+        "uuid": "9c9d76a9-c3d9-4e25-873c-e6fba7a98271",
+        "version": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "sha256": "a1ccff1e27b91255d7bcb38348fac16030f824f86f73e7ca21f00f171e53c358"
+  },
+  "entry": "/scriptevent slottiming:run dedicated-world <run>",
+  "evidence": "Normalized observations from the client test report. Absolute ticks and full console lines were not supplied.",
+  "runs": [
+    {
+      "run": 1,
+      "status": "capture preserved",
+      "observations": [
+        {
+          "phase": "control",
+          "offsets": [
+            0,
+            1,
+            2
+          ],
+          "selectedSlotIndex": 0,
+          "mainhand": "minecraft:stick",
+          "amount": 1
+        },
+        {
+          "phase": "change",
+          "offsets": [
+            0,
+            1,
+            2
+          ],
+          "selectedSlotIndex": 1,
+          "mainhand": "minecraft:apple",
+          "amount": 1
+        }
+      ],
+      "done": {
+        "firstIndexOffset": 0,
+        "firstMainhandOffset": 0
+      }
+    },
+    {
+      "run": 2,
+      "status": "submitted; capture not preserved"
+    },
+    {
+      "run": 3,
+      "status": "capture preserved",
+      "observations": [
+        {
+          "phase": "control",
+          "offsets": [
+            0,
+            1,
+            2
+          ],
+          "selectedSlotIndex": 0,
+          "mainhand": "minecraft:stick",
+          "amount": 1
+        },
+        {
+          "phase": "change",
+          "offsets": [
+            0,
+            1,
+            2
+          ],
+          "selectedSlotIndex": 1,
+          "mainhand": "minecraft:apple",
+          "amount": 1
+        }
+      ],
+      "done": {
+        "firstIndexOffset": 0,
+        "firstMainhandOffset": 0
+      }
+    }
+  ],
+  "restoration": {
+    "originalHotbarSlotsEmpty": true,
+    "originalWorldBehaviorPackBindingHashMatched": true
+  }
+}
