@@ -296,3 +296,9 @@ The result covers API readback after a script write. The timing of the visible e
 Two dedicated worlds on Windows BDS 1.26.70.3 used a pack declaring stable `@minecraft/server` 2.12.0 to compare an ordinary zombie's hand states. The initial Script API control stopped when the zombie did not expose the equipment component. In the follow-up, `replaceitem` equipped a stick and shield, and `hasitem` verified each slot before setting up four conditions: empty, main hand only, offhand only, and both. The requested items remained in place before and after sensing, and the tag-only sensor control passed. The `all_slots_empty` filter with `hand` was true only with both hands empty. This result covers the tested zombie and sensor definition.
 
 On a separate entity, adding a group with a one-second, non-looping `minecraft:timer` produced a signal at +21 ticks from the initial add. Reapplying the same group at +10 ticks moved receipt to +31. Removing it at +10 produced no signal by +50. Removing it and adding it again at +14 produced a signal at +35. Both worlds agreed. These ticks measure script-event receipt.
+
+### Custom item stacks and dynamic properties
+
+Single chests in two Windows BDS 1.26.70.3 worlds compared stacks of three and two of the same custom item using stable `@minecraft/server` 2.12.0. When the names matched or both were absent, `isStackableWith` returned true in both directions and the chest merged the items into a stack of five. Different names or lore returned false in both directions and left stacks of three and two in separate slots.
+
+In a separate control, `setDynamicProperty` threw `UnsupportedFunctionalityError` for an item whose maximum stack size was 64, even with a current amount of one. An item defined with a maximum stack size of one returned the value immediately after the write. Persistence after reload remains unmeasured.

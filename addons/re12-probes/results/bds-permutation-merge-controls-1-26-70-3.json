@@ -1,0 +1,376 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "manifestApi": "2.12.0",
+  "pack": {
+    "name": "Permutation and Merge Controls",
+    "description": "Console controls for block state matching and item stack merges",
+    "uuid": "b4e4a393-499d-4744-af8c-be46c8834464",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "manifestSha256": "f5eff35957d516a449afa4fb5e24f0129d2ee211ab35a63274892e77e1a9ac29",
+  "runs": [
+    {
+      "observations": {
+        "merges": [
+          {
+            "label": "amount",
+            "matches": true,
+            "reverse": true,
+            "remainder": null,
+            "slots": [
+              5,
+              null
+            ]
+          },
+          {
+            "label": "same_name",
+            "matches": true,
+            "reverse": true,
+            "remainder": null,
+            "slots": [
+              5,
+              null
+            ]
+          },
+          {
+            "label": "different_name",
+            "matches": false,
+            "reverse": false,
+            "remainder": null,
+            "slots": [
+              3,
+              2
+            ]
+          },
+          {
+            "label": "different_lore",
+            "matches": false,
+            "reverse": false,
+            "remainder": null,
+            "slots": [
+              3,
+              2
+            ]
+          }
+        ],
+        "permutation": {
+          "original": {
+            "pmc:stage": 0,
+            "pmc:lit": true
+          },
+          "changed": {
+            "pmc:stage": 1,
+            "pmc:lit": true
+          },
+          "world": {
+            "pmc:stage": 1,
+            "pmc:lit": true
+          },
+          "checks": [
+            [
+              "pmc:marker",
+              {},
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:lit": true
+              },
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:stage": 1
+              },
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:stage": 0
+              },
+              false
+            ],
+            [
+              "minecraft:stone",
+              {},
+              false
+            ]
+          ]
+        },
+        "dynamic": [
+          {
+            "id": "pmc:token",
+            "amount": 1,
+            "maximum": 64,
+            "error": "UnsupportedFunctionalityError: Unsupported functionality: Cannot set dynamic properties on stackable items."
+          },
+          {
+            "id": "pmc:single",
+            "amount": 1,
+            "maximum": 1,
+            "value": "One"
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 21:03:08:404 INFO] Version: 1.26.70.3",
+        "[2026-12-15 21:03:09:580 INFO] Pack Stack - [00] Permutation and Merge Controls (id: b4e4a393-499d-4744-af8c-be46c8834464, version: 1.0.1) @ behavior_packs/pmc70-796f5ad5",
+        "[2026-12-15 21:03:09:717 WARN] [Scripting] PMC_BOOT Permutation and Merge Controls 1.0.1",
+        "Quit correctly"
+      ],
+      "cleanStop": true,
+      "version": "1.26.70.3"
+    },
+    {
+      "observations": {
+        "merges": [
+          {
+            "label": "amount",
+            "matches": true,
+            "reverse": true,
+            "remainder": null,
+            "slots": [
+              5,
+              null
+            ]
+          },
+          {
+            "label": "same_name",
+            "matches": true,
+            "reverse": true,
+            "remainder": null,
+            "slots": [
+              5,
+              null
+            ]
+          },
+          {
+            "label": "different_name",
+            "matches": false,
+            "reverse": false,
+            "remainder": null,
+            "slots": [
+              3,
+              2
+            ]
+          },
+          {
+            "label": "different_lore",
+            "matches": false,
+            "reverse": false,
+            "remainder": null,
+            "slots": [
+              3,
+              2
+            ]
+          }
+        ],
+        "permutation": {
+          "original": {
+            "pmc:stage": 0,
+            "pmc:lit": true
+          },
+          "changed": {
+            "pmc:stage": 1,
+            "pmc:lit": true
+          },
+          "world": {
+            "pmc:stage": 1,
+            "pmc:lit": true
+          },
+          "checks": [
+            [
+              "pmc:marker",
+              {},
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:lit": true
+              },
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:stage": 1
+              },
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:stage": 0
+              },
+              false
+            ],
+            [
+              "minecraft:stone",
+              {},
+              false
+            ]
+          ]
+        },
+        "dynamic": [
+          {
+            "id": "pmc:token",
+            "amount": 1,
+            "maximum": 64,
+            "error": "UnsupportedFunctionalityError: Unsupported functionality: Cannot set dynamic properties on stackable items."
+          },
+          {
+            "id": "pmc:single",
+            "amount": 1,
+            "maximum": 1,
+            "value": "One"
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 21:03:15:437 INFO] Version: 1.26.70.3",
+        "[2026-12-15 21:03:16:628 INFO] Pack Stack - [00] Permutation and Merge Controls (id: b4e4a393-499d-4744-af8c-be46c8834464, version: 1.0.1) @ behavior_packs/pmc70-796f5ad5",
+        "[2026-12-15 21:03:16:729 WARN] [Scripting] PMC_BOOT Permutation and Merge Controls 1.0.1",
+        "Quit correctly"
+      ],
+      "cleanStop": true,
+      "version": "1.26.70.3"
+    }
+  ],
+  "initialRuns": [
+    {
+      "observations": {
+        "merges": [],
+        "permutation": {
+          "original": {
+            "pmc:stage": 0,
+            "pmc:lit": true
+          },
+          "changed": {
+            "pmc:stage": 1,
+            "pmc:lit": true
+          },
+          "world": {
+            "pmc:stage": 1,
+            "pmc:lit": true
+          },
+          "checks": [
+            [
+              "pmc:marker",
+              {},
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:lit": true
+              },
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:stage": 1
+              },
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:stage": 0
+              },
+              false
+            ],
+            [
+              "minecraft:stone",
+              {},
+              false
+            ]
+          ]
+        },
+        "mergeError": "UnsupportedFunctionalityError: Unsupported functionality: Cannot set dynamic properties on stackable items."
+      },
+      "proof": [
+        "[2026-12-15 21:02:11:452 INFO] Version: 1.26.70.3",
+        "[2026-12-15 21:02:12:630 INFO] Pack Stack - [00] Permutation and Merge Controls (id: b4e4a393-499d-4744-af8c-be46c8834464, version: 1.0.0) @ behavior_packs/pmc70-05bc39cb",
+        "[2026-12-15 21:02:12:735 WARN] [Scripting] PMC_BOOT Permutation and Merge Controls 1.0.0",
+        "Quit correctly"
+      ],
+      "cleanStop": true,
+      "version": "1.26.70.3"
+    },
+    {
+      "observations": {
+        "merges": [],
+        "permutation": {
+          "original": {
+            "pmc:stage": 0,
+            "pmc:lit": true
+          },
+          "changed": {
+            "pmc:stage": 1,
+            "pmc:lit": true
+          },
+          "world": {
+            "pmc:stage": 1,
+            "pmc:lit": true
+          },
+          "checks": [
+            [
+              "pmc:marker",
+              {},
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:lit": true
+              },
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:stage": 1
+              },
+              true
+            ],
+            [
+              "pmc:marker",
+              {
+                "pmc:stage": 0
+              },
+              false
+            ],
+            [
+              "minecraft:stone",
+              {},
+              false
+            ]
+          ]
+        },
+        "mergeError": "UnsupportedFunctionalityError: Unsupported functionality: Cannot set dynamic properties on stackable items."
+      },
+      "proof": [
+        "[2026-12-15 21:02:18:579 INFO] Version: 1.26.70.3",
+        "[2026-12-15 21:02:19:601 INFO] Pack Stack - [00] Permutation and Merge Controls (id: b4e4a393-499d-4744-af8c-be46c8834464, version: 1.0.0) @ behavior_packs/pmc70-05bc39cb",
+        "[2026-12-15 21:02:19:679 WARN] [Scripting] PMC_BOOT Permutation and Merge Controls 1.0.0",
+        "Quit correctly"
+      ],
+      "cleanStop": true,
+      "version": "1.26.70.3"
+    }
+  ]
+}

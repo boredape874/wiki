@@ -607,3 +607,7 @@ In one placement attempt with the control item that omits `use_on`, use on the t
 A separate follow-up on Windows Bedrock 1.26.70.3 ran all four conditions after the earlier incomplete controls. Each attempt used the top of stone or oak planks, the same aim and destination, one click, and a stack of two. The unrestricted item changed air to dirt and consumed one item on both surfaces. The item declaring `use_on: ["minecraft:stone"]` also placed dirt and consumed one on stone. On oak planks, the destination stayed air and the stack stayed at two.
 
 This follow-up covers the two surfaces and item definitions tested. Other block lists and a list containing only unavailable blocks remain unverified.
+
+### Matching partial states and copying a permutation
+
+Two dedicated worlds on Windows BDS 1.26.70.3 used a pack declaring stable `@minecraft/server` 2.12.0 to check custom block permutations. After changing one of two states with `withState`, the original permutation retained the old value. The returned permutation and the block read back from the world carried the new value. `matches` returned true for the same block ID with an empty state object or one matching state. It returned false for a conflicting state or a different block ID.

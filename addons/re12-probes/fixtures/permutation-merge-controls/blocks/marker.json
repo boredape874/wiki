@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "pmc:marker",
+      "states": {
+        "pmc:lit": [
+          false,
+          true
+        ],
+        "pmc:stage": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:light_emission": 0
+    }
+  }
+}
