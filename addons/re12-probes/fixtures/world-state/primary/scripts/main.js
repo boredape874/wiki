@@ -15,12 +15,26 @@ system.afterEvents.scriptEventReceive.subscribe(async event => {
     try { record("command", { command, successCount: run(command).successCount }); }
     catch (error) { record("command", { command, error: error.name, message: error.message }); }
   }
-  for (const weather of ["clear", "rain", "thunder", "clear"]) {
+  const cycle = event.message === "cycle";
+  if (cycle) commandResult("gamerule doWeatherCycle false");
+  record("weatherStart", {
+    mode: cycle ? "doWeatherCycle=false" : "default",
+    tick: system.currentTick,
+    durationSeconds: 60
+  });
+  for (const [index, weather] of ["clear", "rain", "thunder", "clear"].entries()) {
+    const commandTick = system.currentTick;
     commandResult("weather " + weather + " 60");
+    record("weatherCommand", { mode: cycle ? "doWeatherCycle=false" : "default", index, requested: weather, commandTick, durationSeconds: 60 });
     await wait(2);
     const query = run("weather query");
-    record("weather", { requested: weather, getter: typeof dim.getWeather, queryCount: query.successCount });
-    if (typeof dim.getWeather === "function") record("observed", { value: dim.getWeather() });
+    record("weather", { mode: cycle ? "doWeatherCycle=false" : "default", requested: weather, getter: typeof dim.getWeather, queryCount: query.successCount, observedTick: system.currentTick });
+  }
+  if (cycle) {
+    record("weatherWindow", { mode: "doWeatherCycle=false", startTick: system.currentTick, durationTicks: 1200 });
+    await wait(1200);
+    record("weatherWindowEnd", { mode: "doWeatherCycle=false", tick: system.currentTick });
+    commandResult("gamerule doWeatherCycle true");
   }
   run("scoreboard objectives add re12_state dummy");
   run("scoreboard players set probe re12_state 1");
