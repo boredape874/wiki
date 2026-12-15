@@ -1,0 +1,72 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "amc:attacker",
+      "is_summonable": true,
+      "properties": {
+        "amc:attacked": {
+          "type": "bool",
+          "default": false
+        }
+      },
+      "animations": {
+        "attack": "controller.animation.amc.attack"
+      },
+      "scripts": {
+        "animate": [
+          "attack"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {},
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.8
+      },
+      "minecraft:movement": {
+        "value": 0.25
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {},
+      "minecraft:attack": {
+        "damage": 3
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": false,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "amc_target"
+            },
+            "max_dist": 6
+          }
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 2,
+        "attack_once": true,
+        "track_target": true,
+        "on_attack": {
+          "event": "amc:hit",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "amc:hit": {
+        "set_property": {
+          "amc:attacked": true
+        }
+      }
+    }
+  }
+}
