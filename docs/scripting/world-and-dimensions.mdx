@@ -238,3 +238,7 @@ Windows BDS 1.26.65.1, Script API 2.6.0의 격리 월드 두 곳에서 같은 �
 갑옷 거치대의 수평 시선(yaw 0°, 90°)과 로컬 좌표로 놓은 전방 좌우 표적을 비교했다. `atan2(view.x * dz - view.z * dx, view.x * dx + view.z * dz)`는 두 방향 모두 왼쪽에서 약 −0.464, 오른쪽에서 약 +0.464라디안이었다. pitch +90°에서 실제 시선 벡터의 수평 길이는 0이고 수평 성분을 이 길이로 나누면 NaN이었다. −90°에서는 약 8.74×10⁻⁸이 남아 나눗셈 결과가 유한했다. 플레이어 시선은 이 실험의 측정 대상에 포함되지 않았다.
 
 **BDS 실측, 1회씩** — Windows BDS 1.26.65.1과 Script API 2.6.0의 별도 격리 월드에서 기본 gamerule은 두 곳 모두 true였다. 동일한 Clear/Rain/Thunder/Clear 명령을 각 60초로 실행한 뒤 1200틱을 관측했다. true 조건에서는 68틱에 Clear→Thunder가 한 번 더 발생했고, false 조건에서는 추가 변경이 없었다. 두 월드에서 gamerule은 관측 종료 후 true였다. 두 월드에서 한 번씩만 측정한 결과이며 원인을 판단하지 않는다. 원시 결과는 `addons/re12-probes/results/bds-weather-cycle-1-26-65-1.json`에 저장했다.
+
+### 구조물 저장 시 엔티티 포함 범위
+
+Windows BDS 1.26.65.1과 Script API 2.6.0의 독립 월드 두 곳에서 `createFromWorld`의 `includeEntities`만 바꿨다. 선택 상자 안팎에 서로 다른 태그의 갑옷 거치대를 두고, 두 배치 모두 블록을 제외했다. 목적지에서 배치 전 태그 수는 각각 0이었다. 배치 5틱 뒤 `true`로 저장한 구조물에서는 내부 태그가 1개, 외부 태그가 0개였다. `false`로 저장한 구조물에서는 둘 다 0개였다. [측정값](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-structure-capture-1-26-65-1.json)
