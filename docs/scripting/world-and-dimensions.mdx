@@ -422,3 +422,11 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연�
 - **손 필터.** 세 장비 대조 모두 커스텀 엔티티에서 Script API 장비 컴포넌트를 얻지 못했다. 슬롯과 필터 결과는 미측정이다.
 
 원시 결과는 `bds-roundtrip-event-hands-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 오버월드 높이 대조
+
+시드 `743519`의 새 월드 세 곳에서 실험 기능 없이 안정 API 2.12.0으로 비교했다. `overworld-height-smoke`의 변형 하나를 선택해 서버 콘솔에서 `scriptevent height:read <variant>`를 실행한다. 기본 월드와 동일 높이의 void 대조는 `heightRange`가 `-64..320`이었다. [공식 형식 1.18.0 예제](https://learn.microsoft.com/en-us/minecraft/creator/documents/datadrivenoverworldheight?view=minecraft-bedrock-stable)를 사용한 `documented`는 같은 void 생성기에서 `-16..256`으로 읽혔다.
+
+공통 열 `(8, 8)`의 Y=64 읽기가 모두 성공했다. 문서 예제에서는 Y=-16, 255, 256이 공기를 반환했고 Y=-17, 257은 `LocationOutOfWorldBoundariesError`였다. 기본 월드와 void 대조에서는 Y=320도 공기를 반환했다. 이는 `getBlock` 반환 관측이며 블록 배치 허용 범위나 저장 결과는 미측정이다. 기존 청크와 미생성 청크의 비교는 수행하지 않았다.
+
+별도의 정수 대조에서는 입력 `0`, `±12345.678`에 1000을 곱했다. `Math.round`와 `Math.trunc` 모두 `0`, `±12345678`을 계산했고 명시적으로 넣은 점수를 그대로 읽었다. 이 입력에서는 두 계산 결과가 같았다. 원시 결과는 `bds-overworld-height-smoke-1-26-70-3.json`에 있다.
