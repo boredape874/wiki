@@ -557,3 +557,9 @@ See `bds-time-transition-controls-1-26-70-3.json` for raw intervals, receipt tic
 Run `scriptevent acalias:run` with the `alias-controller` fixture under stable API 2.12.0. The initial state transitions to `seed`, which assigns `v.x = 3` and independent `variable.control = 11`. After reading both seeds, the controller executes `variable.x = 7`. It emits `alias_match` only if both names read 7 and the independent variable still reads 11. Both fresh flat worlds received `entered → seed_read → alias_match` at Script API ticks 63, 64, and 65.
 
 This result covers BP controller `on_entry` and transition predicates. The separate server entity `set_property` assignment rejection remains in its own record. [Official MoLang alias documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/molang/syntax-guide#aliases) · raw result `bds-alias-controller-1-26-70-3.json`.
+
+### Structure connections and fences beside stair-shaped blocks
+
+In two fresh flat worlds on Windows BDS 1.26.70.3 with stable Script API 2.12.0, each authored `.mcstructure` placed two adjacent oak fences, glass panes, or cobblestone walls. With empty palette states, fences and panes had facing connection flags set to `true`, and the walls had east and west connections set to `short` on the respective blocks. The wall control with its east state explicitly set to `short` produced the same readback. All four structures had the same states immediately after the command and five ticks later.
+
+Two stair-shaped block variants used `shape: "stair"` in `minecraft:support` and a single permitted direction in `minecraft:connection_rule`. With north enabled, only the oak fence on the north side connected toward the stair. With south enabled, only the oak fence on the south side connected toward the stair. The stair-shaped blocks themselves kept all connection flags off. The probe read server block states. Client appearance and player placement remain unmeasured.
