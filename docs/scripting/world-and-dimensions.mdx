@@ -385,3 +385,9 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연�
 
 - **Named tick.** `keep`과 `remove`를 각각 12틱 뒤에 예약하자 개수가 0에서 2로 늘었다. `removeScheduledNamedTicks('remove')` 이후에는 `keep`만 남았다. 24틱 관측 중 `keep`만 예약 12틱 뒤에 한 번 호출됐고 `isMine()`은 `true`였다. 종료 시 예약 개수는 0이었다.
 - **이웃 변경.** `minecraft:neighbor_change`의 `neighbor_directions`를 `['east']`로 설정했다. 동쪽 칸이 공기에서 돌로, 돌에서 공기로 바뀌었을 때 각각 `East` 콜백이 한 번 기록됐다. 명령 없는 대기와 동일한 돌을 다시 지정한 대조에서는 각각 4틱 동안 콜백이 없었다.
+
+### Windows BDS 1.26.70.3 호환성 대조
+
+기존 `world-state`의 두 팩과 `raw-page-area` 팩을 수정 없이 안정 API 2.6.0으로 각각 새 평지 월드에서 한 번 실행했다. `clearDynamicProperties()` 뒤 호출 팩의 키는 사라졌고 동료 팩은 같은 이름의 키에서 `peer`를 계속 읽었다. 이 네 관측 행은 1.26.65.1 기록과 일치했다.
+
+책 관측 9행도 1.26.65.1과 일치했다. 일반 문자열 대조는 모두 통과했다. RawMessage 리터럴 230/231, 중첩 216/217, 번역 인수 195/196에서는 앞 값이 통과하고 뒤 값은 `ExceedsMaxPageLength`였다. 이 입력에서 계산한 compact JSON 크기는 각각 241/242바이트였다. 메모리와 통 슬롯 결과가 일치했다. 이 수치는 입력을 JS에서 직렬화한 크기이며 엔진의 내부 직렬화나 클라이언트 표시를 측정한 값은 아니다. 원시 결과는 `bds-compatibility-1-26-70-3.json`에 있다.

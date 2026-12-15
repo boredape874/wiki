@@ -385,3 +385,9 @@ The [26.70 changelog](https://www.minecraft.net/en-us/article/minecraft--bedrock
 
 - **Named ticks.** Scheduling `keep` and `remove` with 12-tick delays raised the count from 0 to 2. After `removeScheduledNamedTicks('remove')`, only `keep` remained. During the 24-tick window, only `keep` fired, once at +12 ticks with `isMine()` returning `true`. The final count was 0.
 - **Neighbor changes.** The block declares `minecraft:neighbor_change` with `neighbor_directions: ['east']`. Changing the east block from air to stone and back produced one `East` callback per change. The idle window and setting stone over the existing stone each produced zero callbacks over four ticks.
+
+### Windows BDS 1.26.70.3 compatibility check
+
+The existing two-pack `world-state` and `raw-page-area` fixtures ran unchanged with stable API 2.6.0, once each in fresh flat worlds. After `clearDynamicProperties()`, the caller's key was absent and the peer pack still read `peer` from its key of the same name. All four property observations matched 1.26.65.1.
+
+All nine book rows also matched 1.26.65.1. The plain string controls passed. RawMessage literal 230/231, nested 216/217, and translation argument 195/196 passed at the lower value and returned `ExceedsMaxPageLength` at the higher value. Each pair measured 241/242 bytes when serialized as compact JSON in JS. In-memory and barrel slot observations matched. The measured byte counts describe the JS inputs. Engine serialization and client rendering were outside this trial. See `bds-compatibility-1-26-70-3.json`.
