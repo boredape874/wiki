@@ -62,5 +62,13 @@
       "afterCount": 2
     }
   ],
-  "restorationEvidence": "The earlier report records restored test cells, first hotbar slot, and world behavior-pack binding bytes. The follow-up handoff did not include a separate restoration readback."
+  "restorationEvidence": {
+    "source": "Client tester follow-up confirmation",
+    "testCells": [
+      "air",
+      "air"
+    ],
+    "firstHotbarSlot": "empty",
+    "worldBehaviorPackBindingAfterSave": "original bytes and SHA-256 matched"
+  }
 }
