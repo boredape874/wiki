@@ -280,3 +280,15 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 같�
 - `minecraft:connection`의 `minecraft:cardinal_connections`를 켠 블록에서 동쪽에 돌을 놓고 제거하자, 각 명령 5틱 뒤 읽은 동쪽 상태가 false → true → false였다. 나머지 세 방향은 false였고 트레이트 없는 대조 블록에는 연결 상태가 없었다. 반영에 걸린 최소 틱과 렌더링은 측정하지 않았다.
 - 물 감지 규칙의 `can_contain_liquid`만 다르게 한 경우 `canContainLiquid(Water)`는 각각 true와 false를 반환했다. 처음에 둘 다 물이 없었고, `setWaterlogged(true)` 후 허용 블록만 물이 찼다. 거부 블록은 예외를 던졌다. 자연 유입은 측정하지 않았다.
 - 앞선 레드스톤 시험은 서로 다른 블록 형식과 전원 변경 경로를 썼다. 이번에는 같은 콜백과 5틱 관측 구간을 사용하고 `min_power`만 0과 1로 달리했다. 두 월드 모두 전력 값이 각각 0 → 15 → 0과 15였다. 15 콜백의 블록 간 순서는 두 월드에서 달랐다. 이 조건에서 임계값 차이로 앞선 두 관측을 재현했다.
+
+### 블록 레이캐스트의 충돌 상자와 선택 상자
+
+공식 API 문서는 지정한 시작점과 방향의 블록 레이캐스트를 설명한다. [Microsoft Learn: Dimension.getBlockFromRay](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable#getblockfromray)
+
+Windows BDS 1.26.65.1과 안정 Script API 2.6.0의 독립 월드 두 곳에서 블록 (3, 200, 4)에 +Z 방향으로 수평 광선을 쐈다. 시작점 X는 3.125, 3.5, 3.875였고 Y=200.5, Z=1.5, 최대 거리는 4칸으로 고정했다.
+
+- 공기는 세 광선 모두 미검출이었다. 돌과 전체 충돌·선택 상자를 가진 사용자 블록은 세 광선 모두 북쪽 면에 맞았다.
+- 선택 상자를 그대로 두고 충돌 상자만 사이가 빈 두 상자로 바꿔도 세 광선 모두 맞았다. 가운데 광선의 블록 내 적중 좌표는 (0.5, 0.5, 0)이었다.
+- 충돌 상자를 그대로 두고 선택 상자만 폭 4로 좁히자 X=3.875에서만 맞았다. 이 조건에서 레이캐스트는 선택 상자 변경에 반응했다. 이동 충돌은 미측정이다.
+
+격리 월드에서 `addons/re12-probes/fixtures/shape-rays`를 활성화하고 `scriptevent re12:batch`를 실행한다. 좌표와 면은 `addons/re12-probes/results/bds-shape-rays-1-26-65-1.json`에 있다.

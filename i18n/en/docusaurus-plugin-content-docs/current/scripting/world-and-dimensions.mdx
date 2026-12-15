@@ -280,3 +280,15 @@ The same fixture ran in two independent worlds on Windows BDS 1.26.65.1, stable 
 - With `minecraft:cardinal_connections` enabled under `minecraft:connection`, the east state read false → true → false after placing and removing stone to the east. Each command was followed by a five-tick wait. The other three states stayed false, and the control without the trait had no connection states. This measured the state at the sample time; rendering and the earliest update tick were outside the test.
 - Changing only `can_contain_liquid` in the water detection rule gave true and false from `canContainLiquid(Water)`. Both blocks started dry. After `setWaterlogged(true)`, the allowed block became waterlogged and the disallowed block threw an error. Natural water flow was outside the test.
 - The earlier redstone trials used different block formats and methods to change the power source. This pair used the same callback and five-tick observation windows, with `min_power` set to 0 and 1. Both worlds logged 0 → 15 → 0 and 15, respectively. The order of the two power-15 callbacks differed between worlds. The threshold change reproduced the earlier observations under these controlled conditions.
+
+### Collision and selection boxes in block raycasts
+
+The official API documents block raycasting from an origin along a direction. [Microsoft Learn: Dimension.getBlockFromRay](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable#getblockfromray)
+
+In two independent worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0, horizontal rays traveled along +Z toward block (3, 200, 4). Origins used X=3.125, 3.5, and 3.875 with Y=200.5, Z=1.5, and a maximum range of four blocks.
+
+- All three rays missed air. All struck the north face of stone and of the custom block with full collision and selection boxes.
+- Splitting only the collision box into two boxes with a gap still produced three hits. The center ray hit at block-relative (0.5, 0.5, 0).
+- Narrowing only the selection box to four units produced a hit only at X=3.875. The raycast responded to the selection box in this test. Movement collision was outside the test.
+
+Enable `addons/re12-probes/fixtures/shape-rays` in an isolated world and run `scriptevent re12:batch`. Coordinates and faces are in `addons/re12-probes/results/bds-shape-rays-1-26-65-1.json`.
