@@ -93,3 +93,25 @@ node --input-type=module -e "import fs from 'node:fs'; import { pack } from './s
 ```
 
 Import the add-on and enable both packs in a dedicated Windows Bedrock 1.26.70.3 test world with cheats. Run `/give @s handpositive:cyan_grip 1` and select the item in the main hand. On Windows 1.26.70.3, one unenchanted `handpositive:cyan_grip` held in the main hand showed a solid cyan body and a light protrusion in first person and in the front-facing third-person view. The hand was obscured in the rear third-person view, so that view could not be assessed. The content log reported undefined `texture.enchanted` and `material.enchanted` references in `controller.render.item_default`. The warning location showed the item ID and gave no filename. The observation covers ordinary unenchanted rendering of this item.
+
+### RenderPair server registration
+
+Build the standalone [BP](fixtures/renderpair/bp/manifest.json) and [RP](fixtures/renderpair/rp/manifest.json) together from the repository root.
+
+```powershell
+node --input-type=module -e "import fs from 'node:fs'; import { pack } from './scripts/build-addons.mjs'; const dir='addons/re12-probes/fixtures/renderpair'; fs.writeFileSync('re12-renderpair-1.0.0.mcaddon',pack({id:'renderpair',dir,layout:''}),{flag:'wx'});"
+```
+
+The tested archive was 11,905 bytes with SHA-256 `d80af6898e76d00851f6a7bc3572a9d49e8e5699da443ff37770c0322eb45de8`. The builder writes a new ZIP layout and metadata while preserving member file bytes.
+
+In an isolated Windows BDS 1.26.70.3 world, activate both packs and preload the test chunk. At separate empty coordinates, run `setblock <x> <y> <z> <id>` and `testforblock <x> <y> <z> <id>` with the same coordinates and ID. The server logged the BP 1.0.0 stack entry and placed and read back all five blocks.
+
+| Block ID | Verified position |
+| --- | --- |
+| `renderpair:uv_keys` | `9 80 8` |
+| `renderpair:uv_base` | `10 80 8` |
+| `renderpair:cull_a` | `11 80 8` |
+| `renderpair:cull_b` | `12 80 8` |
+| `renderpair:cull_off` | `13 80 8` |
+
+The RP was linked to the world. Client RP loading, geometry appearance, UV material assignment, and culling were unmeasured.

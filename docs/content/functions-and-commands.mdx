@@ -79,6 +79,8 @@ playsound random.glass @a ~ ~ ~
 - `/fill`의 부피는 각 축의 양 끝 좌표를 모두 포함해 계산한다. Windows 1.26.70.3에서 32,768블록은 전부 변경됐고, 32,769블록은 하나도 변경되지 않았다. 비교 영역은 모두 로드된 청크였다. 큰 영역은 청크 로드와 부피 상한을 각각 확인하고 나눈다. [실측값](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
 - Windows BDS 1.26.65.1의 별도 평지 월드 두 곳에서도 같은 경계를 확인했다. 로드된 영역의 Y=80에서 1블록 대조를 통과한 뒤, 16×128×16 영역은 32,768개 채움으로 보고됐고 9×331×11 영역은 부피 오류로 거부됐다. 실패 직후 두 구간에서 흙만 유리로 교체해 32,670개와 99개를 확인했다. 대상 전체가 실패 직전과 같은 흙이었다. [BDS 콘솔 결과](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-fill-limit-1-26-65-1.json)
 
+- **`/xp` 실측 · Windows 1.26.70.3.** 시작 시 레벨/진행도는 `0/0`이었다. 실제 플레이어가 `/xp 1L @s`를 실행하자 `1/0`이 됐다. 이 상태에서 `/xp -1 @s`는 원시 키 `commands.xp.failure.widthdrawXp`로 실패했고 HUD 레벨은 1을 유지했다. `/xp -1L @s`로 `0/0`을 복구했다. 별도 시험에서 클라이언트 속성은 `/xp -1L @s` 뒤 `0/0 → 0/0`, `/xp 1L @s` 뒤 `0/0 → 1/0`, `/xp -2L @s` 뒤 `1/0 → 0/0`이었다. 두 음수 경계 입력의 개별 명령 응답은 캡처되지 않아 속성값만 기록한다. 마지막에 경험치가 정확히 0인 상태를 확인하고 월드를 정상 저장·종료했다. 접미사가 없는 음수 실패는 진행도가 0인 단일 관측이다. [Microsoft Learn `/xp`](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/xp?view=minecraft-bedrock-stable)
+
 ## 4. 사례: 데미지 숫자를 파티클로 그리기
 
 명령/함수가 아니라 스크립트 + 파티클로 피격 숫자를 띄우는 애드온 분석이다(출처: repo-damage-indicator). 그 애드온은 JSON UI를 전혀 쓰지 않고 BP 스크립트와 RP 파티클 하나와 PNG 한 장으로 이뤄진다. 핵심 기법은 다음과 같다.

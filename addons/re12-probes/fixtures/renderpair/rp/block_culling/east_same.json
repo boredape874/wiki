@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block_culling_rules": {
+    "description": {
+      "identifier": "renderpair:east_same"
+    },
+    "rules": [
+      {
+        "condition": "same_block",
+        "cull_against_full_and_opaque": false,
+        "direction": "east",
+        "geometry_part": {
+          "bone": "sample",
+          "cube": 0,
+          "face": "east"
+        }
+      }
+    ]
+  }
+}

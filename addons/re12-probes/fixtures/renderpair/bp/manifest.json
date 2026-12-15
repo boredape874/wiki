@@ -1,0 +1,39 @@
+{
+  "dependencies": [
+    {
+      "uuid": "54edba3c-3481-41d7-87a3-16a7ab7c13f2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "format_version": 2,
+  "header": {
+    "description": "Independent local render controls",
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ],
+    "name": "RE12 Block Render BP",
+    "uuid": "31f857d0-698a-4bd0-9a0c-b094ab23cfdb",
+    "version": [
+      1,
+      0,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a6ec63d8-eec3-42a1-9cdf-40417ebe8805",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
