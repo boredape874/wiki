@@ -1,0 +1,11 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "re12:plain_probe"
+    },
+    "components": {
+      "re12:signal": {}
+    }
+  }
+}

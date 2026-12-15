@@ -1,0 +1,115 @@
+{
+  "version": "1.26.65.1",
+  "api": "2.6.0",
+  "runs": [
+    {
+      "run": 1,
+      "rows": {
+        "collision": {
+          "stone": {
+            "value": "minecraft:stone"
+          },
+          "re12:box_array": {
+            "value": "re12:box_array"
+          },
+          "re12:box_object": {
+            "error": "Error",
+            "message": "Failed to resolve block \"re12:box_object\"."
+          }
+        },
+        "items": [
+          {
+            "id": "minecraft:stick",
+            "max": 64,
+            "before": null,
+            "write": {
+              "error": "UnsupportedFunctionalityError",
+              "message": "Unsupported functionality: Cannot set dynamic properties on stackable items."
+            },
+            "after": null
+          },
+          {
+            "id": "minecraft:wooden_sword",
+            "max": 1,
+            "before": null,
+            "write": {
+              "value": null
+            },
+            "after": 17
+          }
+        ],
+        "redstone": {
+          "before": [],
+          "powered": [
+            [
+              "re12:red_probe",
+              15
+            ]
+          ],
+          "removed": []
+        }
+      },
+      "diagnostics": [
+        "[Blocks] block_definitions | behavior_packs/re12-component-controls | blocks/object.json |  -> components -> minecraft:collision_box: invalid numeric value",
+        "[Blocks] block_definitions | behavior_packs/re12-component-controls | blocks/object.json |  -> components -> minecraft:collision_box: expected an array",
+        "[Blocks] Block custom component subscribed to 'onRedstoneUpdate' but the block 're12:plain_probe' is missing the 'minecraft:redstone_consumer' component. Add the 'minecraft:redstone_consumer' component to the block to use the event"
+      ]
+    },
+    {
+      "run": 2,
+      "rows": {
+        "collision": {
+          "stone": {
+            "value": "minecraft:stone"
+          },
+          "re12:box_array": {
+            "value": "re12:box_array"
+          },
+          "re12:box_object": {
+            "error": "Error",
+            "message": "Failed to resolve block \"re12:box_object\"."
+          }
+        },
+        "items": [
+          {
+            "id": "minecraft:stick",
+            "max": 64,
+            "before": null,
+            "write": {
+              "error": "UnsupportedFunctionalityError",
+              "message": "Unsupported functionality: Cannot set dynamic properties on stackable items."
+            },
+            "after": null
+          },
+          {
+            "id": "minecraft:wooden_sword",
+            "max": 1,
+            "before": null,
+            "write": {
+              "value": null
+            },
+            "after": 17
+          }
+        ],
+        "redstone": {
+          "before": [],
+          "powered": [
+            [
+              "re12:red_probe",
+              15
+            ]
+          ],
+          "removed": []
+        }
+      },
+      "diagnostics": [
+        "[Blocks] block_definitions | behavior_packs/re12-component-controls | blocks/object.json |  -> components -> minecraft:collision_box: invalid numeric value",
+        "[Blocks] block_definitions | behavior_packs/re12-component-controls | blocks/object.json |  -> components -> minecraft:collision_box: expected an array",
+        "[Blocks] Block custom component subscribed to 'onRedstoneUpdate' but the block 're12:plain_probe' is missing the 'minecraft:redstone_consumer' component. Add the 'minecraft:redstone_consumer' component to the block to use the event"
+      ]
+    }
+  ],
+  "evidenceType": "BDS runtime capture and loader diagnostics",
+  "blockFormat": "1.26.60",
+  "redstoneObservationTicksPerPhase": 5
+}

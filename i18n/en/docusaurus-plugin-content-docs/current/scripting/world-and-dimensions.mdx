@@ -262,3 +262,13 @@ Two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0 tra
 - The stationary control stayed 4 blocks away.
 
 The measurements cover scripted teleports and position reads under these conditions. In the eight-tick pilot, the final error of the half-distance case was 0.015625 blocks. The pack is in `addons/re12-probes/fixtures/plane-convergence`, with raw data in `addons/re12-probes/results/bds-plane-convergence-1-26-65-1.json`. Run `scriptevent re12:batch` from the server console in an isolated world.
+
+### Collision box format, redstone callbacks, and item dynamic properties
+
+The same behavior pack ran these three controls in two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0.
+
+- With block format 1.26.60, the loader logged `expected an array` for a single collision box object, and its block failed to resolve. An array containing a box with identical dimensions and origin resolved, as did vanilla stone. This test did not measure the physical collision shape.
+- Two blocks registered the same `onRedstoneUpdate` callback. An adjacent redstone block produced a callback with power 15 only on the block with `minecraft:redstone_consumer` and `min_power: 1`. No callbacks appeared in the five ticks before applying power or the five ticks after removing it. The loader flagged the control without the consumer component.
+- A stack containing one stick (maximum 64) threw `UnsupportedFunctionalityError` on `ItemStack.setDynamicProperty` and the property stayed unset. A wooden sword (maximum 1) returned the written value 17. Reads used the in-memory stacks. Inventory and restart persistence were outside the test.
+
+Run `scriptevent re12:batch` in an isolated world with the pack under `addons/re12-probes/fixtures/component-controls`. Raw data is in `addons/re12-probes/results/bds-component-controls-1-26-65-1.json`.
