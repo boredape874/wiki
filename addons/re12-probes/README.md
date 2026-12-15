@@ -67,3 +67,7 @@ Install `fixtures/restart-area` in each of two fresh isolated worlds with cheats
 ### Block coordinates and script controls
 
 Enable `fixtures/grid-controls` in a fresh isolated world on Windows BDS 1.26.65.1 with cheats and Script API 2.6.0. Run `scriptevent re12:grid` once from the server console. Collect the GRID_RESULT records through done and repeat in a second fresh world. [Two recorded runs](results/bds-grid-controls-1-26-65-1.json)
+
+### World state and pack isolation
+
+Enable both `fixtures/world-state/primary` and `fixtures/world-state/peer` in a fresh isolated BDS world with cheats. From the server console run `scriptevent re12:state` once. Collect STATE_RESULT records through done and repeat in a second fresh world. The primary pack clears its own test properties. The peer reads independently before and after the clear. [Recorded runs](results/bds-world-state-1-26-65-1.json)

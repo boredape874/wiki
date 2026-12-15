@@ -1,0 +1,498 @@
+{
+  "server": "Windows BDS 1.26.65.1",
+  "api": "2.6.0",
+  "worlds": [
+    [
+      {
+        "name": "command",
+        "result": {
+          "command": "weather clear 60",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "weather",
+        "result": {
+          "requested": "clear",
+          "getter": "undefined",
+          "queryCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "weather rain 60",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "weatherChange",
+        "result": {
+          "dimension": "overworld",
+          "previous": "Clear",
+          "current": "Rain"
+        }
+      },
+      {
+        "name": "weather",
+        "result": {
+          "requested": "rain",
+          "getter": "undefined",
+          "queryCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "weather thunder 60",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "weatherChange",
+        "result": {
+          "dimension": "overworld",
+          "previous": "Rain",
+          "current": "Thunder"
+        }
+      },
+      {
+        "name": "weather",
+        "result": {
+          "requested": "thunder",
+          "getter": "undefined",
+          "queryCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "weather clear 60",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "weatherChange",
+        "result": {
+          "dimension": "overworld",
+          "previous": "Thunder",
+          "current": "Clear"
+        }
+      },
+      {
+        "name": "weather",
+        "result": {
+          "requested": "clear",
+          "getter": "undefined",
+          "queryCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "execute if score probe re12_state matches 1 run scoreboard players add probe re12_state 0",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "execute if score probe re12_state matches 2 run scoreboard players add probe re12_state 0",
+          "successCount": 0
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "scoreboard players",
+          "error": "CommandError",
+          "message": "Error occurred with parsing command params: Syntax error: Unexpected \"\": at \"rd players>><<\"\n"
+        }
+      },
+      {
+        "name": "weatherChange",
+        "result": {
+          "dimension": "Overworld",
+          "previous": "Clear",
+          "current": "Thunder"
+        }
+      },
+      {
+        "name": "view",
+        "result": {
+          "yaw": 0,
+          "pitch": 0,
+          "view": {
+            "x": 8.742277657347586e-08,
+            "y": 0,
+            "z": 1
+          },
+          "horizontal": 1.0000000000000038,
+          "normalizedX": "8.742277657347553e-8",
+          "normalizedZ": "0.9999999999999962"
+        }
+      },
+      {
+        "name": "side",
+        "result": {
+          "yaw": 0,
+          "label": "left",
+          "dx": 1,
+          "dz": 2,
+          "radians": -0.4636475215780295
+        }
+      },
+      {
+        "name": "side",
+        "result": {
+          "yaw": 0,
+          "label": "right",
+          "dx": -1,
+          "dz": 2,
+          "radians": 0.46364769642358267
+        }
+      },
+      {
+        "name": "view",
+        "result": {
+          "yaw": 90,
+          "pitch": 0,
+          "view": {
+            "x": -1,
+            "y": 0,
+            "z": 8.742277657347586e-08
+          },
+          "horizontal": 1.0000000000000038,
+          "normalizedX": "-0.9999999999999962",
+          "normalizedZ": "8.742277657347553e-8"
+        }
+      },
+      {
+        "name": "side",
+        "result": {
+          "yaw": 90,
+          "label": "left",
+          "dx": -2,
+          "dz": 1,
+          "radians": -0.4636475215780295
+        }
+      },
+      {
+        "name": "side",
+        "result": {
+          "yaw": 90,
+          "label": "right",
+          "dx": -2,
+          "dz": -1,
+          "radians": 0.46364769642358267
+        }
+      },
+      {
+        "name": "view",
+        "result": {
+          "yaw": 0,
+          "pitch": 90,
+          "view": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "horizontal": 0,
+          "normalizedX": "NaN",
+          "normalizedZ": "NaN"
+        }
+      },
+      {
+        "name": "view",
+        "result": {
+          "yaw": 0,
+          "pitch": -90,
+          "view": {
+            "x": -7.64274186065882e-15,
+            "y": 1,
+            "z": -8.742277657347586e-08
+          },
+          "horizontal": 8.742277657347619e-08,
+          "normalizedX": "-8.742277653736298e-8",
+          "normalizedZ": "-0.9999999999999962"
+        }
+      },
+      {
+        "name": "peer",
+        "result": {
+          "phase": "seed",
+          "value": "peer"
+        }
+      },
+      {
+        "name": "primaryBefore",
+        "result": {
+          "value": "primary"
+        }
+      },
+      {
+        "name": "primaryAfter",
+        "result": {
+          "present": false
+        }
+      },
+      {
+        "name": "peer",
+        "result": {
+          "phase": "read",
+          "value": "peer"
+        }
+      },
+      {
+        "name": "done",
+        "result": {}
+      }
+    ],
+    [
+      {
+        "name": "command",
+        "result": {
+          "command": "weather clear 60",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "weather",
+        "result": {
+          "requested": "clear",
+          "getter": "undefined",
+          "queryCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "weather rain 60",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "weatherChange",
+        "result": {
+          "dimension": "overworld",
+          "previous": "Clear",
+          "current": "Rain"
+        }
+      },
+      {
+        "name": "weather",
+        "result": {
+          "requested": "rain",
+          "getter": "undefined",
+          "queryCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "weather thunder 60",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "weatherChange",
+        "result": {
+          "dimension": "overworld",
+          "previous": "Rain",
+          "current": "Thunder"
+        }
+      },
+      {
+        "name": "weather",
+        "result": {
+          "requested": "thunder",
+          "getter": "undefined",
+          "queryCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "weather clear 60",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "weatherChange",
+        "result": {
+          "dimension": "overworld",
+          "previous": "Thunder",
+          "current": "Clear"
+        }
+      },
+      {
+        "name": "weather",
+        "result": {
+          "requested": "clear",
+          "getter": "undefined",
+          "queryCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "execute if score probe re12_state matches 1 run scoreboard players add probe re12_state 0",
+          "successCount": 1
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "execute if score probe re12_state matches 2 run scoreboard players add probe re12_state 0",
+          "successCount": 0
+        }
+      },
+      {
+        "name": "command",
+        "result": {
+          "command": "scoreboard players",
+          "error": "CommandError",
+          "message": "Error occurred with parsing command params: Syntax error: Unexpected \"\": at \"rd players>><<\"\n"
+        }
+      },
+      {
+        "name": "weatherChange",
+        "result": {
+          "dimension": "Overworld",
+          "previous": "Clear",
+          "current": "Thunder"
+        }
+      },
+      {
+        "name": "view",
+        "result": {
+          "yaw": 0,
+          "pitch": 0,
+          "view": {
+            "x": 8.742277657347586e-08,
+            "y": 0,
+            "z": 1
+          },
+          "horizontal": 1.0000000000000038,
+          "normalizedX": "8.742277657347553e-8",
+          "normalizedZ": "0.9999999999999962"
+        }
+      },
+      {
+        "name": "side",
+        "result": {
+          "yaw": 0,
+          "label": "left",
+          "dx": 1,
+          "dz": 2,
+          "radians": -0.4636475215780295
+        }
+      },
+      {
+        "name": "side",
+        "result": {
+          "yaw": 0,
+          "label": "right",
+          "dx": -1,
+          "dz": 2,
+          "radians": 0.46364769642358267
+        }
+      },
+      {
+        "name": "view",
+        "result": {
+          "yaw": 90,
+          "pitch": 0,
+          "view": {
+            "x": -1,
+            "y": 0,
+            "z": 8.742277657347586e-08
+          },
+          "horizontal": 1.0000000000000038,
+          "normalizedX": "-0.9999999999999962",
+          "normalizedZ": "8.742277657347553e-8"
+        }
+      },
+      {
+        "name": "side",
+        "result": {
+          "yaw": 90,
+          "label": "left",
+          "dx": -2,
+          "dz": 1,
+          "radians": -0.4636475215780295
+        }
+      },
+      {
+        "name": "side",
+        "result": {
+          "yaw": 90,
+          "label": "right",
+          "dx": -2,
+          "dz": -1,
+          "radians": 0.46364769642358267
+        }
+      },
+      {
+        "name": "view",
+        "result": {
+          "yaw": 0,
+          "pitch": 90,
+          "view": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "horizontal": 0,
+          "normalizedX": "NaN",
+          "normalizedZ": "NaN"
+        }
+      },
+      {
+        "name": "view",
+        "result": {
+          "yaw": 0,
+          "pitch": -90,
+          "view": {
+            "x": -7.64274186065882e-15,
+            "y": 1,
+            "z": -8.742277657347586e-08
+          },
+          "horizontal": 8.742277657347619e-08,
+          "normalizedX": "-8.742277653736298e-8",
+          "normalizedZ": "-0.9999999999999962"
+        }
+      },
+      {
+        "name": "peer",
+        "result": {
+          "phase": "seed",
+          "value": "peer"
+        }
+      },
+      {
+        "name": "primaryBefore",
+        "result": {
+          "value": "primary"
+        }
+      },
+      {
+        "name": "primaryAfter",
+        "result": {
+          "present": false
+        }
+      },
+      {
+        "name": "peer",
+        "result": {
+          "phase": "read",
+          "value": "peer"
+        }
+      },
+      {
+        "name": "done",
+        "result": {}
+      }
+    ]
+  ]
+}

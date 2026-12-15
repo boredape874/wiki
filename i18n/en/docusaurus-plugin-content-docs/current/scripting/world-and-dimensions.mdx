@@ -226,3 +226,13 @@ Two isolated worlds on Windows BDS 1.26.65.1 with Script API 2.6.0 gave the same
 At (0.5, 200.5, 0.5), yaw/pitch pairs (0,0), (90,0) and (0,90) all matched stone at `~ ~ ~2`. Only the first pair matched stone at `^ ^ ^2`, providing a positive control for rotation.
 
 In each world, `for...in` enumerated 65 keys on `world.afterEvents` and direct access to `entitySpawn.subscribe` returned a function. Completeness across API versions remains untested. Without the script_eval capability, a constant-expression `new Function` raised TypeError and an ordinary function returned 5. Twenty consecutive once-per-tick calls to `applyDamage(1)` on a cow all returned true. Health fell by one only at elapsed ticks 0 and 10.
+
+## Observing weather changes and command failures on a server
+
+The current Dimension reference describes `getWeather()` as returning the current weather. On Windows BDS 1.26.65.1 with a pack declaring Script API 2.6.0, the overworld getter was undefined. In two isolated worlds the weatherChange event reported Clear → Rain → Thunder → Clear during the command sequence. Each weather query had successCount 1 regardless of state. The raw records also include events received after the command controls. [Official Dimension API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable)
+
+With a score of 1, an execute-if-score condition matching 1 returned successCount 1 and a condition matching 2 returned 0. The incomplete command `scoreboard players` synchronously threw CommandError.
+
+Two packs with distinct header UUIDs stored primary and peer under the same world dynamic property key. After the first pack called `world.clearDynamicProperties()`, its value was absent and the peer still read its own value. The World reference scopes this operation to properties declared for the calling pack. [Official World API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world?view=minecraft-bedrock-stable)
+
+For an armor stand at yaw 0° and 90°, targets placed with local coordinates ahead and to either side gave approximately −0.464 radians on the left and +0.464 on the right using `atan2(view.x * dz - view.z * dx, view.x * dx + view.z * dz)`. At pitch +90° the horizontal length was zero and dividing the horizontal components by it produced NaN. At −90° a residual of about 8.74×10⁻⁸ produced finite quotients. Player view vectors remain unmeasured.
