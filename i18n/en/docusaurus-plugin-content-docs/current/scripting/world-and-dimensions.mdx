@@ -600,4 +600,10 @@ The structure chest slot read back as one `minecraft:lit_furnace` with `Name` al
 
 In a dedicated Windows Bedrock 1.26.70.3 world, the loader log showed the UUID for `JSON Loader Controls` 1.0.0, and the tester confirmed the IDs of two custom blocks and two vanilla controls. On the same screen and corresponding side, the custom block referencing `chiseled_packed_ice` showed the same pattern as the vanilla ice control. The one referencing `dark_oak_planks` showed the same pattern as the vanilla plank control. The test pack provides no definitions for those textures. This was a visual comparison of the sampled sides. Pixel hashes and equivalence on every face remain unverified. The earlier BDS record covers registration and ID readback.
 
-In one placement attempt with the control item that omits `use_on`, use on the top face of stone changed air to dirt and reduced the stack from two to one. The expected block was not confirmed in two subsequent positive controls, and a fourth attempt was not run. Placement enforcement by `use_on` remains undetermined.
+In one placement attempt with the control item that omits `use_on`, use on the top face of stone changed air to dirt and reduced the stack from two to one. The expected block was not confirmed in two subsequent positive controls, and a fourth attempt was not run. Those initial controls were insufficient to determine placement enforcement.
+
+### Surface controls for `block_placer.use_on`
+
+A separate follow-up on Windows Bedrock 1.26.70.3 ran all four conditions after the earlier incomplete controls. Each attempt used the top of stone or oak planks, the same aim and destination, one click, and a stack of two. The unrestricted item changed air to dirt and consumed one item on both surfaces. The item declaring `use_on: ["minecraft:stone"]` also placed dirt and consumed one on stone. On oak planks, the destination stayed air and the stack stayed at two.
+
+This follow-up covers the two surfaces and item definitions tested. Other block lists and a list containing only unavailable blocks remain unverified.
