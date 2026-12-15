@@ -25,6 +25,8 @@ sources: [private-research, bedrock-wiki, ms-learn, bedrock-notebook, mcbe-web-t
 
 `*`는 모든 면(본) 기본이고, 지오메트리의 본 이름을 키로 본별 머티리얼을 줄 수 있다. 위 예의 키 이름 `render_method`가 맞는 이름이다(`material`이 아니다). 인스턴스당 `render_method`는 하나뿐이다. `face_dimming`과 `ambient_occlusion`은 `blocks.json`이 아니라 material instance 속성이다. 위 값의 의미는 다음 절에 있다. 참고 문서로 Microsoft Learn의 `minecraft:material_instances` 블록 컴포넌트 레퍼런스(render method choices)와 Bedrock Wiki의 vanilla block models 목록이 있다.
 
+지오메트리의 면별 UV에 `"material_instance": "rim"`을 지정했다면, 블록 정의의 `minecraft:material_instances`에서 같은 이름인 `rim`에 텍스처와 렌더 방식을 지정한다. 면에 대응할 재질 이름은 본 이름과 별도로 지정할 수 있다. 컬링은 블록 정의의 `minecraft:geometry.culling`에 리소스 팩의 `block_culling` 규칙 식별자를 지정한다. Microsoft Learn의 초밥 예제는 `test:sushi_cull`을 참조하며 규칙 쪽에서 본, 큐브, 면을 지정한다. 이 연결은 공개 스키마와 예제에서 확인했다. 실제 화면에서 빠지는 면과 재질 출력은 미측정이다. [고정 26.70.3 재질 문서](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/documentation/Blocks.html#L340-L343) · [컬링 예제](https://learn.microsoft.com/en-us/minecraft/creator/documents/customblockoversized?view=minecraft-bedrock-stable)
+
 ## render method 선택
 
 - `opaque`: 불투명. 투명 픽셀이 필요하면 투명 픽셀을 불투명 색으로 바꾼다.
