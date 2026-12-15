@@ -1,0 +1,475 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "pack": {
+    "header": {
+      "name": "Subchunk and Chest Controls",
+      "description": "Read-only save evidence and ordinary chest item controls",
+      "uuid": "85b7e669-971c-45ac-8c7b-666b441b2b95",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "min_engine_version": [
+        1,
+        26,
+        70
+      ]
+    },
+    "modules": [
+      {
+        "type": "script",
+        "language": "javascript",
+        "entry": "scripts/main.js",
+        "uuid": "9d6db0f6-0dfe-4500-ba0f-150f67d04155",
+        "version": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "type": "data",
+        "uuid": "f83ed643-adb2-4629-8c07-4545ebccd6fa",
+        "version": [
+          1,
+          0,
+          1
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "module_name": "@minecraft/server",
+        "version": "2.12.0"
+      }
+    ],
+    "manifestSha256": "43cd35292fd6d7b9f1528676670cae2197ff6178312a47dda8050858f0aa4640",
+    "engineResolvedModuleVersion": null
+  },
+  "initialRuns": [
+    {
+      "fixture": "subchunk-and-chest-controls",
+      "modern": false,
+      "rows": {
+        "markers": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "section": 12,
+            "type": "minecraft:stone"
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 216,
+              "z": 8
+            },
+            "section": 13,
+            "type": "minecraft:gold_block"
+          }
+        ],
+        "chests": [
+          {
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:stone",
+                "amount": 1
+              }
+            },
+            "registeredAsItem": true,
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:stone",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:farmland",
+                "amount": 1
+              }
+            },
+            "registeredAsItem": true,
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:farmland",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:lit_furnace",
+                "amount": 1
+              }
+            },
+            "registeredAsItem": false,
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:lit_furnace",
+                "amount": 1
+              }
+            }
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:47:17:300 INFO] Pack Stack - [00] Subchunk and Chest Controls (id: 85b7e669-971c-45ac-8c7b-666b441b2b95, version: 1.0.0) @ behavior_packs/subchest70-1-200fd34b"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:47:17:415 WARN] [Scripting] SCC_BOOT Subchunk and Chest Controls 1.0.0"
+      ],
+      "walEvidence": [
+        "12 00000000000000002f0c 09010c 1224",
+        "13 00000000000000002f0d 09010d 627"
+      ],
+      "walReaderExit": 0,
+      "walReaderError": ""
+    },
+    {
+      "fixture": "subchunk-and-chest-controls",
+      "modern": false,
+      "rows": {
+        "markers": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "section": 12,
+            "type": "minecraft:stone"
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 216,
+              "z": 8
+            },
+            "section": 13,
+            "type": "minecraft:gold_block"
+          }
+        ],
+        "chests": [
+          {
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:stone",
+                "amount": 1
+              }
+            },
+            "registeredAsItem": true,
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:stone",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:farmland",
+                "amount": 1
+              }
+            },
+            "registeredAsItem": true,
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:farmland",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:lit_furnace",
+                "amount": 1
+              }
+            },
+            "registeredAsItem": false,
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:lit_furnace",
+                "amount": 1
+              }
+            }
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:47:27:045 INFO] Pack Stack - [00] Subchunk and Chest Controls (id: 85b7e669-971c-45ac-8c7b-666b441b2b95, version: 1.0.0) @ behavior_packs/subchest70-1-200fd34b"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:47:27:158 WARN] [Scripting] SCC_BOOT Subchunk and Chest Controls 1.0.0"
+      ],
+      "walEvidence": [
+        "12 00000000000000002f0c 09010c 1224",
+        "13 00000000000000002f0d 09010d 627"
+      ],
+      "walReaderExit": 0,
+      "walReaderError": ""
+    }
+  ],
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "subchunk-and-chest-controls",
+      "rows": {
+        "markers": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "section": 12,
+            "type": "minecraft:stone"
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 216,
+              "z": 8
+            },
+            "section": 13,
+            "type": "minecraft:gold_block"
+          }
+        ],
+        "chests": [
+          {
+            "id": "stone",
+            "registeredAsItem": true,
+            "give": {
+              "success": 0
+            },
+            "replace": {
+              "success": 1
+            },
+            "commandItem": "minecraft:stone",
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:stone",
+                "amount": 1
+              }
+            },
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:stone",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "id": "farmland",
+            "registeredAsItem": true,
+            "give": {
+              "success": 0
+            },
+            "replace": {
+              "success": 1
+            },
+            "commandItem": "minecraft:farmland",
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:farmland",
+                "amount": 1
+              }
+            },
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:farmland",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "id": "lit_furnace",
+            "registeredAsItem": false,
+            "give": {
+              "error": "CommandError: Error occurred with parsing command params: Syntax error: Unexpected \"minecraft:lit_furnace\": at \"give @a >>minecraft:lit_furnace<<\"\n"
+            },
+            "replace": {
+              "error": "CommandError: Error occurred with parsing command params: Syntax error: Unexpected \"minecraft:lit_furnace\": at \"ntainer 0 >>minecraft:lit_furnace<<\"\n"
+            },
+            "commandItem": null,
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:lit_furnace",
+                "amount": 1
+              }
+            },
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:lit_furnace",
+                "amount": 1
+              }
+            }
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:48:05:961 INFO] Pack Stack - [00] Subchunk and Chest Controls (id: 85b7e669-971c-45ac-8c7b-666b441b2b95, version: 1.0.1) @ behavior_packs/subchest70-1-b5651a88"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:48:06:071 WARN] [Scripting] SCC_BOOT Subchunk and Chest Controls 1.0.1"
+      ],
+      "walEvidence": [
+        "12 00000000000000002f0c 09010c 1224",
+        "13 00000000000000002f0d 09010d 627"
+      ],
+      "walReaderExit": 0,
+      "walReaderError": ""
+    },
+    {
+      "fixture": "subchunk-and-chest-controls",
+      "rows": {
+        "markers": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "section": 12,
+            "type": "minecraft:stone"
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 216,
+              "z": 8
+            },
+            "section": 13,
+            "type": "minecraft:gold_block"
+          }
+        ],
+        "chests": [
+          {
+            "id": "stone",
+            "registeredAsItem": true,
+            "give": {
+              "success": 0
+            },
+            "replace": {
+              "success": 1
+            },
+            "commandItem": "minecraft:stone",
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:stone",
+                "amount": 1
+              }
+            },
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:stone",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "id": "farmland",
+            "registeredAsItem": true,
+            "give": {
+              "success": 0
+            },
+            "replace": {
+              "success": 1
+            },
+            "commandItem": "minecraft:farmland",
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:farmland",
+                "amount": 1
+              }
+            },
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:farmland",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "id": "lit_furnace",
+            "registeredAsItem": false,
+            "give": {
+              "error": "CommandError: Error occurred with parsing command params: Syntax error: Unexpected \"minecraft:lit_furnace\": at \"give @a >>minecraft:lit_furnace<<\"\n"
+            },
+            "replace": {
+              "error": "CommandError: Error occurred with parsing command params: Syntax error: Unexpected \"minecraft:lit_furnace\": at \"ntainer 0 >>minecraft:lit_furnace<<\"\n"
+            },
+            "commandItem": null,
+            "name": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:lit_furnace",
+                "amount": 1
+              }
+            },
+            "block": {
+              "loaded": 1,
+              "item": {
+                "type": "minecraft:lit_furnace",
+                "amount": 1
+              }
+            }
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:48:15:093 INFO] Pack Stack - [00] Subchunk and Chest Controls (id: 85b7e669-971c-45ac-8c7b-666b441b2b95, version: 1.0.1) @ behavior_packs/subchest70-1-b5651a88"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:48:15:222 WARN] [Scripting] SCC_BOOT Subchunk and Chest Controls 1.0.1"
+      ],
+      "walEvidence": [
+        "12 00000000000000002f0c 09010c 1224",
+        "13 00000000000000002f0d 09010d 627"
+      ],
+      "walReaderExit": 0,
+      "walReaderError": ""
+    }
+  ]
+}

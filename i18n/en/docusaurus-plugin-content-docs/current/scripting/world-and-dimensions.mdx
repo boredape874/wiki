@@ -589,3 +589,9 @@ At Y=200.5, all 13 sampled interior columns filled. At Y=201, the nearest block 
 ### Structure rotation and stair direction states
 
 Two dedicated worlds on Windows BDS 1.26.70.3 saved an oak stair and its east-adjacent gold block as a two-cell in-memory structure. `StructureManager.place` placed it at empty destinations with no rotation and with 90, 180, and 270 degree rotations. The stair's `weirdo_direction` read back as 0, 2, 1, and 3, respectively. `upside_down_bit` remained `false`. With no rotation and with 90 degrees, the stair occupied the placement origin and gold was at +X and +Z, respectively. With 180 and 270 degrees, gold occupied the origin and the stair was at +X and +Z, respectively. This result covers state and coordinate readback for the tested 2-wide, 1-deep structure.
+
+### A legacy block item in a structure chest
+
+Two dedicated worlds on Windows BDS 1.26.70.3 used a pack declaring stable `@minecraft/server` 2.12.0 to compare independently authored chest structures. `minecraft:stone` and `minecraft:farmland` passed item lookup and the `replaceitem block` control. `minecraft:lit_furnace` was absent from item lookup, and argument parsing in both `give` and `replaceitem block` rejected that identifier.
+
+The structure chest slot read back as one `minecraft:lit_furnace` with `Name` alone and with both `Name` and `Block` supplied. The dedicated server had no players connected. The comparison covers argument parsing and chest readback. Display, equipping, and use remain unmeasured.

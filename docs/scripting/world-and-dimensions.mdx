@@ -589,3 +589,9 @@ Windows BDS 1.26.70.3의 새 평지 월드 두 곳에서 `@minecraft/server` 2.1
 ### 구조물 회전과 계단 방향 상태
 
 Windows BDS 1.26.70.3의 두 전용 월드에서 참나무 계단과 동쪽 금 블록을 두 칸짜리 메모리 구조물로 저장했다. `StructureManager.place`의 회전을 없음·90·180·270도로 바꾸어 빈 목적지에 배치했다. `weirdo_direction`은 각각 0·2·1·3이었고 `upside_down_bit`는 네 경우 모두 `false`였다. 배치 원점에서 블록을 읽으면 없음과 90도에서는 먼저 계단이 놓이고 금 블록이 각각 +X와 +Z에 있었다. 180도와 270도에서는 원점이 금 블록이고 계단이 각각 +X와 +Z에 있었다. 이 결과는 폭 2, 깊이 1 구조물의 순열과 좌표 읽기에 한정한다.
+
+### 구조물 상자의 레거시 블록 항목
+
+Windows BDS 1.26.70.3과 안정 `@minecraft/server` 2.12.0을 선언한 팩으로 두 전용 월드에서 자체 작성한 상자 구조물을 비교했다. `minecraft:stone`과 `minecraft:farmland`는 아이템 조회 및 `replaceitem block` 대조를 통과했다. `minecraft:lit_furnace`는 아이템 조회에 없었고 `give`와 `replaceitem block` 모두 인자 분석에서 해당 ID를 거부했다.
+
+상자 슬롯은 `Name`만 쓴 구조물과 `Name`과 `Block`을 함께 쓴 구조물 모두에서 `minecraft:lit_furnace` 한 개로 읽혔다. 플레이어가 접속하지 않은 전용 서버에서 명령의 인자 처리와 상자 읽기를 비교한 결과다. 표시와 장착·사용 동작은 미측정이다.
