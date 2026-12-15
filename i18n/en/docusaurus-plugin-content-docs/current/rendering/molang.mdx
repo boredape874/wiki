@@ -553,3 +553,7 @@ The 27.0.20 preview documentation has these changes. `{docs}` Not measured in ga
 The continuous-time travel from 0 to 1 for `current + math.clamp(target - current, -delta * 2.5, delta * 2.5)` is 0.4 seconds. Updates expose samples at frame intervals. In two Windows BDS 1.26.70.3 worlds, a pack declaring stable `@minecraft/server` 2.12.0 ran the MoLang expression in a BP property event. The test supplied the intervals for 20, 24, 30, and 60 fps as `delta`. Client `q.delta_time` remains unmeasured.
 
 The 20 and 60 fps intervals reached exactly 1 on updates 8 and 24, both at 0.4 seconds. The 24 fps interval reached 1 on update 10 at about 0.4167 seconds. The 30 fps interval returned `0.9999998807907104` at 0.4 seconds and exactly 1 at about 0.4333 seconds. The zero-target control stayed at zero.
+
+### Random defaults at declared float bounds
+
+In two dedicated worlds on Windows BDS 1.26.70.3, a pack declaring stable `@minecraft/server` 2.12.0 used a float property range of `[30.0, 34.0]`. Alongside a constant 32 control, defaults of `math.random(30.0, 30.0)` and `math.random(34.0, 34.0)` read back as the bounds 30 and 34. Both `math.random(30.0, 34.0)` and `math.random(30.1, 33.9)` yielded 16 in-range samples per world. Narrowing the random input was unnecessary for a valid readback in this definition. Whether or how often a call across the full interval can sample its exact endpoints remains unmeasured.
