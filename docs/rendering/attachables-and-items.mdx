@@ -21,6 +21,8 @@ sources: [private-research, bedrock-wiki, bedrock-samples, repo-guide, bedrock-n
 
 Windows 1.26.70.3에서 마법이 부여되지 않은 `handpositive:cyan_grip` 1개를 주손에 들었을 때 1인칭과 3인칭 정면에서 두께가 있는 청록 몸체와 밝은 돌기가 보였다. 3인칭 후면은 손이 가려져 판정하지 못했다. 콘텐츠 로그에는 `controller.render.item_default`의 `texture.enchanted`와 `material.enchanted` 미정의 경고가 표시됐다. 경고 위치에는 아이템 ID가 표시됐으며 파일명은 확인할 수 없었다. 이 관측은 시험한 아이템의 일반 표시 범위에 한정된다.
 
+**GripZAB 두께 대조.** Windows Bedrock 1.26.70.3에서 캡처마다 확인한 아이템 1개를 주손에 들었다. 1.0.0 팩의 두 변형은 같은 `controller.render.item_default`, 재질, 32×32 텍스처와 박스 UV 좌표를 사용한다. 별도 ID와 표시 이름 외에 설계에서 바꾼 값은 청록 몸체 큐브의 Z 크기다. A(`gripzab:a`, `[4, 4, 8]`)는 1인칭에서 두께가 보였고 3인칭 정면에서 넓게 보였다. B(`gripzab:b`, `[4, 4, 0]`)는 1인칭에서 얇은 청록 평면, 3인칭 정면에서 좁은 청록 띠로 보였다. 공통 `[2, 3, 3]` 밝은 돌기는 판독한 화면에서 계속 보였고 입체감도 확인됐다. 일반 팩 경고의 원인은 확인되지 않았다. 인챈트 상태와 후면 시점은 미확인이다. 이 대조에는 박스 UV를 적용한 직육면체를 사용했다. 관측 기록은 `addons/re12-probes/results/client-grip-z-ab-1-26-70-3.json`에 있다. [지오메트리 1.16.0 스키마](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/visualreference/geometry.v1.16.0?view=minecraft-bedrock-stable) · [장착물 가이드](https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable)
+
 바닐라 아이템을 3D 모델로 바꾸려면 어태처블 식별자를 바닐라 것으로 한다(예: `minecraft:mace`). 오류 없이 아이템이 안 보이면 바닐라 어태처블(예: 활)을 복사해서 조금씩 고친다. 커스텀 횃불 어태처블이 조용히 실패하다가 콘텐츠 로그로 원인을 찾은 사례가 있다.
 
 ## 바인딩
