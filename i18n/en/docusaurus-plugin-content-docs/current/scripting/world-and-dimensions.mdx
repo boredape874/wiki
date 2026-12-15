@@ -503,3 +503,13 @@ Two fresh flat worlds ran `json-loader-controls` with stable API 2.12.0. Run `sc
 - **Placement items:** Both the omitted `use_on` definition and the `use_on: ["minecraft:stone"]` definition registered and produced a stack of amount 1 with the expected ID. Script API enumerated `minecraft:block_dynamic_properties` for both stacks. Player placement outcomes and item appearance remain unmeasured. [Block placer documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents/minecraft_block_placer)
 
 See `bds-json-loader-controls-1-26-70-3.json` for raw registration and readbacks from both worlds.
+
+### Structure entity and chest data on Windows BDS 1.26.70.3
+
+Both fresh flat worlds used stable API 2.12.0. Before installing `structure-data-controls`, run `python generate-structures.py <pack path>` to build the original small structures. Run `scriptevent re12:batch` from the server console.
+
+- **Pig `Invulnerable`:** The structure pair differs only in the byte value, 0 or 1. At 0, `applyDamage` returned `true` and `/damage` reported success count 1. Both paths reduced health from 10 to 8 and emitted one before and one after hurt signal. At 1, the return values were `false` and 0 respectively, health stayed at 10, and no hurt signal was observed. Both paths used 2 magic damage. Survival player attacks remain unmeasured.
+- **Slime `Size`:** The server AABB half-width was about 0.26 for byte 0 and 1.04 for byte 3. A horizontal ray at 0.2 blocks above the entity base hit both. Rays at 0.7 and 1.2 hit only size 3. Rendering and sizes outside this trial remain unmeasured.
+- **Chest slot:** The empty chest had an empty slot 0. Both a regular stone item with `Name` alone and the same stone with a `Block` tag read back as one `minecraft:stone` in slot 0. Unobtainable items were outside the trial.
+
+See `bds-structure-data-controls-1-26-70-3.json` for the raw observations.

@@ -1,0 +1,382 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "structure-data-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "damage": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "method": "script",
+                "flag": 0,
+                "before": 10,
+                "returned": true,
+                "after": 8,
+                "signals": [
+                  {
+                    "phase": "before",
+                    "tick": 64,
+                    "damage": 2,
+                    "cause": "magic"
+                  },
+                  {
+                    "phase": "after",
+                    "tick": 64,
+                    "damage": 2,
+                    "cause": "magic"
+                  }
+                ]
+              },
+              {
+                "method": "script",
+                "flag": 1,
+                "before": 10,
+                "returned": false,
+                "after": 10,
+                "signals": []
+              },
+              {
+                "method": "command",
+                "flag": 0,
+                "before": 10,
+                "successCount": 1,
+                "after": 8,
+                "signals": [
+                  {
+                    "phase": "before",
+                    "tick": 72,
+                    "damage": 2,
+                    "cause": "magic"
+                  },
+                  {
+                    "phase": "after",
+                    "tick": 72,
+                    "damage": 2,
+                    "cause": "magic"
+                  }
+                ]
+              },
+              {
+                "method": "command",
+                "flag": 1,
+                "before": 10,
+                "successCount": 0,
+                "after": 10,
+                "signals": []
+              }
+            ]
+          },
+          "slime": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "size": 0,
+                "id": "minecraft:slime",
+                "health": 1,
+                "scale": null,
+                "aabb": {
+                  "center": {
+                    "x": 8.5,
+                    "y": 200.260009765625,
+                    "z": 8.5
+                  },
+                  "extent": {
+                    "x": 0.26000022888183594,
+                    "y": 0.26000213623046875,
+                    "z": 0.26000022888183594
+                  }
+                },
+                "rays": [
+                  {
+                    "y": 0.2,
+                    "hit": true
+                  },
+                  {
+                    "y": 0.7,
+                    "hit": false
+                  },
+                  {
+                    "y": 1.2,
+                    "hit": false
+                  }
+                ]
+              },
+              {
+                "size": 3,
+                "id": "minecraft:slime",
+                "health": 1,
+                "scale": null,
+                "aabb": {
+                  "center": {
+                    "x": 8.5,
+                    "y": 201.04000854492188,
+                    "z": 8.5
+                  },
+                  "extent": {
+                    "x": 1.0399999618530273,
+                    "y": 1.0400009155273438,
+                    "z": 1.0399999618530273
+                  }
+                },
+                "rays": [
+                  {
+                    "y": 0.2,
+                    "hit": true
+                  },
+                  {
+                    "y": 0.7,
+                    "hit": true
+                  },
+                  {
+                    "y": 1.2,
+                    "hit": true
+                  }
+                ]
+              }
+            ]
+          },
+          "chest": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "mode": "empty",
+                "position": {
+                  "x": 3,
+                  "y": 200,
+                  "z": 12
+                },
+                "block": "minecraft:chest",
+                "slot": null
+              },
+              {
+                "mode": "name",
+                "position": {
+                  "x": 7,
+                  "y": 200,
+                  "z": 12
+                },
+                "block": "minecraft:chest",
+                "slot": {
+                  "id": "minecraft:stone",
+                  "count": 1
+                }
+              },
+              {
+                "mode": "block",
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 12
+                },
+                "block": "minecraft:chest",
+                "slot": {
+                  "id": "minecraft:stone",
+                  "count": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:50:13:580 INFO] Pack Stack - [00] Structure Data Controls (id: 7b2e3987-dda9-43ff-8ce1-5dc249e2c326, version: 1.0.0) @ behavior_packs/nsc70-1-481d46ac"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "structure-data-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "damage": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "method": "script",
+                "flag": 0,
+                "before": 10,
+                "returned": true,
+                "after": 8,
+                "signals": [
+                  {
+                    "phase": "before",
+                    "tick": 64,
+                    "damage": 2,
+                    "cause": "magic"
+                  },
+                  {
+                    "phase": "after",
+                    "tick": 64,
+                    "damage": 2,
+                    "cause": "magic"
+                  }
+                ]
+              },
+              {
+                "method": "script",
+                "flag": 1,
+                "before": 10,
+                "returned": false,
+                "after": 10,
+                "signals": []
+              },
+              {
+                "method": "command",
+                "flag": 0,
+                "before": 10,
+                "successCount": 1,
+                "after": 8,
+                "signals": [
+                  {
+                    "phase": "before",
+                    "tick": 72,
+                    "damage": 2,
+                    "cause": "magic"
+                  },
+                  {
+                    "phase": "after",
+                    "tick": 72,
+                    "damage": 2,
+                    "cause": "magic"
+                  }
+                ]
+              },
+              {
+                "method": "command",
+                "flag": 1,
+                "before": 10,
+                "successCount": 0,
+                "after": 10,
+                "signals": []
+              }
+            ]
+          },
+          "slime": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "size": 0,
+                "id": "minecraft:slime",
+                "health": 1,
+                "scale": null,
+                "aabb": {
+                  "center": {
+                    "x": 8.5,
+                    "y": 200.260009765625,
+                    "z": 8.5
+                  },
+                  "extent": {
+                    "x": 0.26000022888183594,
+                    "y": 0.26000213623046875,
+                    "z": 0.26000022888183594
+                  }
+                },
+                "rays": [
+                  {
+                    "y": 0.2,
+                    "hit": true
+                  },
+                  {
+                    "y": 0.7,
+                    "hit": false
+                  },
+                  {
+                    "y": 1.2,
+                    "hit": false
+                  }
+                ]
+              },
+              {
+                "size": 3,
+                "id": "minecraft:slime",
+                "health": 1,
+                "scale": null,
+                "aabb": {
+                  "center": {
+                    "x": 8.5,
+                    "y": 201.04000854492188,
+                    "z": 8.5
+                  },
+                  "extent": {
+                    "x": 1.0399999618530273,
+                    "y": 1.0400009155273438,
+                    "z": 1.0399999618530273
+                  }
+                },
+                "rays": [
+                  {
+                    "y": 0.2,
+                    "hit": true
+                  },
+                  {
+                    "y": 0.7,
+                    "hit": true
+                  },
+                  {
+                    "y": 1.2,
+                    "hit": true
+                  }
+                ]
+              }
+            ]
+          },
+          "chest": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "mode": "empty",
+                "position": {
+                  "x": 3,
+                  "y": 200,
+                  "z": 12
+                },
+                "block": "minecraft:chest",
+                "slot": null
+              },
+              {
+                "mode": "name",
+                "position": {
+                  "x": 7,
+                  "y": 200,
+                  "z": 12
+                },
+                "block": "minecraft:chest",
+                "slot": {
+                  "id": "minecraft:stone",
+                  "count": 1
+                }
+              },
+              {
+                "mode": "block",
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 12
+                },
+                "block": "minecraft:chest",
+                "slot": {
+                  "id": "minecraft:stone",
+                  "count": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:50:21:073 INFO] Pack Stack - [00] Structure Data Controls (id: 7b2e3987-dda9-43ff-8ce1-5dc249e2c326, version: 1.0.0) @ behavior_packs/nsc70-1-481d46ac"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}
