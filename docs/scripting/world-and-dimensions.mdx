@@ -310,3 +310,13 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 독립 월드 두 곳으로
 - `re12:flag`가 각각 false, true인 사용자 블록 두 개를 구조물로 저장했다. 블록을 포함해 배치하자 공기였던 목적지에 같은 종류와 상태가 복원됐다. `includeBlocks: false`로 배치한 별도 목적지의 금 블록 두 개는 그대로였다. 상태는 배치 직후 읽었으며 서버 재시작 후 보존은 미측정이다.
 
 전용 월드에서 `addons/re12-probes/fixtures/tick-structure`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 기록은 `addons/re12-probes/results/bds-tick-structure-1-26-65-1.json`에 있다.
+
+### 투사체 속도, enum 전이와 블록 감지
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 독립 월드 두 곳으로 반복했다.
+
+- 사용자 투사체를 빈 공간에 발사했다. `shoot`의 X가 1일 때 엔티티 정의의 `power`가 1과 3인 두 발은 첫 틱에 약 1.91칸 이동했고, 이후 3틱의 좌표도 일치했다. `power: 3`에서 X를 0.5로 줄인 대조의 첫 이동은 약 0.955칸이었다. 이 조건에서는 입력 1이 틱당 1칸이라는 예측과 달랐다.
+- 행동 팩 애니메이션 컨트롤러는 enum 값이 `active`인 엔티티에서만 전이했다. `on_entry`가 설정하는 불리언을 15틱 뒤 읽었고, `idle` 대조 두 개는 false를 유지했다.
+- `minecraft:environment_sensor`의 `in_block`에 커스텀 블록 식별자를 주자 해당 블록 안에서만 센서 이벤트가 기록됐다. 돌과 공기는 각각 음성 대조였다. 시험은 진입 여부가 아닌 시작 위치에서의 감지를 관찰했다.
+
+전용 월드에서 `addons/re12-probes/fixtures/entity-signals`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 좌표와 속도, 속성은 `addons/re12-probes/results/bds-entity-signals-1-26-65-1.json`에 있다.

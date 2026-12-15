@@ -310,3 +310,13 @@ The probe ran in two independent worlds on Windows BDS 1.26.65.1 with stable Scr
 - The structure held two custom blocks with `re12:flag` set to false and true. Placing it with blocks enabled restored both types and states in cells previously occupied by air. With `includeBlocks: false`, the two gold blocks at a separate destination remained in place. The script read the states immediately after placement. Persistence across a server restart was outside the test.
 
 Load `addons/re12-probes/fixtures/tick-structure` in a dedicated world and run `scriptevent re12:batch` from the server console. Raw measurements are in `addons/re12-probes/results/bds-tick-structure-1-26-65-1.json`.
+
+### Projectile motion, enum transitions, and block filters
+
+The probe ran in two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0.
+
+- Custom projectiles traveled through clear air. With X=1 passed to `shoot`, definition powers of 1 and 3 both gave roughly 1.91 blocks of first-tick displacement and matching positions over the next three ticks. Halving the supplied X at power 3 gave roughly 0.955 blocks on the first tick. A unit input therefore did not give one block per tick in this setup.
+- The behavior pack animation controller transitioned only after its enum was set to `active`. The Boolean set by `on_entry` was read 15 ticks later, and both `idle` controls stayed false.
+- The `in_block` condition in `minecraft:environment_sensor` triggered only for the entity positioned inside the named custom block. Stone and air were negative controls. This sampled detection at fixed starting positions.
+
+Load `addons/re12-probes/fixtures/entity-signals` in a dedicated world and run `scriptevent re12:batch` from the console. Raw positions, velocities, and properties are in `addons/re12-probes/results/bds-entity-signals-1-26-65-1.json`.

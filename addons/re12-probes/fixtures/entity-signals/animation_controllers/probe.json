@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.re12.enum": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "active": "query.property('re12:mode') == 'active'"
+            }
+          ]
+        },
+        "active": {
+          "on_entry": [
+            "@s re12:entered"
+          ]
+        }
+      }
+    }
+  }
+}
