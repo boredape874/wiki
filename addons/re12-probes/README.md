@@ -53,3 +53,5 @@ BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 
 [블록 취소 대조 팩](./fixtures/block-cancel/manifest.json)은 Beta APIs와 치트를 켠 일회용 BDS 월드에서 활성화한다. 좌표 (2, 200, 1)과 (2, 201, 2)가 공기인 상태에서 콘솔에 `scriptevent re12:block run`을 입력한다. `RE12_BLOCK`은 before 이벤트 수와 8틱 뒤 블록을 기록한다. 함수 한도 대조는 별도 `.mcfunction` 두 개에 `scoreboard players add result re12_limit 1`을 각각 3줄과 10005줄 작성한 뒤 `re12_limit` dummy 점수판에서 매번 result를 0으로 초기화하고 실행한다. [격리 BDS 측정 결과](./results/bds-block-cancel-1-26-65-1.json).
 
 [블록 신호 대조 팩](./fixtures/block-signals/manifest.json)을 Beta APIs와 치트를 켠 일회용 BDS 월드에 활성화한다. (6, 201, 6), (6, 200, 5), (7, 201, 6)이 공기인 상태에서 콘솔에 `scriptevent re12:signals run`을 입력한다. 시작 시 등록 이름·소비자 누락 진단을 확인하고 `RE12_SIGNALS_DONE`까지의 `RE12_SIGNAL` 행을 [실측 결과](./results/bds-block-signals-1-26-65-1.json)와 비교한다.
+
+[컨테이너 시험 팩](./fixtures/container-state/manifest.json)은 치트와 콘솔 콘텐츠 로그를 켠 새 일회용 BDS 월드에서 실행한다. 좌표 x=10–31, y=200–201, z=12–18이 비어 있는 월드에서 콘솔에 `scriptevent re12:storage run`을 한 번 입력한다. 새 월드 복사본에서 반복하고 `RE12_STORAGE_DONE` 앞의 일곱 결과를 [BDS 원시 측정](./results/bds-container-state-1-26-65-1.json)과 비교한다. 시험은 통, 수레, 셜커, 발사기와 디스크 구조물을 월드에 남긴다.
