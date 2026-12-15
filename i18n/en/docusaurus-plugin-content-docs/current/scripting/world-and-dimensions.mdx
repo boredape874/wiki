@@ -456,3 +456,13 @@ Run `scriptevent re12:batch` with the `entity-timer-delta-controls` fixture. Two
 - **Movement delta.** The loader could not resolve `query.position_delta(0..2)` in a server entity `set_property` event, and the event could not be triggered. Stationary and moving query values and their units remain unmeasured. The [official query reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_position_delta?view=minecraft-bedrock-stable) describes its use in player animation.
 
 See `bds-entity-timer-delta-controls-1-26-70-3.json` for the raw results.
+
+### MoLang lookup and expressions on Windows BDS 1.26.70.3
+
+Two fresh flat worlds used stable API 2.12.0 and `molang-query-controls`. Run `scriptevent re12:batch` from the console, or use `mqcheck:lookup`, `mqcheck:cos`, and `mqcheck:not` separately.
+
+- **Property lookup.** The known key returned 7. After resetting the result to -1, querying the missing key set the event marker and returned 0. Both worlds also logged a content error for the missing key. [Official entity property documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/introductiontoentityproperties?view=minecraft-bedrock-stable)
+- **Cosine.** Scaling `cos(0)`, `cos(math.pi * 1)`, and `cos(180)` by 1000 and rounding produced `1000`, `998`, and `-1000` respectively. [Official cosine documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/mathfunctions/math_cos?view=minecraft-bedrock-stable)
+- **Negation and comparison.** With input 0, `!v == 2` and `(!v) == 2` returned 0, while `!(v == 2)` returned 1. `!v == 0` returned 0 as well, but that expression alone does not distinguish the two groupings. Here `v` abbreviates the property lookup expression.
+
+See `bds-molang-query-controls-1-26-70-3.json` for raw observations and the missing-key diagnostics.

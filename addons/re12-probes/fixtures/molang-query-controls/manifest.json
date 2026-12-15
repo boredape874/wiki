@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "MoLang Query Controls",
+    "description": "Property lookup and expression controls",
+    "uuid": "9f7dac41-cab9-45f7-8d6f-febf9df17f52",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "1721aa94-4dae-4dc5-bf4b-77bdaf891b1e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "0fc02819-b309-4acb-9f82-97dff06d08e0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

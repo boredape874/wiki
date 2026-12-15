@@ -456,3 +456,13 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연�
 - **이동량.** 서버 엔티티 이벤트 `set_property`의 `query.position_delta(0..2)`를 로더가 해석하지 못했고 이벤트도 호출되지 않았다. 정지와 이동의 쿼리 결과 및 단위는 미측정이다. [공식 쿼리 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_position_delta?view=minecraft-bedrock-stable)는 플레이어 애니메이션에서의 사용을 설명한다.
 
 원시 결과는 `bds-entity-timer-delta-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3의 MoLang 속성 조회와 표현식
+
+안정 API 2.12.0과 `molang-query-controls`를 새 평지 월드 두 곳에서 사용했다. 콘솔의 `scriptevent re12:batch` 또는 `mqcheck:lookup`, `mqcheck:cos`, `mqcheck:not` 신호로 실행한다.
+
+- **속성 조회.** 정의된 키는 7을 반환했고 결과를 -1로 초기화한 뒤 미정의 키를 조회하자 이벤트 진입 플래그가 참이고 결과가 0이었다. 두 월드 모두 미정의 키의 콘텐츠 오류가 별도 기록됐다. [공식 엔티티 속성 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/introductiontoentityproperties?view=minecraft-bedrock-stable)
+- **코사인.** `cos(0)`, `cos(math.pi * 1)`, `cos(180)`을 각각 1000배해 반올림한 결과는 `1000`, `998`, `-1000`이었다. [공식 cosine 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/mathfunctions/math_cos?view=minecraft-bedrock-stable)
+- **부정과 비교.** 입력 값이 0일 때 `!v == 2`와 `(!v) == 2`는 모두 0, `!(v == 2)`는 1이었다. `!v == 0`도 0이었지만 그 식만으로는 결합 순서를 가를 수 없다. 이 시험에서 `v`는 속성 조회 표현식의 축약이다.
+
+두 월드의 원시 결과와 누락 진단은 `bds-molang-query-controls-1-26-70-3.json`에 있다.
