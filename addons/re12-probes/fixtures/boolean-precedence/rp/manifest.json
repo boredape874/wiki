@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 Boolean precedence probe",
+    "description": "Original minimal UI expression comparison",
+    "uuid": "2ca428ef-d092-49ba-a037-a870f5bb31d1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9f365f82-ed9e-41e6-b88d-1f43af305fb1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

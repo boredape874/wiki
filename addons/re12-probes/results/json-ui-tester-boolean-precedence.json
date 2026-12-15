@@ -1,0 +1,99 @@
+{
+  "testerCommit": "5615b8d761d491e5f0d3602d8e1443b122c14f20",
+  "vanillaCommit": "46ba6ea985fb5a92d79a9419198f10dda14c199d",
+  "root": "hud.hud_screen",
+  "viewport": [
+    480,
+    270
+  ],
+  "visible": [
+    "precedence_left_label",
+    "precedence_right_label",
+    "precedence_right",
+    "precedence_default_label",
+    "always_visible_label",
+    "always_visible",
+    "always_hidden_label"
+  ],
+  "labels": [
+    {
+      "text": "PAREN LEFT FALSE",
+      "rect": [
+        18,
+        22,
+        150,
+        12
+      ],
+      "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/re12_boolean_probe/precedence_left_label"
+    },
+    {
+      "text": "PAREN RIGHT TRUE",
+      "rect": [
+        18,
+        38,
+        150,
+        12
+      ],
+      "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/re12_boolean_probe/precedence_right_label"
+    },
+    {
+      "text": "ON",
+      "rect": [
+        176,
+        38,
+        20,
+        12
+      ],
+      "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/re12_boolean_probe/precedence_right"
+    },
+    {
+      "text": "UNPAREN DEFAULT FALSE",
+      "rect": [
+        18,
+        54,
+        150,
+        12
+      ],
+      "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/re12_boolean_probe/precedence_default_label"
+    },
+    {
+      "text": "ALWAYS VISIBLE",
+      "rect": [
+        18,
+        70,
+        150,
+        12
+      ],
+      "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/re12_boolean_probe/always_visible_label"
+    },
+    {
+      "text": "ON",
+      "rect": [
+        176,
+        70,
+        20,
+        12
+      ],
+      "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/re12_boolean_probe/always_visible"
+    },
+    {
+      "text": "ALWAYS HIDDEN",
+      "rect": [
+        18,
+        86,
+        150,
+        12
+      ],
+      "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/re12_boolean_probe/always_hidden_label"
+    }
+  ],
+  "findings": [],
+  "inGameMeasured": false,
+  "clientAttempt": {
+    "version": "1.26.70.3",
+    "world": "RE12 Lab",
+    "screen": "start_screen",
+    "hudWaitMs": 3033,
+    "packActivated": false
+  }
+}
