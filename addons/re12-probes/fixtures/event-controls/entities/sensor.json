@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "re12:repeat_sensor",
+      "is_summonable": true,
+      "is_spawnable": true
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "filters": {
+              "test": "has_tag",
+              "subject": "self",
+              "value": "re12_enable"
+            },
+            "event": "re12:repeat"
+          }
+        ]
+      }
+    },
+    "events": {
+      "re12:repeat": {
+        "queue_command": {
+          "command": [
+            "scoreboard players add @s re12evt 1"
+          ]
+        }
+      }
+    }
+  }
+}

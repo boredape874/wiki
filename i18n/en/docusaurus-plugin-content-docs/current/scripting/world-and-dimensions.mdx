@@ -340,3 +340,13 @@ These observations came from two isolated worlds on Windows BDS 1.26.65.1 with s
 - A pig given `applyKnockback({x: 0.4, z: 0}, 0.3)` moved about +0.16 on X and +0.30 on Y by the next tick. A zero vector and zero vertical value left the control in place. Both immediate velocity reads were zero. This verifies the input form on the stable API. [Microsoft Learn Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable#applyknockback)
 
 Load `addons/re12-probes/fixtures/entity-api-controls` in a dedicated world and run `scriptevent re12:batch`. Raw results are in `addons/re12-probes/results/bds-entity-api-controls-1-26-65-1.json`.
+
+### Behavior pack sensors and combined event actions
+
+The results matched in two isolated worlds on Windows BDS 1.26.65.1, stable Script API 2.6.0, and entity format 1.21.80.
+
+- An `environment_sensor` used `has_tag`. The script held the tag for ten ticks and then removed it. The queued score increment yielded cumulative scores of 0 initially, 0 after ten ticks without the tag, 10 after ten ticks with it, and 10 after ten ticks following removal.
+- Only the order of two `damage_sensor` triggers matching the same damage was reversed. Their events added 1 and 10 to a score. After five ticks the forward order produced 1 and the reverse order produced 10. Both blocked damage and left health at 20.
+- A single event contained `add`, `remove`, and `queue_command`. After five ticks the rideable component was absent, a five-slot inventory was present, and the score changed from 0 to 100. The samples did not determine the order of these actions.
+
+Load `addons/re12-probes/fixtures/event-controls` in an isolated world and run `scriptevent re12:batch` from the console. The raw captures are in `addons/re12-probes/results/bds-event-controls-1-26-65-1.json`.

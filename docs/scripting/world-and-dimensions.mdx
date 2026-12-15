@@ -340,3 +340,13 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0의 두 격리 월드에서 다음
 - 돼지에 `applyKnockback({x: 0.4, z: 0}, 0.3)`을 호출하자 다음 틱에 X 약 +0.16, Y 약 +0.30을 기록했다. 0 벡터와 0 수직값을 받은 대조는 움직이지 않았다. 즉시 읽은 속도는 두 조건 모두 0이었다. 이 결과는 안정 API의 입력 형태를 확인한다. [Microsoft Learn의 Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable#applyknockback)
 
 전용 월드에 `addons/re12-probes/fixtures/entity-api-controls`를 연결하고 `scriptevent re12:batch`를 실행한다. 원시 기록은 `addons/re12-probes/results/bds-entity-api-controls-1-26-65-1.json`에 있다.
+
+### 행동 팩 센서와 복합 이벤트
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 엔티티 형식 1.21.80의 두 격리 월드에서 결과가 같았다.
+
+- `environment_sensor`가 `has_tag`로 검사하는 태그를 10틱 동안 추가했다가 제거했다. 큐에 넣은 점수 증가 명령의 누계는 초기, 태그 없음 10틱 뒤, 태그 있음 10틱 뒤, 제거 10틱 뒤에 각각 0, 0, 10, 10이었다.
+- `damage_sensor`에서 같은 피해에 일치하는 두 트리거의 순서만 바꿨다. 두 트리거는 각각 점수를 1 또는 10 더하도록 했다. 5틱 뒤 점수는 정순에서 1, 역순에서 10이었다. 둘 다 피해를 막아 체력 20을 유지했다.
+- 한 이벤트에 `add`, `remove`, `queue_command`를 함께 넣었다. 5틱 뒤 탑승 컴포넌트는 사라졌고, 인벤토리 슬롯 5개가 생겼으며, 점수는 0에서 100이 됐다. 이 관찰은 실행 순서까지 판별하지 않는다.
+
+격리 월드에 `addons/re12-probes/fixtures/event-controls`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 결과는 `addons/re12-probes/results/bds-event-controls-1-26-65-1.json`에 있다.
