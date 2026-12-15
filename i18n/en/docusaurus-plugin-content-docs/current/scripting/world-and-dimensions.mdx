@@ -397,3 +397,9 @@ All nine book rows also matched 1.26.65.1. The plain string controls passed. Raw
 Run `scriptevent re12:batch` with `block-trait-controls` and stable API 2.6.0. In both fresh flat worlds, west, north, and center armor stands landed at Y `201 / 200 / 200` on the unrotated format 1.26.70 two-box block and `200 / 201 / 200` after a 90° Y rotation. Stone yielded 201 throughout and air yielded 200.
 
 A torch set immediately above the default south-facing bottom block with `minecraft:support` set to `shape: stair` was present immediately and gone at +5 ticks. It stayed on stone and on the matching custom block without the component, and vanished over air. This trial used `/setblock` at one location per block. Entities with and without `description.run_identifier` both spawned and returned health 8. Neither run showed a console diagnostic for that key. See `bds-block-trait-controls-1-26-70-3.json` for raw observations.
+
+### Block direction controls on Windows BDS 1.26.70.3
+
+The `direction-controls` fixture ran in two fresh flat worlds under stable API 2.6.0. All six `minecraft:facing_direction` values assigned by `/setblock` read back as assigned. Player placement and rendered `down` rotation remain unmeasured.
+
+With only east enabled, the eastern oak fence alone reported `connection_west: true` at both 0° and 90° Y rotation. Keeping 90° and enabling north instead made only the northern fence report `connection_south: true`. Air and the custom neighbor control showed no true connection state. The stable world could not resolve the custom stair permutation, so no corner behavior was measured. Coordinates and states are in `bds-direction-controls-1-26-70-3.json`.
