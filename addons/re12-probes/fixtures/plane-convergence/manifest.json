@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 Plane Convergence",
+    "description": "Entity position samples in an isolated world",
+    "uuid": "f632fb75-ae85-4497-8139-172be2e6a206",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "c4a63ddd-5587-473d-b309-49233ae23ae8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

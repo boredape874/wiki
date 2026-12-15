@@ -252,3 +252,13 @@ Windows BDS 1.26.65.1과 Script API 2.6.0에서 새 월드 두 곳을 각각 시
 수조에서 빈 보트에 매 틱 Y축으로 −0.03의 충격량을 60회 적용하자 보트의 Y가 두 월드에서 약 1.45칸 내려갔다. 충격량을 주지 않은 보트의 Y는 약 0.05–0.07칸 올라갔다. 이 시험은 서버 좌표만 기록했다.
 
 [Raw data](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-ordinary-bds-1-26-65-1.json)
+
+### 목표 평면을 향한 엔티티 이동
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0의 독립 월드 두 곳에서 갑옷 거치대를 x=2.5에서 시작해 x=6.5 평면까지의 편차를 10틱 동안 기록했다. 장애물이 없는 바닥 위에서 매 틱 `Entity.teleport`로 x만 바꿨다. 두 월드의 좌표가 일치했다.
+
+- 남은 거리의 절반씩 이동하면 산술 편차는 이동 n회 후 4/2ⁿ칸이다. 실측에서는 9틱에 처음 0.01칸 이내에 들었고 10틱의 편차는 0.00390625칸이었다.
+- 2칸씩 고정 이동한 대조군은 2틱에 평면에 닿았고 계속 이동해 10틱의 편차가 16칸이었다.
+- 정지 대조군의 편차는 4칸으로 유지됐다.
+
+이 결과는 지정한 순간 이동과 좌표 조회에 한정된다. 8틱 예비 시험에서는 절반 이동의 마지막 편차가 0.015625칸이었다. 재현 팩은 `addons/re12-probes/fixtures/plane-convergence`이고 원시 결과는 `addons/re12-probes/results/bds-plane-convergence-1-26-65-1.json`에 있다. 격리 월드의 서버 콘솔에서 `scriptevent re12:batch`를 실행한다.
