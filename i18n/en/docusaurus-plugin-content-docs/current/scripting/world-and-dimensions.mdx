@@ -485,3 +485,12 @@ The format 1.21.50 `block-state-controls` fixture ran under stable API 2.12.0 in
 - **Parts and directions:** `bscheck:part_facing` resolved all 72 combinations after adding four direction values. Eight samples were placed and read back: all four directions of the first `(0, 0)` and last `(2, 5)` part. The other 64 were resolved without placement.
 
 The air control had no part state and all touched cells returned to air. This trial covers resolution and scripted placement. Automatic multiblock placement, player actions, rendering, collision, and the maximum state limit remain unmeasured. See `bds-block-state-controls-1-26-70-3.json` for raw results.
+
+### Entity position, velocity, hurt, and range on Windows BDS 1.26.70.3
+
+Two fresh flat worlds ran `entity-observation-controls` with stable API 2.12.0. From the server console, run `scriptevent re12:batch`. Raw observations are in `bds-entity-observation-controls-1-26-70-3.json`.
+
+- **Position and identity.** Both the teleported entity and the replacement spawned after removal read X 5.5 immediately and at +2 ticks. The stationary control stayed at 2.5. The replacement ID differed from the removed entity's ID. Client interpolation remains unmeasured.
+- **Impulse.** With X impulse 0.15 and a test entity without gravity or equipment, the X velocity reading at the start of step four was 0 for no impulse, about 0.0244 for one impulse, and about 0.3010 for repeated impulses. These are server `getVelocity()` readings for the probe. Player gliding was outside the trial.
+- **Hurt cancellation.** Uncancelled `applyDamage(3, { cause: magic })` emitted both before and after `entityHurt` signals and lowered health from 20 to 17. Cancellation in the before callback preserved health 20 and no after signal was observed. `applyDamage` returned `true` in both conditions. This trial did not measure invulnerability fields in structures.
+- **Distance bounds.** For same-height X offsets of 0, 1.5, 2, 2.5, 4, and 4.5, `getEntities` at 0..2 selected 0, 1.5, and 2. The range 2..4 selected 2, 2.5, and 4. The tested endpoints were included.
