@@ -1,0 +1,370 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "bp-check",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "controller": {
+            "marker": "DONE",
+            "spawnTick": 62,
+            "windowEnd": 77,
+            "entries": [
+              {
+                "sourceType": "Entity",
+                "state": "first",
+                "tick": 63,
+                "actorMatch": true
+              },
+              {
+                "sourceType": "Entity",
+                "state": "second",
+                "tick": 64,
+                "actorMatch": true
+              },
+              {
+                "sourceType": "Entity",
+                "state": "third",
+                "tick": 65,
+                "actorMatch": true
+              }
+            ],
+            "states": [
+              "first",
+              "second",
+              "third"
+            ],
+            "gaps": [
+              1,
+              1
+            ]
+          },
+          "targets": {
+            "marker": "DONE",
+            "origin": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 8.5
+            },
+            "direction": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "radius": 1,
+            "steps": 18,
+            "maxDistance": 18,
+            "commands": [
+              {
+                "i": 0,
+                "success": 0
+              },
+              {
+                "i": 1,
+                "success": 0
+              },
+              {
+                "i": 2,
+                "success": 0
+              },
+              {
+                "i": 3,
+                "success": 1
+              },
+              {
+                "i": 4,
+                "success": 0
+              },
+              {
+                "i": 5,
+                "success": 0
+              },
+              {
+                "i": 6,
+                "success": 0
+              },
+              {
+                "i": 7,
+                "success": 0
+              },
+              {
+                "i": 8,
+                "success": 1
+              },
+              {
+                "i": 9,
+                "success": 0
+              },
+              {
+                "i": 10,
+                "success": 0
+              },
+              {
+                "i": 11,
+                "success": 0
+              },
+              {
+                "i": 12,
+                "success": 0
+              },
+              {
+                "i": 13,
+                "success": 0
+              },
+              {
+                "i": 14,
+                "success": 1
+              },
+              {
+                "i": 15,
+                "success": 0
+              },
+              {
+                "i": 16,
+                "success": 0
+              },
+              {
+                "i": 17,
+                "success": 0
+              }
+            ],
+            "rows": [
+              {
+                "label": "near",
+                "position": {
+                  "x": 11.5,
+                  "y": 200,
+                  "z": 8.5
+                },
+                "ray": true,
+                "radius": true
+              },
+              {
+                "label": "far",
+                "position": {
+                  "x": 22.5,
+                  "y": 200,
+                  "z": 8.5
+                },
+                "ray": true,
+                "radius": true
+              },
+              {
+                "label": "offset",
+                "position": {
+                  "x": 16.5,
+                  "y": 200,
+                  "z": 9.25
+                },
+                "ray": false,
+                "radius": true
+              },
+              {
+                "label": "outside",
+                "position": {
+                  "x": 16.5,
+                  "y": 200,
+                  "z": 11.5
+                },
+                "ray": false,
+                "radius": false
+              }
+            ],
+            "sameSet": false
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:30:02:973 INFO] Pack Stack - [00] BDS Controller and Target Controls (id: 622d820f-ae3c-4a9f-b4e7-8c163e22055b, version: 1.0.0) @ behavior_packs/bpcheck70-1-72b7866d"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "bp-check",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "controller": {
+            "marker": "DONE",
+            "spawnTick": 62,
+            "windowEnd": 77,
+            "entries": [
+              {
+                "sourceType": "Entity",
+                "state": "first",
+                "tick": 63,
+                "actorMatch": true
+              },
+              {
+                "sourceType": "Entity",
+                "state": "second",
+                "tick": 64,
+                "actorMatch": true
+              },
+              {
+                "sourceType": "Entity",
+                "state": "third",
+                "tick": 65,
+                "actorMatch": true
+              }
+            ],
+            "states": [
+              "first",
+              "second",
+              "third"
+            ],
+            "gaps": [
+              1,
+              1
+            ]
+          },
+          "targets": {
+            "marker": "DONE",
+            "origin": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 8.5
+            },
+            "direction": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "radius": 1,
+            "steps": 18,
+            "maxDistance": 18,
+            "commands": [
+              {
+                "i": 0,
+                "success": 0
+              },
+              {
+                "i": 1,
+                "success": 0
+              },
+              {
+                "i": 2,
+                "success": 0
+              },
+              {
+                "i": 3,
+                "success": 1
+              },
+              {
+                "i": 4,
+                "success": 0
+              },
+              {
+                "i": 5,
+                "success": 0
+              },
+              {
+                "i": 6,
+                "success": 0
+              },
+              {
+                "i": 7,
+                "success": 0
+              },
+              {
+                "i": 8,
+                "success": 1
+              },
+              {
+                "i": 9,
+                "success": 0
+              },
+              {
+                "i": 10,
+                "success": 0
+              },
+              {
+                "i": 11,
+                "success": 0
+              },
+              {
+                "i": 12,
+                "success": 0
+              },
+              {
+                "i": 13,
+                "success": 0
+              },
+              {
+                "i": 14,
+                "success": 1
+              },
+              {
+                "i": 15,
+                "success": 0
+              },
+              {
+                "i": 16,
+                "success": 0
+              },
+              {
+                "i": 17,
+                "success": 0
+              }
+            ],
+            "rows": [
+              {
+                "label": "near",
+                "position": {
+                  "x": 11.5,
+                  "y": 200,
+                  "z": 8.5
+                },
+                "ray": true,
+                "radius": true
+              },
+              {
+                "label": "far",
+                "position": {
+                  "x": 22.5,
+                  "y": 200,
+                  "z": 8.5
+                },
+                "ray": true,
+                "radius": true
+              },
+              {
+                "label": "offset",
+                "position": {
+                  "x": 16.5,
+                  "y": 200,
+                  "z": 9.25
+                },
+                "ray": false,
+                "radius": true
+              },
+              {
+                "label": "outside",
+                "position": {
+                  "x": 16.5,
+                  "y": 200,
+                  "z": 11.5
+                },
+                "ray": false,
+                "radius": false
+              }
+            ],
+            "sameSet": false
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:30:09:998 INFO] Pack Stack - [00] BDS Controller and Target Controls (id: 622d820f-ae3c-4a9f-b4e7-8c163e22055b, version: 1.0.0) @ behavior_packs/bpcheck70-1-72b7866d"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}
