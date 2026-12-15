@@ -218,3 +218,11 @@ Both worlds independently produced these results during preparation.
 - Two custom commands registered a mandatory parameter using `CustomCommandParamType.Float` and the string `"Float"`, respectively. Both callbacks received the number 1.25.
 - A one-block `execute if blocks … all` comparison against stone succeeded at offsets 1.51 and 1.99 from x=1728 and failed at 2.01 and 2.49 across the stone/dirt boundary. View direction and negative coordinates were untested.
 - Calling `world.getDynamicProperty` as a method of a different object raised `ReferenceError` in each world. Direct calls and `.call(world, …)` returned each world's stored boolean (false or true).
+
+## Negative coordinates and command rotation
+
+Two isolated worlds on Windows BDS 1.26.65.1 with Script API 2.6.0 gave the same results. At each x boundary (−4 and 4), the block immediately to the left was stone and the boundary block was dirt. A one-block `execute if blocks … all` comparison against stone succeeded at offset −0.01 and failed at offsets 0 and +0.01. In particular, −4.01 selected the stone at −5, consistent with flooring the x coordinate.
+
+At (0.5, 200.5, 0.5), yaw/pitch pairs (0,0), (90,0) and (0,90) all matched stone at `~ ~ ~2`. Only the first pair matched stone at `^ ^ ^2`, providing a positive control for rotation.
+
+In each world, `for...in` enumerated 65 keys on `world.afterEvents` and direct access to `entitySpawn.subscribe` returned a function. Completeness across API versions remains untested. Without the script_eval capability, a constant-expression `new Function` raised TypeError and an ordinary function returned 5. Twenty consecutive once-per-tick calls to `applyDamage(1)` on a cow all returned true. Health fell by one only at elapsed ticks 0 and 10.

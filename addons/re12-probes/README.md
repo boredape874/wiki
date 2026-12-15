@@ -63,3 +63,7 @@ BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 
 ### Saved ticking areas on Windows BDS 1.26.65.1
 
 Install `fixtures/restart-area` in each of two fresh isolated worlds with cheats and Script API 2.6.0. From the server console run `scriptevent re12:prepare normal` in the first and `scriptevent re12:prepare swap` in the second. Wait for the `prepared` record in each log, stop the server normally and restart the saved world with the pack enabled. The `restart` record includes the first query and first successful block read for each marker. Preparation also records command registration, block-grid and method receiver controls. [Raw results](results/bds-restart-area-1-26-65-1.json)
+
+### Block coordinates and script controls
+
+Enable `fixtures/grid-controls` in a fresh isolated world on Windows BDS 1.26.65.1 with cheats and Script API 2.6.0. Run `scriptevent re12:grid` once from the server console. Collect the GRID_RESULT records through done and repeat in a second fresh world. [Two recorded runs](results/bds-grid-controls-1-26-65-1.json)
