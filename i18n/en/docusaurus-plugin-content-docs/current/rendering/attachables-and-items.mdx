@@ -19,6 +19,8 @@ Attachables are needed for items larger than 16x16 or 3D, long tools, and 3D bow
 - `geometry`, `animations`
 - `scripts.animate`: `first_person_hold` is `c.is_first_person`, `third_person_hold` is `!c.is_first_person`
 
+On Windows 1.26.70.3, one unenchanted `handpositive:cyan_grip` held in the main hand showed a solid cyan body and a light protrusion in first person and in the front-facing third-person view. The hand was obscured in the rear third-person view, so that view could not be assessed. The content log reported undefined `texture.enchanted` and `material.enchanted` references in `controller.render.item_default`. The warning location showed the item ID and gave no filename. The observation covers ordinary unenchanted rendering of this item.
+
 To turn a vanilla item into a 3D model, use the vanilla attachable identifier (for example `minecraft:mace`). If the item does not appear without an error, copy a vanilla attachable (for example the bow) and edit it a little at a time. There is a case where a custom torch attachable failed silently and the cause was found in the content log.
 
 ## Binding

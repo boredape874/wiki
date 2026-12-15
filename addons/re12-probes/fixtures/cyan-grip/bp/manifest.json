@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cyan Grip Control BP",
+    "description": "Creative Lab solid hand control",
+    "uuid": "19a5352e-a485-4edd-8753-301c19bb56f2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7d6b5b2a-d6e4-44ed-8b90-ce2ad794599c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a29c4cf7-bd69-44ea-905a-1cb5357be4b7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

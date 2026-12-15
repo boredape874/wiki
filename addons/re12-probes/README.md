@@ -83,3 +83,13 @@ node --input-type=module -e "import fs from 'node:fs'; import { pack } from './s
 In a dedicated Windows Bedrock 1.26.70.3 test world with cheats, enable both packs and run `/scriptevent layoutprobe:open` in player chat. The BP declares stable Script API 2.12.0 and server UI 2.0.0. Check for `[LAYOUT-PROBE] SHOW` in the content log and `LAYOUT READY / ESC` on screen. The fallback body indicates that the custom panel did not route.
 
 At the recorded scale of 4 pixels per GUI unit, both 100-GUI-unit WIDTH tracks retained a 50-unit white segment. In OFFSET, 0 to 0.1 moved the enabled marker by 10 GUI units and left the disabled marker in place. CLIP at 0.25 and 0.75 retained 48px and 16px, respectively, at opposite vertical edges. Ratio 1 had no detected green pixels. Ratio 0 had 52px of detected green against a 64px logical height, with the cause unresolved. The screen showed `JSON UI parse failure: Invalid expression.` and `JSON UI parse failure: The # sign cannot be used without quotes around it`. Neither warning displayed a source path, and attribution remains unverified. [Recorded observations](results/client-form-layout-clipping-1-26-70-3.json)
+
+### Cyan Grip in the main hand
+
+Build the standalone [behavior pack](fixtures/cyan-grip/bp/manifest.json) and [resource pack](fixtures/cyan-grip/rp/manifest.json) together from the repository root.
+
+```powershell
+node --input-type=module -e "import fs from 'node:fs'; import { pack } from './scripts/build-addons.mjs'; const dir='addons/re12-probes/fixtures/cyan-grip'; fs.writeFileSync('re12-cyan-grip-1.0.0.mcaddon',pack({id:'cyan-grip',dir,layout:''}),{flag:'wx'});"
+```
+
+Import the add-on and enable both packs in a dedicated Windows Bedrock 1.26.70.3 test world with cheats. Run `/give @s handpositive:cyan_grip 1` and select the item in the main hand. On Windows 1.26.70.3, one unenchanted `handpositive:cyan_grip` held in the main hand showed a solid cyan body and a light protrusion in first person and in the front-facing third-person view. The hand was obscured in the rear third-person view, so that view could not be assessed. The content log reported undefined `texture.enchanted` and `material.enchanted` references in `controller.render.item_default`. The warning location showed the item ID and gave no filename. The observation covers ordinary unenchanted rendering of this item.
