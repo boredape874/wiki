@@ -1,0 +1,963 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "pack": {
+    "header": {
+      "name": "Index and Hangul Controls",
+      "description": "Console controls for row-major indices and Hangul resyllabification",
+      "uuid": "46de51a5-f12f-494b-bc4a-68157408754d",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "min_engine_version": [
+        1,
+        26,
+        70
+      ]
+    },
+    "modules": [
+      {
+        "type": "script",
+        "language": "javascript",
+        "entry": "scripts/main.js",
+        "uuid": "fc91cf68-b50c-4c5a-ab13-f8dc1b81e505",
+        "version": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "data",
+        "uuid": "6b929135-d035-458c-ba9e-8fccd193c237",
+        "version": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "module_name": "@minecraft/server",
+        "version": "2.12.0"
+      }
+    ],
+    "manifestSha256": "5dca3104159cfb02b98ad5f57e7b5f7a6fc0a1d0fbccfb016cd7b8d5f7ce1f2d",
+    "engineResolvedModuleVersion": null
+  },
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "index-and-hangul-controls",
+      "rows": {
+        "indices": [
+          {
+            "leadingButtons": 0,
+            "rows": 30,
+            "columns": 11,
+            "matched": 330,
+            "samples": [
+              {
+                "selection": 0,
+                "expected": [
+                  0,
+                  0
+                ],
+                "actual": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "selection": 1,
+                "expected": [
+                  0,
+                  1
+                ],
+                "actual": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "selection": 2,
+                "expected": [
+                  0,
+                  2
+                ],
+                "actual": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "selection": 3,
+                "expected": [
+                  0,
+                  3
+                ],
+                "actual": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "selection": 4,
+                "expected": [
+                  0,
+                  4
+                ],
+                "actual": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "selection": 5,
+                "expected": [
+                  0,
+                  5
+                ],
+                "actual": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "selection": 6,
+                "expected": [
+                  0,
+                  6
+                ],
+                "actual": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "selection": 7,
+                "expected": [
+                  0,
+                  7
+                ],
+                "actual": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "selection": 8,
+                "expected": [
+                  0,
+                  8
+                ],
+                "actual": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "selection": 9,
+                "expected": [
+                  0,
+                  9
+                ],
+                "actual": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "selection": 10,
+                "expected": [
+                  0,
+                  10
+                ],
+                "actual": [
+                  0,
+                  10
+                ]
+              },
+              {
+                "selection": 11,
+                "expected": [
+                  1,
+                  0
+                ],
+                "actual": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "selection": 329,
+                "expected": [
+                  29,
+                  10
+                ],
+                "actual": [
+                  29,
+                  10
+                ]
+              }
+            ],
+            "invalid": [
+              {
+                "input": -1,
+                "actual": null
+              },
+              {
+                "input": 330,
+                "actual": null
+              },
+              {
+                "input": 0.5,
+                "actual": null
+              }
+            ],
+            "header": null,
+            "firstWithoutOffset": [
+              0,
+              0
+            ]
+          },
+          {
+            "leadingButtons": 1,
+            "rows": 30,
+            "columns": 11,
+            "matched": 330,
+            "samples": [
+              {
+                "selection": 1,
+                "expected": [
+                  0,
+                  0
+                ],
+                "actual": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "selection": 2,
+                "expected": [
+                  0,
+                  1
+                ],
+                "actual": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "selection": 3,
+                "expected": [
+                  0,
+                  2
+                ],
+                "actual": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "selection": 4,
+                "expected": [
+                  0,
+                  3
+                ],
+                "actual": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "selection": 5,
+                "expected": [
+                  0,
+                  4
+                ],
+                "actual": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "selection": 6,
+                "expected": [
+                  0,
+                  5
+                ],
+                "actual": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "selection": 7,
+                "expected": [
+                  0,
+                  6
+                ],
+                "actual": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "selection": 8,
+                "expected": [
+                  0,
+                  7
+                ],
+                "actual": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "selection": 9,
+                "expected": [
+                  0,
+                  8
+                ],
+                "actual": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "selection": 10,
+                "expected": [
+                  0,
+                  9
+                ],
+                "actual": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "selection": 11,
+                "expected": [
+                  0,
+                  10
+                ],
+                "actual": [
+                  0,
+                  10
+                ]
+              },
+              {
+                "selection": 12,
+                "expected": [
+                  1,
+                  0
+                ],
+                "actual": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "selection": 330,
+                "expected": [
+                  29,
+                  10
+                ],
+                "actual": [
+                  29,
+                  10
+                ]
+              }
+            ],
+            "invalid": [
+              {
+                "input": -1,
+                "actual": null
+              },
+              {
+                "input": 331,
+                "actual": null
+              },
+              {
+                "input": 0.5,
+                "actual": null
+              }
+            ],
+            "header": null,
+            "firstWithoutOffset": [
+              0,
+              1
+            ]
+          }
+        ],
+        "hangul": [
+          {
+            "syllable": "\uac03",
+            "vowel": "\u314f",
+            "expected": "\uac01\uc0ac",
+            "actual": "\uac01\uc0ac"
+          },
+          {
+            "syllable": "\uac05",
+            "vowel": "\u314f",
+            "expected": "\uac04\uc790",
+            "actual": "\uac04\uc790"
+          },
+          {
+            "syllable": "\uac06",
+            "vowel": "\u314f",
+            "expected": "\uac04\ud558",
+            "actual": "\uac04\ud558"
+          },
+          {
+            "syllable": "\uac09",
+            "vowel": "\u314f",
+            "expected": "\uac08\uac00",
+            "actual": "\uac08\uac00"
+          },
+          {
+            "syllable": "\uac0a",
+            "vowel": "\u314f",
+            "expected": "\uac08\ub9c8",
+            "actual": "\uac08\ub9c8"
+          },
+          {
+            "syllable": "\uac0b",
+            "vowel": "\u314f",
+            "expected": "\uac08\ubc14",
+            "actual": "\uac08\ubc14"
+          },
+          {
+            "syllable": "\uac0c",
+            "vowel": "\u314f",
+            "expected": "\uac08\uc0ac",
+            "actual": "\uac08\uc0ac"
+          },
+          {
+            "syllable": "\uac0d",
+            "vowel": "\u314f",
+            "expected": "\uac08\ud0c0",
+            "actual": "\uac08\ud0c0"
+          },
+          {
+            "syllable": "\uac0e",
+            "vowel": "\u314f",
+            "expected": "\uac08\ud30c",
+            "actual": "\uac08\ud30c"
+          },
+          {
+            "syllable": "\uac0f",
+            "vowel": "\u314f",
+            "expected": "\uac08\ud558",
+            "actual": "\uac08\ud558"
+          },
+          {
+            "syllable": "\uac12",
+            "vowel": "\u3163",
+            "expected": "\uac11\uc2dc",
+            "actual": "\uac11\uc2dc"
+          },
+          {
+            "syllable": "\uc77d",
+            "vowel": "\u3153",
+            "expected": "\uc77c\uac70",
+            "actual": "\uc77c\uac70"
+          },
+          {
+            "syllable": "\uc549",
+            "vowel": "\u314f",
+            "expected": "\uc548\uc790",
+            "actual": "\uc548\uc790"
+          },
+          {
+            "syllable": "\uc5c6",
+            "vowel": "\u3153",
+            "expected": "\uc5c5\uc11c",
+            "actual": "\uc5c5\uc11c"
+          },
+          {
+            "syllable": "\uac01",
+            "vowel": "\u314f",
+            "expected": "\uac00\uac00",
+            "actual": "\uac00\uac00"
+          },
+          {
+            "syllable": "\uac00",
+            "vowel": "\u314f",
+            "expected": "\uac00\uc544",
+            "actual": "\uac00\uc544"
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:34:22:717 INFO] Pack Stack - [00] Index and Hangul Controls (id: 46de51a5-f12f-494b-bc4a-68157408754d, version: 1.0.0) @ behavior_packs/indexhangul70-1-107aa8cb"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:34:22:792 WARN] [Scripting] IHC_BOOT Index and Hangul Controls 1.0.0",
+        "[2026-12-15 20:34:24:634 WARN] [Scripting] RE12_CAPTURE {\"indices\":[{\"leadingButtons\":0,\"rows\":30,\"columns\":11,\"matched\":330,\"samples\":[{\"selection\":0,\"expected\":[0,0],\"actual\":[0,0]},{\"selection\":1,\"expected\":[0,1],\"actual\":[0,1]},{\"selection\":2,\"expected\":[0,2],\"actual\":[0,2]},{\"selection\":3,\"expected\":[0,3],\"actual\":[0,3]},{\"selection\":4,\"expected\":[0,4],\"actual\":[0,4]},{\"selection\":5,\"expected\":[0,5],\"actual\":[0,5]},{\"selection\":6,\"expected\":[0,6],\"actual\":[0,6]},{\"selection\":7,\"expected\":[0,7],\"actual\":[0,7]},{\"selection\":8,\"expected\":[0,8],\"actual\":[0,8]},{\"selection\":9,\"expected\":[0,9],\"actual\":[0,9]},{\"selection\":10,\"expected\":[0,10],\"actual\":[0,10]},{\"selection\":11,\"expected\":[1,0],\"actual\":[1,0]},{\"selection\":329,\"expected\":[29,10],\"actual\":[29,10]}],\"invalid\":[{\"input\":-1,\"actual\":null},{\"input\":330,\"actual\":null},{\"input\":0.5,\"actual\":null}],\"header\":null,\"firstWithoutOffset\":[0,0]},{\"leadingButtons\":1,\"rows\":30,\"columns\":11,\"matched\":330,\"samples\":[{\"selection\":1,\"expected\":[0,0],\"actual\":[0,0]},{\"selection\":2,\"expected\":[0,1],\"actual\":[0,1]},{\"selection\":3,\"expected\":[0,2],\"actual\":[0,2]},{\"selection\":4,\"expected\":[0,3],\"actual\":[0,3]},{\"selection\":5,\"expected\":[0,4],\"actual\":[0,4]},{\"selection\":6,\"expected\":[0,5],\"actual\":[0,5]},{\"selection\":7,\"expected\":[0,6],\"actual\":[0,6]},{\"selection\":8,\"expected\":[0,7],\"actual\":[0,7]},{\"selection\":9,\"expected\":[0,8],\"actual\":[0,8]},{\"selection\":10,\"expected\":[0,9],\"actual\":[0,9]},{\"selection\":11,\"expected\":[0,10],\"actual\":[0,10]},{\"selection\":12,\"expected\":[1,0],\"actual\":[1,0]},{\"selection\":330,\"expected\":[29,10],\"actual\":[29,10]}],\"invalid\":[{\"input\":-1,\"actual\":null},{\"input\":331,\"actual\":null},{\"input\":0.5,\"actual\":null}],\"header\":null,\"firstWithoutOffset\":[0,1]}],\"hangul\":[{\"syllable\":\"\uac03\",\"vowel\":\"\u314f\",\"expected\":\"\uac01\uc0ac\",\"actual\":\"\uac01\uc0ac\"},{\"syllable\":\"\uac05\",\"vowel\":\"\u314f\",\"expected\":\"\uac04\uc790\",\"actual\":\"\uac04\uc790\"},{\"syllable\":\"\uac06\",\"vowel\":\"\u314f\",\"expected\":\"\uac04\ud558\",\"actual\":\"\uac04\ud558\"},{\"syllable\":\"\uac09\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\uac00\",\"actual\":\"\uac08\uac00\"},{\"syllable\":\"\uac0a\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ub9c8\",\"actual\":\"\uac08\ub9c8\"},{\"syllable\":\"\uac0b\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ubc14\",\"actual\":\"\uac08\ubc14\"},{\"syllable\":\"\uac0c\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\uc0ac\",\"actual\":\"\uac08\uc0ac\"},{\"syllable\":\"\uac0d\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ud0c0\",\"actual\":\"\uac08\ud0c0\"},{\"syllable\":\"\uac0e\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ud30c\",\"actual\":\"\uac08\ud30c\"},{\"syllable\":\"\uac0f\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ud558\",\"actual\":\"\uac08\ud558\"},{\"syllable\":\"\uac12\",\"vowel\":\"\u3163\",\"expected\":\"\uac11\uc2dc\",\"actual\":\"\uac11\uc2dc\"},{\"syllable\":\"\uc77d\",\"vowel\":\"\u3153\",\"expected\":\"\uc77c\uac70\",\"actual\":\"\uc77c\uac70\"},{\"syllable\":\"\uc549\",\"vowel\":\"\u314f\",\"expected\":\"\uc548\uc790\",\"actual\":\"\uc548\uc790\"},{\"syllable\":\"\uc5c6\",\"vowel\":\"\u3153\",\"expected\":\"\uc5c5\uc11c\",\"actual\":\"\uc5c5\uc11c\"},{\"syllable\":\"\uac01\",\"vowel\":\"\u314f\",\"expected\":\"\uac00\uac00\",\"actual\":\"\uac00\uac00\"},{\"syllable\":\"\uac00\",\"vowel\":\"\u314f\",\"expected\":\"\uac00\uc544\",\"actual\":\"\uac00\uc544\"}]}"
+      ]
+    },
+    {
+      "fixture": "index-and-hangul-controls",
+      "rows": {
+        "indices": [
+          {
+            "leadingButtons": 0,
+            "rows": 30,
+            "columns": 11,
+            "matched": 330,
+            "samples": [
+              {
+                "selection": 0,
+                "expected": [
+                  0,
+                  0
+                ],
+                "actual": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "selection": 1,
+                "expected": [
+                  0,
+                  1
+                ],
+                "actual": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "selection": 2,
+                "expected": [
+                  0,
+                  2
+                ],
+                "actual": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "selection": 3,
+                "expected": [
+                  0,
+                  3
+                ],
+                "actual": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "selection": 4,
+                "expected": [
+                  0,
+                  4
+                ],
+                "actual": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "selection": 5,
+                "expected": [
+                  0,
+                  5
+                ],
+                "actual": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "selection": 6,
+                "expected": [
+                  0,
+                  6
+                ],
+                "actual": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "selection": 7,
+                "expected": [
+                  0,
+                  7
+                ],
+                "actual": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "selection": 8,
+                "expected": [
+                  0,
+                  8
+                ],
+                "actual": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "selection": 9,
+                "expected": [
+                  0,
+                  9
+                ],
+                "actual": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "selection": 10,
+                "expected": [
+                  0,
+                  10
+                ],
+                "actual": [
+                  0,
+                  10
+                ]
+              },
+              {
+                "selection": 11,
+                "expected": [
+                  1,
+                  0
+                ],
+                "actual": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "selection": 329,
+                "expected": [
+                  29,
+                  10
+                ],
+                "actual": [
+                  29,
+                  10
+                ]
+              }
+            ],
+            "invalid": [
+              {
+                "input": -1,
+                "actual": null
+              },
+              {
+                "input": 330,
+                "actual": null
+              },
+              {
+                "input": 0.5,
+                "actual": null
+              }
+            ],
+            "header": null,
+            "firstWithoutOffset": [
+              0,
+              0
+            ]
+          },
+          {
+            "leadingButtons": 1,
+            "rows": 30,
+            "columns": 11,
+            "matched": 330,
+            "samples": [
+              {
+                "selection": 1,
+                "expected": [
+                  0,
+                  0
+                ],
+                "actual": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "selection": 2,
+                "expected": [
+                  0,
+                  1
+                ],
+                "actual": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "selection": 3,
+                "expected": [
+                  0,
+                  2
+                ],
+                "actual": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "selection": 4,
+                "expected": [
+                  0,
+                  3
+                ],
+                "actual": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "selection": 5,
+                "expected": [
+                  0,
+                  4
+                ],
+                "actual": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "selection": 6,
+                "expected": [
+                  0,
+                  5
+                ],
+                "actual": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "selection": 7,
+                "expected": [
+                  0,
+                  6
+                ],
+                "actual": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "selection": 8,
+                "expected": [
+                  0,
+                  7
+                ],
+                "actual": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "selection": 9,
+                "expected": [
+                  0,
+                  8
+                ],
+                "actual": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "selection": 10,
+                "expected": [
+                  0,
+                  9
+                ],
+                "actual": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "selection": 11,
+                "expected": [
+                  0,
+                  10
+                ],
+                "actual": [
+                  0,
+                  10
+                ]
+              },
+              {
+                "selection": 12,
+                "expected": [
+                  1,
+                  0
+                ],
+                "actual": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "selection": 330,
+                "expected": [
+                  29,
+                  10
+                ],
+                "actual": [
+                  29,
+                  10
+                ]
+              }
+            ],
+            "invalid": [
+              {
+                "input": -1,
+                "actual": null
+              },
+              {
+                "input": 331,
+                "actual": null
+              },
+              {
+                "input": 0.5,
+                "actual": null
+              }
+            ],
+            "header": null,
+            "firstWithoutOffset": [
+              0,
+              1
+            ]
+          }
+        ],
+        "hangul": [
+          {
+            "syllable": "\uac03",
+            "vowel": "\u314f",
+            "expected": "\uac01\uc0ac",
+            "actual": "\uac01\uc0ac"
+          },
+          {
+            "syllable": "\uac05",
+            "vowel": "\u314f",
+            "expected": "\uac04\uc790",
+            "actual": "\uac04\uc790"
+          },
+          {
+            "syllable": "\uac06",
+            "vowel": "\u314f",
+            "expected": "\uac04\ud558",
+            "actual": "\uac04\ud558"
+          },
+          {
+            "syllable": "\uac09",
+            "vowel": "\u314f",
+            "expected": "\uac08\uac00",
+            "actual": "\uac08\uac00"
+          },
+          {
+            "syllable": "\uac0a",
+            "vowel": "\u314f",
+            "expected": "\uac08\ub9c8",
+            "actual": "\uac08\ub9c8"
+          },
+          {
+            "syllable": "\uac0b",
+            "vowel": "\u314f",
+            "expected": "\uac08\ubc14",
+            "actual": "\uac08\ubc14"
+          },
+          {
+            "syllable": "\uac0c",
+            "vowel": "\u314f",
+            "expected": "\uac08\uc0ac",
+            "actual": "\uac08\uc0ac"
+          },
+          {
+            "syllable": "\uac0d",
+            "vowel": "\u314f",
+            "expected": "\uac08\ud0c0",
+            "actual": "\uac08\ud0c0"
+          },
+          {
+            "syllable": "\uac0e",
+            "vowel": "\u314f",
+            "expected": "\uac08\ud30c",
+            "actual": "\uac08\ud30c"
+          },
+          {
+            "syllable": "\uac0f",
+            "vowel": "\u314f",
+            "expected": "\uac08\ud558",
+            "actual": "\uac08\ud558"
+          },
+          {
+            "syllable": "\uac12",
+            "vowel": "\u3163",
+            "expected": "\uac11\uc2dc",
+            "actual": "\uac11\uc2dc"
+          },
+          {
+            "syllable": "\uc77d",
+            "vowel": "\u3153",
+            "expected": "\uc77c\uac70",
+            "actual": "\uc77c\uac70"
+          },
+          {
+            "syllable": "\uc549",
+            "vowel": "\u314f",
+            "expected": "\uc548\uc790",
+            "actual": "\uc548\uc790"
+          },
+          {
+            "syllable": "\uc5c6",
+            "vowel": "\u3153",
+            "expected": "\uc5c5\uc11c",
+            "actual": "\uc5c5\uc11c"
+          },
+          {
+            "syllable": "\uac01",
+            "vowel": "\u314f",
+            "expected": "\uac00\uac00",
+            "actual": "\uac00\uac00"
+          },
+          {
+            "syllable": "\uac00",
+            "vowel": "\u314f",
+            "expected": "\uac00\uc544",
+            "actual": "\uac00\uc544"
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:34:26:035 INFO] Pack Stack - [00] Index and Hangul Controls (id: 46de51a5-f12f-494b-bc4a-68157408754d, version: 1.0.0) @ behavior_packs/indexhangul70-1-107aa8cb"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:34:26:133 WARN] [Scripting] IHC_BOOT Index and Hangul Controls 1.0.0",
+        "[2026-12-15 20:34:28:197 WARN] [Scripting] RE12_CAPTURE {\"indices\":[{\"leadingButtons\":0,\"rows\":30,\"columns\":11,\"matched\":330,\"samples\":[{\"selection\":0,\"expected\":[0,0],\"actual\":[0,0]},{\"selection\":1,\"expected\":[0,1],\"actual\":[0,1]},{\"selection\":2,\"expected\":[0,2],\"actual\":[0,2]},{\"selection\":3,\"expected\":[0,3],\"actual\":[0,3]},{\"selection\":4,\"expected\":[0,4],\"actual\":[0,4]},{\"selection\":5,\"expected\":[0,5],\"actual\":[0,5]},{\"selection\":6,\"expected\":[0,6],\"actual\":[0,6]},{\"selection\":7,\"expected\":[0,7],\"actual\":[0,7]},{\"selection\":8,\"expected\":[0,8],\"actual\":[0,8]},{\"selection\":9,\"expected\":[0,9],\"actual\":[0,9]},{\"selection\":10,\"expected\":[0,10],\"actual\":[0,10]},{\"selection\":11,\"expected\":[1,0],\"actual\":[1,0]},{\"selection\":329,\"expected\":[29,10],\"actual\":[29,10]}],\"invalid\":[{\"input\":-1,\"actual\":null},{\"input\":330,\"actual\":null},{\"input\":0.5,\"actual\":null}],\"header\":null,\"firstWithoutOffset\":[0,0]},{\"leadingButtons\":1,\"rows\":30,\"columns\":11,\"matched\":330,\"samples\":[{\"selection\":1,\"expected\":[0,0],\"actual\":[0,0]},{\"selection\":2,\"expected\":[0,1],\"actual\":[0,1]},{\"selection\":3,\"expected\":[0,2],\"actual\":[0,2]},{\"selection\":4,\"expected\":[0,3],\"actual\":[0,3]},{\"selection\":5,\"expected\":[0,4],\"actual\":[0,4]},{\"selection\":6,\"expected\":[0,5],\"actual\":[0,5]},{\"selection\":7,\"expected\":[0,6],\"actual\":[0,6]},{\"selection\":8,\"expected\":[0,7],\"actual\":[0,7]},{\"selection\":9,\"expected\":[0,8],\"actual\":[0,8]},{\"selection\":10,\"expected\":[0,9],\"actual\":[0,9]},{\"selection\":11,\"expected\":[0,10],\"actual\":[0,10]},{\"selection\":12,\"expected\":[1,0],\"actual\":[1,0]},{\"selection\":330,\"expected\":[29,10],\"actual\":[29,10]}],\"invalid\":[{\"input\":-1,\"actual\":null},{\"input\":331,\"actual\":null},{\"input\":0.5,\"actual\":null}],\"header\":null,\"firstWithoutOffset\":[0,1]}],\"hangul\":[{\"syllable\":\"\uac03\",\"vowel\":\"\u314f\",\"expected\":\"\uac01\uc0ac\",\"actual\":\"\uac01\uc0ac\"},{\"syllable\":\"\uac05\",\"vowel\":\"\u314f\",\"expected\":\"\uac04\uc790\",\"actual\":\"\uac04\uc790\"},{\"syllable\":\"\uac06\",\"vowel\":\"\u314f\",\"expected\":\"\uac04\ud558\",\"actual\":\"\uac04\ud558\"},{\"syllable\":\"\uac09\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\uac00\",\"actual\":\"\uac08\uac00\"},{\"syllable\":\"\uac0a\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ub9c8\",\"actual\":\"\uac08\ub9c8\"},{\"syllable\":\"\uac0b\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ubc14\",\"actual\":\"\uac08\ubc14\"},{\"syllable\":\"\uac0c\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\uc0ac\",\"actual\":\"\uac08\uc0ac\"},{\"syllable\":\"\uac0d\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ud0c0\",\"actual\":\"\uac08\ud0c0\"},{\"syllable\":\"\uac0e\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ud30c\",\"actual\":\"\uac08\ud30c\"},{\"syllable\":\"\uac0f\",\"vowel\":\"\u314f\",\"expected\":\"\uac08\ud558\",\"actual\":\"\uac08\ud558\"},{\"syllable\":\"\uac12\",\"vowel\":\"\u3163\",\"expected\":\"\uac11\uc2dc\",\"actual\":\"\uac11\uc2dc\"},{\"syllable\":\"\uc77d\",\"vowel\":\"\u3153\",\"expected\":\"\uc77c\uac70\",\"actual\":\"\uc77c\uac70\"},{\"syllable\":\"\uc549\",\"vowel\":\"\u314f\",\"expected\":\"\uc548\uc790\",\"actual\":\"\uc548\uc790\"},{\"syllable\":\"\uc5c6\",\"vowel\":\"\u3153\",\"expected\":\"\uc5c5\uc11c\",\"actual\":\"\uc5c5\uc11c\"},{\"syllable\":\"\uac01\",\"vowel\":\"\u314f\",\"expected\":\"\uac00\uac00\",\"actual\":\"\uac00\uac00\"},{\"syllable\":\"\uac00\",\"vowel\":\"\u314f\",\"expected\":\"\uac00\uc544\",\"actual\":\"\uac00\uc544\"}]}"
+      ]
+    }
+  ]
+}

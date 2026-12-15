@@ -351,3 +351,9 @@ Verification level marks follow the [legend on the wiki home page](../index.mdx#
 ### Server packs without `script_eval`
 
 In two fresh dedicated worlds on Windows BDS 1.26.70.3, a pack declared `@minecraft/server` 2.12.0 and omitted `script_eval`. Direct evaluation of `2 + 3` returned `5`. Passing the same constant expression to `eval` produced a `ReferenceError`, and `new Function` produced a `TypeError`. The startup log confirmed the engine, pack version and UUID, and script startup. The module version comes from the manifest declaration. The startup log did not report it separately.
+
+### Splitting Hangul final clusters in a server input composer
+
+A pure function for a world keyboard can split a Hangul final consonant cluster when the next vowel arrives. Keep the first consonant as the previous syllable's final and use the second as the new syllable's initial. For example, entering `값 + ㅣ` produces `갑시`. This is input composition, with no spelling or pronunciation conversion.
+
+An independent composition function ran in two worlds on Windows BDS 1.26.70.3 using a script declaring stable `@minecraft/server` 2.12.0. All 14 cluster examples covering the 11 cluster types matched their expected output, as did the single-final and no-final controls. World keyboard UI and existing pack implementations remain unmeasured.
