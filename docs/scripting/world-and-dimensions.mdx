@@ -330,3 +330,13 @@ Windows BDS 1.26.65.1과 안정 Script API 2.6.0의 독립 월드 두 곳에서 
 두 월드 모두 40틱 후 기본군은 X 방향으로 약 0.553칸, 처리군은 약 2.300칸 이동했다. 표적이 없는 칸의 엔티티는 제자리에 있었다. 35~40틱 사이의 X 이동량도 약 0.108칸과 0.432칸으로, 이 추적 설정에서 관측한 이동량은 컴포넌트 값의 2배 비율과 달랐다. 플레이어 달리기는 측정 범위 밖이다.
 
 전용 월드에서 `addons/re12-probes/fixtures/movement-groups`를 사용하고 `scriptevent re12:batch`를 실행한다. 시점별 좌표와 컴포넌트 조회값은 `addons/re12-probes/results/bds-movement-groups-1-26-65-1.json`에 있다.
+
+### 엔티티 기본 속성, 중력과 넉백 입력
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0의 두 격리 월드에서 다음을 관찰했다.
+
+- float 범위를 JSON에 `[0.0, 1.0]`으로 지정했다. 월드마다 새 엔티티 8개를 소환했으며 `math.random(0, 1)` 기본값은 개체마다 달랐고 고정 대조는 모두 0.5였다. 예비 실행에서 정수 표기 배열은 로더가 float 범위로 받지 않았다.
+- Y=206에서 소환한 중력 활성 사용자 엔티티는 20틱 후 Y=200에 있었고, 중력을 끈 사용자 대조와 바닐라 엔더 수정은 Y=206에 머물렀다. 엔더 수정의 정의를 바꾼 경우는 미측정이다.
+- 돼지에 `applyKnockback({x: 0.4, z: 0}, 0.3)`을 호출하자 다음 틱에 X 약 +0.16, Y 약 +0.30을 기록했다. 0 벡터와 0 수직값을 받은 대조는 움직이지 않았다. 즉시 읽은 속도는 두 조건 모두 0이었다. 이 결과는 안정 API의 입력 형태를 확인한다. [Microsoft Learn의 Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable#applyknockback)
+
+전용 월드에 `addons/re12-probes/fixtures/entity-api-controls`를 연결하고 `scriptevent re12:batch`를 실행한다. 원시 기록은 `addons/re12-probes/results/bds-entity-api-controls-1-26-65-1.json`에 있다.

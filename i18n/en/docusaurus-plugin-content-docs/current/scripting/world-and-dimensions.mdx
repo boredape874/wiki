@@ -330,3 +330,13 @@ In two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0,
 After 40 ticks in both worlds, X displacement was about 0.553 blocks for the baseline and 2.300 for the treatment. The entity in the lane without a target stayed still. From tick 35 to tick 40 the two X displacements were about 0.108 and 0.432 blocks, so the measured displacement in this pursuit setup did not scale by the component's factor of two. Player sprinting was outside the test.
 
 Load `addons/re12-probes/fixtures/movement-groups` in a dedicated world and run `scriptevent re12:batch`. Raw coordinates and component reads are in `addons/re12-probes/results/bds-movement-groups-1-26-65-1.json`.
+
+### Entity property defaults, gravity, and knockback inputs
+
+These observations came from two isolated worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0.
+
+- With the float range written as `[0.0, 1.0]` in JSON, eight newly spawned entities per world returned differing defaults from `math.random(0, 1)`. The fixed control was always 0.5. In the pilot the loader rejected integer literals in the float range.
+- After 20 ticks the gravity-enabled custom entity had fallen from Y=206 to Y=200. The gravity-disabled custom control and vanilla end crystal stayed at Y=206. A change to the end crystal definition was outside the test.
+- A pig given `applyKnockback({x: 0.4, z: 0}, 0.3)` moved about +0.16 on X and +0.30 on Y by the next tick. A zero vector and zero vertical value left the control in place. Both immediate velocity reads were zero. This verifies the input form on the stable API. [Microsoft Learn Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable#applyknockback)
+
+Load `addons/re12-probes/fixtures/entity-api-controls` in a dedicated world and run `scriptevent re12:batch`. Raw results are in `addons/re12-probes/results/bds-entity-api-controls-1-26-65-1.json`.
