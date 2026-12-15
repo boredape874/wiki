@@ -521,3 +521,13 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연�
 초기 실행에서는 일주기 속성 이름의 대소문자가 잘못돼 설정 뒤 시간이 1틱 진행했다. 공식 이름 `doDayLightCycle`로 수정한 재실행에서 시각이 고정됐고 종료 시 시작 절대 시각, 하루 시각, 일주기 설정을 모두 원복했다.
 
 두 실행에서 엔티티 `set_property`의 `query.time_of_day`를 로더가 해석하지 못해 `sdcheck:read` 이벤트가 등록되지 않았다. 이 문맥에서는 MoLang 반환값을 읽지 못했다. 서브청크 저장 형식도 미측정이다. 원시 수치와 오류는 `bds-server-clock-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 import, Hermite 곡선, 충돌 상자 좌표
+
+안정 API 2.12.0과 `direct-claim-controls`의 `control`, `extensionless` 팩을 새 평지 월드 두 곳에 함께 연결했다. 서버 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- **상대 import:** 두 팩에 같은 `helper.js`를 넣었다. `./helper.js`와 `./helper` 모두 시작 로그에서 가져온 값 `7`을 출력했다. 이 빌드와 같은 폴더의 로컬 상대 경로에서 확장자 생략이 로딩을 막지 않았다.
+- **Hermite:** `math.hermite_blend(t)`를 100만 배해 반올림한 결과가 0과 1을 포함한 9개 입력에서 공식 `3t²−2t³` 계산값과 일치했다. 0→0.01과 0.99→1 구간 할선 기울기는 0.0298, 0.49→0.51은 1.4998이었다. 끝점 미분값 0은 공식 식을 미분한 결과이고, 실측은 그 식과 유한 표본이 일치함을 확인했다. [공식 Hermite 함수](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/mathfunctions/math_hermite_blend?view=minecraft-bedrock-stable)
+- **충돌 상자의 X 기준:** 형식 1.26.70의 `min`/`max` 배열에서 X `0..4`는 서쪽, `12..16`은 동쪽에서 거치대가 착지했다. 형식 1.26.60의 폭 4인 `origin`/`size` 배열은 `origin.x=-2`에서 중앙, `-8`에서 동쪽, `4`에서 서쪽이었다. 시험한 축에서 `min`/`max`는 모서리 기준, `origin`은 중앙 기준이며 구형 입력의 X 방향은 이 착지 대조에서 반대로 나타났다. 다른 축이나 플레이어 충돌에 일반화하지 않는다.
+
+첫 시도의 별칭 대조는 서버 `set_property`가 대입을 허용하지 않아 미판정이다. 두 실행의 원시 결과는 `bds-direct-claim-controls-1-26-70-3.json`에 있다.

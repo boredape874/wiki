@@ -1,0 +1,784 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "trial": 1,
+      "version": "1.26.70.3",
+      "row": {
+        "source": "Server",
+        "importMarker": 7,
+        "cases": {
+          "hermite": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "t": 0,
+                "reset": -1,
+                "value": 0,
+                "expected": 0
+              },
+              {
+                "t": 0.01,
+                "reset": -1,
+                "value": 298,
+                "expected": 298
+              },
+              {
+                "t": 0.02,
+                "reset": -1,
+                "value": 1184,
+                "expected": 1184
+              },
+              {
+                "t": 0.49,
+                "reset": -1,
+                "value": 485002,
+                "expected": 485002
+              },
+              {
+                "t": 0.5,
+                "reset": -1,
+                "value": 500000,
+                "expected": 500000
+              },
+              {
+                "t": 0.51,
+                "reset": -1,
+                "value": 514998,
+                "expected": 514998
+              },
+              {
+                "t": 0.98,
+                "reset": -1,
+                "value": 998816,
+                "expected": 998816
+              },
+              {
+                "t": 0.99,
+                "reset": -1,
+                "value": 999702,
+                "expected": 999702
+              },
+              {
+                "t": 1,
+                "reset": -1,
+                "value": 1000000,
+                "expected": 1000000
+              }
+            ]
+          },
+          "collision": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "name": "legacy_west",
+                "side": "west",
+                "start": {
+                  "x": 2.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 2.125,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_west",
+                "side": "center",
+                "start": {
+                  "x": 2.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_west",
+                "side": "east",
+                "start": {
+                  "x": 2.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 2.875,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_east",
+                "side": "west",
+                "start": {
+                  "x": 5.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 5.125,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_east",
+                "side": "center",
+                "start": {
+                  "x": 5.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 5.5,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_east",
+                "side": "east",
+                "start": {
+                  "x": 5.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 5.875,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_center",
+                "side": "west",
+                "start": {
+                  "x": 8.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 8.125,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_center",
+                "side": "center",
+                "start": {
+                  "x": 8.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 8.5,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_center",
+                "side": "east",
+                "start": {
+                  "x": 8.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 8.875,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_west",
+                "side": "west",
+                "start": {
+                  "x": 11.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 11.125,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_west",
+                "side": "center",
+                "start": {
+                  "x": 11.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 11.5,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_west",
+                "side": "east",
+                "start": {
+                  "x": 11.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 11.875,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_east",
+                "side": "west",
+                "start": {
+                  "x": 14.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 14.125,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_east",
+                "side": "center",
+                "start": {
+                  "x": 14.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 14.5,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_east",
+                "side": "east",
+                "start": {
+                  "x": 14.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 14.875,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "stone",
+                "side": "west",
+                "start": {
+                  "x": 2.125,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 2.125,
+                  "y": 201,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "stone",
+                "side": "center",
+                "start": {
+                  "x": 2.5,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 2.5,
+                  "y": 201,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "stone",
+                "side": "east",
+                "start": {
+                  "x": 2.875,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 2.875,
+                  "y": 201,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "air",
+                "side": "west",
+                "start": {
+                  "x": 5.125,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 5.125,
+                  "y": 200,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "air",
+                "side": "center",
+                "start": {
+                  "x": 5.5,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 5.5,
+                  "y": 200,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "air",
+                "side": "east",
+                "start": {
+                  "x": 5.875,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 5.875,
+                  "y": 200,
+                  "z": 12.5
+                }
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:57:44:007 INFO] Pack Stack - [00] Direct Claim Controls control (id: cfd95e1a-f09e-44ab-ba2e-b9184e4d198a, version: 1.0.1) @ behavior_packs/dcc70-confirm-fea46427",
+        "[2026-12-15 19:57:44:007 INFO] Pack Stack - [01] Direct Claim Controls extensionless (id: a7c12066-373c-4b95-9347-4ab846204740, version: 1.0.0) @ behavior_packs/dcc70-extensionless-9cc11913",
+        "[2026-12-15 19:57:44:119 WARN] [Scripting] DCC_IMPORT_WITH_EXTENSION 7",
+        "[2026-12-15 19:57:44:120 WARN] [Scripting] DCC_IMPORT_WITHOUT_EXTENSION 7"
+      ],
+      "stop": true,
+      "diagnostics": [],
+      "initialAliasAttempt": {
+        "result": {
+          "marker": "FAIL",
+          "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event dcc:short_then_long does not exist on dcc:alias",
+          "rows": []
+        },
+        "diagnostics": [
+          "[2026-12-15 19:56:31:805 ERROR] [Molang] dcc70-1-9cc11913 | actor_definitions | behavior_packs/dcc70-control-9cc11913 | dcc:alias | minecraft:entity | events | dcc:distinct | set_property | dcc:result | v.dcc_a = 1; variable.dcc_b = 2; return v.dcc_a * 100 + variable.dcc_b; | Expression uses operation Assignment '=' which is not allowed in this context. Move assignments or other side effects to pre_animation.",
+          "[2026-12-15 19:56:31:805 ERROR] [Molang] dcc70-1-9cc11913 | actor_definitions | behavior_packs/dcc70-control-9cc11913 | dcc:alias | minecraft:entity | events | dcc:long_then_short | set_property | dcc:result | variable.dcc_value = 7; v.dcc_value = 2; return v.dcc_value * 100 + variable.dcc_value; | Expression uses operation Assignment '=' which is not allowed in this context. Move assignments or other side effects to pre_animation.",
+          "[2026-12-15 19:56:31:805 ERROR] [Molang] dcc70-1-9cc11913 | actor_definitions | behavior_packs/dcc70-control-9cc11913 | dcc:alias | minecraft:entity | events | dcc:short_then_long | set_property | dcc:result | v.dcc_value = 2; variable.dcc_value = 7; return v.dcc_value * 100 + variable.dcc_value; | Expression uses operation Assignment '=' which is not allowed in this context. Move assignments or other side effects to pre_animation."
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "version": "1.26.70.3",
+      "row": {
+        "source": "Server",
+        "importMarker": 7,
+        "cases": {
+          "hermite": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "t": 0,
+                "reset": -1,
+                "value": 0,
+                "expected": 0
+              },
+              {
+                "t": 0.01,
+                "reset": -1,
+                "value": 298,
+                "expected": 298
+              },
+              {
+                "t": 0.02,
+                "reset": -1,
+                "value": 1184,
+                "expected": 1184
+              },
+              {
+                "t": 0.49,
+                "reset": -1,
+                "value": 485002,
+                "expected": 485002
+              },
+              {
+                "t": 0.5,
+                "reset": -1,
+                "value": 500000,
+                "expected": 500000
+              },
+              {
+                "t": 0.51,
+                "reset": -1,
+                "value": 514998,
+                "expected": 514998
+              },
+              {
+                "t": 0.98,
+                "reset": -1,
+                "value": 998816,
+                "expected": 998816
+              },
+              {
+                "t": 0.99,
+                "reset": -1,
+                "value": 999702,
+                "expected": 999702
+              },
+              {
+                "t": 1,
+                "reset": -1,
+                "value": 1000000,
+                "expected": 1000000
+              }
+            ]
+          },
+          "collision": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "name": "legacy_west",
+                "side": "west",
+                "start": {
+                  "x": 2.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 2.125,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_west",
+                "side": "center",
+                "start": {
+                  "x": 2.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_west",
+                "side": "east",
+                "start": {
+                  "x": 2.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 2.875,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_east",
+                "side": "west",
+                "start": {
+                  "x": 5.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 5.125,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_east",
+                "side": "center",
+                "start": {
+                  "x": 5.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 5.5,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_east",
+                "side": "east",
+                "start": {
+                  "x": 5.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 5.875,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_center",
+                "side": "west",
+                "start": {
+                  "x": 8.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 8.125,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_center",
+                "side": "center",
+                "start": {
+                  "x": 8.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 8.5,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "legacy_center",
+                "side": "east",
+                "start": {
+                  "x": 8.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 8.875,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_west",
+                "side": "west",
+                "start": {
+                  "x": 11.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 11.125,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_west",
+                "side": "center",
+                "start": {
+                  "x": 11.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 11.5,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_west",
+                "side": "east",
+                "start": {
+                  "x": 11.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 11.875,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_east",
+                "side": "west",
+                "start": {
+                  "x": 14.125,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 14.125,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_east",
+                "side": "center",
+                "start": {
+                  "x": 14.5,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 14.5,
+                  "y": 200,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "modern_east",
+                "side": "east",
+                "start": {
+                  "x": 14.875,
+                  "y": 203,
+                  "z": 8.5
+                },
+                "end": {
+                  "x": 14.875,
+                  "y": 201,
+                  "z": 8.5
+                }
+              },
+              {
+                "name": "stone",
+                "side": "west",
+                "start": {
+                  "x": 2.125,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 2.125,
+                  "y": 201,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "stone",
+                "side": "center",
+                "start": {
+                  "x": 2.5,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 2.5,
+                  "y": 201,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "stone",
+                "side": "east",
+                "start": {
+                  "x": 2.875,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 2.875,
+                  "y": 201,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "air",
+                "side": "west",
+                "start": {
+                  "x": 5.125,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 5.125,
+                  "y": 200,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "air",
+                "side": "center",
+                "start": {
+                  "x": 5.5,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 5.5,
+                  "y": 200,
+                  "z": 12.5
+                }
+              },
+              {
+                "name": "air",
+                "side": "east",
+                "start": {
+                  "x": 5.875,
+                  "y": 203,
+                  "z": 12.5
+                },
+                "end": {
+                  "x": 5.875,
+                  "y": 200,
+                  "z": 12.5
+                }
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:57:54:062 INFO] Pack Stack - [00] Direct Claim Controls control (id: cfd95e1a-f09e-44ab-ba2e-b9184e4d198a, version: 1.0.1) @ behavior_packs/dcc70-confirm-fea46427",
+        "[2026-12-15 19:57:54:062 INFO] Pack Stack - [01] Direct Claim Controls extensionless (id: a7c12066-373c-4b95-9347-4ab846204740, version: 1.0.0) @ behavior_packs/dcc70-extensionless-9cc11913",
+        "[2026-12-15 19:57:54:164 WARN] [Scripting] DCC_IMPORT_WITH_EXTENSION 7",
+        "[2026-12-15 19:57:54:165 WARN] [Scripting] DCC_IMPORT_WITHOUT_EXTENSION 7"
+      ],
+      "stop": true,
+      "diagnostics": [],
+      "initialAliasAttempt": {
+        "result": {
+          "marker": "FAIL",
+          "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event dcc:short_then_long does not exist on dcc:alias",
+          "rows": []
+        },
+        "diagnostics": [
+          "[2026-12-15 19:56:40:619 ERROR] [Molang] dcc70-2-9cc11913 | actor_definitions | behavior_packs/dcc70-control-9cc11913 | dcc:alias | minecraft:entity | events | dcc:distinct | set_property | dcc:result | v.dcc_a = 1; variable.dcc_b = 2; return v.dcc_a * 100 + variable.dcc_b; | Expression uses operation Assignment '=' which is not allowed in this context. Move assignments or other side effects to pre_animation.",
+          "[2026-12-15 19:56:40:619 ERROR] [Molang] dcc70-2-9cc11913 | actor_definitions | behavior_packs/dcc70-control-9cc11913 | dcc:alias | minecraft:entity | events | dcc:long_then_short | set_property | dcc:result | variable.dcc_value = 7; v.dcc_value = 2; return v.dcc_value * 100 + variable.dcc_value; | Expression uses operation Assignment '=' which is not allowed in this context. Move assignments or other side effects to pre_animation.",
+          "[2026-12-15 19:56:40:619 ERROR] [Molang] dcc70-2-9cc11913 | actor_definitions | behavior_packs/dcc70-control-9cc11913 | dcc:alias | minecraft:entity | events | dcc:short_then_long | set_property | dcc:result | v.dcc_value = 2; variable.dcc_value = 7; return v.dcc_value * 100 + variable.dcc_value; | Expression uses operation Assignment '=' which is not allowed in this context. Move assignments or other side effects to pre_animation."
+        ]
+      }
+    }
+  ]
+}

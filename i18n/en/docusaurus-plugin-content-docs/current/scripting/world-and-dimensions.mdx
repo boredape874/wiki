@@ -521,3 +521,13 @@ Two dedicated worlds ran `server-clock-controls` under stable API 2.12.0 using `
 The first run used the wrong capitalization for the daylight cycle property and advanced one tick after setting the clock. The corrected run used `doDayLightCycle`, held the requested time steady, and verified restoration of the initial absolute time, time of day, and cycle setting.
 
 The loader failed to resolve `query.time_of_day` in the entity `set_property` event in both worlds, and `sdcheck:read` was unavailable. The MoLang return value and the subchunk disk format remain unmeasured. See `bds-server-clock-controls-1-26-70-3.json` for raw values and errors.
+
+### Imports, Hermite curve, and collision coordinates on Windows BDS 1.26.70.3
+
+Install both `control` and `extensionless` variants of `direct-claim-controls` in a fresh flat world and run `scriptevent re12:batch` from the server console. Both trials used stable API 2.12.0.
+
+- **Relative import:** Both packs contained the same `helper.js`. The startup markers for `./helper.js` and `./helper` both printed its exported value of `7`. The extensionless sibling import loaded on this build.
+- **Hermite:** `math.hermite_blend(t)` scaled by one million and rounded matched the documented `3t²−2t³` at all nine inputs, including 0 and 1. Secant slopes were 0.0298 over 0–0.01 and 0.99–1, versus 1.4998 over 0.49–0.51. The zero endpoint derivatives follow from differentiating the documented formula. The runtime comparison sampled that formula at finite points. [Official Hermite function reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/mathfunctions/math_hermite_blend?view=minecraft-bedrock-stable)
+- **Collision box X reference:** In format 1.26.70, `min`/`max` X values `0..4` supported the west sample and `12..16` supported the east sample. In the format 1.26.60 `origin`/`size` array with width 4, `origin.x=-2` supported the center, `-8` the east, and `4` the west. The tested X axis showed an edge-based modern reference, a center-based legacy reference, and opposite X orientation for these legacy inputs. Other axes and player collision remain outside this trial.
+
+The initial alias case was inconclusive because server `set_property` rejected assignment. Raw observations from both passes are in `bds-direct-claim-controls-1-26-70-3.json`.
