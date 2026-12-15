@@ -1,0 +1,227 @@
+{
+  "server": "Windows BDS 1.26.65.1",
+  "api": "2.6.0",
+  "runs": [
+    {
+      "condition": "true",
+      "observations": 1,
+      "windowTicks": 1200,
+      "records": [
+        {
+          "name": "weatherStart",
+          "result": {
+            "mode": "doWeatherCycle=true",
+            "originalRule": true,
+            "tick": 2,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "doWeatherCycle=true",
+            "index": 0,
+            "requested": "clear",
+            "commandTick": 2,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "doWeatherCycle=true",
+            "index": 1,
+            "requested": "rain",
+            "commandTick": 4,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 4,
+            "dimension": "overworld",
+            "previous": "Clear",
+            "current": "Rain"
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "doWeatherCycle=true",
+            "index": 2,
+            "requested": "thunder",
+            "commandTick": 6,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 6,
+            "dimension": "overworld",
+            "previous": "Rain",
+            "current": "Thunder"
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "doWeatherCycle=true",
+            "index": 3,
+            "requested": "clear",
+            "commandTick": 8,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 8,
+            "dimension": "overworld",
+            "previous": "Thunder",
+            "current": "Clear"
+          }
+        },
+        {
+          "name": "weatherWindow",
+          "result": {
+            "mode": "doWeatherCycle=true",
+            "startTick": 10,
+            "durationTicks": 1200
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 68,
+            "dimension": "Overworld",
+            "previous": "Clear",
+            "current": "Thunder"
+          }
+        },
+        {
+          "name": "weatherWindowEnd",
+          "result": {
+            "mode": "doWeatherCycle=true",
+            "tick": 1210
+          }
+        },
+        {
+          "name": "weatherRuleRestored",
+          "result": {
+            "mode": "doWeatherCycle=true",
+            "value": true,
+            "tick": 1210
+          }
+        }
+      ]
+    },
+    {
+      "condition": "false",
+      "observations": 1,
+      "windowTicks": 1200,
+      "records": [
+        {
+          "name": "weatherStart",
+          "result": {
+            "mode": "doWeatherCycle=false",
+            "originalRule": true,
+            "tick": 2,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "doWeatherCycle=false",
+            "index": 0,
+            "requested": "clear",
+            "commandTick": 2,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "doWeatherCycle=false",
+            "index": 1,
+            "requested": "rain",
+            "commandTick": 4,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 4,
+            "dimension": "overworld",
+            "previous": "Clear",
+            "current": "Rain"
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "doWeatherCycle=false",
+            "index": 2,
+            "requested": "thunder",
+            "commandTick": 6,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 6,
+            "dimension": "overworld",
+            "previous": "Rain",
+            "current": "Thunder"
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "doWeatherCycle=false",
+            "index": 3,
+            "requested": "clear",
+            "commandTick": 8,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 8,
+            "dimension": "overworld",
+            "previous": "Thunder",
+            "current": "Clear"
+          }
+        },
+        {
+          "name": "weatherWindow",
+          "result": {
+            "mode": "doWeatherCycle=false",
+            "startTick": 10,
+            "durationTicks": 1200
+          }
+        },
+        {
+          "name": "weatherWindowEnd",
+          "result": {
+            "mode": "doWeatherCycle=false",
+            "tick": 1210
+          }
+        },
+        {
+          "name": "weatherRuleRestored",
+          "result": {
+            "mode": "doWeatherCycle=false",
+            "value": true,
+            "tick": 1210
+          }
+        }
+      ]
+    }
+  ]
+}
