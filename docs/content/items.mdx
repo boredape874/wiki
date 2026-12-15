@@ -211,6 +211,7 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
 - 자동 쿨다운은 사용 가능한 컴포넌트(shooter, throwable, food, bundle_interaction)가 있는 아이템에서만 걸린다. 범용 usable 컴포넌트는 없다. 그 밖의 아이템은 `onUse`에서 `itemStack.getComponent("minecraft:cooldown").startCooldown(player)`를 부른다. `onUse`가 쿨다운 중 발생하지 않는다는 사람과 itemUse는 발생한다는 사람이 있다. `{충돌}` 사용이 끝난 뒤에만 쿨다운을 걸려면 JSON 쿨다운을 0으로 두고 `onCompleteUse`에서 `source.startItemCooldown(category, ticks)`를 부른다.
 - 쿨다운이 끝날 때 아이템이 제거된다는 보고가 있다(Mojang 변경일 수 있음, 답 없음).
 - 쿨다운을 어태처블에 보내는 신호로 쓸 수 있다: `q.cooldown_time_remaining('myaddon:toggle1')` + `player.startItemCooldown('myaddon:toggle1', 200)`. 다른 플레이어의 쿨다운은 내 클라이언트에서 0으로 읽히므로 멀티플레이에는 맞지 않는다. 공격 쿨다운을 `startItemCooldown`으로 0으로 만들 수 있다(창/돌진 아이템은 데이터 기반).
+  - `startItemCooldown`의 두 번째 인자는 **틱**, MoLang `query.cooldown_time_remaining`의 반환값은 **초**다. 위 예제의 `200`은 20틱/초 기준 10초에 해당한다. [Player API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/player?view=minecraft-bedrock-stable#startitemcooldown) · [MoLang 쿼리](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_cooldown_time_remaining?view=minecraft-bedrock-stable)
 - `using_converts_to`로 아이템 체인(먹을 때마다 다음 아이템)과 두 아이템 순환을 만들 수 있다. 남은 횟수가 있는 음식을 스크립트 없이 만든다 `{실측}` ([기록](../design/addon-technique-ideas.mdx#42-using_converts_to-상태-기계-가능), 2026-12-07 Windows 1.26.65).
 
 
@@ -451,7 +452,8 @@ geometry 루트 뼈에는 `"binding": "q.item_slot_to_bone_name(c.item_slot)"`�
 ### 음반 (`minecraft:record`)
 
 - 역사적으로 바닐라 소리만 받았다. 커스텀 소리를 쓰면 설명 툴팁과 "Now playing" 핫바 텍스트가 없고 재생 시간과 주크박스에서 꺼내기를 무시했다(2026-08-11쯤 고쳐졌고 설명/메시지는 여전히 깨짐). 26.30.28부터 Beta APIs 실험에서 커스텀 소리가 동작한다. 이때는 `format_version: "beta"`(1.26.30 아님)와 sound_definitions의 네임스페이스 소리 ID(예: `tbgs:record.animus_gardinus`)가 필요하다. 바닐라 소리 ID는 lang 키 `item.record_<id>.desc`로 설명을 보여 준다.
-- 소리를 요구하는 아이템 컴포넌트(`minecraft:durability_sensor`, `record`, `swing_sounds`, `use_modifiers`)는 바닐라 소리 ID만 받는다. `durability_sensor`의 `particle_type`은 몇 가지 값만 지원한다. `swing_sounds`는 바닐라 LevelSoundEvent만 쓰고 커스텀 소리는 스크립트로 낸다. 1.26.60에서는 `minecraft:record`를 뺀 소리 컴포넌트가 모두 커스텀 소리를 받고 `record`만 `format_version: "beta"`가 필요하다는 보고가 있다 `{단일 보고}`.
+- `durability_sensor`의 `particle_type`은 몇 가지 값만 지원한다. 1.26.60에서는 `minecraft:record`를 뺀 소리 컴포넌트가 모두 커스텀 소리를 받고 `record`만 `format_version: "beta"`가 필요하다는 보고가 있다 `{단일 보고}`.
+- 공식 스키마에서 `minecraft:swing_sounds.attack_miss`는 빗나간 공격과 무적 때문에 피해를 주지 못한 공격에 해당한다. 이 컴포넌트는 아이템 형식 1.21.130부터 지원되며, 문서상 각 필드에는 바닐라 이벤트를 포함해 `sound_definitions.json`에 정의한 이벤트 이름을 지정할 수 있다. 실제 출력은 이 항목에서 측정하지 않았다. [공식 스윙 사운드 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents/minecraft_swing_sounds?view=minecraft-bedrock-stable)
 - 대안은 바닐라 음반을 RP로 교체(모노 .ogg를 `sounds/music/game/records`에 넣고 lang 항목 추가)하거나 커뮤니티 스크립트 샘플을 쓰는 것이다. 커스텀 음반 스크립트(API 1.19.0..2.1.0)는 `record` 아이템 컴포넌트를 빼면 생존 모드에서 동작한다(그 컴포넌트가 주크박스에 자동으로 넣음). 생존에서 `itemStack`이 실패하면 `beforeItemStack`을 쓴다. 소리 카테고리 `ui`면 거리와 상관없이 볼륨이 일정하다.
 
 ### 번들
