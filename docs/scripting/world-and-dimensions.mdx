@@ -272,3 +272,11 @@ Windows BDS 1.26.65.1과 안정 Script API 2.6.0에서 아래 세 조건을 같�
 - 수량 1로 만든 막대기(최대 64)는 `ItemStack.setDynamicProperty`에서 `UnsupportedFunctionalityError`를 던졌고 값이 비어 있었다. 나무 검(최대 1)은 같은 문장으로 쓴 숫자 17을 읽었다. 메모리의 스택을 관찰했으며 인벤토리나 재시작 후 저장 여부는 측정하지 않았다.
 
 `addons/re12-probes/fixtures/component-controls`를 연결한 전용 월드에서 `scriptevent re12:batch`를 실행한다. 원시 결과는 `addons/re12-probes/results/bds-component-controls-1-26-65-1.json`에 있다.
+
+### 인접 블록 변경과 액체 수용
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 같은 픽스처를 독립 월드 두 곳에서 실행했다. 예제와 원시 결과는 각각 `addons/re12-probes/fixtures/neighbor-controls`와 `addons/re12-probes/results/bds-neighbor-controls-1-26-65-1.json`에 있다. 전용 월드의 서버 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- `minecraft:connection`의 `minecraft:cardinal_connections`를 켠 블록에서 동쪽에 돌을 놓고 제거하자, 각 명령 5틱 뒤 읽은 동쪽 상태가 false → true → false였다. 나머지 세 방향은 false였고 트레이트 없는 대조 블록에는 연결 상태가 없었다. 반영에 걸린 최소 틱과 렌더링은 측정하지 않았다.
+- 물 감지 규칙의 `can_contain_liquid`만 다르게 한 경우 `canContainLiquid(Water)`는 각각 true와 false를 반환했다. 처음에 둘 다 물이 없었고, `setWaterlogged(true)` 후 허용 블록만 물이 찼다. 거부 블록은 예외를 던졌다. 자연 유입은 측정하지 않았다.
+- 앞선 레드스톤 시험은 서로 다른 블록 형식과 전원 변경 경로를 썼다. 이번에는 같은 콜백과 5틱 관측 구간을 사용하고 `min_power`만 0과 1로 달리했다. 두 월드 모두 전력 값이 각각 0 → 15 → 0과 15였다. 15 콜백의 블록 간 순서는 두 월드에서 달랐다. 이 조건에서 임계값 차이로 앞선 두 관측을 재현했다.

@@ -272,3 +272,11 @@ The same behavior pack ran these three controls in two independent worlds on Win
 - A stack containing one stick (maximum 64) threw `UnsupportedFunctionalityError` on `ItemStack.setDynamicProperty` and the property stayed unset. A wooden sword (maximum 1) returned the written value 17. Reads used the in-memory stacks. Inventory and restart persistence were outside the test.
 
 Run `scriptevent re12:batch` in an isolated world with the pack under `addons/re12-probes/fixtures/component-controls`. Raw data is in `addons/re12-probes/results/bds-component-controls-1-26-65-1.json`.
+
+### Neighbor updates and waterlogging
+
+The same fixture ran in two independent worlds on Windows BDS 1.26.65.1, stable Script API 2.6.0, and block format 1.26.60. The fixture and raw measurements are under `addons/re12-probes/fixtures/neighbor-controls` and `addons/re12-probes/results/bds-neighbor-controls-1-26-65-1.json`. Run `scriptevent re12:batch` from the console of a dedicated world.
+
+- With `minecraft:cardinal_connections` enabled under `minecraft:connection`, the east state read false → true → false after placing and removing stone to the east. Each command was followed by a five-tick wait. The other three states stayed false, and the control without the trait had no connection states. This measured the state at the sample time; rendering and the earliest update tick were outside the test.
+- Changing only `can_contain_liquid` in the water detection rule gave true and false from `canContainLiquid(Water)`. Both blocks started dry. After `setWaterlogged(true)`, the allowed block became waterlogged and the disallowed block threw an error. Natural water flow was outside the test.
+- The earlier redstone trials used different block formats and methods to change the power source. This pair used the same callback and five-tick observation windows, with `min_power` set to 0 and 1. Both worlds logged 0 → 15 → 0 and 15, respectively. The order of the two power-15 callbacks differed between worlds. The threshold change reproduced the earlier observations under these controlled conditions.
