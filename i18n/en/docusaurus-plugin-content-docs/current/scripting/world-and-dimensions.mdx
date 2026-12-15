@@ -494,3 +494,12 @@ Two fresh flat worlds ran `entity-observation-controls` with stable API 2.12.0. 
 - **Impulse.** With X impulse 0.15 and a test entity without gravity or equipment, the X velocity reading at the start of step four was 0 for no impulse, about 0.0244 for one impulse, and about 0.3010 for repeated impulses. These are server `getVelocity()` readings for the probe. Player gliding was outside the trial.
 - **Hurt cancellation.** Uncancelled `applyDamage(3, { cause: magic })` emitted both before and after `entityHurt` signals and lowered health from 20 to 17. Cancellation in the before callback preserved health 20 and no after signal was observed. `applyDamage` returned `true` in both conditions. This trial did not measure invulnerability fields in structures.
 - **Distance bounds.** For same-height X offsets of 0, 1.5, 2, 2.5, 4, and 4.5, `getEntities` at 0..2 selected 0, 1.5, and 2. The range 2..4 selected 2, 2.5, and 4. The tested endpoints were included.
+
+### Material and placement item loading on Windows BDS 1.26.70.3
+
+Two fresh flat worlds ran `json-loader-controls` with stable API 2.12.0. Run `scriptevent re12:batch` from the server console, or run `jsoncheck:material` and `jsoncheck:placer` separately.
+
+- **Block materials:** BP blocks referencing `chiseled_packed_ice` and `dark_oak_planks` both resolved, placed, and returned their expected IDs without an attached resource pack. The probe restored the cell to air after each read. Client texture display remains unmeasured. [Material instances documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_material_instances)
+- **Placement items:** Both the omitted `use_on` definition and the `use_on: ["minecraft:stone"]` definition registered and produced a stack of amount 1 with the expected ID. Script API enumerated `minecraft:block_dynamic_properties` for both stacks. Player placement outcomes and item appearance remain unmeasured. [Block placer documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents/minecraft_block_placer)
+
+See `bds-json-loader-controls-1-26-70-3.json` for raw registration and readbacks from both worlds.

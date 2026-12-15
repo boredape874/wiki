@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "JSON Loader Controls",
+    "description": "Console probes for block material keys and item placement metadata",
+    "uuid": "7bc07cde-dfce-4d5c-93b5-935ae3545426",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "2eaef6c6-c3c0-4771-8419-dc4f2ec1a441",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "01cf5475-bfa5-4241-b862-d0afb699acbd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}
