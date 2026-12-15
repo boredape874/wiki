@@ -302,3 +302,27 @@ The enums in the official JSON (1.26.50.4) are as follows `{vanilla}`.
 ## 8. Full reference
 
 The command list and introduction documents are included as MS Learn original excerpts in the [command list](./reference/commands-1.mdx).
+
+### A rawtext selector with no target inside translation arguments
+
+In a dedicated, pack-free Windows Bedrock 1.26.70.3 test world, the format string was supplied inline to `translate` and `with` contained a `rawtext` object. Four literal arguments first confirmed the formatting order. The second argument was then replaced by a selector. A matching selector put the name in the second position. With no match, that argument was omitted, `BRAVO` and `CHARLIE` shifted left, and the final `%4` appeared literally.
+
+Run these commands as a player in a dedicated test world. `EMPTY_OK` appears when no player has the `rawtext_probe_absent` tag. The example uses a generic tag and `@s` to reproduce the comparison.
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"FORMAT [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"text":"MID"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+/execute if entity @s run tellraw @s {"rawtext":[{"text":"SELF_OK"}]}
+/execute unless entity @a[tag=rawtext_probe_absent] run tellraw @s {"rawtext":[{"text":"EMPTY_OK"}]}
+/tellraw @s {"rawtext":[{"translate":"MATCH [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"selector":"@s"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+/tellraw @s {"rawtext":[{"translate":"EMPTY [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"selector":"@a[tag=rawtext_probe_absent]"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+```
+
+```text
+FORMAT [ALPHA][MID][BRAVO][CHARLIE]
+SELF_OK
+EMPTY_OK
+MATCH [ALPHA][<test player name redacted>][BRAVO][CHARLIE]
+EMPTY [ALPHA][BRAVO][CHARLIE][%4]
+```
+
+The observation covers this build's inline format and object-form `with`. Translation keys and array-form `with` remain untested.

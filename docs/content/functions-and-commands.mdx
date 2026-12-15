@@ -302,3 +302,27 @@ attacker.spawnParticle("pdi:damage_glyph", pos, vars);
 ## 8. 전체 레퍼런스
 
 명령 목록과 소개 문서는 [명령 목록](./reference/commands-1.mdx)에 MS Learn 원문 발췌로 실었다.
+
+### 일치 대상이 없는 rawtext 선택자와 번역 인자
+
+팩을 쓰지 않은 Windows Bedrock 1.26.70.3 전용 시험 월드에서 `translate`에 형식 문자열을 직접 넣고 `with`에는 `rawtext` 객체를 넣었다. 네 개의 고정 인자가 형식 순서대로 표시되는 것을 먼저 확인했다. 이어 두 번째 인자를 선택자로 바꿨다. 대상이 있으면 두 번째 자리에 이름이 표시됐다. 대상이 없으면 그 인자가 빠져 `BRAVO`와 `CHARLIE`가 앞으로 당겨졌고 마지막 `%4`는 문자 그대로 남았다.
+
+전용 월드에서 플레이어로 아래 명령을 실행한다. `rawtext_probe_absent` 태그가 붙은 플레이어가 없을 때 `EMPTY_OK`가 표시된다. 아래 명령은 시험 내용을 재현할 수 있도록 일반 태그와 `@s`를 사용한다.
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"FORMAT [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"text":"MID"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+/execute if entity @s run tellraw @s {"rawtext":[{"text":"SELF_OK"}]}
+/execute unless entity @a[tag=rawtext_probe_absent] run tellraw @s {"rawtext":[{"text":"EMPTY_OK"}]}
+/tellraw @s {"rawtext":[{"translate":"MATCH [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"selector":"@s"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+/tellraw @s {"rawtext":[{"translate":"EMPTY [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"selector":"@a[tag=rawtext_probe_absent]"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+```
+
+```text
+FORMAT [ALPHA][MID][BRAVO][CHARLIE]
+SELF_OK
+EMPTY_OK
+MATCH [ALPHA][<시험 플레이어 이름 가림>][BRAVO][CHARLIE]
+EMPTY [ALPHA][BRAVO][CHARLIE][%4]
+```
+
+결과는 이 빌드의 인라인 형식과 객체형 `with`에 한정한다. 번역 키나 배열형 `with`는 별도로 검증하지 않았다.

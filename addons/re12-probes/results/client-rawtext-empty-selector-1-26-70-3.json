@@ -1,0 +1,13 @@
+{
+  "client": "Minecraft for Windows 1.26.70.3",
+  "world": "Dedicated test world with no packs",
+  "source": "Direct visual reading reported by the client tester. This is a transcription, not a saved chat log or screenshot.",
+  "scope": "Inline translate string with a rawtext object in with",
+  "observed": [
+    "FORMAT [ALPHA][MID][BRAVO][CHARLIE]",
+    "SELF_OK",
+    "EMPTY_OK",
+    "MATCH [ALPHA][<test player name redacted>][BRAVO][CHARLIE]",
+    "EMPTY [ALPHA][BRAVO][CHARLIE][%4]"
+  ]
+}
