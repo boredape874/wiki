@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Single Block Loot Controls",
+    "description": "Console controls for explosion loot and manifest capability defaults",
+    "uuid": "1c122dff-c17c-461f-bc9f-1bbd33bc8102",
+    "version": [
+      1,
+      0,
+      2
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "5d805081-18d9-43b7-b794-4a70e699709c",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "5f9fb5ab-ae10-4f8d-81d3-f17b4d5cc374",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

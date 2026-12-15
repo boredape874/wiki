@@ -1,0 +1,751 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "pack": {
+    "header": {
+      "name": "Single Block Loot Controls",
+      "description": "Console controls for explosion loot and manifest capability defaults",
+      "uuid": "1c122dff-c17c-461f-bc9f-1bbd33bc8102",
+      "version": [
+        1,
+        0,
+        2
+      ],
+      "min_engine_version": [
+        1,
+        26,
+        70
+      ]
+    },
+    "modules": [
+      {
+        "type": "script",
+        "language": "javascript",
+        "entry": "scripts/main.js",
+        "uuid": "5d805081-18d9-43b7-b794-4a70e699709c",
+        "version": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "type": "data",
+        "uuid": "5f9fb5ab-ae10-4f8d-81d3-f17b4d5cc374",
+        "version": [
+          1,
+          0,
+          2
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "module_name": "@minecraft/server",
+        "version": "2.12.0"
+      }
+    ],
+    "manifestSha256": "603098cb224c2477bcb319f8cb0865af496b94b167c681ed9bdf3ea21363786a",
+    "engineResolvedModuleVersion": null
+  },
+  "initialRuns": [
+    {
+      "fixture": "single-block-loot-controls",
+      "modern": false,
+      "rows": {
+        "capability": [
+          {
+            "label": "direct",
+            "value": 5
+          },
+          {
+            "label": "eval",
+            "name": "ReferenceError",
+            "message": "'eval' is not defined"
+          },
+          {
+            "label": "Function",
+            "name": "TypeError",
+            "message": "Function from string is not supported"
+          }
+        ],
+        "loot": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 3
+            },
+            "center": {
+              "x": 8.5,
+              "y": 201.05,
+              "z": 3.5
+            },
+            "blockType": "air",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:air",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": []
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "center": {
+              "x": 8.5,
+              "y": 201.05,
+              "z": 8.5
+            },
+            "blockType": "stone",
+            "addGenerated": false,
+            "generated": [],
+            "before": "minecraft:stone",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:stone",
+            "drops": []
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 13
+            },
+            "center": {
+              "x": 8.5,
+              "y": 201.05,
+              "z": 13.5
+            },
+            "blockType": "stone",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:stone",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:stone",
+            "drops": []
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:26:52:429 INFO] Version: 1.26.70.3",
+        "[2026-12-15 20:26:53:246 INFO] Pack Stack - [00] Single Block Loot Controls (id: 1c122dff-c17c-461f-bc9f-1bbd33bc8102, version: 1.0.0) @ behavior_packs/singleloot70-1-cf6ff04f"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:26:53:323 WARN] [Scripting] RE12_START single-block loot; manifest @minecraft/server 2.12.0",
+        "[2026-12-15 20:26:58:167 WARN] [Scripting] RE12_CAPTURE {\"capability\":[{\"label\":\"direct\",\"value\":5},{\"label\":\"eval\",\"name\":\"ReferenceError\",\"message\":\"'eval' is not defined\"},{\"label\":\"Function\",\"name\":\"TypeError\",\"message\":\"Function from string is not supported\"}],\"loot\":[{\"position\":{\"x\":8,\"y\":200,\"z\":3},\"center\":{\"x\":8.5,\"y\":201.05,\"z\":3.5},\"blockType\":\"air\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:air\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[]},{\"position\":{\"x\":8,\"y\":200,\"z\":8},\"center\":{\"x\":8.5,\"y\":201.05,\"z\":8.5},\"blockType\":\"stone\",\"addGenerated\":false,\"generated\":[],\"before\":\"minecraft:stone\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:stone\",\"drops\":[]},{\"position\":{\"x\":8,\"y\":200,\"z\":13},\"center\":{\"x\":8.5,\"y\":201.05,\"z\":13.5},\"blockType\":\"stone\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:stone\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:stone\",\"drops\":[]}]}"
+      ]
+    },
+    {
+      "fixture": "single-block-loot-controls",
+      "modern": false,
+      "rows": {
+        "capability": [
+          {
+            "label": "direct",
+            "value": 5
+          },
+          {
+            "label": "eval",
+            "name": "ReferenceError",
+            "message": "'eval' is not defined"
+          },
+          {
+            "label": "Function",
+            "name": "TypeError",
+            "message": "Function from string is not supported"
+          }
+        ],
+        "loot": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 3
+            },
+            "center": {
+              "x": 8.5,
+              "y": 201.05,
+              "z": 3.5
+            },
+            "blockType": "air",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:air",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": []
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "center": {
+              "x": 8.5,
+              "y": 201.05,
+              "z": 8.5
+            },
+            "blockType": "stone",
+            "addGenerated": false,
+            "generated": [],
+            "before": "minecraft:stone",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:stone",
+            "drops": []
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 13
+            },
+            "center": {
+              "x": 8.5,
+              "y": 201.05,
+              "z": 13.5
+            },
+            "blockType": "stone",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:stone",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:stone",
+            "drops": []
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:26:58:525 INFO] Version: 1.26.70.3",
+        "[2026-12-15 20:26:59:319 INFO] Pack Stack - [00] Single Block Loot Controls (id: 1c122dff-c17c-461f-bc9f-1bbd33bc8102, version: 1.0.0) @ behavior_packs/singleloot70-1-cf6ff04f"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:26:59:391 WARN] [Scripting] RE12_START single-block loot; manifest @minecraft/server 2.12.0",
+        "[2026-12-15 20:27:04:252 WARN] [Scripting] RE12_CAPTURE {\"capability\":[{\"label\":\"direct\",\"value\":5},{\"label\":\"eval\",\"name\":\"ReferenceError\",\"message\":\"'eval' is not defined\"},{\"label\":\"Function\",\"name\":\"TypeError\",\"message\":\"Function from string is not supported\"}],\"loot\":[{\"position\":{\"x\":8,\"y\":200,\"z\":3},\"center\":{\"x\":8.5,\"y\":201.05,\"z\":3.5},\"blockType\":\"air\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:air\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[]},{\"position\":{\"x\":8,\"y\":200,\"z\":8},\"center\":{\"x\":8.5,\"y\":201.05,\"z\":8.5},\"blockType\":\"stone\",\"addGenerated\":false,\"generated\":[],\"before\":\"minecraft:stone\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:stone\",\"drops\":[]},{\"position\":{\"x\":8,\"y\":200,\"z\":13},\"center\":{\"x\":8.5,\"y\":201.05,\"z\":13.5},\"blockType\":\"stone\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:stone\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:stone\",\"drops\":[]}]}"
+      ]
+    },
+    {
+      "fixture": "single-block-loot-controls",
+      "modern": false,
+      "rows": {
+        "capability": [
+          {
+            "label": "direct",
+            "value": 5
+          },
+          {
+            "label": "eval",
+            "name": "ReferenceError",
+            "message": "'eval' is not defined"
+          },
+          {
+            "label": "Function",
+            "name": "TypeError",
+            "message": "Function from string is not supported"
+          }
+        ],
+        "loot": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 3
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 3.5
+            },
+            "blockType": "air",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:air",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": []
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 8.5
+            },
+            "blockType": "dirt",
+            "addGenerated": false,
+            "generated": [],
+            "before": "minecraft:dirt",
+            "impacted": [
+              {
+                "type": "minecraft:dirt",
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 8
+                }
+              }
+            ],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 13
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 13.5
+            },
+            "blockType": "dirt",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:dirt",
+            "impacted": [
+              {
+                "type": "minecraft:dirt",
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 13
+                }
+              }
+            ],
+            "generateError": "InvalidArgumentError: Invalid type passed to argument [0]. Expected type: Block",
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:27:19:143 INFO] Version: 1.26.70.3",
+        "[2026-12-15 20:27:20:002 INFO] Pack Stack - [00] Single Block Loot Controls (id: 1c122dff-c17c-461f-bc9f-1bbd33bc8102, version: 1.0.1) @ behavior_packs/singleloot70-1-499016b0"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:27:20:075 WARN] [Scripting] RE12_START single-block loot pack 1.0.1",
+        "[2026-12-15 20:27:25:120 WARN] [Scripting] RE12_CAPTURE {\"capability\":[{\"label\":\"direct\",\"value\":5},{\"label\":\"eval\",\"name\":\"ReferenceError\",\"message\":\"'eval' is not defined\"},{\"label\":\"Function\",\"name\":\"TypeError\",\"message\":\"Function from string is not supported\"}],\"loot\":[{\"position\":{\"x\":8,\"y\":200,\"z\":3},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":3.5},\"blockType\":\"air\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:air\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[]},{\"position\":{\"x\":8,\"y\":200,\"z\":8},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":8.5},\"blockType\":\"dirt\",\"addGenerated\":false,\"generated\":[],\"before\":\"minecraft:dirt\",\"impacted\":[{\"type\":\"minecraft:dirt\",\"position\":{\"x\":8,\"y\":200,\"z\":8}}],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[{\"type\":\"minecraft:dirt\",\"amount\":1}]},{\"position\":{\"x\":8,\"y\":200,\"z\":13},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":13.5},\"blockType\":\"dirt\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:dirt\",\"impacted\":[{\"type\":\"minecraft:dirt\",\"position\":{\"x\":8,\"y\":200,\"z\":13}}],\"generateError\":\"InvalidArgumentError: Invalid type passed to argument [0]. Expected type: Block\",\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[{\"type\":\"minecraft:dirt\",\"amount\":1}]}]}"
+      ]
+    },
+    {
+      "fixture": "single-block-loot-controls",
+      "modern": false,
+      "rows": {
+        "capability": [
+          {
+            "label": "direct",
+            "value": 5
+          },
+          {
+            "label": "eval",
+            "name": "ReferenceError",
+            "message": "'eval' is not defined"
+          },
+          {
+            "label": "Function",
+            "name": "TypeError",
+            "message": "Function from string is not supported"
+          }
+        ],
+        "loot": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 3
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 3.5
+            },
+            "blockType": "air",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:air",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": []
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 8.5
+            },
+            "blockType": "dirt",
+            "addGenerated": false,
+            "generated": [],
+            "before": "minecraft:dirt",
+            "impacted": [
+              {
+                "type": "minecraft:dirt",
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 8
+                }
+              }
+            ],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 13
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 13.5
+            },
+            "blockType": "dirt",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:dirt",
+            "impacted": [
+              {
+                "type": "minecraft:dirt",
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 13
+                }
+              }
+            ],
+            "generateError": "InvalidArgumentError: Invalid type passed to argument [0]. Expected type: Block",
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:27:25:528 INFO] Version: 1.26.70.3",
+        "[2026-12-15 20:27:26:389 INFO] Pack Stack - [00] Single Block Loot Controls (id: 1c122dff-c17c-461f-bc9f-1bbd33bc8102, version: 1.0.1) @ behavior_packs/singleloot70-1-499016b0"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:27:26:461 WARN] [Scripting] RE12_START single-block loot pack 1.0.1",
+        "[2026-12-15 20:27:31:437 WARN] [Scripting] RE12_CAPTURE {\"capability\":[{\"label\":\"direct\",\"value\":5},{\"label\":\"eval\",\"name\":\"ReferenceError\",\"message\":\"'eval' is not defined\"},{\"label\":\"Function\",\"name\":\"TypeError\",\"message\":\"Function from string is not supported\"}],\"loot\":[{\"position\":{\"x\":8,\"y\":200,\"z\":3},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":3.5},\"blockType\":\"air\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:air\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[]},{\"position\":{\"x\":8,\"y\":200,\"z\":8},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":8.5},\"blockType\":\"dirt\",\"addGenerated\":false,\"generated\":[],\"before\":\"minecraft:dirt\",\"impacted\":[{\"type\":\"minecraft:dirt\",\"position\":{\"x\":8,\"y\":200,\"z\":8}}],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[{\"type\":\"minecraft:dirt\",\"amount\":1}]},{\"position\":{\"x\":8,\"y\":200,\"z\":13},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":13.5},\"blockType\":\"dirt\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:dirt\",\"impacted\":[{\"type\":\"minecraft:dirt\",\"position\":{\"x\":8,\"y\":200,\"z\":13}}],\"generateError\":\"InvalidArgumentError: Invalid type passed to argument [0]. Expected type: Block\",\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[{\"type\":\"minecraft:dirt\",\"amount\":1}]}]}"
+      ]
+    }
+  ],
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "single-block-loot-controls",
+      "rows": {
+        "capability": [
+          {
+            "label": "direct",
+            "value": 5
+          },
+          {
+            "label": "eval",
+            "name": "ReferenceError",
+            "message": "'eval' is not defined"
+          },
+          {
+            "label": "Function",
+            "name": "TypeError",
+            "message": "Function from string is not supported"
+          }
+        ],
+        "loot": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 3
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 3.5
+            },
+            "blockType": "air",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:air",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": []
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 8.5
+            },
+            "blockType": "dirt",
+            "addGenerated": false,
+            "generated": [],
+            "before": "minecraft:dirt",
+            "impacted": [
+              {
+                "type": "minecraft:dirt",
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 8
+                }
+              }
+            ],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 13
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 13.5
+            },
+            "blockType": "dirt",
+            "addGenerated": true,
+            "generated": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ],
+            "before": "minecraft:dirt",
+            "impacted": [
+              {
+                "type": "minecraft:dirt",
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 13
+                }
+              }
+            ],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              },
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:27:46:180 INFO] Version: 1.26.70.3",
+        "[2026-12-15 20:27:47:046 INFO] Pack Stack - [00] Single Block Loot Controls (id: 1c122dff-c17c-461f-bc9f-1bbd33bc8102, version: 1.0.2) @ behavior_packs/singleloot70-1-bb3b6f32"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:27:47:123 WARN] [Scripting] RE12_START single-block loot pack 1.0.2",
+        "[2026-12-15 20:27:52:086 WARN] [Scripting] RE12_CAPTURE {\"capability\":[{\"label\":\"direct\",\"value\":5},{\"label\":\"eval\",\"name\":\"ReferenceError\",\"message\":\"'eval' is not defined\"},{\"label\":\"Function\",\"name\":\"TypeError\",\"message\":\"Function from string is not supported\"}],\"loot\":[{\"position\":{\"x\":8,\"y\":200,\"z\":3},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":3.5},\"blockType\":\"air\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:air\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[]},{\"position\":{\"x\":8,\"y\":200,\"z\":8},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":8.5},\"blockType\":\"dirt\",\"addGenerated\":false,\"generated\":[],\"before\":\"minecraft:dirt\",\"impacted\":[{\"type\":\"minecraft:dirt\",\"position\":{\"x\":8,\"y\":200,\"z\":8}}],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[{\"type\":\"minecraft:dirt\",\"amount\":1}]},{\"position\":{\"x\":8,\"y\":200,\"z\":13},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":13.5},\"blockType\":\"dirt\",\"addGenerated\":true,\"generated\":[{\"type\":\"minecraft:dirt\",\"amount\":1}],\"before\":\"minecraft:dirt\",\"impacted\":[{\"type\":\"minecraft:dirt\",\"position\":{\"x\":8,\"y\":200,\"z\":13}}],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[{\"type\":\"minecraft:dirt\",\"amount\":1},{\"type\":\"minecraft:dirt\",\"amount\":1}]}]}"
+      ]
+    },
+    {
+      "fixture": "single-block-loot-controls",
+      "rows": {
+        "capability": [
+          {
+            "label": "direct",
+            "value": 5
+          },
+          {
+            "label": "eval",
+            "name": "ReferenceError",
+            "message": "'eval' is not defined"
+          },
+          {
+            "label": "Function",
+            "name": "TypeError",
+            "message": "Function from string is not supported"
+          }
+        ],
+        "loot": [
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 3
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 3.5
+            },
+            "blockType": "air",
+            "addGenerated": true,
+            "generated": [],
+            "before": "minecraft:air",
+            "impacted": [],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": []
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 8
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 8.5
+            },
+            "blockType": "dirt",
+            "addGenerated": false,
+            "generated": [],
+            "before": "minecraft:dirt",
+            "impacted": [
+              {
+                "type": "minecraft:dirt",
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 8
+                }
+              }
+            ],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 8,
+              "y": 200,
+              "z": 13
+            },
+            "center": {
+              "x": 8.5,
+              "y": 200.5,
+              "z": 13.5
+            },
+            "blockType": "dirt",
+            "addGenerated": true,
+            "generated": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ],
+            "before": "minecraft:dirt",
+            "impacted": [
+              {
+                "type": "minecraft:dirt",
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 13
+                }
+              }
+            ],
+            "explosion": true,
+            "after": "minecraft:air",
+            "drops": [
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              },
+              {
+                "type": "minecraft:dirt",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:27:52:543 INFO] Version: 1.26.70.3",
+        "[2026-12-15 20:27:53:375 INFO] Pack Stack - [00] Single Block Loot Controls (id: 1c122dff-c17c-461f-bc9f-1bbd33bc8102, version: 1.0.2) @ behavior_packs/singleloot70-1-bb3b6f32"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:27:53:453 WARN] [Scripting] RE12_START single-block loot pack 1.0.2",
+        "[2026-12-15 20:27:58:332 WARN] [Scripting] RE12_CAPTURE {\"capability\":[{\"label\":\"direct\",\"value\":5},{\"label\":\"eval\",\"name\":\"ReferenceError\",\"message\":\"'eval' is not defined\"},{\"label\":\"Function\",\"name\":\"TypeError\",\"message\":\"Function from string is not supported\"}],\"loot\":[{\"position\":{\"x\":8,\"y\":200,\"z\":3},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":3.5},\"blockType\":\"air\",\"addGenerated\":true,\"generated\":[],\"before\":\"minecraft:air\",\"impacted\":[],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[]},{\"position\":{\"x\":8,\"y\":200,\"z\":8},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":8.5},\"blockType\":\"dirt\",\"addGenerated\":false,\"generated\":[],\"before\":\"minecraft:dirt\",\"impacted\":[{\"type\":\"minecraft:dirt\",\"position\":{\"x\":8,\"y\":200,\"z\":8}}],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[{\"type\":\"minecraft:dirt\",\"amount\":1}]},{\"position\":{\"x\":8,\"y\":200,\"z\":13},\"center\":{\"x\":8.5,\"y\":200.5,\"z\":13.5},\"blockType\":\"dirt\",\"addGenerated\":true,\"generated\":[{\"type\":\"minecraft:dirt\",\"amount\":1}],\"before\":\"minecraft:dirt\",\"impacted\":[{\"type\":\"minecraft:dirt\",\"position\":{\"x\":8,\"y\":200,\"z\":13}}],\"explosion\":true,\"after\":\"minecraft:air\",\"drops\":[{\"type\":\"minecraft:dirt\",\"amount\":1},{\"type\":\"minecraft:dirt\",\"amount\":1}]}]}"
+      ]
+    }
+  ]
+}
