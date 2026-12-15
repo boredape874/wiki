@@ -201,3 +201,20 @@ function fix(hit){ const f = hit.faceLocation;
 Windows BDS 1.26.65.1 returned undefined immediately and two ticks after adding a ticking area at each of two different remote positions, one preload false and one true. At tick 40 both read as air. First availability and world startup were unmeasured. Script-issued commands added ten areas. The eleventh returned zero successes. Removing one allowed another addition. [Ticking area documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/tickingareacommand?view=minecraft-bedrock-stable)
 
 In two further runs, all loaded structure destinations initially contained zero tagged armor stands. With blocks excluded, excluding or including entities yielded zero or one stand respectively at placement tick, +1 and +5, while the destination gold block remained. Including only blocks replaced gold with stone in the placement tick and yielded zero stands.
+
+## Reading saved ticking areas after a restart
+
+On Windows BDS 1.26.65.1 with Script API 2.6.0, two isolated worlds saved remote ticking areas with opposite preload assignments. After each restart, the script queried both markers every tick starting in the worldLoad callback at tick 122. All four initial reads returned undefined. The table gives the first server tick when each saved marker could be read.
+
+| World | x = −1728 (iron) | x = 1728 (gold) |
+| --- | --- | --- |
+| A | preload false · tick 150 | preload true · tick 150 |
+| B | preload true · tick 148 | preload false · tick 153 |
+
+The official guide describes preload as a startup chunk-loading option. These observations measure script-visible block availability. One restart per world leaves the underlying load order and any consistent timing advantage unresolved. [Official ticking area guide](https://learn.microsoft.com/en-us/minecraft/creator/documents/tickingareacommand?view=minecraft-bedrock-stable)
+
+Both worlds independently produced these results during preparation.
+
+- Two custom commands registered a mandatory parameter using `CustomCommandParamType.Float` and the string `"Float"`, respectively. Both callbacks received the number 1.25.
+- A one-block `execute if blocks … all` comparison against stone succeeded at offsets 1.51 and 1.99 from x=1728 and failed at 2.01 and 2.49 across the stone/dirt boundary. View direction and negative coordinates were untested.
+- Calling `world.getDynamicProperty` as a method of a different object raised `ReferenceError` in each world. Direct calls and `.call(world, …)` returned each world's stored boolean (false or true).

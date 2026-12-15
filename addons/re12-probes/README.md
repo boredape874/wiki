@@ -59,3 +59,7 @@ BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 
 [팔레트·책 독립 팩](./fixtures/palette-book/manifest.json)의 `generate.py`는 직접 만든 구조물 네 개를 쓰고 각 파일의 팔레트·엔티티 목록 길이를 다시 읽는다. 새 일회용 BDS 월드에서 팩을 켜고 치트와 콘솔 콘텐츠 로그를 활성화한 뒤 `scriptevent re12:palette_book run`을 한 번 실행한다. [결과 18개](./results/bds-palette-book-1-26-65-1.json)는 별도의 두 월드에서 일치했다.
 
 새 일회용 BDS 월드에서 [첫 시험 팩](./fixtures/raw-page-area/manifest.json)을 활성화하고 `scriptevent re12:raw_area run`을 실행하면 [책·영역 첫 기록](./results/bds-raw-page-area-1-26-65-1.json)을 대조할 수 있다. 별도 새 월드에 [후속 시험 팩](./fixtures/page-place-controls/manifest.json)을 활성화하고 `scriptevent re12:controls run`을 실행한다. [후속 결과](./results/bds-page-place-controls-1-26-65-1.json)의 본문 UTF-16 코드 단위·UTF-8 바이트·compact JSON 바이트, 책 메모리·슬롯 읽기, 배치 시점별 목적지 수를 비교한다. 두 팩 모두 치트와 콘솔 콘텐츠 로그를 켠다.
+
+### Saved ticking areas on Windows BDS 1.26.65.1
+
+Install `fixtures/restart-area` in each of two fresh isolated worlds with cheats and Script API 2.6.0. From the server console run `scriptevent re12:prepare normal` in the first and `scriptevent re12:prepare swap` in the second. Wait for the `prepared` record in each log, stop the server normally and restart the saved world with the pack enabled. The `restart` record includes the first query and first successful block read for each marker. Preparation also records command registration, block-grid and method receiver controls. [Raw results](results/bds-restart-area-1-26-65-1.json)

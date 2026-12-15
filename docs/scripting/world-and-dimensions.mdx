@@ -201,3 +201,20 @@ function fix(hit){ const f = hit.faceLocation;
 Windows BDS 1.26.65.1에서 서로 다른 두 원격 좌표에 실행 중 ticking area를 추가했다. preload false/true 모두 추가 직후와 +2틱에 `getBlock`은 undefined, +40틱에는 공기였다. 로드된 최초 틱과 월드 시작 시 효과는 미측정이다. 스크립트 명령으로 영역 10개까지 추가됐고 11번째는 성공 수 0이었다. 하나를 제거하자 다음 추가가 성공했다. [공식 tickingarea 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/tickingareacommand?view=minecraft-bedrock-stable)
 
 같은 구조물을 로드된 목적지에 배치한 별도 두 시험에서 태그된 갑옷 거치대 수는 배치 전 모두 0이었다. `includeBlocks:false`에서 `includeEntities:false/true`를 비교하자 같은 틱·+1·+5틱 모두 각각 0/1대였고 금 블록은 유지됐다. 블록만 포함한 대조에서는 같은 틱에 돌로 바뀌고 거치대는 0대였다.
+
+## 저장한 틱 영역의 재시작 측정
+
+Windows BDS 1.26.65.1과 Script API 2.6.0에서 두 격리 월드의 원격 틱 영역을 저장하고 서버를 재시작했다. 각 월드에서 `worldLoad`가 호출된 122틱부터 매 틱 같은 좌표를 조회했다. 첫 조회는 네 곳 모두 `undefined`였다. 표의 값은 저장해 둔 철 블록 또는 금 블록을 처음 읽은 서버 틱이다.
+
+| 월드 | x = −1728 (철) | x = 1728 (금) |
+| --- | --- | --- |
+| A | preload false · 150틱 | preload true · 150틱 |
+| B | preload true · 148틱 | preload false · 153틱 |
+
+공식 문서는 preload를 시작 시 청크 로딩 옵션으로 설명한다. 이 실험은 스크립트에서 블록이 보이는 시점을 측정했다. 월드별 재시작 1회로 옵션 간 일정한 시간차나 엔진 내부의 로딩 순서를 판단할 수 없다. [공식 틱 영역 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/tickingareacommand?view=minecraft-bedrock-stable)
+
+같은 두 월드에서 다음 결과를 각각 재현했다.
+
+- 사용자 명령의 필수 인수 타입에 `CustomCommandParamType.Float`와 문자열 `"Float"`를 지정한 두 명령 모두 등록됐고, 호출 시 콜백은 숫자 1.25를 받았다.
+- 양의 x축에서 돌·흙 경계 양옆을 한 블록 크기의 `execute if blocks … all`로 돌과 비교했다. 기준 x=1728에서 오프셋 1.51과 1.99는 성공했고 2.01과 2.49는 실패했다. 시선 방향 및 음수 좌표는 미측정이다.
+- `world.getDynamicProperty`를 다른 객체의 메서드로 호출하면 두 월드 모두 `ReferenceError`가 났다. 직접 호출과 `.call(world, …)`는 각 월드에 저장한 불리언(false 또는 true)을 반환했다.
