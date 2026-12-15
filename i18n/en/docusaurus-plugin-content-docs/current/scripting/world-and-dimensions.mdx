@@ -301,3 +301,12 @@ In two independent worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0, 
 - The full and quarter-height boxes stopped stands at Y=201 and Y=200.25. Both triggered `onStepOn`. No callback occurred for the center gap or the disabled collision control. Player walk-up behavior was outside this test.
 
 Load `addons/re12-probes/fixtures/step-controls` in a dedicated world and run `scriptevent re12:batch`. The raw results are in `addons/re12-probes/results/bds-step-controls-1-26-65-1.json`.
+
+### Block ticks across adjacent chunks and structure state round trips
+
+The probe ran in two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0.
+
+- At X=7, 15, 16, and 24 in one ticking area, the nearby gold controls and the custom blocks were readable at both ends of a 40-tick window. Each test block logged one `onTick` callback per tick, for 40 callbacks. This compares callbacks in two already readable chunks.
+- The structure held two custom blocks with `re12:flag` set to false and true. Placing it with blocks enabled restored both types and states in cells previously occupied by air. With `includeBlocks: false`, the two gold blocks at a separate destination remained in place. The script read the states immediately after placement. Persistence across a server restart was outside the test.
+
+Load `addons/re12-probes/fixtures/tick-structure` in a dedicated world and run `scriptevent re12:batch` from the server console. Raw measurements are in `addons/re12-probes/results/bds-tick-structure-1-26-65-1.json`.

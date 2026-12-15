@@ -301,3 +301,12 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0의 독립 월드 두 곳에서 �
 - 전체 높이 상자와 높이 4/16칸 상자 위에서 각각 Y=201, Y=200.25에 멈췄으며 둘 다 `onStepOn`이 기록됐다. 빈 구역과 충돌을 끈 대조에서는 콜백이 없었다. 플레이어가 걸어서 올라가는 경우는 미측정이다.
 
 전용 월드에서 `addons/re12-probes/fixtures/step-controls`를 연결하고 `scriptevent re12:batch`를 실행한다. 원시 결과는 `addons/re12-probes/results/bds-step-controls-1-26-65-1.json`에 있다.
+
+### 인접 청크의 블록 틱과 구조물 상태 저장
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 독립 월드 두 곳으로 반복했다.
+
+- 동일한 틱 영역 안에서 X=7, 15, 16, 24의 사용자 블록을 관찰했다. 40틱 창의 시작과 끝에 각 위치 옆 금 블록 및 시험 블록을 읽을 수 있었고, 네 위치 모두 `onTick`을 매 틱 한 번씩 총 40회 기록했다. 이 조건은 이미 읽을 수 있는 두 청크의 콜백을 비교한다.
+- `re12:flag`가 각각 false, true인 사용자 블록 두 개를 구조물로 저장했다. 블록을 포함해 배치하자 공기였던 목적지에 같은 종류와 상태가 복원됐다. `includeBlocks: false`로 배치한 별도 목적지의 금 블록 두 개는 그대로였다. 상태는 배치 직후 읽었으며 서버 재시작 후 보존은 미측정이다.
+
+전용 월드에서 `addons/re12-probes/fixtures/tick-structure`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 기록은 `addons/re12-probes/results/bds-tick-structure-1-26-65-1.json`에 있다.
