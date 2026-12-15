@@ -71,3 +71,15 @@ Enable `fixtures/grid-controls` in a fresh isolated world on Windows BDS 1.26.65
 ### World state and pack isolation
 
 Enable both `fixtures/world-state/primary` and `fixtures/world-state/peer` in a fresh isolated BDS world with cheats. From the server console run `scriptevent re12:state` once. Collect STATE_RESULT records through done and repeat in a second fresh world. The primary pack clears its own test properties. The peer reads independently before and after the clear. [Recorded runs](results/bds-world-state-1-26-65-1.json)
+
+### Windows form layout v1.0.1
+
+Build the standalone [behavior pack](fixtures/form-layout/bp/manifest.json) and [resource pack](fixtures/form-layout/rp/manifest.json) together from the repository root. This fixture keeps the names, UUIDs and dependencies used in the measurement.
+
+```powershell
+node --input-type=module -e "import fs from 'node:fs'; import { pack } from './scripts/build-addons.mjs'; const dir='addons/re12-probes/fixtures/form-layout'; fs.writeFileSync('re12-form-layout-1.0.1.mcaddon',pack({id:'form-layout',dir,layout:''}),{flag:'wx'});"
+```
+
+In a dedicated Windows Bedrock 1.26.70.3 test world with cheats, enable both packs and run `/scriptevent layoutprobe:open` in player chat. The BP declares stable Script API 2.12.0 and server UI 2.0.0. Check for `[LAYOUT-PROBE] SHOW` in the content log and `LAYOUT READY / ESC` on screen. The fallback body indicates that the custom panel did not route.
+
+At the recorded scale of 4 pixels per GUI unit, both 100-GUI-unit WIDTH tracks retained a 50-unit white segment. In OFFSET, 0 to 0.1 moved the enabled marker by 10 GUI units and left the disabled marker in place. CLIP at 0.25 and 0.75 retained 48px and 16px, respectively, at opposite vertical edges. Ratio 1 had no detected green pixels. Ratio 0 had 52px of detected green against a 64px logical height, with the cause unresolved. The screen showed `JSON UI parse failure: Invalid expression.` and `JSON UI parse failure: The # sign cannot be used without quotes around it`. Neither warning displayed a source path, and attribution remains unverified. [Recorded observations](results/client-form-layout-clipping-1-26-70-3.json)
