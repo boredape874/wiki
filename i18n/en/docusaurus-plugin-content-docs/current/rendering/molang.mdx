@@ -547,3 +547,9 @@ The 27.0.20 preview documentation has these changes. `{docs}` Not measured in ga
 
 - The item and equipment queries `query.is_item_equipped`, `query.item_is_charged`, `query.equipped_item_is_attachable`, `query.get_equipped_item_name` and `query.item_remaining_use_duration` also accept `'slot.weapon.mainhand'` and `'slot.weapon.offhand'`.
 - `query.cooldown_time`, `query.cooldown_time_remaining`, `query.is_cooldown_category`, `query.equipped_item_all_tags`, `query.equipped_item_any_tag` and `query.is_item_name_any` also accept `'main_hand'` and `'off_hand'` as slot names.
+
+### First sampled arrival with a rate-limited clamp
+
+The continuous-time travel from 0 to 1 for `current + math.clamp(target - current, -delta * 2.5, delta * 2.5)` is 0.4 seconds. Updates expose samples at frame intervals. In two Windows BDS 1.26.70.3 worlds, a pack declaring stable `@minecraft/server` 2.12.0 ran the MoLang expression in a BP property event. The test supplied the intervals for 20, 24, 30, and 60 fps as `delta`. Client `q.delta_time` remains unmeasured.
+
+The 20 and 60 fps intervals reached exactly 1 on updates 8 and 24, both at 0.4 seconds. The 24 fps interval reached 1 on update 10 at about 0.4167 seconds. The 30 fps interval returned `0.9999998807907104` at 0.4 seconds and exactly 1 at about 0.4333 seconds. The zero-target control stayed at zero.

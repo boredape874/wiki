@@ -579,3 +579,9 @@ A scale-1 platform with a declared height of 24 was hit at offset 23.5 and misse
 ### Default explosion drops and scripted drops
 
 Two fresh flat worlds on Windows BDS 1.26.70.3 compared radius-1 explosions using a pack declaring `@minecraft/server` 2.12.0. The air control had no impacted blocks or drops. With default processing, one dirt block dropped one dirt item. When the `beforeEvents.explosion` callback called `generateLootFromBlock(block)` and spawned the returned dirt in `system.run`, two dirt items were present after the explosion. The callback left the default explosion and its impacted block list intact. The observation covers this single-block comparison.
+
+### Sampling a triangle plane at block centers
+
+The probe used barycentric coordinates to select interior XZ columns of a small triangle, then placed and read back stone wherever a block center was within the perpendicular distance threshold. Two Windows BDS 1.26.70.3 worlds gave the same results. Total thickness 0.75 means a distance of 0.375 blocks on each side of the plane.
+
+At Y=200.5, all 13 sampled interior columns filled. At Y=201, the nearest block centers were 0.5 blocks away, so all 13 columns were empty with total thicknesses 0.5 and 0.75. At slope 0.2, those thicknesses left 11 and 4 empty columns, respectively. Total thickness 1 and a distance allowance of 0.75 on each side filled the sampled columns in these layouts. The measurements cover interior columns in this sampling method. Edges and arbitrary slopes remain outside that result.
