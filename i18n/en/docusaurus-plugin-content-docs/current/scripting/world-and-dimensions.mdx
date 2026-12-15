@@ -551,3 +551,9 @@ Run `scriptevent re12:batch` with `time-transition-controls` under stable API 2.
 - **Cosine interpolation:** Evaluating `0.5 × (1 − cos(180 × progress))` in 20 steps from 0 to 1 yielded scaled integer values of `0`, `5000`, and `10000` at the first, middle, and last samples. The first increment was `62` and the increment into the midpoint was `782`. First and last reads were separated by 20 server ticks. Client interpolation and wall-clock duration remain unmeasured.
 
 See `bds-time-transition-controls-1-26-70-3.json` for raw intervals, receipt ticks, and restoration checks.
+
+### BP controller variable aliases on Windows BDS 1.26.70.3
+
+Run `scriptevent acalias:run` with the `alias-controller` fixture under stable API 2.12.0. The initial state transitions to `seed`, which assigns `v.x = 3` and independent `variable.control = 11`. After reading both seeds, the controller executes `variable.x = 7`. It emits `alias_match` only if both names read 7 and the independent variable still reads 11. Both fresh flat worlds received `entered → seed_read → alias_match` at Script API ticks 63, 64, and 65.
+
+This result covers BP controller `on_entry` and transition predicates. The separate server entity `set_property` assignment rejection remains in its own record. [Official MoLang alias documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/molang/syntax-guide#aliases) · raw result `bds-alias-controller-1-26-70-3.json`.

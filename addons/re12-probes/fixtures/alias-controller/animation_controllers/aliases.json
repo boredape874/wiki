@@ -1,0 +1,69 @@
+{
+  "format_version": "1.17.30",
+  "animation_controllers": {
+    "controller.animation.acalias.probe": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "seed": "1.0"
+            }
+          ]
+        },
+        "seed": {
+          "on_entry": [
+            "v.x = 3;",
+            "variable.control = 11;",
+            "/scriptevent acalias:marker entered"
+          ],
+          "transitions": [
+            {
+              "overwrite": "v.x == 3 && variable.control == 11"
+            },
+            {
+              "seed_unresolved": "1.0"
+            }
+          ]
+        },
+        "overwrite": {
+          "on_entry": [
+            "/scriptevent acalias:marker seed_read",
+            "variable.x = 7;"
+          ],
+          "transitions": [
+            {
+              "matched": "variable.x == 7 && v.x == 7 && v.control == 11"
+            },
+            {
+              "different": "variable.x == 7 && variable.control == 11 && v.x == 3"
+            },
+            {
+              "read_unresolved": "1.0"
+            }
+          ]
+        },
+        "matched": {
+          "on_entry": [
+            "/scriptevent acalias:marker alias_match"
+          ]
+        },
+        "different": {
+          "on_entry": [
+            "/scriptevent acalias:marker alias_difference"
+          ]
+        },
+        "seed_unresolved": {
+          "on_entry": [
+            "/scriptevent acalias:marker seed_unresolved"
+          ]
+        },
+        "read_unresolved": {
+          "on_entry": [
+            "/scriptevent acalias:marker read_unresolved"
+          ]
+        }
+      }
+    }
+  }
+}
