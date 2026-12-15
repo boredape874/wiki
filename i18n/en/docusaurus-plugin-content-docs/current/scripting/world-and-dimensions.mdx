@@ -391,3 +391,9 @@ The [26.70 changelog](https://www.minecraft.net/en-us/article/minecraft--bedrock
 The existing two-pack `world-state` and `raw-page-area` fixtures ran unchanged with stable API 2.6.0, once each in fresh flat worlds. After `clearDynamicProperties()`, the caller's key was absent and the peer pack still read `peer` from its key of the same name. All four property observations matched 1.26.65.1.
 
 All nine book rows also matched 1.26.65.1. The plain string controls passed. RawMessage literal 230/231, nested 216/217, and translation argument 195/196 passed at the lower value and returned `ExceedsMaxPageLength` at the higher value. Each pair measured 241/242 bytes when serialized as compact JSON in JS. In-memory and barrel slot observations matched. The measured byte counts describe the JS inputs. Engine serialization and client rendering were outside this trial. See `bds-compatibility-1-26-70-3.json`.
+
+### Block rotation and support on Windows BDS 1.26.70.3
+
+Run `scriptevent re12:batch` with `block-trait-controls` and stable API 2.6.0. In both fresh flat worlds, west, north, and center armor stands landed at Y `201 / 200 / 200` on the unrotated format 1.26.70 two-box block and `200 / 201 / 200` after a 90° Y rotation. Stone yielded 201 throughout and air yielded 200.
+
+A torch set immediately above the default south-facing bottom block with `minecraft:support` set to `shape: stair` was present immediately and gone at +5 ticks. It stayed on stone and on the matching custom block without the component, and vanished over air. This trial used `/setblock` at one location per block. Entities with and without `description.run_identifier` both spawned and returned health 8. Neither run showed a console diagnostic for that key. See `bds-block-trait-controls-1-26-70-3.json` for raw observations.
