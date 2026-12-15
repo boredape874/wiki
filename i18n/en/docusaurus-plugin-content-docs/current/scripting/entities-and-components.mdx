@@ -290,3 +290,9 @@ A separate chest held two stacks of five stone with the same custom name. `conta
 On Minecraft for Windows 1.26.70.3, a test pack declaring stable `@minecraft/server` 2.12.0 temporarily filled two empty hotbar slots with one stick and one apple. In the two runs with preserved captures, the no-change control read index 0 and one stick in the main hand at offsets 0, 1, and 2 ticks. After the script set the index to 1, the API read index 1 and one apple in the main hand in the same tick and on the next two sampled ticks. One of the three submissions lacked a preserved capture and was excluded. The test restored both slots and the selected index.
 
 The result covers API readback after a script write. The timing of the visible equipment change and the direction or loss of mouse-wheel input remain unmeasured.
+
+### Hand occupancy and reapplying a one-shot timer group
+
+Two dedicated worlds on Windows BDS 1.26.70.3 used a pack declaring stable `@minecraft/server` 2.12.0 to compare an ordinary zombie's hand states. The initial Script API control stopped when the zombie did not expose the equipment component. In the follow-up, `replaceitem` equipped a stick and shield, and `hasitem` verified each slot before setting up four conditions: empty, main hand only, offhand only, and both. The requested items remained in place before and after sensing, and the tag-only sensor control passed. The `all_slots_empty` filter with `hand` was true only with both hands empty. This result covers the tested zombie and sensor definition.
+
+On a separate entity, adding a group with a one-second, non-looping `minecraft:timer` produced a signal at +21 ticks from the initial add. Reapplying the same group at +10 ticks moved receipt to +31. Removing it at +10 produced no signal by +50. Removing it and adding it again at +14 produced a signal at +35. Both worlds agreed. These ticks measure script-event receipt.

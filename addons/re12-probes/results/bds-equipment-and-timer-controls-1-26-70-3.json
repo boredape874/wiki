@@ -1,0 +1,563 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "pack": {
+    "header": {
+      "name": "Equipment and Timer Controls",
+      "description": "Console controls for hand filters and entity component groups",
+      "uuid": "d153c17e-adbc-4512-ab2c-bd4e34f21289",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "min_engine_version": [
+        1,
+        26,
+        70
+      ]
+    },
+    "modules": [
+      {
+        "type": "script",
+        "language": "javascript",
+        "entry": "scripts/main.js",
+        "uuid": "d7f1c4a7-fca2-4c0c-8756-3f0be34a1bc5",
+        "version": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "type": "data",
+        "uuid": "22329a94-fa8a-4f1f-9ef4-cf0c64a45c62",
+        "version": [
+          1,
+          0,
+          1
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "module_name": "@minecraft/server",
+        "version": "2.12.0"
+      }
+    ],
+    "manifestSha256": "448894c442a5859b2e804ba8da7c660c541efd8574615c62657e6d0130d8ce5f",
+    "engineResolvedModuleVersion": null
+  },
+  "initialRuns": [
+    {
+      "fixture": "equipment-and-timer-controls",
+      "modern": false,
+      "rows": {
+        "hands": [
+          {
+            "label": "empty",
+            "requested": [
+              null,
+              null
+            ],
+            "error": "Error: Zombie equipment component unavailable"
+          },
+          {
+            "label": "main_only",
+            "requested": [
+              "minecraft:stick",
+              null
+            ],
+            "error": "Error: Zombie equipment component unavailable"
+          },
+          {
+            "label": "off_only",
+            "requested": [
+              null,
+              "minecraft:shield"
+            ],
+            "error": "Error: Zombie equipment component unavailable"
+          },
+          {
+            "label": "both",
+            "requested": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "error": "Error: Zombie equipment component unavailable"
+          }
+        ],
+        "timers": [
+          {
+            "label": "once",
+            "start": 62,
+            "elapsed": [
+              83
+            ],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": [
+              21
+            ]
+          },
+          {
+            "label": "reapply",
+            "start": 112,
+            "elapsed": [
+              143
+            ],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": [
+              31
+            ]
+          },
+          {
+            "label": "remove",
+            "start": 162,
+            "elapsed": [],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": []
+          },
+          {
+            "label": "remove_then_add",
+            "start": 212,
+            "elapsed": [
+              247
+            ],
+            "action": 10,
+            "addAgain": 14,
+            "observedThrough": 54,
+            "offsets": [
+              35
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:51:31:807 INFO] Pack Stack - [00] Equipment and Timer Controls (id: d153c17e-adbc-4512-ab2c-bd4e34f21289, version: 1.0.0) @ behavior_packs/equiptimer70-1-e10524cb"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:51:31:913 WARN] [Scripting] ETC_BOOT Equipment and Timer Controls 1.0.0"
+      ]
+    },
+    {
+      "fixture": "equipment-and-timer-controls",
+      "modern": false,
+      "rows": {
+        "hands": [
+          {
+            "label": "empty",
+            "requested": [
+              null,
+              null
+            ],
+            "error": "Error: Zombie equipment component unavailable"
+          },
+          {
+            "label": "main_only",
+            "requested": [
+              "minecraft:stick",
+              null
+            ],
+            "error": "Error: Zombie equipment component unavailable"
+          },
+          {
+            "label": "off_only",
+            "requested": [
+              null,
+              "minecraft:shield"
+            ],
+            "error": "Error: Zombie equipment component unavailable"
+          },
+          {
+            "label": "both",
+            "requested": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "error": "Error: Zombie equipment component unavailable"
+          }
+        ],
+        "timers": [
+          {
+            "label": "once",
+            "start": 62,
+            "elapsed": [
+              83
+            ],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": [
+              21
+            ]
+          },
+          {
+            "label": "reapply",
+            "start": 112,
+            "elapsed": [
+              143
+            ],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": [
+              31
+            ]
+          },
+          {
+            "label": "remove",
+            "start": 162,
+            "elapsed": [],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": []
+          },
+          {
+            "label": "remove_then_add",
+            "start": 212,
+            "elapsed": [
+              247
+            ],
+            "action": 10,
+            "addAgain": 14,
+            "observedThrough": 54,
+            "offsets": [
+              35
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:51:48:106 INFO] Pack Stack - [00] Equipment and Timer Controls (id: d153c17e-adbc-4512-ab2c-bd4e34f21289, version: 1.0.0) @ behavior_packs/equiptimer70-1-e10524cb"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:51:48:185 WARN] [Scripting] ETC_BOOT Equipment and Timer Controls 1.0.0"
+      ]
+    }
+  ],
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "equipment-and-timer-controls",
+      "rows": {
+        "hands": [
+          {
+            "label": "empty",
+            "requested": [
+              null,
+              null
+            ],
+            "seed": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "mainhandCommand": 1,
+            "offhandCommand": 1,
+            "equipped": [
+              null,
+              null
+            ],
+            "after": [
+              null,
+              null
+            ],
+            "seen": true,
+            "empty": true,
+            "occupied": false
+          },
+          {
+            "label": "main_only",
+            "requested": [
+              "minecraft:stick",
+              null
+            ],
+            "seed": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "mainhandCommand": 1,
+            "offhandCommand": 1,
+            "equipped": [
+              "minecraft:stick",
+              null
+            ],
+            "after": [
+              "minecraft:stick",
+              null
+            ],
+            "seen": true,
+            "empty": false,
+            "occupied": true
+          },
+          {
+            "label": "off_only",
+            "requested": [
+              null,
+              "minecraft:shield"
+            ],
+            "seed": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "mainhandCommand": 1,
+            "offhandCommand": 1,
+            "equipped": [
+              null,
+              "minecraft:shield"
+            ],
+            "after": [
+              null,
+              "minecraft:shield"
+            ],
+            "seen": true,
+            "empty": false,
+            "occupied": true
+          },
+          {
+            "label": "both",
+            "requested": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "seed": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "mainhandCommand": 1,
+            "offhandCommand": 1,
+            "equipped": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "after": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "seen": true,
+            "empty": false,
+            "occupied": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "once",
+            "start": 126,
+            "elapsed": [
+              147
+            ],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": [
+              21
+            ]
+          },
+          {
+            "label": "reapply",
+            "start": 176,
+            "elapsed": [
+              207
+            ],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": [
+              31
+            ]
+          },
+          {
+            "label": "remove",
+            "start": 226,
+            "elapsed": [],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": []
+          },
+          {
+            "label": "remove_then_add",
+            "start": 276,
+            "elapsed": [
+              311
+            ],
+            "action": 10,
+            "addAgain": 14,
+            "observedThrough": 54,
+            "offsets": [
+              35
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:52:25:020 INFO] Pack Stack - [00] Equipment and Timer Controls (id: d153c17e-adbc-4512-ab2c-bd4e34f21289, version: 1.0.1) @ behavior_packs/equiptimer70-1-d9ca363b"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:52:25:088 WARN] [Scripting] ETC_BOOT Equipment and Timer Controls 1.0.1"
+      ]
+    },
+    {
+      "fixture": "equipment-and-timer-controls",
+      "rows": {
+        "hands": [
+          {
+            "label": "empty",
+            "requested": [
+              null,
+              null
+            ],
+            "seed": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "mainhandCommand": 1,
+            "offhandCommand": 1,
+            "equipped": [
+              null,
+              null
+            ],
+            "after": [
+              null,
+              null
+            ],
+            "seen": true,
+            "empty": true,
+            "occupied": false
+          },
+          {
+            "label": "main_only",
+            "requested": [
+              "minecraft:stick",
+              null
+            ],
+            "seed": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "mainhandCommand": 1,
+            "offhandCommand": 1,
+            "equipped": [
+              "minecraft:stick",
+              null
+            ],
+            "after": [
+              "minecraft:stick",
+              null
+            ],
+            "seen": true,
+            "empty": false,
+            "occupied": true
+          },
+          {
+            "label": "off_only",
+            "requested": [
+              null,
+              "minecraft:shield"
+            ],
+            "seed": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "mainhandCommand": 1,
+            "offhandCommand": 1,
+            "equipped": [
+              null,
+              "minecraft:shield"
+            ],
+            "after": [
+              null,
+              "minecraft:shield"
+            ],
+            "seen": true,
+            "empty": false,
+            "occupied": true
+          },
+          {
+            "label": "both",
+            "requested": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "seed": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "mainhandCommand": 1,
+            "offhandCommand": 1,
+            "equipped": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "after": [
+              "minecraft:stick",
+              "minecraft:shield"
+            ],
+            "seen": true,
+            "empty": false,
+            "occupied": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "once",
+            "start": 126,
+            "elapsed": [
+              147
+            ],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": [
+              21
+            ]
+          },
+          {
+            "label": "reapply",
+            "start": 176,
+            "elapsed": [
+              207
+            ],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": [
+              31
+            ]
+          },
+          {
+            "label": "remove",
+            "start": 226,
+            "elapsed": [],
+            "action": 10,
+            "observedThrough": 50,
+            "offsets": []
+          },
+          {
+            "label": "remove_then_add",
+            "start": 276,
+            "elapsed": [
+              311
+            ],
+            "action": 10,
+            "addAgain": 14,
+            "observedThrough": 54,
+            "offsets": [
+              35
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:52:44:202 INFO] Pack Stack - [00] Equipment and Timer Controls (id: d153c17e-adbc-4512-ab2c-bd4e34f21289, version: 1.0.1) @ behavior_packs/equiptimer70-1-d9ca363b"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:52:44:297 WARN] [Scripting] ETC_BOOT Equipment and Timer Controls 1.0.1"
+      ]
+    }
+  ]
+}
