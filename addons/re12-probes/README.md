@@ -57,3 +57,5 @@ BDS 1.26.65.1 바닐라 글꼴 아카이브의 헤더와 오프셋은 저장소 
 [컨테이너 시험 팩](./fixtures/container-state/manifest.json)은 치트와 콘솔 콘텐츠 로그를 켠 새 일회용 BDS 월드에서 실행한다. 좌표 x=10–31, y=200–201, z=12–18이 비어 있는 월드에서 콘솔에 `scriptevent re12:storage run`을 한 번 입력한다. 새 월드 복사본에서 반복하고 `RE12_STORAGE_DONE` 앞의 일곱 결과를 [BDS 원시 측정](./results/bds-container-state-1-26-65-1.json)과 비교한다. 시험은 통, 수레, 셜커, 발사기와 디스크 구조물을 월드에 남긴다.
 
 [팔레트·책 독립 팩](./fixtures/palette-book/manifest.json)의 `generate.py`는 직접 만든 구조물 네 개를 쓰고 각 파일의 팔레트·엔티티 목록 길이를 다시 읽는다. 새 일회용 BDS 월드에서 팩을 켜고 치트와 콘솔 콘텐츠 로그를 활성화한 뒤 `scriptevent re12:palette_book run`을 한 번 실행한다. [결과 18개](./results/bds-palette-book-1-26-65-1.json)는 별도의 두 월드에서 일치했다.
+
+새 일회용 BDS 월드에서 [첫 시험 팩](./fixtures/raw-page-area/manifest.json)을 활성화하고 `scriptevent re12:raw_area run`을 실행하면 [책·영역 첫 기록](./results/bds-raw-page-area-1-26-65-1.json)을 대조할 수 있다. 별도 새 월드에 [후속 시험 팩](./fixtures/page-place-controls/manifest.json)을 활성화하고 `scriptevent re12:controls run`을 실행한다. [후속 결과](./results/bds-page-place-controls-1-26-65-1.json)의 본문 UTF-16 코드 단위·UTF-8 바이트·compact JSON 바이트, 책 메모리·슬롯 읽기, 배치 시점별 목적지 수를 비교한다. 두 팩 모두 치트와 콘솔 콘텐츠 로그를 켠다.
