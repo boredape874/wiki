@@ -44,6 +44,30 @@ For the handoff, assign repeated runs and simple file edits to a lightweight mod
 
 Put recurring procedures in a skill, such as the repository's `skills/bedrock-addon-probe/SKILL.md`. `AGENTS.md` holds repository conventions, a prompt defines the current job and scope, and a skill packages a repeatable workflow. MCP connects tools; it is not an instruction file. Reuse the verified client and BDS folder, changing only the approved isolated world and test pack connection. See the [debugging guide](../scripting/debugging-and-tooling.mdx) for server setup and log checks.
 
+## Before handing a form test over to the game
+
+This layout example pins the [Mojang vanilla RP v1.26.70.3](https://github.com/Mojang/bedrock-samples/tree/v1.26.70.3/resource_pack) and [JSON UI Tester `5615b8d`](https://github.com/mcbe-dev/json-ui-tester/tree/5615b8d761d491e5f0d3602d8e1443b122c14f20). Run it from the Tester checkout and substitute the actual paths. Pass GUI units to `--w` and `--h`. For another form, match the title, body, buttons, platform, and language to the real host inputs.
+
+```bash
+node cli.mjs --vanilla /path/to/bedrock-samples/resource_pack \
+  --pack /path/to/wiki/addons/re12-probes/fixtures/form-layout/rp \
+  --root server_form.third_party_server_screen --host server_form \
+  --title "RE12 Layout Probe" \
+  --body "Fallback: if you see this text, the layout panel did not route." \
+  --buttons "0;0.1;0.5" --platform desktop --w 480 --h 265 \
+  --language en_US --json > form-model.json
+```
+
+| Decision | Evidence |
+| --- | --- |
+| Ready for an in-game comparison | Read `READY`, at least one host-fed `RAW` value, and one independent static marker in the intended model branch. Check the three signals separately in game. |
+| REVIEW | If fallback body text remains or a marker is covered, inspect routing and occlusion. Retain the text and location of pack warnings and record whether they can be attributed. |
+| Unmeasured | When only `READY` and static markers appear and the actual host value is unbound, leave the formatting result unresolved. |
+
+A CLI exit code of 0 means the model reported no pack errors. Pack warnings, incorrect routing, and visual differences may still be present. Preserve the original model JSON, client capture, and log with the tested pack SHA-256, Tester and RP versions, host inputs, GUI dimensions, and language. Identify static file or binding inspection, synthetic-host model results, and Windows observations separately.
+
+In a separate v1.0.1 formatting probe, model `RAW` and A/B controls passed. Windows showed `READY`, `STATIC_OK`, and the outline, while `JOIN_UNBOUND` and `RAW_UNBOUND` remained. All formatting results stayed unmeasured. The file responsible for the `#` warning was unconfirmed.
+
 ## Acceptance criteria
 
 1. Confirm both packs actually load, not just that files were installed.
