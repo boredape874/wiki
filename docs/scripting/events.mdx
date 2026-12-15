@@ -177,7 +177,7 @@ Windows 1.26.70.3, server 2.6.0에서 플레이어가 양을 한 번 타격했�
 
 #### 아이템 사용
 
-- **이벤트 구분**: `itemUse`(우클릭 시작 1회, 사용 불가 아이템 포함, 쿨다운 중에도 발생), `itemStartUse`/`itemStopUse`(누름/뗌), `itemReleaseUse`(차징 아이템 발사), `itemCompleteUse`(먹기/마시기 완료), `itemStartUseOn`. 이벤트 객체는 `event.source`(not `player`). stop/release는 사용 가능한(chargeable/food/bow/throwable) 아이템에서만 발생하므로 바닐라 검은 커스텀 복제 아이템이 필요.
+- **아이템 사용 이벤트 구분**: 안정 API에서 `itemStartUse`와 `itemStopUse`는 충전 가능한 아이템의 충전 시작·중단에 대응한다. `itemReleaseUse`는 충전 해제, `itemCompleteUse`는 충전 완료, `itemUse`는 성공한 아이템 사용을 알린다. 이벤트의 플레이어는 `event.source`로 읽는다. 눌렀다 떼는 입력과 이 이벤트의 대응은 대상 아이템에서 따로 확인한다. [WorldAfterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-stable#itemstartuse)
 - **누르고 있기**: `itemStartUse`에서 `runInterval` 시작(Map에 `source.id` 키), `itemStopUse`에서 `clearRun`. 성능상 최선은 시작 틱 저장 후 정지 시 차이 계산. ~2틱 안에 멈추지 않으면 "홀드"로 판정. 계속 쓰는 아이템 트릭: `minecraft:use_modifiers`(큰 `use_duration`, `movement_modifier` 1) + `minecraft:throwable`(긴 draw duration) + `minecraft:projectile`(format 1.21.90) 또는 `minecraft:food` + `use_modifiers`(format 1.26.30). 사용 중 아이템 lore/DP를 계속 바꾸면 `itemStopUse`가 누락된다.
 - **차징 취소**: `world.beforeEvents.itemUse`로 활 발사 취소 가능, `afterEvents.itemStartUse`는 불가. 빈 `world.beforeEvents.itemUse` 리스너만 등록해도 번들 드롭/우클릭이 깨지는 버그(MCPE-222669; 2026-08, 2026-10 재보고). 번들 컴포넌트의 우클릭 상호작용은 이 버그 말고는 취소할 방법이 없다는 보고 `{단일 보고}`. 먹기 취소 API 없음(슬롯 전환/장비 제거 트릭은 desync·삭제 위험).
 - **쇠뇌**: 전용 이벤트 없음, 장전 상태(`minecraft:charged_item`) 비공개. 완료 사용 시 "장전됨"을 기록하고 다음 사용을 발사로 간주(아이템 DP는 슬롯에 되돌려 써야 유지). shooter/throwable 컴포넌트는 스크립트에 비공개.
