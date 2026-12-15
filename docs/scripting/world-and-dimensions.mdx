@@ -292,3 +292,12 @@ Windows BDS 1.26.65.1과 안정 Script API 2.6.0의 독립 월드 두 곳에서 
 - 충돌 상자를 그대로 두고 선택 상자만 폭 4로 좁히자 X=3.875에서만 맞았다. 이 조건에서 레이캐스트는 선택 상자 변경에 반응했다. 이동 충돌은 미측정이다.
 
 격리 월드에서 `addons/re12-probes/fixtures/shape-rays`를 활성화하고 `scriptevent re12:batch`를 실행한다. 좌표와 면은 `addons/re12-probes/results/bds-shape-rays-1-26-65-1.json`에 있다.
+
+### 나뉜 충돌 상자의 낙하 접촉과 onStepOn
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0의 독립 월드 두 곳에서 갑옷 거치대를 Y=203에서 떨어뜨리고 50틱 뒤 위치와 콜백을 기록했다. 두 월드의 결과가 일치했다.
+
+- Y=200에 둔 두 충돌 상자의 좌우 구역에서는 거치대가 Y=201에 멈췄다. 가운데 빈 구역과 충돌 상자를 끈 블록에서는 Y=200의 바닥까지 내려갔다.
+- 전체 높이 상자와 높이 4/16칸 상자 위에서 각각 Y=201, Y=200.25에 멈췄으며 둘 다 `onStepOn`이 기록됐다. 빈 구역과 충돌을 끈 대조에서는 콜백이 없었다. 플레이어가 걸어서 올라가는 경우는 미측정이다.
+
+전용 월드에서 `addons/re12-probes/fixtures/step-controls`를 연결하고 `scriptevent re12:batch`를 실행한다. 원시 결과는 `addons/re12-probes/results/bds-step-controls-1-26-65-1.json`에 있다.

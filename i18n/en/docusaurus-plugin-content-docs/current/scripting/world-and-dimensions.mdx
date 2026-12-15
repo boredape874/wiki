@@ -292,3 +292,12 @@ In two independent worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0, 
 - Narrowing only the selection box to four units produced a hit only at X=3.875. The raycast responded to the selection box in this test. Movement collision was outside the test.
 
 Enable `addons/re12-probes/fixtures/shape-rays` in an isolated world and run `scriptevent re12:batch`. Coordinates and faces are in `addons/re12-probes/results/bds-shape-rays-1-26-65-1.json`.
+
+### Landing on split collision boxes and onStepOn
+
+In two independent worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0, armor stands dropped from Y=203. Both worlds returned the same positions and callbacks after 50 ticks.
+
+- The stands aligned with the two parts of the split collision box at block Y=200 stopped at Y=201. The stand over the central gap and the control with collision disabled fell to the floor at Y=200.
+- The full and quarter-height boxes stopped stands at Y=201 and Y=200.25. Both triggered `onStepOn`. No callback occurred for the center gap or the disabled collision control. Player walk-up behavior was outside this test.
+
+Load `addons/re12-probes/fixtures/step-controls` in a dedicated world and run `scriptevent re12:batch`. The raw results are in `addons/re12-probes/results/bds-step-controls-1-26-65-1.json`.
