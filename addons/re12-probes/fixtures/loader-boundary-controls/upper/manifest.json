@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Loader Boundary upper",
+    "description": "Isolated loader comparison",
+    "uuid": "e5a0649a-cc39-4d93-818c-5ce74f196881",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2ced7c3a-db97-4630-b78d-3c54a37e96e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

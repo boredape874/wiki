@@ -1,0 +1,53 @@
+{
+  "format_version": "1.17.30",
+  "animation_controllers": {
+    "controller.animation.lccvertical.probe": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "falling": "query.vertical_speed < 0"
+            },
+            {
+              "rising": "query.vertical_speed > 0"
+            },
+            {
+              "zero": "1.0"
+            }
+          ]
+        },
+        "falling": {
+          "on_entry": [
+            "/scriptevent lccvertical:entry falling"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        },
+        "rising": {
+          "on_entry": [
+            "/scriptevent lccvertical:entry rising"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        },
+        "zero": {
+          "on_entry": [
+            "/scriptevent lccvertical:entry zero"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

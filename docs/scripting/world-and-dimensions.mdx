@@ -531,3 +531,13 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연�
 - **충돌 상자의 X 기준:** 형식 1.26.70의 `min`/`max` 배열에서 X `0..4`는 서쪽, `12..16`은 동쪽에서 거치대가 착지했다. 형식 1.26.60의 폭 4인 `origin`/`size` 배열은 `origin.x=-2`에서 중앙, `-8`에서 동쪽, `4`에서 서쪽이었다. 시험한 축에서 `min`/`max`는 모서리 기준, `origin`은 중앙 기준이며 구형 입력의 X 방향은 이 착지 대조에서 반대로 나타났다. 다른 축이나 플레이어 충돌에 일반화하지 않는다.
 
 첫 시도의 별칭 대조는 서버 `set_property`가 대입을 허용하지 않아 미판정이다. 두 실행의 원시 결과는 `bds-direct-claim-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 높이 정렬, 프리셋 로더, 수직 속도
+
+안정 API 2.12.0에서 `loader-boundary-controls`의 `aligned` 또는 `offset` 변형과 공통 `upper` 팩을 전용 새 월드에 연결하고 `scriptevent re12:batch`를 실행한다. 두 월드는 같은 시드와 void 선언을 사용했다.
+
+- **높이 정렬:** `-16..256`은 적용됐고 Y=64는 공기였다. 한 단위씩 안쪽인 `-15..255`는 `heightRange`가 기본 `-64..320`이고 Y=64에서 돌이 읽혔다. 두 번째 월드에서는 높이 뿐 아니라 함께 선언한 void 생성 결과도 관측되지 않았다. 시험한 비정렬 쌍에 한정한다. [공식 오버월드 높이 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/datadrivenoverworldheight)
+- **프리셋 폴더:** 두 월드 모두 `Cameras/Presets/upper.json` 선언을 로더가 읽지 못해 건너뛴다고 기록했다. `cameras/presets/lower.json`에는 같은 진단이 없었다. 플레이어가 없어서 내장 프리셋과 미등록 프리셋을 포함한 `/camera` 호출은 모두 성공 수 0이었다. 실제 카메라 적용은 미측정이다.
+- **수직 속도:** `set_property` 문맥에서 쿼리를 해석하지 못했다. 별도 `vertical-query-transitions` 팩을 같은 전용 월드 두 곳에 연결해 대입 없는 전이 조건으로 읽었다. 정지는 `zero`만, 낙하와 상승은 첫 `zero` 이후 각각 `falling`, `rising` 신호를 냈다. 별도로 읽은 API 속도의 부호와 일치했다. 쿼리 수치나 단위는 이 대조에서 직접 읽지 않았다. [공식 수직 속도 쿼리](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_vertical_speed)
+
+원시 관측은 `bds-loader-boundary-controls-1-26-70-3.json`에 있다.

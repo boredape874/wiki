@@ -531,3 +531,13 @@ Install both `control` and `extensionless` variants of `direct-claim-controls` i
 - **Collision box X reference:** In format 1.26.70, `min`/`max` X values `0..4` supported the west sample and `12..16` supported the east sample. In the format 1.26.60 `origin`/`size` array with width 4, `origin.x=-2` supported the center, `-8` the east, and `4` the west. The tested X axis showed an edge-based modern reference, a center-based legacy reference, and opposite X orientation for these legacy inputs. Other axes and player collision remain outside this trial.
 
 The initial alias case was inconclusive because server `set_property` rejected assignment. Raw observations from both passes are in `bds-direct-claim-controls-1-26-70-3.json`.
+
+### Height alignment, preset loading, and vertical speed on Windows BDS 1.26.70.3
+
+The `loader-boundary-controls` fixture uses stable API 2.12.0. Attach either `aligned` or `offset` together with `upper` to a fresh dedicated world and run `scriptevent re12:batch`. Both worlds used the same seed and declared the same void generator.
+
+- **Height alignment:** The `-16..256` bounds applied and Y=64 returned air. The `-15..255` declaration yielded the default `heightRange` of `-64..320`, and Y=64 returned stone. The second world also showed no void generation at that column. This observation covers that specific unaligned pair. [Official Overworld height documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/datadrivenoverworldheight)
+- **Preset directory:** In both worlds, the loader reported that it skipped the file declared under `Cameras/Presets/upper.json`. It reported no equivalent error for `cameras/presets/lower.json`. Without players, every `/camera` call returned success count 0, including the built-in and missing presets. Camera application remains unmeasured.
+- **Vertical speed:** The query could not be resolved in `set_property`. A separate `vertical-query-transitions` fixture used predicates without assignment in the same two dedicated worlds. A stationary entity only emitted `zero`; falling and rising entities emitted `falling` and `rising` after the initial `zero`. The branches agreed with the separately sampled API velocity signs. This trial did not read the query's numerical magnitude. [Official vertical speed query reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_vertical_speed)
+
+See `bds-loader-boundary-controls-1-26-70-3.json` for raw observations.
