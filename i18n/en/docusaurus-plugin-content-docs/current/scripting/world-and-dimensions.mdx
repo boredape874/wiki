@@ -372,3 +372,9 @@ Four custom variants shared the same connection trait and placed successfully in
 - With a custom block that omitted the rule as the east neighbor, its west state was true only when the west block also omitted the rule. These results cover the state reads for this pair. Collision and rendering were outside the test.
 
 Load `addons/re12-probes/fixtures/fence-rules` in a dedicated world and run `scriptevent re12:batch` in the console. Positions and states are in `addons/re12-probes/results/bds-fence-rules-1-26-65-1.json`.
+
+### Collision box smoke test on Windows BDS 1.26.70.3
+
+The two existing fixtures ran once each in fresh flat worlds with stable Script API 2.6.0. Armor stands at the left, center, and right landed at Y 201, 200, and 201. Box heights of 6 and 6.5 produced landing heights of 200.375 and 200.40625. These coordinates match the 1.26.65.1 records.
+
+The separate `step-controls-minmax` pack changes only the split block to the format 1.26.70 `min`/`max` array and uses its own pack UUID. The server Pack Stack log identified that pack path and reported no collision box diagnostics. The left, center, and right landings were again Y 201, 200, and 201. This trial covers two boxes and armor stand landings. See `bds-collision-smoke-1-26-70-3.json` for the raw results.
