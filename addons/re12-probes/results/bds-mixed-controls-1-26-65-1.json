@@ -1,0 +1,170 @@
+{
+  "version": "1.26.65.1",
+  "api": "2.6.0",
+  "runs": [
+    {
+      "run": 1,
+      "rows": {
+        "blocks": [
+          {
+            "id": "re12:mixed_regular",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 2.5,
+              "y": 200.375,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_fraction",
+            "start": {
+              "x": 5.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 5.5,
+              "y": 200.40625,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_minmax",
+            "start": {
+              "x": 8.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 8.5,
+              "y": 201,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_legacy",
+            "start": {
+              "x": 11.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 11.5,
+              "y": 200.375,
+              "z": 3.5
+            }
+          }
+        ],
+        "damage": [
+          {
+            "id": "re12:mixed_yes",
+            "before": 20,
+            "accepted": true,
+            "after": 17
+          },
+          {
+            "id": "re12:mixed_true",
+            "before": 20,
+            "accepted": true,
+            "after": 17
+          },
+          {
+            "id": "re12:mixed_no",
+            "before": 20,
+            "accepted": false,
+            "after": 20
+          }
+        ]
+      },
+      "diagnostics": [
+        "re12:mixed_true | minecraft:entity | components | minecraft:damage_sensor | triggers | deals_damage | deals_damage | unknown child schema option type.  Allowed types:  'string'"
+      ]
+    },
+    {
+      "run": 2,
+      "rows": {
+        "blocks": [
+          {
+            "id": "re12:mixed_regular",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 2.5,
+              "y": 200.375,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_fraction",
+            "start": {
+              "x": 5.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 5.5,
+              "y": 200.40625,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_minmax",
+            "start": {
+              "x": 8.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 8.5,
+              "y": 201,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_legacy",
+            "start": {
+              "x": 11.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 11.5,
+              "y": 200.375,
+              "z": 3.5
+            }
+          }
+        ],
+        "damage": [
+          {
+            "id": "re12:mixed_yes",
+            "before": 20,
+            "accepted": true,
+            "after": 17
+          },
+          {
+            "id": "re12:mixed_true",
+            "before": 20,
+            "accepted": true,
+            "after": 17
+          },
+          {
+            "id": "re12:mixed_no",
+            "before": 20,
+            "accepted": false,
+            "after": 20
+          }
+        ]
+      },
+      "diagnostics": [
+        "re12:mixed_true | minecraft:entity | components | minecraft:damage_sensor | triggers | deals_damage | deals_damage | unknown child schema option type.  Allowed types:  'string'"
+      ]
+    }
+  ]
+}

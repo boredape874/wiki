@@ -350,3 +350,13 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 엔티티 형식 1.21.80의 두 
 - 한 이벤트에 `add`, `remove`, `queue_command`를 함께 넣었다. 5틱 뒤 탑승 컴포넌트는 사라졌고, 인벤토리 슬롯 5개가 생겼으며, 점수는 0에서 100이 됐다. 이 관찰은 실행 순서까지 판별하지 않는다.
 
 격리 월드에 `addons/re12-probes/fixtures/event-controls`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 결과는 `addons/re12-probes/results/bds-event-controls-1-26-65-1.json`에 있다.
+
+### 충돌 상자 수치와 피해 센서 값 비교
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 두 격리 월드의 결과가 일치했다.
+
+- 블록 형식 1.26.60의 충돌 상자 배열에서 갑옷 거치대를 떨어뜨리자, 높이 6인 상자는 Y=200.375, 높이 6.5인 상자는 Y=200.40625에서 멈췄다. 위치는 45틱 뒤 읽었다.
+- 블록 형식 1.26.0에서 `min: [0,0,0]`과 `max: [16,6,16]`만 지정한 상자를 놓을 수 있었지만, 거치대는 Y=201에서 멈췄다. 같은 형식의 `origin/size` 대조는 Y=200.375였다. 따라서 이 입력의 `min/max`는 같은 높이의 상자를 재현하지 못했으며 좌표 원점 규칙은 미확정이다.
+- 엔티티 형식 1.21.80에서 3 피해를 준 뒤 `deals_damage: "yes"`의 체력은 20에서 17로 줄었고, `"no"`는 20을 유지했다. 불리언 `true`에서도 체력이 17이 됐지만 보고된 허용 형식은 문자열이었다. 같은 체력 결과만으로 불리언이 유효한 설정이라고 볼 수 없다.
+
+격리 월드에 `addons/re12-probes/fixtures/mixed-controls`를 연결하고 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 결과와 로더 진단은 `addons/re12-probes/results/bds-mixed-controls-1-26-65-1.json`에 있다.

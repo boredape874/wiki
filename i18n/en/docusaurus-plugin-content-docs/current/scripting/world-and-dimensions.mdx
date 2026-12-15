@@ -350,3 +350,13 @@ The results matched in two isolated worlds on Windows BDS 1.26.65.1, stable Scri
 - A single event contained `add`, `remove`, and `queue_command`. After five ticks the rideable component was absent, a five-slot inventory was present, and the score changed from 0 to 100. The samples did not determine the order of these actions.
 
 Load `addons/re12-probes/fixtures/event-controls` in an isolated world and run `scriptevent re12:batch` from the console. The raw captures are in `addons/re12-probes/results/bds-event-controls-1-26-65-1.json`.
+
+### Collision box values and damage sensor modes
+
+Two isolated worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0 returned matching results.
+
+- With block format 1.26.60 and array collision boxes, armor stands landed at Y=200.375 for box height 6 and Y=200.40625 for height 6.5. Positions were sampled after 45 ticks.
+- With block format 1.26.0, a box defined with only `min: [0,0,0]` and `max: [16,6,16]` placed successfully, but the stand stopped at Y=201. The equivalent `origin/size` control stopped at Y=200.375. The sampled `min/max` input failed to reproduce that height, and its coordinate convention remains unresolved.
+- With entity format 1.21.80, three points of incoming damage changed health from 20 to 17 with `deals_damage: "yes"`. The `"no"` control stayed at 20. Boolean `true` also left health at 17 after the hit, although the loader reported that the allowed type was a string. Equal health outcomes do not establish that the Boolean is valid.
+
+Load `addons/re12-probes/fixtures/mixed-controls` in an isolated world and run `scriptevent re12:batch`. Raw results and loader diagnostics are in `addons/re12-probes/results/bds-mixed-controls-1-26-65-1.json`.
