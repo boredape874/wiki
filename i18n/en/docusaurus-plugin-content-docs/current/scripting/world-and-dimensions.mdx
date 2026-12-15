@@ -378,3 +378,10 @@ Load `addons/re12-probes/fixtures/fence-rules` in a dedicated world and run `scr
 The two existing fixtures ran once each in fresh flat worlds with stable Script API 2.6.0. Armor stands at the left, center, and right landed at Y 201, 200, and 201. Box heights of 6 and 6.5 produced landing heights of 200.375 and 200.40625. These coordinates match the 1.26.65.1 records.
 
 The separate `step-controls-minmax` pack changes only the split block to the format 1.26.70 `min`/`max` array and uses its own pack UUID. The server Pack Stack log identified that pack path and reported no collision box diagnostics. The left, center, and right landings were again Y 201, 200, and 201. This trial covers two boxes and armor stand landings. See `bds-collision-smoke-1-26-70-3.json` for the raw results.
+
+### Named ticks and neighbor changes on Windows BDS 1.26.70.3
+
+The [26.70 changelog](https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog) lists the stable callback APIs. The `stable-block-events` fixture declares `@minecraft/server` 2.12.0. Both fresh flat worlds had experiments disabled and logged the pack stack and script startup marker. Run `scriptevent re12:batch` to reproduce. See `bds-stable-block-events-1-26-70-3.json` for raw results.
+
+- **Named ticks.** Scheduling `keep` and `remove` with 12-tick delays raised the count from 0 to 2. After `removeScheduledNamedTicks('remove')`, only `keep` remained. During the 24-tick window, only `keep` fired, once at +12 ticks with `isMine()` returning `true`. The final count was 0.
+- **Neighbor changes.** The block declares `minecraft:neighbor_change` with `neighbor_directions: ['east']`. Changing the east block from air to stone and back produced one `East` callback per change. The idle window and setting stone over the existing stone each produced zero callbacks over four ticks.

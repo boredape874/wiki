@@ -378,3 +378,10 @@ Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연�
 안정 Script API 2.6.0으로 기존 두 픽스처를 새 평지 월드에서 각각 한 번 재실행했다. 양쪽과 중앙의 갑옷 거치대 착지 Y는 각각 201, 200, 201이었다. 높이 6과 6.5인 상자는 각각 200.375와 200.40625였으며, 이 좌표는 모두 1.26.65.1 기록과 일치했다.
 
 별도 UUID의 `step-controls-minmax`는 분할 블록만 형식 1.26.70의 `min`/`max` 배열로 바꾼 대조다. 서버의 Pack Stack 로그에서 해당 팩 경로를 확인했고 충돌 상자 진단은 없었다. 좌·중앙·우 착지 Y는 201, 200, 201이었다. 이 시험의 범위는 상자 두 개와 갑옷 거치대 착지다. 원시 결과는 `bds-collision-smoke-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3의 named tick과 이웃 변경
+
+[26.70 변경 내역](https://www.minecraft.net/ko-kr/article/minecraft--bedrock-edition-26-70-changelog)은 두 콜백의 안정 API를 설명한다. `stable-block-events` 픽스처는 `@minecraft/server` 2.12.0을 명시한다. 실험 기능을 켜지 않은 새 평지 월드 두 곳에서 팩 스택과 스크립트 시작 마커를 확인했다. `scriptevent re12:batch`로 실행하며 원시 결과는 `bds-stable-block-events-1-26-70-3.json`에 있다.
+
+- **Named tick.** `keep`과 `remove`를 각각 12틱 뒤에 예약하자 개수가 0에서 2로 늘었다. `removeScheduledNamedTicks('remove')` 이후에는 `keep`만 남았다. 24틱 관측 중 `keep`만 예약 12틱 뒤에 한 번 호출됐고 `isMine()`은 `true`였다. 종료 시 예약 개수는 0이었다.
+- **이웃 변경.** `minecraft:neighbor_change`의 `neighbor_directions`를 `['east']`로 설정했다. 동쪽 칸이 공기에서 돌로, 돌에서 공기로 바뀌었을 때 각각 `East` 콜백이 한 번 기록됐다. 명령 없는 대기와 동일한 돌을 다시 지정한 대조에서는 각각 4틱 동안 콜백이 없었다.
