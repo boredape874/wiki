@@ -1,0 +1,164 @@
+{
+  "client": "Minecraft for Windows 1.26.70.3",
+  "api": {
+    "@minecraft/server": "2.12.0",
+    "@minecraft/server-ui": "2.0.0"
+  },
+  "formPack": {
+    "version": "1.0.1",
+    "reportedSha256": {
+      "behavior": "d0d1f7390e2f56288096add78c6037b6a0a8117765c5aa16e06e0d4e9d143424",
+      "resource": "7eacf99cd1a891a30e759e627cf10294ebbb782634c3641691c03f590d55271d"
+    },
+    "archivesIndependentlyVerified": false
+  },
+  "routing": {
+    "normalRouteObserved": true,
+    "showMarkerObserved": true
+  },
+  "evidence": "Client measurement report transcription. Original screenshots, warning text and pack archives are not included here.",
+  "capture": {
+    "pixelSize": [
+      1920,
+      1057
+    ],
+    "treeGuiSize": [
+      480,
+      265
+    ],
+    "pixelsPerGuiInMeasuredRegion": 4,
+    "intervalConvention": "[start, end)"
+  },
+  "width": {
+    "trackX": 464,
+    "trackWidthPx": 400,
+    "rows": [
+      {
+        "sampleY": 544,
+        "whiteX": [
+          464,
+          664
+        ],
+        "widthPx": 200,
+        "widthGui": 50
+      },
+      {
+        "sampleY": 592,
+        "whiteX": [
+          464,
+          664
+        ],
+        "widthPx": 200,
+        "widthGui": 50
+      }
+    ]
+  },
+  "offset": {
+    "input": [
+      0,
+      0.1
+    ],
+    "rows": [
+      {
+        "useAnchoredOffset": false,
+        "x": [
+          464,
+          464
+        ],
+        "deltaPx": 0,
+        "deltaGui": 0
+      },
+      {
+        "useAnchoredOffset": true,
+        "x": [
+          984,
+          1024
+        ],
+        "deltaPx": 40,
+        "deltaGui": 10
+      }
+    ]
+  },
+  "clip": {
+    "logicalHeightGui": 16,
+    "logicalHeightPx": 64,
+    "rows": [
+      {
+        "ratio": 0,
+        "downY": [
+          296,
+          348
+        ],
+        "upY": [
+          392,
+          444
+        ],
+        "greenHeightPx": 52
+      },
+      {
+        "ratio": 0.25,
+        "downY": [
+          306,
+          354
+        ],
+        "upY": [
+          386,
+          434
+        ],
+        "greenHeightPx": 48
+      },
+      {
+        "ratio": 0.75,
+        "downY": [
+          338,
+          354
+        ],
+        "upY": [
+          386,
+          402
+        ],
+        "greenHeightPx": 16
+      },
+      {
+        "ratio": 1,
+        "downY": null,
+        "upY": null,
+        "greenHeightPx": 0
+      }
+    ],
+    "zeroRatioHeightCause": "unverified"
+  },
+  "tester": {
+    "commit": "5615b8d761d491e5f0d3602d8e1443b122c14f20",
+    "vanillaResourcePack": "Mojang v1.26.70.3",
+    "medianWidthGui": [
+      50,
+      50
+    ],
+    "medianOffsetDeltaGui": [
+      0,
+      10
+    ],
+    "clipReadout": [
+      "effect properties",
+      "preclip bounds"
+    ],
+    "pixelComparison": false
+  },
+  "staticReference": {
+    "clientSha256": "5c4e95001e6c63124f01c3dd0c45e2c740ea06c8303efe7a86cd2dc3a573efe2",
+    "layout": [
+      "15-pixels-grid.md NB-771",
+      "15-pixels-grid.md NB-772"
+    ],
+    "clip": [
+      "13-image.md NB-571",
+      "13-image.md NB-566"
+    ]
+  },
+  "restoration": {
+    "savedAndClosed": true,
+    "behaviorAndResourcePackBindingByteHashesMatched": true
+  },
+  "warningReview": "Full warning text not yet reviewed."
+}

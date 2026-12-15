@@ -291,3 +291,11 @@ No unresolved conflict is attached to this chapter's rules now. Settled items we
 
 - Which game event calls the screen stack flush that leaves a screen with `screen_not_flushable: true` open (LAY-70). That the flush stops at such a screen is settled by the code, and moving to the Nether closed such a screen too.
 - The wheel step of a scroll view with `scroll_speed` 1 (predicted 20), and whether it doubles with a screen `vertical_scroll_delta: 40` (LAY-71). With two scroll views on one screen given different `scroll_speed`, by the code the value of the one that first got a wheel event is used by the other too; this was not measured in game. One step of the vanilla chat was about 56.5 client px (about 14 GUI at scale 4), which does not match 15 x 20 = 300. `vertical_scroll_delta: 40` merged into `chat_screen` changed nothing, but whether the merge applied is unknown, so measure again by overriding the whole screen definition or by placing a scroll view directly on a probe screen (Windows 1.26.65.1 measurement, 2026-11-25).
+
+### Width and anchored offset in a server form
+
+On Windows Bedrock 1.26.70.3, a custom v1.0.1 form pack routed normally and the script emitted `SHOW`. The pack used stable `@minecraft/server` 2.12.0 and `@minecraft/server-ui` 2.0.0. The capture was 1920 × 1057 pixels, the UI tree was 480 × 265, and the measured region used 4 pixels per GUI unit.
+
+On both width rows, the white segment of a 400px track spanned `x=[464,664)`: a width of 200px or 50 GUI units. Enabling or disabling `use_anchored_offset` gave the same width. In a separate position comparison, changing `#anchored_offset_value_x` from 0 to 0.1 left the disabled row at `464 → 464px` and moved the enabled row from `984 → 1024px`. The displacements were 0 and 40px, or 0 and 10 GUI units.
+
+Model medians from the Mojang 1.26.70.3 vanilla RP and JSON UI Tester `5615b8d761d491e5f0d3602d8e1443b122c14f20` agreed for width and displacement. This is a server-form cross-check of LAY-10, LAY-12, and LAY-49. The separate static references are NB-771 and NB-772 in `native-binary/json-ui-1.26.70.3/15-pixels-grid.md`. The reported observations and coordinates are in `client-form-layout-clipping-1-26-70-3.json`.
