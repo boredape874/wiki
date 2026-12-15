@@ -16,7 +16,7 @@
     "normalRouteObserved": true,
     "showMarkerObserved": true
   },
-  "evidence": "Client measurement report transcription. Original screenshots, warning text and pack archives are not included here.",
+  "evidence": "Transcription of the client measurement report. White and green boundaries were read inside UI tree rectangles in the 1920 x 1057 PNG returned by the capture tool. No separate capture file or raw log was saved.",
   "capture": {
     "pixelSize": [
       1920,
@@ -160,5 +160,12 @@
     "savedAndClosed": true,
     "behaviorAndResourcePackBindingByteHashesMatched": true
   },
-  "warningReview": "Full warning text not yet reviewed."
+  "warningReview": {
+    "visibleOnCapture": [
+      "JSON UI parse failure: Invalid expression.",
+      "JSON UI parse failure: The # sign cannot be used without quotes around it"
+    ],
+    "filenameOrPathVisible": false,
+    "attributionToFormPack": "unverified"
+  }
 }
