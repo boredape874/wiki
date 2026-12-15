@@ -476,3 +476,12 @@ Two fresh flat worlds ran `score-command-controls` with stable API 2.12.0. Use `
 - **Negative subtraction.** With vanilla `/scoreboard players operation` and `-=`, `8 - (-5)` yielded 13 and `-8 - (-5)` yielded -3. Positive and zero operand controls passed. The result is scoped to this command.
 
 See `bds-score-command-controls-1-26-70-3.json` for results from both worlds.
+
+### Part and direction states on Windows BDS 1.26.70.3
+
+The format 1.21.50 `block-state-controls` fixture ran under stable API 2.12.0 in two fresh flat worlds with experiments off. Run `scriptevent re12:batch` from the console, or use `bscheck:parts` and `bscheck:facing` separately.
+
+- **Parts:** `bscheck:part` resolved all 18 combinations of three `bank` values and six `index` values. All 18 combinations of the same block ID were placed and read back unchanged after two ticks.
+- **Parts and directions:** `bscheck:part_facing` resolved all 72 combinations after adding four direction values. Eight samples were placed and read back: all four directions of the first `(0, 0)` and last `(2, 5)` part. The other 64 were resolved without placement.
+
+The air control had no part state and all touched cells returned to air. This trial covers resolution and scripted placement. Automatic multiblock placement, player actions, rendering, collision, and the maximum state limit remain unmeasured. See `bds-block-state-controls-1-26-70-3.json` for raw results.
