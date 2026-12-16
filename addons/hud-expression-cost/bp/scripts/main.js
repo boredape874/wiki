@@ -1,6 +1,6 @@
 import { system, world } from "@minecraft/server";
 
-const PACK_VERSION = "v1.0.0";
+const PACK_VERSION = "v1.0.1";
 const LAUNCHER = "bwiki:hud_expression_cost_test";
 const SLOTS = 64;
 const STAY_TICKS = 40;
@@ -52,7 +52,7 @@ system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     const mode = MODES[modeOf.get(player.id) ?? MODES.length - 1];
     if (heldType(player) !== LAUNCHER || !mode.title) {
-      if (showing.delete(player.id)) player.onScreenDisplay.clearTitle();
+      if (showing.delete(player.id)) player.onScreenDisplay.setTitle(" ", { fadeInDuration: 0, stayDuration: 1, fadeOutDuration: 0 });
       continue;
     }
     showing.add(player.id);
