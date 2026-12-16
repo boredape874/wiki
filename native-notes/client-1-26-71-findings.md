@@ -23,3 +23,10 @@ The classifier matches the three-byte `and` at `0x140DC6CDB` through `0x140DC6D0
 ## Entity.getAABB
 
 The name is at file offset `0x10B48DEC`. Registration at `0x14BF976EC` through `0x14BF977AD` links callback `0x14BFC9F60`. The callback reads bounds at `0x14BFC9F80` through `0x14BFC9F97`, computes the center and half-extents at `0x14BFC9FD2` through `0x14BFC9FEE`, and stores six floats at `0x14BFC9FFF` through `0x14BFCA00C`. The documented preview `getHitboxes` API is separate and its native registration was outside this trace.
+
+## Stock JSON UI screen name and child traversal
+
+The comparison uses Windows client 1.26.70.3 SHA-256 `5c4e95001e6c63124f01c3dd0c45e2c740ea06c8303efe7a86cd2dc3a573efe2` and the Windows client 1.26.71.1 build identified above.
+
+- The stock screen-name consumer uses the accessor at `0x147966E25` in 1.26.70.3 and `0x14798C855` in 1.26.71.1. The following checks compare the length with 10 and the name bytes with `hud_screen`. The stack selection and the producer of menu names remain unverified.
+- The stock child-list traversal at `0x14641A69D` in 1.26.70.3 and `0x14643FA4D` in 1.26.71.1 matches for 75 contiguous bytes. The traversal reads begin and end at control offsets `+0x98` and `+0xA0`, then walks 16-byte records with the child pointer first. The scene-to-root relationship and live layout metrics were outside this static comparison.
