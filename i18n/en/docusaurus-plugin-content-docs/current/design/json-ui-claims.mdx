@@ -456,6 +456,64 @@ Measured on 2026-12-16 on Windows 1.26.71.1 with labels put into `hud.root_panel
 - `(#lead + 0)` is 12 because the concatenated `12ab0` is read again as its leading integer. A string of digits only turns `3` into `30`, so use `- 0` to convert to a number.
 - Reading a property by an assembled name needs one `#` property in the expression.
 
+### 6.11 HUD operator precedence, layout bindings, animations, title and actionbar
+
+Measured on 2026-12-16 on Windows 1.26.71.1 with stable `@minecraft/server` 2.12.0, in one flat world without experiments. Screen captures were read by eye. The pack is `addons/re12-probes/fixtures/client-hud-controls`, and its scenes are `/scriptevent cjh:title <text>`, `cjh:fields`, `cjh:bar <text>` and `cjh:scores <count>`.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| `and` and `or` precedence | `(#t or #f and #f)` and `(#t or (#f and #f))` with true, false, false | `false`, `true` | EXP-29 |
+| `not` and `=` | `#five` is 5 and `#one` is 1. `(not #five = #one)`, `((not #five) = #one)`, `(not (#five = #one))` | `false`, `false`, `true` | EXP-01 |
+| Arithmetic precedence | `(#two + 3 * 4)`, `(#ten - 3 - 2)`, `(#ten / 2 * 5)` | `14`, `5`, `25` | EXP-01 |
+| Long expressions | `(#one + 1 + 1 ...)` with 20, 60 and 200 additions | `21`, `61`, `201`. Up to 200 additions work without splitting | EXP-01 |
+| A property in `ignored` and `requires` | `(#x = 'on')` in the `ignored` of a binding and in the `requires` of `variables`. `#x` is the title | When the title becomes `on` the binding still runs and the variable keeps its default | files-and-definitions |
+| Splitting 100 character fields | Three fields padded with tabs to 100 characters, cut with `('%.100s' * #x)` and `- '\t'` | The first is `alpha  one` (both inner spaces kept), the second `beta` | EXP-11 |
+| Keeping a value | A control visible only for titles that start with `K:` copies into `#keep`, under `always_when_visible` and `visibility_changed` | On another title the first keeps the old value and the second takes the new value at the moment it hides. The first value also stays after the title is gone | BND-18 |
+| Colors in `_global_variables` | `$a_color_format` set to magenta | Text with the variable in `color` and text with `§a` both turn magenta | TXT-24 |
+| Anchored offset | Parent width 100, value 0.1, `top_right` and `top_left` | 10% of the parent width to the left and to the right. `anchor_from` `top_right` with `anchor_to` `top_left` lands where `top_right` for both lands | LAY-49 |
+| Offset only in `property_bag` | `#anchored_offset_value_x` without a binding | Does not move | controls-and-layout |
+| Size binding on one axis | Height `100% - 4px`, `#size_binding_x` 0.5 | Half of the parent width, and the height is 100% without the `- 4px` | LAY-10 |
+| `#clip_ratio` range | `clip_direction` `left`, values -0.5, 0, 0.5, 1, 1.5 | -0.5 looks like 0 and 1.5 looks like 1. At 0.5 the left half stays | ANI-48 |
+| `#clip_ratio` margin correction | `(#v * .69 + .05)` with `#v` 0 and 1 | 16 and 5 columns of the 16 pixel texture stay. The cut amounts (0.05, 0.74) round down to texture pixels | ANI-48 |
+| Order of `nineslice_size` | `[2, 4, 6, 8]` with a texture that has a different color on each side | Left 2, top 4, right 6, bottom 8 | LAY-27 |
+| Nine-slice with `#clip_ratio` | The image above with 0.5, `left` | The left, top and bottom sides stay and the right side is cut off | LAY-27 |
+| `#item_id_aux` | `((#s - 'x') * 1)` from the text `x65536`, and the integer 65536 in `property_bag` | Both draw a stone block | renderers |
+| A property expression in `texture` | `('textures/blocks/' + #tex)` directly in `texture`, and through a view binding to `#texture` | The first is the magenta and black missing texture, the second a gold block | images-and-animation |
+| `next` pointing at each other | Two `offset` animations | Keeps going back and forth | images-and-animation |
+| Reading an animated value | A sibling label and image read the animated `alpha` and `clip_ratio` of an image with `resolve_sibling_scope`. The control is a sibling that reads a `property_bag` value | The animated values do not arrive, so neither the text nor the image shows. The control shows | BND-20 |
+| Recreating a factory item | `#collection_length` 1, 0, 1 | The item is created again and its `offset` animation starts over | COL-17 |
+| Actionbar variable | `"#v": "$actionbar_text"` in `property_bag`, and `($copy = 'cjh:go')` in `requires` with a copied variable | The text shows, and the variable changes only when the text matches | COL-17 |
+| Sending the actionbar again | The same text twice | The control is created again and its animation starts over | COL-17 |
+| Hiding the vanilla actionbar text | `(($copy - 'cjh:') = $copy)` in `visible` of `actionbar_message` | Only text that starts with `cjh:` is hidden. The background image stays | modifying-vanilla |
+| Removing the sidebar, keeping its collection | `remove` with `control_name` `sidebar` in `controls` of `root_panel`. 20 scores | Only the sidebar is gone and the `scoreboard_players` list still fills | modifying-vanilla |
+| Sidebar entries | 20 scores, ascending | 15 in both the custom list and the vanilla sidebar. `#scoreboard_sidebar_size` is also 15 | screen-hosts-and-data |
+| `%%2` in `titleraw` | `{"translate":"%%2","with":["first","second"]}` | `second` | text-and-localization |
+| `setTitle` every tick | `fadeInDuration` 0 and 10, 12 seconds each | With 0 all three captures are solid. With 10 both captures are almost transparent | screen-hosts-and-data |
+
+### 6.12 Server forms: collections, button mappings, input, Observables
+
+Measured on 2026-12-16 in the same game and world as 6.11, with stable `@minecraft/server-ui` 2.4.0. The pack is `addons/re12-probes/fixtures/client-form-controls`. The action form sends the buttons `zero`, `one X`, `two` and `three X`, and the title in `/scriptevent cfc:action cfc:<board>` selects the board. Responses were read from the script log.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| `#enabled` | A view binding on `common.button`, true and false for the same button | With false a click sends nothing and the form stays open. With true `selection` is 3 | input-buttons-toggles |
+| `button.menu_exit` mapping | `button.menu_select` mapped to `button.menu_exit` | `canceled` `true`, `UserClosed` | input-buttons-toggles |
+| `button.slot1` mapping | Cell 2 with a `global` mapping to `button.form_button_click` | Keyboard 1 gives `selection` 2 | input-buttons-toggles |
+| Collection index | `collection_index` 2 directly, and through `"$pick": "#pick"` | The first shows `two`, the second shows no text | COL-32 |
+| Two `form_buttons` factories | The left shows all, the right only those with `X` | The second button on the right gives `selection` 3. The indices are kept | collections-and-factory |
+| Two `custom_form` panels | `#collection_index` splits the first two and the last two | Turning on the first toggle on the right and submitting gives `formValues` `[false,false,true,false]` | collections-and-factory |
+| Replacing part of `control_ids` | Only `custom_form` of `server_form_factory` points at a custom definition | Only the modal form changes. The action form keeps the vanilla look | COL-09 |
+| Filter by an input box | The label of `common.text_edit_box` is named `search_text` and the buttons read its `#item_name` | Typing `X` leaves two buttons, and the chosen one gives `selection` 1. The response has no search text | INP-25 |
+| `max_length` | `$max_text_edit_length` 100000 | 300 typed characters, and default values of 5000 and 60000 characters, all come back with the same length. With 60000 the game froze for more than 8 seconds before the form opened. Result of a local world | INP-51 |
+| Missing icon path | A real path, a missing path and no path for the icon of `button` | The picture, the magenta and black missing texture, no picture | screen-hosts-and-data |
+| `show` inside `onPlayerInteract` | A custom block component without `system.run` | The form opens | screen-hosts-and-data |
+| `show` while chat is open | `ActionFormData` and `CustomForm` | The first is `canceled` with `UserBusy`. The second ends with `UserBusy` | screen-hosts-and-data |
+| Observables of `CustomForm` | `setData` on the text and on `visible` while open | The text changes, and the hidden label takes no space | screen-hosts-and-data |
+| `clientWritable` slider | Two moves with the button held down | 30 and 57 reach the server 22 ticks apart, before the release | screen-hosts-and-data |
+
+- An expression works in the `binding_name` of a collection binding. `(#form_button_text = 'two')` passed to `#visible` showed cell 2 and hid cell 3.
+- With `(not ((#form_button_text - 'X') = #form_button_text))` in the same place, a cell whose text has `X` showed, but a single cell without `X` froze the game as the form opened. This happened with factories and with fixed cells. With fixed cells it did not recover after a minute and the game was closed by force. Taking the text into `#t` first and computing `(not ((#t - 'X') = #t))` in a view binding worked for all four buttons.
+
 ## 7. Items that could not be measured
 
 - **Live input filter** (INP-25): a `common.text_edit_box` inside the action form window showed the hover border, but the tool's keyboard input (PostMessage, SendInput) did not put text into it. Whether the tool or the screen not forwarding input is the cause was not separated.

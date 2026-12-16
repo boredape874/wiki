@@ -1,0 +1,2226 @@
+{
+  "namespace": "cjh",
+  "bounce_out": {
+    "anim_type": "offset",
+    "easing": "linear",
+    "duration": 1,
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      90,
+      0
+    ],
+    "next": "@cjh.bounce_back"
+  },
+  "bounce_back": {
+    "anim_type": "offset",
+    "easing": "linear",
+    "duration": 1,
+    "from": [
+      90,
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "next": "@cjh.bounce_out"
+  },
+  "travel": {
+    "anim_type": "offset",
+    "easing": "linear",
+    "duration": 8,
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      110,
+      0
+    ]
+  },
+  "fade": {
+    "anim_type": "alpha",
+    "easing": "linear",
+    "duration": 4,
+    "from": 0,
+    "to": 1,
+    "next": "@cjh.unfade"
+  },
+  "unfade": {
+    "anim_type": "alpha",
+    "easing": "linear",
+    "duration": 4,
+    "from": 1,
+    "to": 0,
+    "next": "@cjh.fade"
+  },
+  "clip": {
+    "anim_type": "clip",
+    "easing": "linear",
+    "duration": 4,
+    "from": 0,
+    "to": 1,
+    "next": "@cjh.unclip"
+  },
+  "unclip": {
+    "anim_type": "clip",
+    "easing": "linear",
+    "duration": 4,
+    "from": 1,
+    "to": 0,
+    "next": "@cjh.clip"
+  },
+  "made_item": {
+    "type": "panel",
+    "size": [
+      120,
+      8
+    ],
+    "controls": [
+      {
+        "box": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            10,
+            8
+          ],
+          "layer": 2,
+          "color": [
+            1,
+            0,
+            1
+          ],
+          "anims": [
+            "@cjh.travel"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "player": {
+    "type": "label",
+    "text": "#name",
+    "localize": false,
+    "shadow": true,
+    "layer": 5,
+    "size": [
+      100,
+      4
+    ],
+    "bindings": [
+      {
+        "binding_name": "#player_name_sidebar",
+        "binding_name_override": "#name",
+        "binding_type": "collection",
+        "binding_collection_name": "scoreboard_players"
+      }
+    ],
+    "font_scale_factor": 0.5
+  },
+  "bar": {
+    "type": "panel",
+    "size": [
+      120,
+      30
+    ],
+    "offset": [
+      0,
+      -40
+    ],
+    "layer": 60,
+    "$copy": "$actionbar_text",
+    "controls": [
+      {
+        "value": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('B1 ' + #v)",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#v": "$actionbar_text"
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "requires": {
+          "type": "label",
+          "text": "$word",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "$word|default": "B2 default",
+          "variables": [
+            {
+              "requires": "($copy = 'cjh:go')",
+              "$word": "B2 matched"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            10
+          ]
+        }
+      },
+      {
+        "box": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            10,
+            8
+          ],
+          "layer": 2,
+          "color": [
+            0,
+            1,
+            1
+          ],
+          "anims": [
+            "@cjh.travel"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            20
+          ]
+        }
+      }
+    ]
+  },
+  "board": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 20,
+    "controls": [
+      {
+        "shade": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 0,
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.8
+        }
+      },
+      {
+        "P1": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('P1 ' + (#t or #f and #f))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            24
+          ]
+        }
+      },
+      {
+        "P2": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('P2 ' + (#t or (#f and #f)))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            34
+          ]
+        }
+      },
+      {
+        "P3": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('P3 ' + (not #five = #one))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            44
+          ]
+        }
+      },
+      {
+        "P4": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('P4 ' + ((not #five) = #one))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            54
+          ]
+        }
+      },
+      {
+        "P5": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('P5 ' + (not (#five = #one)))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            64
+          ]
+        }
+      },
+      {
+        "P6": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('P6 ' + (#two + 3 * 4))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            74
+          ]
+        }
+      },
+      {
+        "P7": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('P7 ' + (#ten - 3 - 2))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            84
+          ]
+        }
+      },
+      {
+        "P8": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('P8 ' + (#ten / 2 * 5))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            94
+          ]
+        }
+      },
+      {
+        "L20": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('L20 ' + (#one + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            104
+          ]
+        }
+      },
+      {
+        "L60": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('L60 ' + (#one + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            114
+          ]
+        }
+      },
+      {
+        "L200": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('L200 ' + (#one + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1))",
+              "target_property_name": "#text"
+            }
+          ],
+          "property_bag": {
+            "#t": true,
+            "#f": false,
+            "#five": 5,
+            "#one": 1,
+            "#two": 2,
+            "#ten": 10
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            124
+          ]
+        }
+      },
+      {
+        "D0": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('D0 ' + #x)",
+              "target_property_name": "#text"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            134
+          ]
+        }
+      },
+      {
+        "D1": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('D1 ' + #x)",
+              "target_property_name": "#text",
+              "ignored": "(#x = 'on')"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            144
+          ]
+        }
+      },
+      {
+        "D2": {
+          "type": "label",
+          "text": "$word",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#x"
+            }
+          ],
+          "$word|default": "D2 default",
+          "variables": [
+            {
+              "requires": "(#x = 'on')",
+              "$word": "D2 changed"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            154
+          ]
+        }
+      },
+      {
+        "S1": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('S1[' + (('%.100s' * #x) - '\t')) + ']')",
+              "target_property_name": "#text"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            164
+          ]
+        }
+      },
+      {
+        "S2": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            190,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('S2[' + (('%.100s' * (#x - ('%.100s' * #x))) - '\t')) + ']')",
+              "target_property_name": "#text"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            174
+          ]
+        }
+      },
+      {
+        "K1": {
+          "type": "panel",
+          "size": [
+            190,
+            10
+          ],
+          "controls": [
+            {
+              "keeper": {
+                "type": "label",
+                "text": "#text",
+                "localize": false,
+                "shadow": true,
+                "layer": 5,
+                "size": [
+                  90,
+                  10
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#hud_title_text_string",
+                    "binding_name_override": "#x"
+                  },
+                  {
+                    "binding_name": "#hud_title_text_string",
+                    "binding_name_override": "#keep",
+                    "binding_condition": "visibility_changed"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#x - 'K:') = #x))",
+                    "target_property_name": "#visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('in ' + #x)",
+                    "target_property_name": "#text"
+                  }
+                ],
+                "property_bag": {
+                  "#keep": "none"
+                },
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  100,
+                  0
+                ]
+              }
+            },
+            {
+              "reader": {
+                "type": "label",
+                "text": "#text",
+                "localize": false,
+                "shadow": true,
+                "layer": 5,
+                "size": [
+                  90,
+                  10
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('K1 ' + #keep)",
+                    "target_property_name": "#text",
+                    "source_control_name": "keeper",
+                    "resolve_sibling_scope": true
+                  }
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            184
+          ]
+        }
+      },
+      {
+        "K2": {
+          "type": "panel",
+          "size": [
+            190,
+            10
+          ],
+          "controls": [
+            {
+              "keeper": {
+                "type": "label",
+                "text": "#text",
+                "localize": false,
+                "shadow": true,
+                "layer": 5,
+                "size": [
+                  90,
+                  10
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#hud_title_text_string",
+                    "binding_name_override": "#x"
+                  },
+                  {
+                    "binding_name": "#hud_title_text_string",
+                    "binding_name_override": "#keep",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#x - 'K:') = #x))",
+                    "target_property_name": "#visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('in ' + #x)",
+                    "target_property_name": "#text"
+                  }
+                ],
+                "property_bag": {
+                  "#keep": "none"
+                },
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  100,
+                  0
+                ]
+              }
+            },
+            {
+              "reader": {
+                "type": "label",
+                "text": "#text",
+                "localize": false,
+                "shadow": true,
+                "layer": 5,
+                "size": [
+                  90,
+                  10
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('K2 ' + #keep)",
+                    "target_property_name": "#text",
+                    "source_control_name": "keeper",
+                    "resolve_sibling_scope": true
+                  }
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            194
+          ]
+        }
+      },
+      {
+        "color": {
+          "type": "panel",
+          "size": [
+            190,
+            10
+          ],
+          "controls": [
+            {
+              "named": {
+                "type": "label",
+                "text": "variable",
+                "localize": false,
+                "shadow": true,
+                "layer": 5,
+                "size": [
+                  90,
+                  10
+                ],
+                "color": "$a_color_format",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "coded": {
+                "type": "label",
+                "text": "§acode",
+                "localize": false,
+                "shadow": true,
+                "layer": 5,
+                "size": [
+                  90,
+                  10
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  60,
+                  0
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            204
+          ]
+        }
+      },
+      {
+        "offset_right": {
+          "type": "panel",
+          "size": [
+            100,
+            8
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  8
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  8
+                ],
+                "layer": 2,
+                "color": [
+                  1,
+                  0,
+                  0
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#v": 0.1
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#anchored_offset_value_x"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            24
+          ]
+        }
+      },
+      {
+        "offset_left": {
+          "type": "panel",
+          "size": [
+            100,
+            8
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  8
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  8
+                ],
+                "layer": 2,
+                "color": [
+                  1,
+                  0,
+                  0
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#v": 0.1
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#anchored_offset_value_x"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            35
+          ]
+        }
+      },
+      {
+        "offset_mixed": {
+          "type": "panel",
+          "size": [
+            100,
+            8
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  8
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  8
+                ],
+                "layer": 2,
+                "color": [
+                  1,
+                  0,
+                  0
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_left",
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#v": 0.1
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#anchored_offset_value_x"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            46
+          ]
+        }
+      },
+      {
+        "offset_mixed_plain": {
+          "type": "panel",
+          "size": [
+            100,
+            8
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  8
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  8
+                ],
+                "layer": 2,
+                "color": [
+                  1,
+                  0,
+                  0
+                ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_left"
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            57
+          ]
+        }
+      },
+      {
+        "offset_bag": {
+          "type": "panel",
+          "size": [
+            100,
+            8
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  8
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  8
+                ],
+                "layer": 2,
+                "color": [
+                  1,
+                  0,
+                  0
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#anchored_offset_value_x": 0.1
+                }
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            68
+          ]
+        }
+      },
+      {
+        "clip_below": {
+          "type": "panel",
+          "size": [
+            80,
+            5
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/blocks/emerald_block",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 2,
+                "clip_direction": "left",
+                "property_bag": {
+                  "#v": -0.5
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#clip_ratio"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            79
+          ]
+        }
+      },
+      {
+        "clip_zero": {
+          "type": "panel",
+          "size": [
+            80,
+            5
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/blocks/emerald_block",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 2,
+                "clip_direction": "left",
+                "property_bag": {
+                  "#v": 0.0
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#clip_ratio"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            90
+          ]
+        }
+      },
+      {
+        "clip_half": {
+          "type": "panel",
+          "size": [
+            80,
+            5
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/blocks/emerald_block",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 2,
+                "clip_direction": "left",
+                "property_bag": {
+                  "#v": 0.5
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#clip_ratio"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            101
+          ]
+        }
+      },
+      {
+        "clip_one": {
+          "type": "panel",
+          "size": [
+            80,
+            5
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/blocks/emerald_block",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 2,
+                "clip_direction": "left",
+                "property_bag": {
+                  "#v": 1.0
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#clip_ratio"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            112
+          ]
+        }
+      },
+      {
+        "clip_above": {
+          "type": "panel",
+          "size": [
+            80,
+            5
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/blocks/emerald_block",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 2,
+                "clip_direction": "left",
+                "property_bag": {
+                  "#v": 1.5
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#clip_ratio"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            123
+          ]
+        }
+      },
+      {
+        "clip_margin_0": {
+          "type": "panel",
+          "size": [
+            80,
+            5
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/blocks/emerald_block",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 2,
+                "clip_direction": "left",
+                "property_bag": {
+                  "#v": 0.0
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#v * .69 + .05)",
+                    "target_property_name": "#clip_ratio"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            134
+          ]
+        }
+      },
+      {
+        "clip_margin_1": {
+          "type": "panel",
+          "size": [
+            80,
+            5
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/blocks/emerald_block",
+                "size": [
+                  80,
+                  5
+                ],
+                "layer": 2,
+                "clip_direction": "left",
+                "property_bag": {
+                  "#v": 1.0
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#v * .69 + .05)",
+                    "target_property_name": "#clip_ratio"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            145
+          ]
+        }
+      },
+      {
+        "size_plain": {
+          "type": "panel",
+          "size": [
+            60,
+            20
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  60,
+                  20
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  "100% - 4px"
+                ],
+                "layer": 2,
+                "color": [
+                  0,
+                  0.4,
+                  1
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            160
+          ]
+        }
+      },
+      {
+        "size_bound": {
+          "type": "panel",
+          "size": [
+            60,
+            20
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  60,
+                  20
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  "100% - 4px"
+                ],
+                "layer": 2,
+                "color": [
+                  0,
+                  0.4,
+                  1
+                ],
+                "property_bag": {
+                  "#v": 0.5
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#v",
+                    "target_property_name": "#size_binding_x"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            264,
+            160
+          ]
+        }
+      },
+      {
+        "slices": {
+          "type": "image",
+          "texture": "textures/cjh/slices",
+          "size": [
+            48,
+            48
+          ],
+          "layer": 2,
+          "nineslice_size": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "base_size": [
+            16,
+            16
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            24
+          ]
+        }
+      },
+      {
+        "slices_clipped": {
+          "type": "image",
+          "texture": "textures/cjh/slices",
+          "size": [
+            48,
+            48
+          ],
+          "layer": 2,
+          "nineslice_size": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "base_size": [
+            16,
+            16
+          ],
+          "clip_direction": "left",
+          "property_bag": {
+            "#v": 0.5
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "#v",
+              "target_property_name": "#clip_ratio"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            376,
+            24
+          ]
+        }
+      },
+      {
+        "item_text": {
+          "type": "custom",
+          "renderer": "inventory_item_renderer",
+          "size": [
+            16,
+            16
+          ],
+          "layer": 6,
+          "property_bag": {
+            "#s": "x65536"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "((#s - 'x') * 1)",
+              "target_property_name": "#item_id_aux"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            80
+          ]
+        }
+      },
+      {
+        "item_number": {
+          "type": "custom",
+          "renderer": "inventory_item_renderer",
+          "size": [
+            16,
+            16
+          ],
+          "layer": 6,
+          "property_bag": {
+            "#item_id_aux": 65536
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            340,
+            80
+          ]
+        }
+      },
+      {
+        "texture_direct": {
+          "type": "image",
+          "texture": "('textures/blocks/' + #tex)",
+          "size": [
+            16,
+            16
+          ],
+          "layer": 2,
+          "property_bag": {
+            "#tex": "gold_block"
+          },
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            360,
+            80
+          ]
+        }
+      },
+      {
+        "texture_bound": {
+          "type": "image",
+          "texture": "#texture",
+          "size": [
+            16,
+            16
+          ],
+          "layer": 2,
+          "property_bag": {
+            "#tex": "gold_block"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/blocks/' + #tex)",
+              "target_property_name": "#texture"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            380,
+            80
+          ]
+        }
+      },
+      {
+        "bounce": {
+          "type": "panel",
+          "size": [
+            100,
+            8
+          ],
+          "controls": [
+            {
+              "back": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  8
+                ],
+                "layer": 1,
+                "color": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              }
+            },
+            {
+              "child": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  8
+                ],
+                "layer": 2,
+                "color": [
+                  1,
+                  1,
+                  0
+                ],
+                "anims": [
+                  "@cjh.bounce_out"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            104
+          ]
+        }
+      },
+      {
+        "fader": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            10,
+            8
+          ],
+          "layer": 2,
+          "color": [
+            0,
+            1,
+            0
+          ],
+          "alpha": "@cjh.fade",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            116
+          ]
+        }
+      },
+      {
+        "fader_value": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            120,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('Z ' + #alpha)",
+              "target_property_name": "#text",
+              "source_control_name": "fader",
+              "resolve_sibling_scope": true
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            336,
+            116
+          ]
+        }
+      },
+      {
+        "clipper": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            80,
+            5
+          ],
+          "layer": 2,
+          "clip_direction": "left",
+          "clip_ratio": "@cjh.clip",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            130
+          ]
+        }
+      },
+      {
+        "clipper_value": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            120,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('Y ' + #clip_ratio)",
+              "target_property_name": "#text",
+              "source_control_name": "clipper",
+              "resolve_sibling_scope": true
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            138
+          ]
+        }
+      },
+      {
+        "follower": {
+          "type": "image",
+          "texture": "textures/blocks/gold_block",
+          "size": [
+            80,
+            5
+          ],
+          "layer": 2,
+          "clip_direction": "left",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "#clip_ratio",
+              "target_property_name": "#clip_ratio",
+              "source_control_name": "clipper",
+              "resolve_sibling_scope": true
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            150
+          ]
+        }
+      },
+      {
+        "made": {
+          "type": "stack_panel",
+          "size": [
+            120,
+            8
+          ],
+          "collection_name": "cjh_made",
+          "factory": {
+            "name": "cjh_factory",
+            "control_name": "cjh.made_item"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not (#x = 'empty')) * 1)",
+              "target_property_name": "#collection_length"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            162
+          ]
+        }
+      },
+      {
+        "players": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "size": [
+            100,
+            "100%c"
+          ],
+          "collection_name": "scoreboard_players",
+          "factory": {
+            "name": "player_list_factory",
+            "control_name": "cjh.player"
+          },
+          "bindings": [
+            {
+              "binding_name": "#scoreboard_sidebar_size",
+              "binding_name_override": "#collection_length"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            200,
+            184
+          ]
+        }
+      },
+      {
+        "player_count": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "layer": 5,
+          "size": [
+            100,
+            10
+          ],
+          "bindings": [
+            {
+              "binding_name": "#scoreboard_sidebar_size",
+              "binding_name_override": "#n"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('N ' + #n)",
+              "target_property_name": "#text"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            320,
+            176
+          ]
+        }
+      }
+    ]
+  }
+}

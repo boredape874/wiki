@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client HUD controls RP",
+    "uuid": "b1f0c6d2-5e3a-4f7b-9a64-2c8d7e1f3b03",
+    "description": "HUD expressions, layout, animation, and scoreboard",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b1f0c6d2-5e3a-4f7b-9a64-2c8d7e1f3b04",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
