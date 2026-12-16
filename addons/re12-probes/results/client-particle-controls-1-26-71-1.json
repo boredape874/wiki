@@ -1,0 +1,148 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-particle-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "One flat test world without experiments, entered several times",
+  "evidence": "Visual readings of game window captures. No bulk pixel comparison was made.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "instant",
+      "observed": {
+        "rowsOf50": {
+          "500": 10,
+          "1000": 20,
+          "2000": 20
+        }
+      }
+    },
+    {
+      "scene": "steady",
+      "observed": {
+        "rowsOf50": {
+          "instant_500": 10,
+          "steady_burst": 20,
+          "steady_capped": 20
+        }
+      }
+    },
+    {
+      "scene": "order",
+      "observed": {
+        "order_forward": "1.5 blocks above order_none",
+        "order_reverse": "level with order_none",
+        "tint_after": "small",
+        "tint_before": "small",
+        "tint_kept": "large"
+      }
+    },
+    {
+      "scene": "unknown",
+      "observed": {
+        "unknown_add": "black",
+        "unknown_multiply": "red",
+        "unknown_control": "red",
+        "unknown_size": "not visible"
+      }
+    },
+    {
+      "scene": "uv",
+      "observed": {
+        "uv_moving": "stripe differs between captures",
+        "uv_still": "red",
+        "uv_growing": "red, then all four stripes"
+      }
+    },
+    {
+      "scene": "packed",
+      "observed": {
+        "packed_large": "darker gray than the control, matches 96 of 255",
+        "packed_small": "same gray as the control",
+        "packed_color": "red and green match the control, blue does not"
+      }
+    },
+    {
+      "scene": "life",
+      "observed": {
+        "long_life": "visible after about 11 seconds",
+        "long_expired": "not visible in the first capture",
+        "long_expired_late": "visible, then gone",
+        "kill_control": "visible in both captures",
+        "kill_timeline": "visible, then gone"
+      }
+    },
+    {
+      "scene": "children",
+      "observed": {
+        "event_literal": "child green",
+        "event_parent": "child black, log unknown variable 'variable.mark'",
+        "child v.got": "black, log unknown variable 'variable.got'",
+        "child variable.got": "green"
+      }
+    },
+    {
+      "scene": "values",
+      "observed": {
+        "speed_direction": "widths 1:3:5; red, green, blue",
+        "float_pair": "0.5 wider than 0.2; rotation 45 tilted"
+      }
+    },
+    {
+      "scene": "travel",
+      "observed": {
+        "speed1": "marker at about 3.2 blocks",
+        "speed4": "marker about 0.1 block farther"
+      }
+    },
+    {
+      "scene": "facing",
+      "observed": {
+        "lookat_direction": "long side along X and along Y, facing the camera",
+        "direction_x": "visible for X only",
+        "direction_y": "thin for X, not visible for Y",
+        "direction_z": "visible for both, thin for X"
+      }
+    },
+    {
+      "scene": "scale",
+      "observed": {
+        "size 1": "2 by 2 blocks"
+      }
+    },
+    {
+      "scene": "planes",
+      "observed": {
+        "alpha and opaque xy": "visible from +z only",
+        "alpha and opaque yz": "visible from +x only",
+        "alpha xz": "visible from above",
+        "opaque xz": "not visible from below",
+        "blend xy, yz": "visible from both sides",
+        "blend xz": "visible from below"
+      }
+    },
+    {
+      "scene": "cube",
+      "observed": {
+        "from +x -z": "red face missing",
+        "from -x +z": "blue face missing"
+      }
+    },
+    {
+      "scene": "tall",
+      "observed": {
+        "tall": "upper part drawn while the center is below the screen"
+      }
+    },
+    {
+      "scene": "command",
+      "observed": {
+        "speed_direction": "gray, log unable to find member variable"
+      }
+    }
+  ],
+  "unmeasured": [
+    "The exact moment of the 1/24 second expiration",
+    "Other graphics modes and devices"
+  ]
+}

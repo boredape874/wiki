@@ -225,3 +225,28 @@ sources:
 | 작은 대문자와 아래 첨자 | 채팅에 `ᴀʙᴄᴅᴇꜰɢʜɪ`, `₀₁₂₃₄₅₆₇₈₉` | 네모 없이 모두 그려짐 | file-formats |
 | `translate`에 UI 키 | `createWorldScreen.tileDrops`, 없는 키 `cvc.no.such.key`. 게임 언어 한국어 | `타일 아이템`, 없는 키는 글자 그대로 | file-formats |
 | 액션바 줄바꿈 | `TOP LINE` 뒤에 줄바꿈 12개, 대조는 줄바꿈 없음 | 글자가 위로 올라가고 배경 판이 아래로 길어짐 | hud-and-titles |
+
+## 15. 파티클 식, 수명, 방향의 화면 대조
+
+2026-12-16, Windows 1.26.71.1, 안정 `@minecraft/server` 2.12.0, 실험 토글 없는 평지 월드 한 곳이다. 그래픽 모드는 기본값(`graphics_mode` 1)이었다. 팩은 `addons/re12-probes/fixtures/client-particle-controls`에 있고 장면은 `/scriptevent cpc:<장면>`으로 띄운다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 이미터 하나의 파티클 수 | `emitter_rate_instant` 500, 1000, 2000. `emitter_rate_steady` `spawn_rate` 57600에 `max_particles` 2000(`active_time` 1)과 10000(`active_time` 0.01). 파티클마다 번호로 50칸씩 줄을 지어 놓음 | 10줄, 20줄, 20줄. steady 둘도 20줄. 한 이미터가 1000개에서 멈춤 | particles |
+| 빌보드 `size` `[1, 1]` | 1블록 체크무늬 벽 바로 앞 | 가로세로 2블록을 덮음 | particles |
+| `uv`와 `uv_size` 식 | 네 색 띠 텍스처. `uv`는 `v.particle_age`로 띠를 고르고, `uv_size`는 4초 뒤 16에서 64로 | 살아 있는 파티클의 띠가 바뀌고, 4초 뒤 네 띠가 한꺼번에 보임. 상수 대조는 그대로 | particles |
+| `relative_position` 원소 순서 | `["v.a = 1; return 0;", "v.a * 1.5", "v.a = 0; return 0;"]`와 1, 0을 바꾼 대조 | 앞은 1.5블록 위, 대조는 제자리. 원소는 x, y, z 순서로 계산되고 앞 원소가 넣은 값을 뒤 원소가 읽음 | particles |
+| 크기 식과 색 식의 순서 | 빌보드 크기 `v.t`, `particle_appearance_tinting` 색 식이 `v.t = 0.35`. `per_render_expression`이 `v.t = 0.08`로 되돌리는 둘은 JSON에서 두 컴포넌트의 앞뒤만 바꿈. 대조는 되돌리지 않고 크기가 `v.t ?? 0.08` | 둘 다 0.08로 작고 대조는 0.35로 큼. JSON 순서와 관계없이 크기 식이 색 식보다 먼저 계산되고, 색 식이 넣은 값은 다음 프레임의 크기에 쓰임 | particles |
+| 값 없는 변수 | 색의 빨강 `1 + v.cpc_missing`, 초록 `1 - v.cpc_missing * 5`, 크기 `0.3 + v.cpc_missing` | 빨강 0(검정), 초록 0, 크기 0(안 보임). 변수만이 아니라 식 전체가 0이 됨. 로그 `unhandled request for unknown variable` | particles |
+| `MolangVariableMap` 이름의 `v.` | `setFloat("v.got", 1)`과 `setFloat("variable.got", 1)` | `v.`로 넣은 값은 읽히지 않고 `unknown variable 'variable.got'`. `variable.`은 읽힘 | particles |
+| `setSpeedAndDirection` | `"variable.mv"`, 속력 1, 3, 5와 단위 벡터 셋. 폭 `v.mv.speed * 0.1`, 색 `v.mv.direction_x`, `_y`, `_z` | 폭이 1:3:5로 넓어지고 빨강, 초록, 파랑 | particles |
+| `setFloat`으로 크기와 회전 | 폭 0.2, 0.5와 `particle_initial_spin.rotation` 0, 45 | 발사마다 폭이 다르고 45는 기울어짐 | particles |
+| 수명에 담은 큰 정수 | `max_lifetime` `1200100000 + 159`를 `v.particle_lifetime`에서 `math.mod`로 풀어 색으로. 대조는 `100000 + 159` | 백만과 천 자리(200, 100)는 맞고 마지막 159는 96으로 읽힘. 작은 수 대조는 159. 32비트 실수의 간격(이 크기에서 128)과 맞음 | particles |
+| 아주 긴 `max_lifetime` | 9999999, 이미터 `active_time` 1. 하나는 `expiration_expression` 없이, 둘은 `v.particle_age > 1 / 24`와 `> 6` | 이미터가 끝난 뒤 10초가 넘어도 남음. 식이 있는 것은 각각 첫 캡처 전과 6초 뒤에 사라짐. 1/24초라는 시각 자체는 재지 않음 | particles |
+| 이미터 타임라인이 바꾼 변수 | `emitter_lifetime_events.timeline` 6초에 `v.kill = 1;`, 파티클 `expiration_expression`은 `v.kill` | 이미 나온 파티클이 사라짐. 타임라인이 없는 대조는 남음 | particles |
+| `pre_effect_expression` | `creation_event`가 `type` `emitter`로 자식을 띄움. `v.got = 1;`과 `v.got = v.mark;`(`v.mark`는 부모 `creation_expression`의 값) | 상수는 자식에 닿음. 부모 변수는 `unknown variable 'variable.mark'`로 읽히지 않음 | particles |
+| `max_lifetime` = 거리 / 속력 | 거리 3.2, 속력 1과 4, `particle_motion_dynamic`. 만료 이벤트가 그 자리에 표식을 띄움 | 둘 다 3.2블록 근처에서 끝남. 빠른 쪽이 약 0.1블록 더 감 | particles |
+| 방향을 따르는 빌보드 | `emitter_shape_point.direction`에 `v.dir`, 속력 0.001, `direction` `derive_from_velocity`, 크기 `[0.15, 0.6]` | `lookat_direction`은 긴 변이 방향과 나란하고 카메라를 봄. `direction_x`, `_y`, `_z`는 카메라와 상관없이 고정되어, 같은 자리에서 얇게 보이거나 안 보이는 것이 있음 | particles |
+| `emitter_transform_*`의 앞뒤 | `xy`, `xz`, `yz`를 `particles_alpha`, `particles_opaque`, `particles_blend`로 한 줄씩 띄우고 네 방향에서 봄 | `xz`는 바닥과 나란함. `particles_alpha`와 `particles_opaque`의 `xy`는 +z 쪽에서만, `yz`는 +x 쪽에서만 보임. `particles_blend`는 양쪽에서 보임. `particles_alpha` 여섯 장으로 만든 정육면체는 어느 쪽에서 봐도 면이 빠짐 | particles |
+| 중심이 화면 밖인 긴 빌보드 | `lookat_y`, 크기 `[0.5, 32]`, 중심이 화면 아래로 벗어나게 위를 봄 | 위쪽이 잘리지 않고 그려짐 | particles |
+| 변수 없이 `/particle` | `v.mv.direction_x`를 읽는 파티클 | `unable to find member variable`과 `unhandled request` 오류가 남고, 파티클은 다른 색과 크기로 그려짐 | particles |
