@@ -1,0 +1,19 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]ui-cost-lab-bp_v1.0.0",
+    "description": "v1.0.0 - Opens one server form title with 1024 cells drawn in different ways, to compare the frame cost of labels, bindings, hidden controls and long strings. Use the test item in an isolated world.",
+    "uuid": "93c17691-f5a7-4062-ade9-d280a4578205",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    { "type": "data", "uuid": "08bdb125-0be2-4800-8add-cb14101efc78", "version": [1, 0, 0] },
+    { "type": "script", "language": "javascript", "uuid": "ddaf02ea-7816-408f-8685-34c2578b42af", "entry": "scripts/main.js", "version": [1, 0, 0] }
+  ],
+  "dependencies": [
+    { "uuid": "fdbfb36d-ed75-4704-ba0c-4679773fbf46", "version": [1, 0, 0] },
+    { "module_name": "@minecraft/server", "version": "2.0.0" },
+    { "module_name": "@minecraft/server-ui", "version": "2.0.0" }
+  ]
+}

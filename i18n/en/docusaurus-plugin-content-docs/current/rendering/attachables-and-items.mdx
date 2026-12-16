@@ -141,7 +141,109 @@ A held filled map is drawn in three separate parts. This was read from the Windo
 - The map renderer draws a 128-unit plane on the transform it is given. The background mesh is (-7, -7) to (135, 135); the map picture is (0, 0) to (128, 128) at z -0.01. There are 30 icon meshes: 0 to 15 use one cell of the 4x4 `textures/map/map_icons` atlas, 16 to 29 use a whole structure icon.
 - The map picture is a texture `map/<map ID>_<number>` built at run time for each map ID. It is not a resource pack file.
 - Maps in item frames use the same renderer.
-- Not checked: whether an attachable over `minecraft:filled_map` removes the engine map plane, and whether the `map/<ID>_<number>` texture can be referenced from JSON UI or an entity texture path.
+- Not checked: whether an attachable over `minecraft:filled_map` removes the engine map plane, and whether the `map/<ID>_<number>` texture can be referenced from an entity texture path.
+
+### Showing the map picture in JSON UI
+
+Binding `map/<map ID>_0` to `#texture` of a JSON UI `image` shows the picture of that map. `texture_file_system` is not needed. `{measured}` (Windows 1.26.71.1, local world, 2 maps, 1 or 2 tries per row)
+
+| State | Picture in the HUD |
+| --- | --- |
+| The map is held in the main hand or offhand | Same as the held map, and it follows changes to the ground blocks |
+| Another slot is selected after the map was drawn | The last drawn picture stays and no longer changes |
+| The map was never drawn since joining | Plain magenta |
+| After magenta, the map is held and the key is bound again | The map picture comes back |
+| The world is left and joined again, and the map is drawn again | The same key works |
+
+- The map ID is a signed 64-bit number. The test maps had `-30064771071` and `-30064771066`, read from `ClientBoundMapItemData` packets. The ID of a newly created map can be [worked out in a behavior pack](#getting-the-map-id-with-a-behavior-pack-alone).
+- Map decorations (player arrow and face) are not part of the picture. Draw position dots in the UI.
+- A map in the offhand is also visible on the left side of the screen.
+- Several players, maps in item frames, Android and iOS were not measured.
+
+To reproduce it, run `/scriptevent bwiki:mapref <map ID>_0` with the [shared HUD bus](../design/json-ui-performance/field-suite.mdx) add-on.
+
+### Getting the map ID with a behavior pack alone
+
+The Script API has no property that reads a map ID, but the ID of a newly created map can be worked out. Map IDs come from the same counter as entity IDs, and a new map takes five numbers in a row. `{code (binary)}`
+
+1. Spawn an entity, read `entity.id` and remove it.
+2. Put `new ItemStack('minecraft:filled_map')` into the player's inventory and wait 2 ticks.
+3. Spawn another entity, read its ID and remove it.
+4. If the IDs differ by 6, the map ID is the first ID + 1. Any other difference means another entity appeared in between, so discard the map and try again.
+
+Handle the ID as a `BigInt` or a string. This method cannot find the ID of an existing map.
+
+In a local world on Windows 1.26.71.1, 14 maps were created, and the computed ID and map center matched `ClientBoundMapItemData` every time. The difference was 6 on the first attempt in all of them. The number of retries in a world where entities keep spawning was not measured. `{measured}`
+
+<AddonDownload id="map-hud" />
+
+The add-on uses the computed ID to show a map minimap with a position dot in the top right corner. Use the test item or run `/scriptevent bwiki:maphud on` and `off`. Empty the offhand before starting. `{measured}` (same setup, one player)
+
+| Checked | Result |
+| --- | --- |
+| Stand in the middle of a 16x16 patch of colored blocks | The dot is in the middle of the colored square on the map (1 try) |
+| Leave the map area (128x128 blocks) | It changes to a new map (3 tries) |
+| Leave the world, join again and run `on` | It continues with the same map left in the offhand (3 tries) |
+| Walk for part of a 6 second window (3 runs) | 1290 to 1333 bytes of titles and 1008 to 1050 bytes of map updates, about 390 bytes per second together |
+| `off` | The offhand map and the minimap disappear (1 try) |
+
+- The script reads no blocks. The engine draws the picture on the held map.
+- Leaving the area creates a new map, so the old picture is not used again on return. Data of the created maps may stay in the world (whether it is removed was not checked).
+- The picture does not update unless the map is held. A behavior pack cannot write map pixels directly. For a race course, lay it out with blocks and draw it on a map once ([showing it with an item frame](#showing-a-map-on-the-hud-without-holding-it)), or use a resource pack image as in [Radar Lab](../design/json-ui-performance/radar-lab.mdx).
+
+Values per run are in `addons/map-hud/results/map-id-1-26-71-1.csv`.
+
+### Showing a map on the HUD without holding it
+
+`map/<map ID>_0` works on the HUD from the moment the client has drawn that map once. Receiving the map packet alone is not enough. `{measured}` (Windows 1.26.71.1, local world, one player, 1 try per case)
+
+| Where the map is | Map packets from the server | Picture on the HUD | Changed terrain |
+| --- | --- | --- | --- |
+| In the hand | Pixels and position markers keep coming | Shown | Drawn |
+| Only in the inventory | Pixels only at first when the client asks, position markers (42 bytes) about 4 times a second | Magenta | Not drawn |
+| In a visible item frame | Only when it is put in the frame | Shown | Not drawn |
+| In a frame underground, in the view direction | Only when it is put in the frame | Shown | Not drawn |
+| In a frame behind the player | Only when it is put in the frame | Magenta | Not measured |
+
+#### Where the frame can be
+
+For each position a new map that had never been drawn went into a frame, and the HUD picture was checked. The angle runs from the view direction to the center of the frame block. `{measured}` (Windows 1.26.71.1, 1920x1080, local world, one player, 1 to 3 tries per position)
+
+| Condition | Shown up to | Not shown |
+| --- | --- | --- |
+| Sideways, field of view 60, distance 16 and 32 | 50 degrees | From 51 (distance 32) and 55 degrees (distance 16) |
+| Sideways, field of view 60, distance 4 | 56 degrees | From 63 degrees |
+| Sideways, field of view 110, distance 16 | 72 degrees | From 75 degrees |
+| Upward, field of view 60, distance 20 | 33 degrees | From 37 degrees |
+| Up and down, field of view 60, distance 5 | 37 degrees | From 45 (down) and 53 degrees (up) |
+| Distance straight ahead | All from 1 to 64 blocks | 80 blocks had no loaded chunk and was not measured |
+
+- The frame has to be on the screen or just outside its edge. At 90 degrees to the side and behind the player, 100 ticks in the frame did not help. Straight ahead, 1 tick was enough (3/3).
+- When the view direction is not known, fill 6 frames for 2 ticks: front, back, left, right, above and below. Looking up or down by 45, 50, 60 and 90 degrees showed the picture 6 out of 6 times. With only the 4 sideways frames it failed when the player looked up or down by 60 degrees or more.
+- The raw data is `addons/map-hud/results/frame-position-1-26-71-1.csv`.
+
+#### Drawing changed terrain
+
+A frame does not draw changed terrain, even after 10 seconds straight ahead. Terrain is drawn only while the map is held. Putting the map in the off hand for a moment gave these results, and the drawn picture appeared on the HUD without a frame. `{measured}`
+
+| Time in the off hand | Updated |
+| --- | --- |
+| 1 to 10 ticks | 1 of 17 (5 ticks). In one other try the color of blocks placed earlier came late |
+| 20 ticks | 2 of 3 |
+| 40, 60 and 100 ticks | 10 of 10 |
+
+The changed 40x40 area came as 6,448 bytes. The map is visible at the bottom left of the screen while it is held.
+
+#### Steps
+
+So a map drawn beforehand can be shown without the player holding it.
+
+1. Hold the map, draw the place to show, and put the map in an item frame.
+2. Save that one frame block with `world.structureManager.createFromWorld` (`saveMode: 'World'`).
+3. When a player joins, load it with `structureManager.place` underground in the view direction, and put the original block back 1 tick later.
+4. Then send the map ID in a title.
+
+Repeating steps 3 and 4 after leaving and joining the world showed the picture 3 out of 3 times. The frame was in place for 2 to 3 ticks. Putting the map in a frame for 1 tick with the beta `BlockItemFrameComponent.setFramedItem` also worked 3 out of 3 times. The pixels are about 64KB and come again each time the frame is filled. If the player turns away during that time the map may not be drawn, so fill all 6 frames or try again. Several players and other platforms are `{unverified}`.
 
 ## Glint
 

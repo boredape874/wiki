@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]polish-lab-rp_v1.0.0",
+    "description": "v1.0.0 - polish-lab field trial. Use the test item in an isolated world.",
+    "uuid": "b28145ea-b9a7-427b-befc-1dfaf3607821",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6e331c1f-cc69-472f-8d45-94d19f68bd49",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

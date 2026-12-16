@@ -1,0 +1,10 @@
+{
+  "namespace": "crafter_pocket",
+  "panel": {
+    "controls": [
+      {
+        "bbtn_crafter@bbtn.crafter": {}
+      }
+    ]
+  }
+}

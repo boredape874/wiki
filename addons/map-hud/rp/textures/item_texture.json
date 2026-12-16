@@ -1,0 +1,7 @@
+{
+  "resource_pack_name": "bwiki_map_hud",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "bwiki_map_hud_test": { "textures": "textures/items/book_writable" }
+  }
+}

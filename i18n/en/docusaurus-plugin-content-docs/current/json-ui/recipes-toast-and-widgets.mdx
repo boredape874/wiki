@@ -256,6 +256,18 @@ Step explanation
 3. If the number comes from a string channel, convert it to a number with `- 0` (EXP-16). The letter prefix `N` of `N07` is erased with `- 'N'`.
 4. If a float channel (durability `#durability`) can be used as is, use `(1 - (#cur / #max))` from a `source_control_name` data source as in the code before the recipe. This example was not rerun in game.
 
+### Separating boss bar styles from fill levels
+
+One resource pack draws each row of the `boss_bars` collection inside `boss_health_panel` using three separate decisions. `{code}` (source: private-research)
+
+| Decision | Value from the row | Where it applies |
+| --- | --- | --- |
+| Show the row | `#bar_visible` | Outer panel's `#visible` |
+| Choose a style | Three possible markers in `#bossName` | Each custom panel checks its own marker. The default panel appears only when all three are absent. |
+| Set the fill | `#progress_percentage` | Bound directly to the fill image's `#clip_ratio`. This pack sets `clip_direction` to `left`. |
+
+Applying the current and maximum calculation from the previous recipe would change the input here. Display two bosses, one marked and one unmarked, and change only one value. If both bars move, check that each fill image reads its own collection row. If two styles overlap on one row, look for two markers in the name. The tests are independent, so send only one marker when you want a single style. `{inferred}`
+
 ---
 
 ## Recipe 11. Icon: a texture path or an item

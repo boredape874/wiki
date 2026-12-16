@@ -1,0 +1,62 @@
+---
+title: 개인 인벤토리와 상자에 가상 슬롯과 버튼 붙이기
+description: 실제 아이템을 건드리지 않고 화면 안의 선택, 엔진 입력과 서버 폼의 응답 경계를 나눠 시험한다
+sidebar_position: 6
+sources: [private-research, repo-jsonui-tester, bedrock-samples]
+---
+
+**탭, 도움말, 표시 필터처럼 화면 안에서 끝나는 기능**에는 독립 토글을 먼저 쓴다. 서버에서 실행할 작업은 별도 응답을 확인한다. 이 실험에서 A와 B는 공간을 차지하는 UI 컨트롤이다. 저장 칸 수, 장착 능력, 서버의 슬롯 번호는 그대로다. 아이템 교환·이동·버리기 매핑을 넣지 않았다. 개인 인벤토리에서 누름을 서버까지 보내려면 [인벤토리 독립 버튼](./inventory-buttons.mdx)을 쓴다.
+
+<AddonDownload id="slot-dock" />
+
+시험 월드에 이 BP와 RP만 켜고 생존 개인 인벤토리, 작은 상자, 큰 상자를 각각 연다. 화면을 그리는 데 시험 아이템은 필요 없다. Desktop은 왼쪽, Pocket은 위쪽이다. 일반 상자와 대형 상자를 구분하고 커서를 비운다.
+
+## 먼저 확인할 다섯 곳
+
+| 조작 | 기대하는 반응 | 확인 범위 |
+|---|---|---|
+| B → A | HELP → INFO, 청록색 선택 표시 이동 | 테스터의 토글과 라벨 |
+| P | 초록 표시등이 켜져 창을 닫을 때까지 유지 | 로컬 이벤트 수신은 게임 확인 필요 |
+| J | 서버 로그에 Jump가 생기는지 확인 | 미확인 가설. 일반 사용자 지정 ID로 끝날 가능성 |
+| X | 현재 화면 닫기 시도 | 테스터는 엔진 매핑으로 분류 |
+| 연결 모드에서 별도 폼 선택 | Info는 0, Help는 1 | 해당 폼을 직접 누른 응답 |
+
+`{코드}` 샘플 `v1.26.50.4`의 개인 화면은 `crafting.recipe_inventory_screen_content`와 `crafting_pocket.recipe_inventory_screen_content_pocket`을 쓴다. 상자에서는 `chest`와 `pocket_containers`의 `small_chest_panel`, `large_chest_panel`에 붙인다. 네 파일에서 기존 controls 끝에 패널을 하나 추가하고 기존 그리드와 입력 매핑을 유지한다. 작업대가 같은 화면 내용을 사용하고 통, 엔더 상자 등도 패널을 상속할 수 있다. 해당 화면에 표시되는지도 확인한다.
+
+## 슬롯처럼 보이는 컨트롤 만들기
+
+`addons/slot-dock/rp/ui/slot_dock.json`의 `slot`을 두 번 배치했다. 같은 `toggle_name`과 서로 다른 `toggle_group_forced_index`를 쓴다. 각 결과 라벨에는 아래와 같은 view 바인딩을 건다. B가 켜질 때 보일 도움말 패널에도 이 바인딩을 옮길 수 있다.
+
+```json
+{
+  "binding_type": "view",
+  "binding_condition": "always",
+  "source_control_name": "virtual_B",
+  "source_property_name": "#toggle_state",
+  "target_property_name": "#visible"
+}
+```
+
+실제 슬롯과 겹치는 투명 버튼을 피한다. 가상 컨트롤에는 `collection_details`를 연결하지 않는다. P는 `button.menu_select` 또는 포커스된 `button.menu_ok`를 `button.sdock_ping`으로 보내고 표시등은 `play_event`로 듣는다. 임의 ID가 서버에 같은 이름의 이벤트를 등록해 주지는 않는다. [입력 가로채기](./input-interception.mdx)와 [기존 슬롯 누름 비교](./menu-press-probes.mdx)도 참고한다.
+
+## 서버 입력 경로 판별
+
+1. `/scriptevent bwiki:dock watch`를 사용하거나 `/give @s bwiki:slot_dock_test`로 받은 아이템을 일반 사용한다. 관찰 시간은 600틱이다. `/scriptevent bwiki:dock stop`으로 종료할 수 있다.
+2. 창 밖에서 실제 점프를 한 번 한다. 로그에서 Jump가 확인돼야 한다. 같은 기기에서 무입력, B, P, J를 각각 새로 시작해 녹화한다. J 시험 중 점프 키를 누르지 않는다. 확인 키와 점프가 같은 패드는 별도로 분리한다.
+3. **J를 눌렀을 때만** 눌림과 해제가 반복해서 보이는지, 창이 유지되는지 확인한다. [PlayerButtonInputAfterEvent](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/playerbuttoninputafterevent?view=minecraft-bedrock-stable)는 플레이어와 버튼 상태를 제공한다. [InputButton](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/inputbutton?view=minecraft-bedrock-stable)의 Jump가 잡혀도 그 값에는 가상 슬롯 ID가 없다. 이 신호만으로 결제나 보상을 승인하지 않는다.
+4. `/scriptevent bwiki:dock bridge` 또는 웅크린 채 시험 아이템 사용 후 100틱 안에 대상 창을 열고 150틱까지 기다린다. 첫 폼 호출은 100틱이다. [UserBusy](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-ui/formcancelationreason?view=minecraft-bedrock-stable)일 때만 10틱 뒤 재시도하며 총 30회까지다. X로 닫고 별도 [ActionFormData](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-ui/actionformdata?view=minecraft-bedrock-stable)에서 선택한다. 일반 닫기와도 비교한다.
+5. 창이 먼저 교체되거나 `busy=0`이면 닫기 감지로 판정하지 않는다. 바쁨 응답은 화면 종류를 알려 주지 않는다. X와 일반 닫기 모두 같은 폼이 뜰 수 있다. **서버가 받은 선택 번호는 두 번째 폼의 것이다.** 600틱 뒤 늦은 응답은 버린다. 이미 보인 폼은 직접 닫는다.
+
+`playerDiff`와 `chestDiff`는 시작과 종료 때 아이템 종류 또는 개수가 다른 칸 수다. 상자는 처음 상호작용한 일반·덫 상자를 기준으로 한다. `n/a`와 `unknown`은 판정에서 제외한다. 같은 틱의 중간 이동, 내구도, 이름과 커서 상태는 이 두 숫자로 알 수 없다. 화면 녹화와 함께 본다.
+
+## 배치 검증과 남은 위험
+
+`{코드}` 테스터 `5615b8d`에서 두 프로필 × 세 화면 × 427×240·320×180의 12개 조합을 검사했다. 각각 패널 한 개, A → B → A 전환, P/J 사용자 지정 분류와 X 엔진 분류를 확인했다. 개인 화면에는 간소화한 호스트를 썼다. 첫 시안의 상단 바는 Desktop 320×180 큰 상자 첫 행과 겹쳤다. 왼쪽으로 옮긴 뒤 검사한 아이템 칸과의 교차는 잡히지 않았다. Desktop 320×180 개인 화면의 조합법 스크롤 영역과 Pocket 개인 화면의 루트 패널은 여전히 검사 사각형에 걸린다. 실제 입력 전달, 안전 영역, 제목 가림, 패드 포커스는 게임 실측 대상이다.
+
+```sh
+node scripts/check-slot-dock.mjs <json-ui-tester> <bedrock-samples/resource_pack>
+npm run build-addons
+node scripts/build-ui-field-kit.mjs
+```
+
+[실측 키트](../json-ui-performance/index.mdx) 10번의 `test-slot-dock.zip`에 28개 조건과 빈 기록 칸이 있다. 게임에서 차이가 나면 `native-notes/slot-dock-checks.md`의 분기표에 따라 관찰과 내부 확인을 구분한다.

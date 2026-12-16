@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bwiki:shared_grid_test",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bwiki_shared_grid_test",
+      "minecraft:display_name": {
+        "value": "Shared Grid Test"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:tags": {
+        "tags": ["bwiki:test_launcher"]
+      }
+    }
+  }
+}

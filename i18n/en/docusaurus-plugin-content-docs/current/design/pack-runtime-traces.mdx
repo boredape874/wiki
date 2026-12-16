@@ -1,0 +1,76 @@
+---
+title: Tracing scripts and resource packs together
+description: Checking configuration messages, inventory restoration, map caches, health displays, chunk boundaries and subpacks
+sidebar_position: 12
+sources: [private-research]
+---
+
+These examples come from separate packs. Numbers describe individual implementations and do not establish engine limits. `{code}` identifies file observations and `{inferred}` identifies proposed checks. (source: private-research)
+
+## Finding the packs actually bundled with a world
+
+Deduplicating 12 world ZIPs by file hash left 10. We compared entries in each root's `world_behavior_packs.json` and `world_resource_packs.json` with manifest `header.uuid` and `header.version` pairs in that archive. Five worlds had a matching manifest for every reference. The other five had no matches. One of these had a world manifest at the root. This check cannot see externally installed packs. `{code}`
+
+In a separately distributed HUD example, the BP and RP referenced each other's UUIDs but the dependency versions differed in both directions. `{code}`
+
+| Direction | Requested | Available header |
+| --- | --- | --- |
+| BP to RP | 1.7.0 | 2.1.0 |
+| RP to BP | 2.1.0 | 1.7.0 |
+
+For a blank HUD, [check the active pack versions](../guides/pack-delivery-debugging.mdx) before changing the parser. A mismatch alone cannot establish a load rejection. `{inferred}`
+
+## When configuration leaks between modules
+
+One configuration tool serializes module defaults as JSON and sends chunks of up to 255 characters via script events. The receiver initializes missing keys and stores the settings object in a world dynamic property. In the change listener a semicolon immediately follows the module comparison in an `if`. That empty statement leaves the following key check free to run even for a different module. `{code}`
+
+Here is an isolated guard. When both modules have a `color` key, checking only for key presence cannot distinguish them. `{inferred}`
+
+```js
+function applySetting(expected, received, settings, key, value) {
+  if (expected !== received || !Object.hasOwn(settings, key)) return false
+  settings[key] = value
+  return true
+}
+```
+
+Record module, transfer ID, sequence and total with each fragment. Interleave two transfers and omit a middle fragment. Commit only after validating a complete transfer's JSON and value ranges. Check that explicit `false` and `0` survive a restart. `{inferred}`
+
+## What inventories and maps persist
+
+| Example | Storage `{code}` | Check `{inferred}` |
+| --- | --- | --- |
+| Inventory snapshot | Record regular slots followed by head, chest, legs, feet and offhand. The storage module saves structures including inventory entities and splits arrays into groups of 256 slots | Restore two same-type items with different names and lore separated by an empty slot. Compare equipment and regular slots separately |
+| World map | World dynamic properties store chunk strings and waypoints. Player properties store personal display preferences | Have two players choose different settings in one area, then reconnect just one |
+| Waypoint entity | Spawn a marker in the player's dimension and maintain a per-player cache. Remove player ID and cache on leave | Count surviving entities and cache entries separately after dimension change, death and disconnect |
+
+Run restoration checks in an empty test world. Include interruption after partial writes. Save the pre-restore state separately and verify slot count and equipment mapping before applying. [Dynamic properties and storage](../scripting/dynamic-properties-and-storage.mdx) · [World and NBT tools](../tools/world-and-nbt-tools.mdx)
+
+## Camera-facing health display
+
+A pack prepares a texture array, height and model scale on the client entity. Its animation applies camera pitch and camera yaw minus body yaw to a bone and divides size by model scale. One subpack's render controller indexes the texture array with `q.health / q.max_health * 50`. `{code}`
+
+- For a wrong image, check current and maximum health and calculated index. With maximum 20, health 1, 10 and 20 produce 2.5, 25 and 50. Observe how fractional indexes resolve separately.
+- For a misplaced image, view the same entity from front and back and rotate only the body. Then hold the camera fixed and change only model scale. This separates texture choice, rotation and size. `{inferred}`
+
+## Chunk boundaries at negative coordinates
+
+A technical pack's controller enters its display state for a local player outside the UI with a toggle enabled. Each particle's `pre_effect_script` in the animation supplies face offsets and direction. The particle's `relative_position` uses `math.floor(coordinate / 16) * 16` plus an offset on each axis. This sample also divides Y into 16-unit sections. `{code}`
+
+| Coordinate | -17 | -16 | -1 | 0 | 15 | 16 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Origin | -32 | -16 | -16 | 0 | 0 | 16 |
+
+Truncating toward zero at -1 yields 0. Check the origin first for a one-section shift on the negative side. When opening a UI during display, inspect entry and exit conditions separately. This sample leaves on toggle off. `{inferred}`
+
+## Different resources at the same path
+
+| Target | File difference `{code}` | Comparison `{inferred}` |
+| --- | --- | --- |
+| HUD | Base, coordinates and coordinates-with-compass variants insert different panels through `ui/hud_screen.json` | Pair the selected globals with the inserted panel |
+| Font | The base supplies `glyph_00.png`, `glyph_FE.png` and `glyph_FF.png`. One subpack replaces only 00 | Compare one character per sheet |
+| Sound | `random.levelup` points to a different sound absent from the pack | Compare playback and logs with and without another pack supplying that path |
+| Particles | 42 color folders have 74 JSON files each and one separate folder has 26 | Compare IDs, textures, tint and spawn rates for matching numbers |
+| Materials | Android and Windows variants of `renderer/materials/RenderChunk.material.bin` contain 83,500 and 119,725 bytes respectively | Record platform, build and hash alongside the filename. Size alone cannot establish compatibility |
+
+[Pack sample counts](./pack-definition-survey.mdx) · [UI input traces](./pack-ui-traces.mdx)

@@ -1,0 +1,319 @@
+{
+  "namespace": "wl",
+  "host": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "wl_latch": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "property_bag": {
+            "#saved": ""
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#saved",
+              "binding_condition": "visibility_changed"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.3s' * #hud_title_text_string) = 'W1:') and (not (#hud_title_text_string = #saved)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "wl_display": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            92,
+            130
+          ],
+          "color": [
+            0.035,
+            0.075,
+            0.12
+          ],
+          "layer": 20,
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            -8,
+            15
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.3s' * #saved) = 'W1:') and (not (#saved = 'W1:OFF')))",
+              "target_property_name": "#visible",
+              "source_control_name": "wl_latch"
+            }
+          ],
+          "controls": [
+            {
+              "row0": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  -53
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('Item ' + (('%.8s' * #saved) - ('%.3s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "wl_latch"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.8s' * #saved) - ('%.3s' * #saved)) > 0)",
+                    "target_property_name": "#visible",
+                    "source_control_name": "wl_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "row1": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  -38
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('Item ' + (('%.13s' * #saved) - ('%.8s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "wl_latch"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.13s' * #saved) - ('%.8s' * #saved)) > 0)",
+                    "target_property_name": "#visible",
+                    "source_control_name": "wl_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "row2": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  -23
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('Item ' + (('%.18s' * #saved) - ('%.13s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "wl_latch"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.18s' * #saved) - ('%.13s' * #saved)) > 0)",
+                    "target_property_name": "#visible",
+                    "source_control_name": "wl_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "row3": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  -8
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('Item ' + (('%.23s' * #saved) - ('%.18s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "wl_latch"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.23s' * #saved) - ('%.18s' * #saved)) > 0)",
+                    "target_property_name": "#visible",
+                    "source_control_name": "wl_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "row4": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  7
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('Item ' + (('%.28s' * #saved) - ('%.23s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "wl_latch"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.28s' * #saved) - ('%.23s' * #saved)) > 0)",
+                    "target_property_name": "#visible",
+                    "source_control_name": "wl_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "row5": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  22
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('Item ' + (('%.33s' * #saved) - ('%.28s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "wl_latch"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.33s' * #saved) - ('%.28s' * #saved)) > 0)",
+                    "target_property_name": "#visible",
+                    "source_control_name": "wl_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "row6": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  37
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('Item ' + (('%.38s' * #saved) - ('%.33s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "wl_latch"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.38s' * #saved) - ('%.33s' * #saved)) > 0)",
+                    "target_property_name": "#visible",
+                    "source_control_name": "wl_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "row7": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  52
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('Item ' + (('%.43s' * #saved) - ('%.38s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "wl_latch"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((('%.43s' * #saved) - ('%.38s' * #saved)) > 0)",
+                    "target_property_name": "#visible",
+                    "source_control_name": "wl_latch"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

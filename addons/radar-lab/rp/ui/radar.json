@@ -1,0 +1,1123 @@
+{
+  "namespace": "radarlab",
+  "cell": {
+    "type": "image",
+    "size": [
+      10,
+      10
+    ],
+    "texture": "#texture",
+    "layer": 1,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "allow_debug_missing_texture": false,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#raw"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "$sample",
+        "target_property_name": "#texture"
+      }
+    ]
+  },
+  "map": {
+    "type": "panel",
+    "size": [
+      90,
+      90
+    ],
+    "layer": 20,
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [
+      -9,
+      12
+    ],
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#raw"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(('%.3s' * #raw) = 'R7:')",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "shade": {
+          "type": "image",
+          "size": [
+            98,
+            98
+          ],
+          "texture": "textures/ui/White",
+          "layer": 0,
+          "color": [
+            0.035,
+            0.06,
+            0.095
+          ],
+          "alpha": 0.63
+        }
+      },
+      {
+        "route_A": {
+          "type": "image",
+          "size": [
+            90,
+            90
+          ],
+          "texture": "textures/radar/A",
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.4s' * #raw) = 'R7:A')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "route_B": {
+          "type": "image",
+          "size": [
+            90,
+            90
+          ],
+          "texture": "textures/radar/B",
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.4s' * #raw) = 'R7:B')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "land": {
+          "type": "panel",
+          "size": [
+            90,
+            90
+          ],
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.4s' * #raw) = 'R7:T')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "cell_0@radarlab.cell": {
+                "offset": [
+                  0,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.21s' * #raw) - ('%.20s' * #raw)))"
+              }
+            },
+            {
+              "cell_1@radarlab.cell": {
+                "offset": [
+                  10,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.22s' * #raw) - ('%.21s' * #raw)))"
+              }
+            },
+            {
+              "cell_2@radarlab.cell": {
+                "offset": [
+                  20,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.23s' * #raw) - ('%.22s' * #raw)))"
+              }
+            },
+            {
+              "cell_3@radarlab.cell": {
+                "offset": [
+                  30,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.24s' * #raw) - ('%.23s' * #raw)))"
+              }
+            },
+            {
+              "cell_4@radarlab.cell": {
+                "offset": [
+                  40,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.25s' * #raw) - ('%.24s' * #raw)))"
+              }
+            },
+            {
+              "cell_5@radarlab.cell": {
+                "offset": [
+                  50,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.26s' * #raw) - ('%.25s' * #raw)))"
+              }
+            },
+            {
+              "cell_6@radarlab.cell": {
+                "offset": [
+                  60,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.27s' * #raw) - ('%.26s' * #raw)))"
+              }
+            },
+            {
+              "cell_7@radarlab.cell": {
+                "offset": [
+                  70,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.28s' * #raw) - ('%.27s' * #raw)))"
+              }
+            },
+            {
+              "cell_8@radarlab.cell": {
+                "offset": [
+                  80,
+                  0
+                ],
+                "$sample": "('textures/radar/' + (('%.29s' * #raw) - ('%.28s' * #raw)))"
+              }
+            },
+            {
+              "cell_9@radarlab.cell": {
+                "offset": [
+                  0,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.30s' * #raw) - ('%.29s' * #raw)))"
+              }
+            },
+            {
+              "cell_10@radarlab.cell": {
+                "offset": [
+                  10,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.31s' * #raw) - ('%.30s' * #raw)))"
+              }
+            },
+            {
+              "cell_11@radarlab.cell": {
+                "offset": [
+                  20,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.32s' * #raw) - ('%.31s' * #raw)))"
+              }
+            },
+            {
+              "cell_12@radarlab.cell": {
+                "offset": [
+                  30,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.33s' * #raw) - ('%.32s' * #raw)))"
+              }
+            },
+            {
+              "cell_13@radarlab.cell": {
+                "offset": [
+                  40,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.34s' * #raw) - ('%.33s' * #raw)))"
+              }
+            },
+            {
+              "cell_14@radarlab.cell": {
+                "offset": [
+                  50,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.35s' * #raw) - ('%.34s' * #raw)))"
+              }
+            },
+            {
+              "cell_15@radarlab.cell": {
+                "offset": [
+                  60,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.36s' * #raw) - ('%.35s' * #raw)))"
+              }
+            },
+            {
+              "cell_16@radarlab.cell": {
+                "offset": [
+                  70,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.37s' * #raw) - ('%.36s' * #raw)))"
+              }
+            },
+            {
+              "cell_17@radarlab.cell": {
+                "offset": [
+                  80,
+                  10
+                ],
+                "$sample": "('textures/radar/' + (('%.38s' * #raw) - ('%.37s' * #raw)))"
+              }
+            },
+            {
+              "cell_18@radarlab.cell": {
+                "offset": [
+                  0,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.39s' * #raw) - ('%.38s' * #raw)))"
+              }
+            },
+            {
+              "cell_19@radarlab.cell": {
+                "offset": [
+                  10,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.40s' * #raw) - ('%.39s' * #raw)))"
+              }
+            },
+            {
+              "cell_20@radarlab.cell": {
+                "offset": [
+                  20,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.41s' * #raw) - ('%.40s' * #raw)))"
+              }
+            },
+            {
+              "cell_21@radarlab.cell": {
+                "offset": [
+                  30,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.42s' * #raw) - ('%.41s' * #raw)))"
+              }
+            },
+            {
+              "cell_22@radarlab.cell": {
+                "offset": [
+                  40,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.43s' * #raw) - ('%.42s' * #raw)))"
+              }
+            },
+            {
+              "cell_23@radarlab.cell": {
+                "offset": [
+                  50,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.44s' * #raw) - ('%.43s' * #raw)))"
+              }
+            },
+            {
+              "cell_24@radarlab.cell": {
+                "offset": [
+                  60,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.45s' * #raw) - ('%.44s' * #raw)))"
+              }
+            },
+            {
+              "cell_25@radarlab.cell": {
+                "offset": [
+                  70,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.46s' * #raw) - ('%.45s' * #raw)))"
+              }
+            },
+            {
+              "cell_26@radarlab.cell": {
+                "offset": [
+                  80,
+                  20
+                ],
+                "$sample": "('textures/radar/' + (('%.47s' * #raw) - ('%.46s' * #raw)))"
+              }
+            },
+            {
+              "cell_27@radarlab.cell": {
+                "offset": [
+                  0,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.48s' * #raw) - ('%.47s' * #raw)))"
+              }
+            },
+            {
+              "cell_28@radarlab.cell": {
+                "offset": [
+                  10,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.49s' * #raw) - ('%.48s' * #raw)))"
+              }
+            },
+            {
+              "cell_29@radarlab.cell": {
+                "offset": [
+                  20,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.50s' * #raw) - ('%.49s' * #raw)))"
+              }
+            },
+            {
+              "cell_30@radarlab.cell": {
+                "offset": [
+                  30,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.51s' * #raw) - ('%.50s' * #raw)))"
+              }
+            },
+            {
+              "cell_31@radarlab.cell": {
+                "offset": [
+                  40,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.52s' * #raw) - ('%.51s' * #raw)))"
+              }
+            },
+            {
+              "cell_32@radarlab.cell": {
+                "offset": [
+                  50,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.53s' * #raw) - ('%.52s' * #raw)))"
+              }
+            },
+            {
+              "cell_33@radarlab.cell": {
+                "offset": [
+                  60,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.54s' * #raw) - ('%.53s' * #raw)))"
+              }
+            },
+            {
+              "cell_34@radarlab.cell": {
+                "offset": [
+                  70,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.55s' * #raw) - ('%.54s' * #raw)))"
+              }
+            },
+            {
+              "cell_35@radarlab.cell": {
+                "offset": [
+                  80,
+                  30
+                ],
+                "$sample": "('textures/radar/' + (('%.56s' * #raw) - ('%.55s' * #raw)))"
+              }
+            },
+            {
+              "cell_36@radarlab.cell": {
+                "offset": [
+                  0,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.57s' * #raw) - ('%.56s' * #raw)))"
+              }
+            },
+            {
+              "cell_37@radarlab.cell": {
+                "offset": [
+                  10,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.58s' * #raw) - ('%.57s' * #raw)))"
+              }
+            },
+            {
+              "cell_38@radarlab.cell": {
+                "offset": [
+                  20,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.59s' * #raw) - ('%.58s' * #raw)))"
+              }
+            },
+            {
+              "cell_39@radarlab.cell": {
+                "offset": [
+                  30,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.60s' * #raw) - ('%.59s' * #raw)))"
+              }
+            },
+            {
+              "cell_40@radarlab.cell": {
+                "offset": [
+                  40,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.61s' * #raw) - ('%.60s' * #raw)))"
+              }
+            },
+            {
+              "cell_41@radarlab.cell": {
+                "offset": [
+                  50,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.62s' * #raw) - ('%.61s' * #raw)))"
+              }
+            },
+            {
+              "cell_42@radarlab.cell": {
+                "offset": [
+                  60,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.63s' * #raw) - ('%.62s' * #raw)))"
+              }
+            },
+            {
+              "cell_43@radarlab.cell": {
+                "offset": [
+                  70,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.64s' * #raw) - ('%.63s' * #raw)))"
+              }
+            },
+            {
+              "cell_44@radarlab.cell": {
+                "offset": [
+                  80,
+                  40
+                ],
+                "$sample": "('textures/radar/' + (('%.65s' * #raw) - ('%.64s' * #raw)))"
+              }
+            },
+            {
+              "cell_45@radarlab.cell": {
+                "offset": [
+                  0,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.66s' * #raw) - ('%.65s' * #raw)))"
+              }
+            },
+            {
+              "cell_46@radarlab.cell": {
+                "offset": [
+                  10,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.67s' * #raw) - ('%.66s' * #raw)))"
+              }
+            },
+            {
+              "cell_47@radarlab.cell": {
+                "offset": [
+                  20,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.68s' * #raw) - ('%.67s' * #raw)))"
+              }
+            },
+            {
+              "cell_48@radarlab.cell": {
+                "offset": [
+                  30,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.69s' * #raw) - ('%.68s' * #raw)))"
+              }
+            },
+            {
+              "cell_49@radarlab.cell": {
+                "offset": [
+                  40,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.70s' * #raw) - ('%.69s' * #raw)))"
+              }
+            },
+            {
+              "cell_50@radarlab.cell": {
+                "offset": [
+                  50,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.71s' * #raw) - ('%.70s' * #raw)))"
+              }
+            },
+            {
+              "cell_51@radarlab.cell": {
+                "offset": [
+                  60,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.72s' * #raw) - ('%.71s' * #raw)))"
+              }
+            },
+            {
+              "cell_52@radarlab.cell": {
+                "offset": [
+                  70,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.73s' * #raw) - ('%.72s' * #raw)))"
+              }
+            },
+            {
+              "cell_53@radarlab.cell": {
+                "offset": [
+                  80,
+                  50
+                ],
+                "$sample": "('textures/radar/' + (('%.74s' * #raw) - ('%.73s' * #raw)))"
+              }
+            },
+            {
+              "cell_54@radarlab.cell": {
+                "offset": [
+                  0,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.75s' * #raw) - ('%.74s' * #raw)))"
+              }
+            },
+            {
+              "cell_55@radarlab.cell": {
+                "offset": [
+                  10,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.76s' * #raw) - ('%.75s' * #raw)))"
+              }
+            },
+            {
+              "cell_56@radarlab.cell": {
+                "offset": [
+                  20,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.77s' * #raw) - ('%.76s' * #raw)))"
+              }
+            },
+            {
+              "cell_57@radarlab.cell": {
+                "offset": [
+                  30,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.78s' * #raw) - ('%.77s' * #raw)))"
+              }
+            },
+            {
+              "cell_58@radarlab.cell": {
+                "offset": [
+                  40,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.79s' * #raw) - ('%.78s' * #raw)))"
+              }
+            },
+            {
+              "cell_59@radarlab.cell": {
+                "offset": [
+                  50,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.80s' * #raw) - ('%.79s' * #raw)))"
+              }
+            },
+            {
+              "cell_60@radarlab.cell": {
+                "offset": [
+                  60,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.81s' * #raw) - ('%.80s' * #raw)))"
+              }
+            },
+            {
+              "cell_61@radarlab.cell": {
+                "offset": [
+                  70,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.82s' * #raw) - ('%.81s' * #raw)))"
+              }
+            },
+            {
+              "cell_62@radarlab.cell": {
+                "offset": [
+                  80,
+                  60
+                ],
+                "$sample": "('textures/radar/' + (('%.83s' * #raw) - ('%.82s' * #raw)))"
+              }
+            },
+            {
+              "cell_63@radarlab.cell": {
+                "offset": [
+                  0,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.84s' * #raw) - ('%.83s' * #raw)))"
+              }
+            },
+            {
+              "cell_64@radarlab.cell": {
+                "offset": [
+                  10,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.85s' * #raw) - ('%.84s' * #raw)))"
+              }
+            },
+            {
+              "cell_65@radarlab.cell": {
+                "offset": [
+                  20,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.86s' * #raw) - ('%.85s' * #raw)))"
+              }
+            },
+            {
+              "cell_66@radarlab.cell": {
+                "offset": [
+                  30,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.87s' * #raw) - ('%.86s' * #raw)))"
+              }
+            },
+            {
+              "cell_67@radarlab.cell": {
+                "offset": [
+                  40,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.88s' * #raw) - ('%.87s' * #raw)))"
+              }
+            },
+            {
+              "cell_68@radarlab.cell": {
+                "offset": [
+                  50,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.89s' * #raw) - ('%.88s' * #raw)))"
+              }
+            },
+            {
+              "cell_69@radarlab.cell": {
+                "offset": [
+                  60,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.90s' * #raw) - ('%.89s' * #raw)))"
+              }
+            },
+            {
+              "cell_70@radarlab.cell": {
+                "offset": [
+                  70,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.91s' * #raw) - ('%.90s' * #raw)))"
+              }
+            },
+            {
+              "cell_71@radarlab.cell": {
+                "offset": [
+                  80,
+                  70
+                ],
+                "$sample": "('textures/radar/' + (('%.92s' * #raw) - ('%.91s' * #raw)))"
+              }
+            },
+            {
+              "cell_72@radarlab.cell": {
+                "offset": [
+                  0,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.93s' * #raw) - ('%.92s' * #raw)))"
+              }
+            },
+            {
+              "cell_73@radarlab.cell": {
+                "offset": [
+                  10,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.94s' * #raw) - ('%.93s' * #raw)))"
+              }
+            },
+            {
+              "cell_74@radarlab.cell": {
+                "offset": [
+                  20,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.95s' * #raw) - ('%.94s' * #raw)))"
+              }
+            },
+            {
+              "cell_75@radarlab.cell": {
+                "offset": [
+                  30,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.96s' * #raw) - ('%.95s' * #raw)))"
+              }
+            },
+            {
+              "cell_76@radarlab.cell": {
+                "offset": [
+                  40,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.97s' * #raw) - ('%.96s' * #raw)))"
+              }
+            },
+            {
+              "cell_77@radarlab.cell": {
+                "offset": [
+                  50,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.98s' * #raw) - ('%.97s' * #raw)))"
+              }
+            },
+            {
+              "cell_78@radarlab.cell": {
+                "offset": [
+                  60,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.99s' * #raw) - ('%.98s' * #raw)))"
+              }
+            },
+            {
+              "cell_79@radarlab.cell": {
+                "offset": [
+                  70,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.100s' * #raw) - ('%.99s' * #raw)))"
+              }
+            },
+            {
+              "cell_80@radarlab.cell": {
+                "offset": [
+                  80,
+                  80
+                ],
+                "$sample": "('textures/radar/' + (('%.101s' * #raw) - ('%.100s' * #raw)))"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "pin_3": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "layer": 5,
+          "controls": [
+            {
+              "dot_3": {
+                "type": "image",
+                "size": [
+                  6,
+                  6
+                ],
+                "texture": "textures/radar/p3",
+                "layer": 1
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "use_anchored_offset": true,
+          "offset": [
+            0,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.18s' * #raw) - ('%.16s' * #raw)) - 0)",
+              "target_property_name": "#px"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.20s' * #raw) - ('%.18s' * #raw)) - 0)",
+              "target_property_name": "#pz"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#px < 91)",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#px * .011111111)",
+              "target_property_name": "#anchored_offset_value_x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#pz * .011111111)",
+              "target_property_name": "#anchored_offset_value_y"
+            }
+          ]
+        }
+      },
+      {
+        "pin_2": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "layer": 6,
+          "controls": [
+            {
+              "dot_2": {
+                "type": "image",
+                "size": [
+                  6,
+                  6
+                ],
+                "texture": "textures/radar/p2",
+                "layer": 1
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "use_anchored_offset": true,
+          "offset": [
+            0,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.14s' * #raw) - ('%.12s' * #raw)) - 0)",
+              "target_property_name": "#px"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.16s' * #raw) - ('%.14s' * #raw)) - 0)",
+              "target_property_name": "#pz"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#px < 91)",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#px * .011111111)",
+              "target_property_name": "#anchored_offset_value_x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#pz * .011111111)",
+              "target_property_name": "#anchored_offset_value_y"
+            }
+          ]
+        }
+      },
+      {
+        "pin_1": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "layer": 7,
+          "controls": [
+            {
+              "dot_1": {
+                "type": "image",
+                "size": [
+                  6,
+                  6
+                ],
+                "texture": "textures/radar/p1",
+                "layer": 1
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "use_anchored_offset": true,
+          "offset": [
+            0,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.10s' * #raw) - ('%.8s' * #raw)) - 0)",
+              "target_property_name": "#px"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.12s' * #raw) - ('%.10s' * #raw)) - 0)",
+              "target_property_name": "#pz"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#px < 91)",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#px * .011111111)",
+              "target_property_name": "#anchored_offset_value_x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#pz * .011111111)",
+              "target_property_name": "#anchored_offset_value_y"
+            }
+          ]
+        }
+      },
+      {
+        "pin_0": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "layer": 8,
+          "controls": [
+            {
+              "dot_0": {
+                "type": "image",
+                "size": [
+                  8,
+                  8
+                ],
+                "texture": "textures/radar/p0",
+                "layer": 1
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "use_anchored_offset": true,
+          "offset": [
+            0,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.6s' * #raw) - ('%.4s' * #raw)) - 0)",
+              "target_property_name": "#px"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.8s' * #raw) - ('%.6s' * #raw)) - 0)",
+              "target_property_name": "#pz"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#px < 91)",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#px * .011111111)",
+              "target_property_name": "#anchored_offset_value_x"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#pz * .011111111)",
+              "target_property_name": "#anchored_offset_value_y"
+            }
+          ]
+        }
+      },
+      {
+        "north": {
+          "type": "label",
+          "text": "N",
+          "localize": false,
+          "offset": [
+            0,
+            -44
+          ],
+          "layer": 10,
+          "font_scale_factor": 0.7
+        }
+      }
+    ]
+  }
+}

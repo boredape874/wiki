@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI 실험실 · 목록과 입력</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1721;color:#e3edf6;font:15px/1.5 system-ui}main{max-width:850px;margin:auto;padding:20px}
+small{color:#67e6cd;letter-spacing:2px}h1{font-size:24px;margin:5px 0}p{color:#acbdd0;margin:8px 0 18px}
+input,button{font:inherit;color:inherit;background:#24364a;border:1px solid #3f566f;border-radius:8px;padding:9px;max-width:100%}
+button{cursor:pointer}button:hover,button:focus-visible{border-color:#67e6cd}nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+section{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:15px}
+#list{height:352px;overflow:auto;position:relative;overscroll-behavior:contain;border-radius:10px;background:#142334}
+#space{position:relative} .row{position:absolute;inset:0 2px auto;height:42px;text-align:left;display:flex;align-items:center;justify-content:space-between;background:#17293b}
+.row[aria-pressed=true]{background:#135351;border-color:#44d1bb}aside{background:#182838;border-radius:14px;padding:15px}
+#card,#drop{display:grid;place-items:center;min-height:90px;border-radius:12px;margin-top:15px}
+#card{touch-action:none;background:linear-gradient(130deg,#135456,#244760);cursor:grab;font-size:22px;font-weight:700;position:relative;z-index:2}
+#card:active{cursor:grabbing}#drop{border:2px dashed #587593;color:#99dcca}#drop.over{border-color:#62ebcc;background:#245861}
+#tip{position:fixed;pointer-events:none;z-index:5;max-width:90vw;padding:6px 12px;background:#e8fffa;color:#103b40;border-radius:6px}
+output{display:block;margin:10px 0;color:#a9c8e1;font-variant-numeric:tabular-nums}
+@media(max-width:610px){section{grid-template-columns:1fr}#list{height:220px}main{padding:14px}}
+</style>
+<main><small>UI FIELD LAB / REFERENCE</small><h1>10,000개 목록과 드래그</h1>
+<p>브라우저 기준 동작입니다. 목록에서 고른 카드를 아래 점선 안으로 옮겨 보세요. 게임의 입력 지원은 13번과 15번에서 따로 확인합니다.</p>
+<nav><input id="filter" placeholder="번호 검색" aria-label="번호 검색" maxlength="5" inputmode="numeric">
+<button id="order">오름차순</button><button id="last">끝으로</button><button id="clear">초기화</button></nav>
+<section><div id="list" tabindex="0" aria-label="가상 목록"><div id="space"></div></div>
+<aside><strong>선택 카드</strong><div id="card" tabindex="0"></div>
+<div id="drop">여기로 놓기</div><output id="status" aria-live="polite"></output>
+<nav><button id="send">선택 적용</button><label><input id="mute" type="checkbox">효과음</label></nav></aside></section>
+<output id="stats"></output><p>12개 버튼을 재사용합니다. 새로고침 후 복원은 브라우저의 로컬 저장 허용 여부에 따라 달라집니다.</p></main>
+<div id="tip" hidden></div>
+<script>
+const $=k=>document.getElementById(k),list=$('list'),card=$('card'),drop=$('drop'),tip=$('tip');
+let s={q:'',desc:false,id:1,top:0,placed:0};
+try{Object.assign(s,JSON.parse(localStorage.getItem('bwiki-window-v1')||'{}'));}catch{}
+function save(){try{localStorage.setItem('bwiki-window-v1',JSON.stringify(s));}catch{}}
+let ids=[],grab=null,audio;
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function feedback(el){
+ if(motion)el.animate([{scale:'.93'},{scale:'1.03',offset:.65},{scale:'1'}],{duration:260});
+ if($('mute').checked&&window.AudioContext){
+  audio??=new AudioContext();const osc=audio.createOscillator(),g=audio.createGain();
+  osc.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.045,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.09);osc.start();osc.stop(audio.currentTime+.1);
+ }
+}
+const rows=Array.from({length:12},()=>{
+ const b=document.createElement('button');b.className='row';$('space').append(b);
+ b.onclick=()=>{s.id=Number(b.dataset.id);render();feedback(card);save();};
+ b.onpointermove=e=>{
+  if(e.pointerType==='touch')return;
+  tip.textContent='ID '+b.dataset.id+' · 선택 후 카드 이동';tip.hidden=false;
+  tip.style.left=Math.max(2,Math.min(innerWidth-tip.offsetWidth-4,e.clientX+12))+'px';
+  tip.style.top=Math.max(2,Math.min(innerHeight-tip.offsetHeight-4,e.clientY+16))+'px';
+ };
+ b.onpointerleave=()=>tip.hidden=true;
+ return b;
+});
+function render(){
+ const first=Math.floor(list.scrollTop/44),start=Math.max(0,first-2);
+ rows.forEach((b,i)=>{
+  const id=ids[start+i];b.style.display=id?'flex':'none';if(!id)return;
+  b.dataset.id=id;b.style.top=44*(start+i)+'px';b.textContent='Item '+id+(id===s.id?'   ✓':'');
+  b.setAttribute('aria-pressed',String(id===s.id));
+ });
+ card.textContent='Item '+s.id;drop.textContent=s.placed?'적용됨 · '+s.placed:'여기로 놓기';
+ $('stats').textContent=ids.length+'개 · 첫 행 '+(ids[first]||'없음')+' · 재사용 버튼 12개 · '+Math.round(list.scrollTop)+' px';
+}
+function build(){
+ $('filter').value=s.q;$('order').textContent=s.desc?'내림차순':'오름차순';
+ ids=Array.from({length:10000},(_,i)=>i+1).filter(n=>String(n).includes(s.q));if(s.desc)ids.reverse();
+ $('space').style.height=44*ids.length+'px';list.scrollTop=s.top;render();save();
+}
+list.onscroll=()=>{tip.hidden=true;s.top=list.scrollTop;render();save();};
+$('filter').oninput=e=>{s.q=e.target.value.replace(/\D/g,'');s.top=0;build();};
+$('order').onclick=()=>{s.desc=!s.desc;s.top=Math.max(0,ids.length*44-list.clientHeight-s.top);build();};
+$('last').onclick=()=>{list.scrollTop=ids.length*44;};
+$('clear').onclick=()=>{s={q:'',desc:false,id:1,top:0,placed:0};$('status').textContent='';build();};
+function apply(){s.placed=s.id;save();render();feedback(drop);$('status').textContent='ID '+s.id+' 선택 완료';}
+$('send').onclick=apply;
+card.onkeydown=e=>{if(e.key==='Enter')apply();};
+card.onpointerdown=e=>{grab={x:e.clientX,y:e.clientY};card.setPointerCapture(e.pointerId);};
+function inside(e){const r=drop.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;}
+card.onpointermove=e=>{if(!grab)return;card.style.transform='translate('+(e.clientX-grab.x)+'px,'+(e.clientY-grab.y)+'px)';drop.classList.toggle('over',inside(e));};
+card.onpointerup=card.onpointercancel=e=>{if(!grab)return;grab=null;card.style.transform='';drop.classList.remove('over');if(e.type==='pointerup'&&inside(e))apply();};
+build();
+</script></html>

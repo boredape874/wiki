@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]slot-signal-bp_v1.0.0",
+    "description": "v1.0.0 - slot-signal field trial. Use the test item in an isolated world.",
+    "uuid": "e83d3500-45e0-47fc-b865-df5ac33a7a6b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5a297330-58ea-479b-8362-0b6f5d6fbdeb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ef104d7c-3259-42db-bee9-712efc99d3c2",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0dcefd4c-a5af-460c-8c50-a01bd80ea17b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

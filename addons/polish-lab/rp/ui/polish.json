@@ -1,0 +1,1267 @@
+{
+  "namespace": "polish",
+  "screen_router": {
+    "type": "collection_panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "factory": {
+      "name": "polish_screen",
+      "control_ids": {
+        "m": "@polish.move",
+        "s": "@polish.still"
+      }
+    },
+    "property_bag": {
+      "#k\u00a7b\u00a7wpl:M": [
+        "m"
+      ],
+      "#k\u00a7b\u00a7wpl:S": [
+        "s"
+      ]
+    },
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('#k' + ('%.10s' * #title_text))",
+        "target_property_name": "#collection_length"
+      }
+    ]
+  },
+  "close": {
+    "type": "button",
+    "size": [
+      20,
+      20
+    ],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [
+      -7,
+      2
+    ],
+    "layer": 4,
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "sound_name": "random.click",
+    "sound_volume": 1.0,
+    "sound_pitch": 1.0,
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.menu_exit",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "button.menu_exit",
+        "mapping_type": "focused"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.1,
+            0.155,
+            0.21
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.61,
+            0.22,
+            0.29
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.42,
+            0.12,
+            0.17
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "cross": {
+          "type": "label",
+          "text": "X",
+          "localize": false,
+          "layer": 3,
+          "color": [
+            0.95,
+            0.98,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "timer": {
+    "anim_type": "flip_book",
+    "initial_uv": [
+      0,
+      0
+    ],
+    "frame_count": 16,
+    "frame_step": 32,
+    "fps": 8,
+    "looping": true
+  },
+  "enter": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      5
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "easing": "out_back",
+    "duration": 0.32
+  },
+  "bg": {
+    "anim_type": "offset",
+    "from": [
+      -10,
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "easing": "out_sine",
+    "duration": 0.45
+  },
+  "fade": {
+    "anim_type": "alpha",
+    "from": 1,
+    "to": 0,
+    "duration": 0.28
+  },
+  "rise": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 1,
+    "duration": 0.22
+  },
+  "pulse": {
+    "anim_type": "size",
+    "from": [
+      45,
+      17
+    ],
+    "to": [
+      55,
+      22
+    ],
+    "duration": 0.28,
+    "easing": "out_back",
+    "play_event": "button.polish_pick"
+  },
+  "stagger0": {
+    "anim_type": "offset",
+    "from": [0, 5],
+    "to": [0, 5],
+    "duration": 0.08,
+    "next": "@polish.enter"
+  },
+  "stagger1": {
+    "anim_type": "offset",
+    "from": [0, 5],
+    "to": [0, 5],
+    "duration": 0.16,
+    "next": "@polish.enter"
+  },
+  "stagger2": {
+    "anim_type": "offset",
+    "from": [0, 5],
+    "to": [0, 5],
+    "duration": 0.24,
+    "next": "@polish.enter"
+  },
+  "move": {
+    "type": "panel",
+    "size": [
+      258,
+      158
+    ],
+    "layer": 65,
+    "controls": [
+      {
+        "frame": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            258,
+            158
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ],
+          "layer": 1,
+          "anims": [
+            "@polish.bg"
+          ]
+        }
+      },
+      {
+        "heading": {
+          "type": "label",
+          "text": "STUDIO   /   MOVE",
+          "offset": [
+            -54,
+            -66
+          ],
+          "localize": false,
+          "layer": 6,
+          "color": [
+            0.86,
+            0.96,
+            1
+          ],
+          "anims": [
+            "@polish.rise"
+          ]
+        }
+      },
+      {
+        "close@polish.close": {}
+      },
+      {
+        "timer": {
+          "type": "image",
+          "texture": "textures/polish/timer",
+          "uv": "@polish.timer",
+          "uv_size": [
+            32,
+            32
+          ],
+          "size": [
+            30,
+            30
+          ],
+          "offset": [
+            79,
+            -56
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "preview": {
+          "type": "custom",
+          "renderer": "live_player_renderer",
+          "size": [
+            52,
+            77
+          ],
+          "offset": [
+            -90,
+            -5
+          ],
+          "layer": 5,
+          "property_bag": {
+            "#look_at_cursor": true
+          }
+        }
+      },
+      {
+        "skeleton": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            44,
+            68
+          ],
+          "color": [
+            0.25,
+            0.37,
+            0.48
+          ],
+          "layer": 8,
+          "offset": [
+            -90,
+            -5
+          ],
+          "alpha": "@polish.fade"
+        }
+      },
+      {
+        "pick": {
+          "type": "button",
+          "size": [
+            55,
+            22
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [
+            -30,
+            -17
+          ],
+          "layer": 4,
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "sound_name": "random.click",
+          "sound_volume": 1,
+          "sound_pitch": 1.0,
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "focused"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.08,
+                  0.33,
+                  0.35
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anims": [
+                  "@polish.stagger0"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "anims": [
+                  "@polish.pulse"
+                ],
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.48,
+                  0.5
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "tip": {
+                      "type": "label",
+                      "text": "Tap to spring",
+                      "offset": [
+                        0,
+                        18
+                      ],
+                      "localize": false,
+                      "layer": 6,
+                      "color": [
+                        0.86,
+                        0.96,
+                        1
+                      ],
+                      "font_scale_factor": 0.75
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.42,
+                  0.12,
+                  0.17
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "cross": {
+                "type": "label",
+                "text": "PICK",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  0.95,
+                  0.98,
+                  1
+                ],
+                "anims": [
+                  "@polish.stagger0"
+                ]
+              }
+            }
+          ],
+          "focus_enabled": true
+        }
+      },
+      {
+        "drag": {
+          "type": "button",
+          "size": [
+            55,
+            22
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [
+            30,
+            -17
+          ],
+          "layer": 4,
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "sound_name": "random.click",
+          "sound_volume": 1,
+          "sound_pitch": 1.0,
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "pressed",
+              "button_up_right_of_first_refusal": true
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "focused"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.08,
+                  0.33,
+                  0.35
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anims": [
+                  "@polish.stagger1"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "anims": [
+                  "@polish.pulse"
+                ],
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.48,
+                  0.5
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "tip": {
+                      "type": "label",
+                      "text": "Free drag?",
+                      "offset": [
+                        0,
+                        18
+                      ],
+                      "localize": false,
+                      "layer": 6,
+                      "color": [
+                        0.86,
+                        0.96,
+                        1
+                      ],
+                      "font_scale_factor": 0.75
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.42,
+                  0.12,
+                  0.17
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "cross": {
+                "type": "label",
+                "text": "DRAG",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  0.95,
+                  0.98,
+                  1
+                ],
+                "anims": [
+                  "@polish.stagger1"
+                ]
+              }
+            }
+          ],
+          "focus_enabled": true,
+          "draggable": "both"
+        }
+      },
+      {
+        "lock": {
+          "type": "button",
+          "size": [
+            55,
+            22
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [
+            90,
+            -17
+          ],
+          "layer": 4,
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "sound_name": "random.click",
+          "sound_volume": 1,
+          "sound_pitch": 1.0,
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "focused"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.08,
+                  0.33,
+                  0.35
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anims": [
+                  "@polish.stagger2"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "anims": [
+                  "@polish.pulse"
+                ],
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.48,
+                  0.5
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "tip": {
+                      "type": "label",
+                      "text": "Drag disabled",
+                      "offset": [
+                        -16,
+                        18
+                      ],
+                      "localize": false,
+                      "layer": 6,
+                      "color": [
+                        0.86,
+                        0.96,
+                        1
+                      ],
+                      "font_scale_factor": 0.75
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.42,
+                  0.12,
+                  0.17
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "cross": {
+                "type": "label",
+                "text": "LOCK",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  0.95,
+                  0.98,
+                  1
+                ],
+                "anims": [
+                  "@polish.stagger2"
+                ]
+              }
+            }
+          ],
+          "focus_enabled": true,
+          "draggable": "not_draggable"
+        }
+      },
+      {
+        "hint": {
+          "type": "label",
+          "text": "Drop zone    /    local only",
+          "offset": [
+            24,
+            31
+          ],
+          "localize": false,
+          "layer": 6,
+          "color": [
+            0.86,
+            0.96,
+            1
+          ],
+          "font_scale_factor": 0.86
+        }
+      },
+      {
+        "zone": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            148,
+            20
+          ],
+          "color": [
+            0.12,
+            0.19,
+            0.28
+          ],
+          "layer": 1,
+          "offset": [
+            24,
+            31
+          ]
+        }
+      },
+      {
+        "bottom": {
+          "type": "label",
+          "text": "Focus  /  hover  /  touch",
+          "offset": [
+            0,
+            64
+          ],
+          "localize": false,
+          "layer": 6,
+          "color": [
+            0.86,
+            0.96,
+            1
+          ],
+          "font_scale_factor": 0.85
+        }
+      }
+    ]
+  },
+  "still": {
+    "type": "panel",
+    "size": [
+      258,
+      158
+    ],
+    "layer": 65,
+    "controls": [
+      {
+        "frame": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            258,
+            158
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ],
+          "layer": 1,
+          "anims": []
+        }
+      },
+      {
+        "heading": {
+          "type": "label",
+          "text": "STUDIO   /   STILL",
+          "offset": [
+            -54,
+            -66
+          ],
+          "localize": false,
+          "layer": 6,
+          "color": [
+            0.86,
+            0.96,
+            1
+          ],
+          "anims": []
+        }
+      },
+      {
+        "close@polish.close": {}
+      },
+      {
+        "timer": {
+          "type": "image",
+          "texture": "textures/polish/timer",
+          "uv": [
+            480,
+            0
+          ],
+          "uv_size": [
+            32,
+            32
+          ],
+          "size": [
+            30,
+            30
+          ],
+          "offset": [
+            79,
+            -56
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "preview": {
+          "type": "custom",
+          "renderer": "live_player_renderer",
+          "size": [
+            52,
+            77
+          ],
+          "offset": [
+            -90,
+            -5
+          ],
+          "layer": 5,
+          "property_bag": {
+            "#look_at_cursor": true
+          }
+        }
+      },
+      {
+        "skeleton": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            44,
+            68
+          ],
+          "color": [
+            0.25,
+            0.37,
+            0.48
+          ],
+          "layer": 8,
+          "offset": [
+            -90,
+            -5
+          ],
+          "alpha": 0
+        }
+      },
+      {
+        "pick": {
+          "type": "button",
+          "size": [
+            55,
+            22
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [
+            -30,
+            -17
+          ],
+          "layer": 4,
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "sound_name": "random.click",
+          "sound_volume": 0,
+          "sound_pitch": 1.0,
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "focused"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.08,
+                  0.33,
+                  0.35
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.48,
+                  0.5
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "tip": {
+                      "type": "label",
+                      "text": "Tap to spring",
+                      "offset": [
+                        0,
+                        18
+                      ],
+                      "localize": false,
+                      "layer": 6,
+                      "color": [
+                        0.86,
+                        0.96,
+                        1
+                      ],
+                      "font_scale_factor": 0.75
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.42,
+                  0.12,
+                  0.17
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "cross": {
+                "type": "label",
+                "text": "PICK",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  0.95,
+                  0.98,
+                  1
+                ]
+              }
+            }
+          ],
+          "focus_enabled": true
+        }
+      },
+      {
+        "drag": {
+          "type": "button",
+          "size": [
+            55,
+            22
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [
+            30,
+            -17
+          ],
+          "layer": 4,
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "sound_name": "random.click",
+          "sound_volume": 0,
+          "sound_pitch": 1.0,
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "pressed",
+              "button_up_right_of_first_refusal": true
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "focused"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.08,
+                  0.33,
+                  0.35
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.48,
+                  0.5
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "tip": {
+                      "type": "label",
+                      "text": "Free drag?",
+                      "offset": [
+                        0,
+                        18
+                      ],
+                      "localize": false,
+                      "layer": 6,
+                      "color": [
+                        0.86,
+                        0.96,
+                        1
+                      ],
+                      "font_scale_factor": 0.75
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.42,
+                  0.12,
+                  0.17
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "cross": {
+                "type": "label",
+                "text": "DRAG",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  0.95,
+                  0.98,
+                  1
+                ]
+              }
+            }
+          ],
+          "focus_enabled": true,
+          "draggable": "both"
+        }
+      },
+      {
+        "lock": {
+          "type": "button",
+          "size": [
+            55,
+            22
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [
+            90,
+            -17
+          ],
+          "layer": 4,
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "sound_name": "random.click",
+          "sound_volume": 0,
+          "sound_pitch": 1.0,
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.polish_pick",
+              "mapping_type": "focused"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.08,
+                  0.33,
+                  0.35
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.48,
+                  0.5
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "tip": {
+                      "type": "label",
+                      "text": "Drag disabled",
+                      "offset": [
+                        -16,
+                        18
+                      ],
+                      "localize": false,
+                      "layer": 6,
+                      "color": [
+                        0.86,
+                        0.96,
+                        1
+                      ],
+                      "font_scale_factor": 0.75
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.42,
+                  0.12,
+                  0.17
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "cross": {
+                "type": "label",
+                "text": "LOCK",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  0.95,
+                  0.98,
+                  1
+                ]
+              }
+            }
+          ],
+          "focus_enabled": true,
+          "draggable": "not_draggable"
+        }
+      },
+      {
+        "hint": {
+          "type": "label",
+          "text": "Drop zone    /    local only",
+          "offset": [
+            24,
+            31
+          ],
+          "localize": false,
+          "layer": 6,
+          "color": [
+            0.86,
+            0.96,
+            1
+          ],
+          "font_scale_factor": 0.86
+        }
+      },
+      {
+        "zone": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            148,
+            20
+          ],
+          "color": [
+            0.12,
+            0.19,
+            0.28
+          ],
+          "layer": 1,
+          "offset": [
+            24,
+            31
+          ]
+        }
+      },
+      {
+        "bottom": {
+          "type": "label",
+          "text": "Focus  /  hover  /  touch",
+          "offset": [
+            0,
+            64
+          ],
+          "localize": false,
+          "layer": 6,
+          "color": [
+            0.86,
+            0.96,
+            1
+          ],
+          "font_scale_factor": 0.85
+        }
+      }
+    ]
+  }
+}

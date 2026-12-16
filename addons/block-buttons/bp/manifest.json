@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]block-buttons-bp_v1.0.0",
+    "description": "v1.0.0 - stonecutter and crafter screen buttons. Use the test item in an isolated world.",
+    "uuid": "7f900df5-50e5-4a8b-967e-aa4251ba6e01",
+    "version": [ 1, 0, 0 ],
+    "min_engine_version": [ 1, 21, 90 ]
+  },
+  "modules": [
+    { "type": "data", "uuid": "ef9dee2c-e02a-4455-aa1f-cb2ed810fa04", "version": [ 1, 0, 0 ] },
+    { "type": "script", "language": "javascript", "uuid": "69084292-7be1-46d3-8ed5-a0ddaf2cf209", "entry": "scripts/main.js", "version": [ 1, 0, 0 ] }
+  ],
+  "dependencies": [
+    { "uuid": "90aeeca2-9e25-4299-bf7d-333e93010a57", "version": [ 1, 0, 0 ] },
+    { "module_name": "@minecraft/server", "version": "2.0.0" }
+  ]
+}

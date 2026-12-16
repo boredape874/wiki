@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]block-buttons-rp_v1.0.0",
+    "description": "v1.0.0 - stonecutter and crafter screen buttons. Use the test item in an isolated world.",
+    "uuid": "90aeeca2-9e25-4299-bf7d-333e93010a57",
+    "version": [ 1, 0, 0 ],
+    "min_engine_version": [ 1, 21, 90 ]
+  },
+  "modules": [
+    { "type": "resources", "uuid": "c67a8db1-b22f-4794-9804-b8ce631eea75", "version": [ 1, 0, 0 ] }
+  ]
+}

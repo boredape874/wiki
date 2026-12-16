@@ -12,6 +12,7 @@ A design doc is a record of building one screen or technique and confirming JSON
 
 | Doc | Covers |
 | --- | --- |
+| [UI framework parts and what is verified](./ui-framework.mdx) | Reusable modules from the trial add-ons, what to choose for each part, and the range checked in the game |
 | [JSON UI optimization](./json-ui-performance/index.mdx) | What makes screens slow and how to reduce it. Sub pages: [Grid button list](./json-ui-performance/grid-button-list.mdx), [Filling the first frame without always](./json-ui-performance/collection-view-order.mdx), [Binding expression caching](./json-ui-performance/binding-expression-caching.mdx) |
 | [Building a research screen with tabs and selection in one server form](./server-form-research-screen.mdx) | Tabs, an item list and details drawn with one action form |
 | [Drawing item icons and counts dynamically on the HUD](./hud-item-icons.mdx) | The item icon and count of the block you look at, drawn on the HUD |
@@ -22,6 +23,9 @@ A design doc is a record of building one screen or technique and confirming JSON
 | [Add-on technique ideas measured](./addon-technique-ideas.mdx) | Combination and workaround ideas that make you ask "does this work too?", judged by measurement and reverse engineering |
 | [Showing part of the world in 3D with the structure renderer](./structure-renderer.mdx) | `3d_structure_renderer` placed in a server form |
 | [[Failed] Inferring numeric item IDs (aux) from the Script API](./item-aux-id.mdx) | An attempt to find the layout rules of numeric item IDs |
+| [Tracing UI inputs](./pack-ui-traces.mdx) | Missing bindings, HUD sends, forms and dialogue entry points |
+| [Tracing scripts and resource packs](./pack-runtime-traces.mdx) | Settings, storage, coordinates, rendering and subpacks |
+| [Definition survey](./pack-definition-survey.mdx) | Deduplicated definitions across 43 archives |
 
 ## Example add-ons
 
@@ -43,3 +47,10 @@ Each add-on is downloaded from the download box inside its doc. Test items are i
 | `inventory-ui-enhanced-components` | 17 enhanced components in an entity chest screen | [Enhanced components](./invui/ddui/enhanced-components.mdx) |
 | `json-ui-claims` | Windows that measure unverified JSON UI claims | [Measuring unverified JSON UI claims](./json-ui-claims.mdx), [Content and rendering claim measurements](./content-rendering-claims.mdx), [Structure renderer](./structure-renderer.mdx) |
 | `item-icon-slots`, `item-aux-probe`, `item-aux-probe-extra` | Item icons drawn from real inventory slots and ranges of numeric item IDs | [Numeric item IDs](./item-aux-id.mdx) |
+| `inventory-buttons`, `screen-signal` | Ways for the server to tell buttons in the player inventory apart without moving items | [Inventory buttons](./invui/inventory-buttons.mdx) |
+| `block-buttons` | Ways to tell buttons on the stonecutter and crafter screens apart without moving items | [Block screen buttons](./invui/block-buttons.mdx) |
+| `slot-dock` | Virtual slots on chest screens | [Virtual slots](./invui/slot-dock.mdx) |
+| `motion-lab`, `motion-reset`, `shared-grid`, `catalog-lab`, `hud-queue`, `hud-sampling`, `radar-lab` | Tests of screen transitions, shared grids, long lists, HUD messages and a minimap | [JSON UI optimization](./json-ui-performance/index.mdx) |
+| `hud-bus`, `virtual-list`, `radar-plus`, `polish-lab`, `window-lab`, `slot-signal`, `actor-portrait` | A shared HUD bus, a virtual scroll of 10,000 rows, an extended minimap, animations, windows, input signals and 3D portraits | [Field test add-ons](./json-ui-performance/field-suite.mdx) |
+| `ui-cost-lab` | The same screen drawn in different ways to compare frame times | [JSON UI optimization](./json-ui-performance/index.mdx) |
+| `map-hud` | A vanilla map picture on the HUD with the current position marked | [Attachables and items](../rendering/attachables-and-items.mdx) |

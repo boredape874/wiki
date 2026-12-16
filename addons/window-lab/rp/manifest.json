@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]window-lab-rp_v1.0.0",
+    "description": "v1.0.0 - window-lab field trial. Use the test item in an isolated world.",
+    "uuid": "f2364f29-3bb9-42b8-9c02-acebaed8de0a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1593662b-2bb0-4c30-829c-de781ef821fa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

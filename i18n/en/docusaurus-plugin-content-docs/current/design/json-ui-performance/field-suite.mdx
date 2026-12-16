@@ -1,0 +1,182 @@
+---
+title: Field tests and regression checks
+description: Compare HUD transport, virtual rows, minimaps, animation, inventory input and player renderers under controlled conditions
+sidebar_position: 10
+sources: [private-research, repo-jsonui-tester, bedrock-samples, race-minimap]
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+**17 standard kits cover 227 cases.** Two separate Geo builds add 29 cases. Numbers below come from models and the tester. Duplicate rows in `results.csv` for game observations. Use one BP/RP pair per world.
+
+| Kit | Start | Compare with |
+|---|---|---|
+| 12 HUD Bus | `/scriptevent bwiki:bus full` then dirty | 05 and 06 |
+| 13 Window Lab | Use item, end, reverse, live | 04 ranges, 07 grid |
+| 14 Radar Plus | `/scriptevent bwiki:plus terrain` | 11 on identical routes |
+| 15 Polish Lab | Use upright and sneaking | 01 and 02 |
+| 16 Slot Signal | `/scriptevent bwiki:signal control` | 10 and physical input |
+| 17 Actor Portrait | Hold item and check eligibility | 15 player renderer |
+
+## 12 · State recovery
+
+<AddonDownload id="hud-bus" />
+
+A `V1:` frame stores a sequence number, HP, MP, quest, party, coins, X and Z as three digits each. Labels read the last captured frame. The 400 tick model sends 100 full frames or 56 with change detection and a 20 tick refresh. Coins step up every four ticks. `loss` skips five sends in ticks 40–56 and recovers at 60. `stale` replays an older value at tick 44. The `V1:` receiver accepts it and shows it until tick 48. `collision`, `split` and `alerts` mix ordinary titles, subtitle updates and action bars respectively. Totals exclude shutdown.
+
+Each mode ran for 400 ticks at least three times in the game while the `SetTitle` packets the client received were counted. Counts and sizes were the same in every run of a mode. `{measured}` (Windows 1.26.71.1, local world)
+
+| Mode | Titles | Other updates | Total `SetTitle` size |
+|---|---|---|---|
+| full | 100 | 0 | 4322 bytes |
+| dirty | 56 | 0 | 2430 bytes |
+| loss | 51 | 0 | 2215 bytes |
+| stale | 56 (1 sequence regression) | 0 | 2430 bytes |
+| collision | 57 | 0 | 2457 bytes |
+| split | 56 | 76 subtitles | 3309 bytes |
+| alerts | 56 | 21 action bars | 2738 bytes |
+
+Sizes include the shutdown call and the timing packets. Each `setTitle` call with durations sends one extra timing packet.
+
+### Rejecting old messages
+
+A `V2:` message has a two-letter generation in front of the sequence number. The receiver accepts a different generation. Within one generation it accepts a message only when the sequence difference is 1 to 499 or below -500, which also covers the step from 999 to 0. The `guard-` modes draw a receiver without the check (PLAIN) next to one with it (GUARDED), both fed by the same message. Results of 3 runs each: `{measured}` (Windows 1.26.71.1)
+
+| Mode | PLAIN | GUARDED |
+|---|---|---|
+| `guard-stale`: an old message is replayed at tick 44 | Went back from 11 to 10, then recovered with the next message | Did not go back |
+| `guard-reset`: at tick 200 the sequence restarts at 1 with a new generation | Showed the new values | Showed the new values |
+| `guard-reuse`: at tick 200 only the sequence restarts | Showed the new values | Stayed at 46 and refused the new values to the end |
+
+- When the server restarts the sequence, it must also change the generation. This applies to server restarts, rejoins and script reloads.
+- Every message carries the full state, so lost messages are not requested again. The next message restores the state, and one goes out every 20 ticks even when nothing changed.
+- Leaving the world during a run and rejoining cleared the stored value and hid the display, and a new run appeared at once (3 tries). `{measured}` Send the full state once to a player who joins.
+- Multiplying a sliced digit string directly by `.01` left the coordinate at 0. Converting it to a number first with `((... - 0) * .01)` made it move. `{measured}` The UI tester did not catch this difference.
+
+The raw rows are in `addons/hud-bus/results/`. The sequence numbers in the `guard` file were read from the position of a marker that exists only in the test world.
+
+Observe existing sidebar and boss rows in a prepared world. Try `bwiki:mapref control` first, then pass `<map ID>_0` for a map whose ID is known. Hold the map first so that it is drawn. Results are in [Showing the map picture in JSON UI](../../rendering/attachables-and-items.mdx#showing-the-map-picture-in-json-ui). Leave guessed IDs ungraded.
+
+## 13 · Search and virtual rows
+
+<AddonDownload id="window-lab" />
+
+Compute eight visible records and two on each side from 10,000 IDs. Plain views use arithmetic indexing. Search scans all candidates. The form reopens after selections and persists logical position, selected ID, query, tab, order and revision. `live` switches to eight read-only HUD rows. After `/scriptevent bwiki:window reset`, use `auto` to advance 40 times at five tick intervals. Expect 41–48. The tester retained the first row control ID. Physical scroll position and native focus restoration remain open.
+
+In the game `auto` stopped at rows 41 to 48. In the form, jumping to the end, picking a row, reversing the order, the even tab, moving by one row, refreshing the values and searching `777` (5 matches on the even tab) were done in sequence, and the IDs, the selection mark and the revision number were all right. The query, order and selection stayed after closing the form and after leaving and re-entering the world. `{measured}` (Windows 1.26.71.1, local world, 1 run)
+
+This browser reference supports wheel scrolling, drag and drop and bounded tooltips. Compare its behavior with the game.
+
+<iframe title="Virtual rows and drag reference" src={useBaseUrl('/labs/interaction.html')} loading="lazy" style={{width:'100%',height:720,border:0}} />
+
+### A 10,000 row list without server round trips
+
+<AddonDownload id="virtual-list" />
+
+One modal form carries 10,000 rows and shows them with 10 row controls. The value of a vertical slider is the first row number. Dragging the handle changes only the row text inside the client. The slider default sets the start position, and the reply holds the first row number and the marked rows. `{measured}` (Windows 1.26.71.1, local world, one player, 2026-12-16)
+
+1. Put a 10 byte header and 16 bytes of fixed width text per row into the title.
+2. Take the number out of the slider text `R: 5000` and use `(number + row order) * 16` as the length to skip.
+3. Each row removes a prefix of that length from the title and cuts 16 bytes.
+4. Pressing a row turns its toggle on, and `Send` submits the form.
+
+| Comparison | Slider list | Button grid list |
+|---|---|---|
+| 10,000 rows | Works | Cells overlap. With 17 high rows the computed limit is 1927 rows ([COL-49](../../json-ui/collections-and-factory.mdx)) |
+| Form size at 1000 and 10,000 rows | 16602 and 160603 bytes | 57067 and 570067 bytes |
+| Longest input gap while opening, 1000 rows (3 runs) | 245 to 272 ms | 72 to 75 ms |
+| The same at 10,000 rows (3 runs) | 274 to 317 ms | 143 to 179 ms (with overlapping cells) |
+| Start position | Yes | No |
+| Mouse wheel | Does not move | Moves |
+| Pressing a row | Marks rows, then `Send` | Replies at once with the pressed row |
+
+The input gap is the time between the `PlayerAuthInput` packets the client sends. It was 71 to 84 ms without opening a form. While the handle was dragged from one end to near the other over 2 seconds, the longest gap was 74 to 78 ms with 1000 rows and 84 to 89 ms with 10,000 (3 runs each). All 6 replies matched the screen, including several rows, an undone mark and no mark.
+
+Up to about 1900 rows, use the grid: it opens faster and supports the wheel. Use the slider list for longer lists or when a start position is needed.
+
+- Row text has to start with a letter. A remainder that started with digits became empty text (EXP-15).
+- One pixel of the handle skips several rows, so hitting an exact row among 10,000 is hard. Pressing the down arrow with the cursor on the handle did not move it by one row either (1 try).
+- Choosing and sending with one press was not achieved. Mapping both the toggle and the submit to the same press only turned the toggle on. With `toggle_on_hover`, rows the cursor had passed stayed on.
+- Opening a version that used the radio cells of `custom_dropdown` for the rows closed the client (1 time, cause not found).
+- Touch, gamepad and Korean row text were not measured.
+
+Run `/scriptevent bwiki:vlist slider 10000 5000` or `/scriptevent bwiki:vlist grid 1000`. Values per run are in `addons/virtual-list/results`.
+
+## 14 · Terrain and rotation
+
+<AddonDownload id="radar-plus" />
+
+`{code}` Share samples by dimension, position and layer. Read up to nine columns every four ticks. Refresh oldest samples after 36 ticks. `fog` remembers nearby locations per player without occlusion checks. `slice` reads the layer below the feet. `near`, `terrain` and `wide` span 18, 36 and 72 blocks. `private` isolates caches and `stagger` spreads refresh ticks by join order.
+
+| Model | Baseline | Candidate |
+|---|---:|---:|
+| Eight players together, reads over nine batches | 648 | 81 |
+| Four blocks apart | 648 | 144 |
+| 36 blocks apart | 648 | 648 |
+| One block east per four ticks, oldest age | 140 | 44 |
+| Four blocks per axis per four ticks, peak unknown cells | 32 | 32 |
+
+Fast movement can exceed the scan budget. Measure blanks alongside age. `rotate` cycles 16 views every 20 ticks. Set `a` or `b` at the caller and have peers `join`. The display tracks the viewer, two ranked peers and the next target. Pass eight ordered checkpoints. IDs break ties. The local trial has no course lock. Arrows indicate off-map points. `smooth` interpolates between four-tick samples on the server each tick. Compare traffic and delay.
+
+Measured on 2026-12-16 in a local world on Windows 1.26.71.1 with one player, three runs per mode. Each run walked for 8 seconds and stood still for 4 (about 12 to 13 seconds). Cells show the lowest and highest of the three runs. `{measured}`
+
+| Mode | Block reads | Oldest sample, ticks | `SetTitle` count | `SetTitle` size, bytes | First map without blanks |
+|---|---:|---:|---:|---:|---:|
+| terrain | 585 to 594 | 40 | 49 to 50 | 5733 to 5850 | 1.79 to 1.81 s |
+| near | 585 | 48 | 37 to 50 | 4329 to 5850 | 1.78 to 1.80 s |
+| wide | 585 | 32 to 152 | 21 to 49 | 2457 to 5733 | 1.57 to 1.61 s |
+| private | 585 | 40 | 49 to 50 | 5733 to 5850 | 1.81 to 1.82 s |
+| stagger | 585 | 40 | 49 to 50 | 5733 to 5850 | 1.79 to 1.81 s |
+| slice | 585 | 40 | 49 | 5733 | 1.78 to 1.83 s |
+| fog | 250 to 251 | 36 | 46 to 48 | 5382 to 5616 | never |
+| demo | 0 | n/a | 63 to 65 | 2583 to 2665 | n/a |
+| smooth | 0 | n/a | 260 to 261 | 10660 to 10701 | n/a |
+| rotate | 0 | n/a | 259 | 10619 | n/a |
+
+- Up to 72 of 81 cells were blank at the start, and the terrain modes had blanks for 8 to 9 frames. `fog` leaves unseen cells blank, so blanks remain to the end.
+- `smooth` sent about four times as many titles as `demo`. `rotate` also sent one every tick.
+- With one player, the shared cache and the spread reads show no saving. Read counts for several players come only from the model above.
+- The cause of the 152 tick age in `wide` (one run) and of the low title counts in `near` and `wide` (one run each) is unknown.
+- The course image, dots on the road, edge arrow and terrain colors were seen on screen. Display delay was not measured.
+
+Values per run are in `addons/radar-plus/results/route-1-26-71-1.csv`.
+
+Do not turn on Radar Lab and Radar Plus in the same world. Both use `ui/radar.json`, so only one of the files is read and `Type not specified (or @-base not found)` errors appear (Windows 1.26.71.1). `{measured}`
+
+Geo Smooth is a separate [Radar Geo](./radar-lab.mdx) build. Client `pre_animation` interpolates each axis with immediate placement for large jumps. Compare in separate worlds. Course and pin positions were right in both builds. Whether interpolation looks smoother and how long synchronization takes were not measured.
+
+## 15–17 · Input and rendering
+
+<AddonDownload id="polish-lab" />
+
+Compare relative background and title movement, a 280 ms placeholder, 80 ms stagger, spring response, 16-frame circular atlas, sounds and edge tooltips. Test DRAG against LOCK. Only the browser reference implements a complete drop action.
+
+Results in the game. `{measured}` (Windows 1.26.71.1, local world, mouse; the order of the animations was filmed with a copy whose durations were 10 times longer)
+
+- DRAG moves freely inside the form and stays where it is released. Opening the form again puts it back at the start. The mapping it needs is in [INP-23](../../json-ui/input-buttons-toggles.mdx). LOCK does not move.
+- While a button is dragged, no other button under the pointer gets the hover state. A form button on the drop area, or a global mapping inside its hover control, sent no response on release (four combinations with both `consume_event` values of the drag mapping, 1 run each). If the server must know where it was dropped, ask for a confirm press after the drop.
+- A control is visible at its resting position while a `wait` animation runs. A staggered entrance that rises from 5 units below shows the control at rest and then jumps down when it uses `wait`. An `offset` animation with the same start and end keeps it waiting below.
+- `play_event` plays on every control that listens to the same button ID. With the spring on the `default` image, the `hover` image covers the pressed button and the neighbouring button springs instead. On the `hover` image only the pressed button shows it.
+- The circular timer, the placeholder and the 3D player preview are drawn, and the head in the preview follows the cursor.
+
+<AddonDownload id="slot-signal" />
+
+The [slot experiment](../invui/slot-dock.mdx) adds S. Compare physical input with P/J/S for 200 ticks each under `control`, `idle`, `jump` and `sneak`. Match press and release to video. No server operation is authorized by these observations. An indistinguishable input source rules out deployment.
+
+<AddonDownload id="actor-portrait" />
+
+Compare Still, Auto, Back and Tilt. Record unsupported player IDs separately. Retest the same equipment in kit 15.
+
+## Reproduction
+
+Load baseline and candidate sheets from one kit in `report.html`. Use one row per run with PASS, FAIL or SKIP. Compare successful numeric medians and p95 along with failure rates. Keep devices and simulated data separate. See `native-notes/field-suite.md`.
+
+```sh
+npm run build-addons
+node scripts/build-ui-field-kit.mjs
+node scripts/verify-field-kit.mjs
+node scripts/check-field-suite.mjs <json-ui-tester> <bedrock-samples/resource_pack>
+node addons/radar-lab/tools/build-geo.mjs <bedrock-samples-git>
+node addons/radar-lab/tools/build-geo.mjs <bedrock-samples-git> --smooth
+node scripts/verify-field-kit.mjs --geo
+```

@@ -1,0 +1,126 @@
+---
+title: Independent inventory buttons that reach the server
+description: Make buttons in the player inventory send their own number in SetPlayerInventoryOptions without moving items, with measurements
+sidebar_position: 7
+sources: [bedrock-samples]
+---
+
+Give a toggle in the player inventory the `toggle_name` `navigation_tab` and put your number in `toggle_group_forced_index`. Pressing it sends that number to the server. No item moves, the screen stays open and the hotbar is untouched. `{measured}` (Windows 1.26.71.1)
+
+<AddonDownload id="inventory-buttons" />
+
+## How it works
+
+The vanilla recipe tabs are toggles in the `navigation_tab` group, and the client sends `SetPlayerInventoryOptions` (307) when the tab changes. The engine copies the forced index into `LeftInventoryTab` without a range check. Vanilla tabs are 1 to 5, so numbers from 101 up never collide with a real tab press. The tested values were 1, 2, 4, 10, 100 to 106, 200 and 9000, and each packet that went out carried its value unchanged. `{measured}`
+
+```json
+{
+  "type": "toggle",
+  "toggle_name": "navigation_tab",
+  "radio_toggle_group": true,
+  "toggle_group_forced_index": 101,
+  "toggle_on_button": "toggle.toggle_on",
+  "toggle_off_button": "toggle.toggle_off",
+  "button_mappings": [
+    { "from_button_id": "button.menu_select", "to_button_id": "button.menu_select", "mapping_type": "pressed" },
+    { "from_button_id": "button.menu_ok", "to_button_id": "button.menu_ok", "mapping_type": "focused" }
+  ],
+  "bindings": [
+    { "binding_type": "global", "binding_name": "#is_creative_layout" },
+    { "binding_type": "global", "binding_name": "#is_survival_layout" },
+    {
+      "binding_type": "view",
+      "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+      "target_property_name": "#toggle_state"
+    }
+  ]
+}
+```
+
+The last binding is always false, so the button never stays checked. An expression without a property, such as `(1 = 0)`, fails with `Must define a source property name in the binding!`. `{measured}`
+
+## Pressing the same button again
+
+The client sends the packet only when the tab value changes, so the value has to go back between two presses of one button. The add-on has a 1x1 panel that is visible only while no valid tab is selected. It holds a toggle for the search tab (5) with a `global` mapping. On the next press 5 goes out first, then the button number.
+
+- The panel must sit on a higher layer than the buttons. Below them it received no press.
+- Stretched over the whole screen on a high layer, it made the first press after a pointer move lose the button number. The results at 1x1 are in the measurement table below.
+- The recipe panel looks empty from the press until the next click. Clicking an empty spot or a vanilla tab brings it back.
+
+## Receiving it on the server
+
+The body is a zigzag varint left tab, varint right tab, byte filter, varint layout and varint crafting layout. `addons/inventory-buttons/server/inventory-options.mjs` decodes the body and maps the number to a button.
+
+| Left tab | Body |
+|---|---|
+| 102 | `cc 01 04 00 02 00` |
+| 9000 | `d0 8c 01 04 00 02 00` |
+
+| Environment | Telling buttons apart | Basis and conditions |
+|---|---|---|
+| Behavior pack in a local world or on Realms | Not possible | We found no stable Script API event that receives this packet, and `@minecraft/server-net` works only on BDS `{docs}`. A script only learns that the survival inventory opened or closed, through `entityContainerOpened` and `entityContainerClosed` `{measured}` |
+| Behavior pack on BDS | Up to 4 when one press is identified by packet size | Needs the Beta APIs experiment and permission for `@minecraft/server-net` `{measured}` |
+| Server that handles packets itself | Reads the number directly, so the limit of 4 does not apply | The client sent values up to 200000000 unchanged `{measured}`. Receiving them in a custom server was not tested `{unverified}` |
+
+- The limit of 4 comes from the length of the varint that holds the number. A 32-bit value takes 1 to 5 bytes, and vanilla tabs use 1 byte, which leaves the four lengths from 2 to 5. Using the order of several packets or mixing in layout values to get more was not tested. `{unverified}`
+- All three environments need the same resource pack UI. The measurements cover the player inventory. In a small chest, a large chest and a chest minecart this packet was not sent.
+- A modified client can send any number. Treat it as a request, like a form response, and check balance, permission, distance and cooldown on the server.
+
+### Telling buttons apart by size in a BDS script
+
+`packetReceive` in the `@minecraft/server-net` beta gives the packet type, size and sender, but not the body. Larger numbers need a longer varint, so one number of each length per button separates up to four buttons. `{measured}` (BDS 1.26.70.3, Windows client 1.26.71.1)
+
+| Number | `packetSize` | Presses | Size matched |
+|---|---|---|---|
+| 3, 5 (vanilla tabs) | 7 | 36 | all 31 that sent a packet |
+| 101 | 8 | 9 | 9 |
+| 9000 | 9 | 14 | 14 |
+| 2000000 | 10 | 12 | 12 |
+| 200000000 | 11 | 19 | 19 |
+
+```js
+import { system } from '@minecraft/server';
+import { PacketId, beforeEvents } from '@minecraft/server-net';
+
+const BUTTONS = new Map([[8, 'shop'], [9, 'warp'], [10, 'quest'], [11, 'mail']]);
+
+beforeEvents.packetReceive.subscribe(
+  ({ packetSize, sender }) => {
+    const button = BUTTONS.get(packetSize);
+    if (button && sender) system.run(() => sender.sendMessage(button));
+  },
+  { monitoredPacketIds: [PacketId.SetPlayerInventoryOptionsPacket] },
+);
+```
+
+- The world needs the Beta APIs experiment, and `config/default/permissions.json` must allow `@minecraft/server-net`.
+- The repeat-press handling can put one 7-byte packet in front. Ignore size 7.
+- A longer right tab or layout value also changes the size. Another pack that uses those values can break the mapping. `{inferred}`
+- The raw rows are in `addons/inventory-buttons/results/bds-sizes-1-26-70-3.csv`. The numbers 101 to 106 in the published pack all have the same size, so change the numbers in `tools/build.mjs` for BDS.
+
+## Measurements
+
+Windows 1.26.71.1, local world, 480x270 GUI, injected mouse input. Pocket was measured on the same PC by changing only the UI profile. Before each press the control tree was read to see whether the pointer was on the target button.
+
+| Condition | Presses | Number matched | Pointer off target | No packet | Other number | Item packets |
+|---|---|---|---|---|---|---|
+| Desktop, creative | 60 | 57 | 3 | 0 | 0 | 0 |
+| Desktop, survival, recipe book open | 60 | 59 | 0 | 1 | 0 | 0 |
+| Pocket, creative | 60 | 57 | 1 | 2 | 0 | 0 |
+| Pocket, survival | 60 | 59 | 0 | 1 | 0 | 0 |
+
+Pressing the vanilla layout buttons 60 times with the same tool also lost 2 packets. Enter with the pointer on a button sent the same number (1 try). The raw rows are in `addons/inventory-buttons/results/presses-1-26-71-1.csv` and `presses-pocket-1-26-71-1.csv`. On the Pocket screen the buttons of the test pack cover some of the vanilla tabs on the left, so move them before real use. Touch and gamepad input were not measured. `{unverified}`
+
+## Approaches that were not used
+
+| Approach | Result |
+|---|---|
+| Mapping 54 button IDs one by one | In the survival inventory `layout_increment`, `layout_decrement`, `left_panel_tab_increment`, `left_panel_tab_decrement` and `shift_pane_focus` sent packet 307, the last one only from layout 1. Jump, sneak, hotbar and emote IDs showed no packet 307 and no script event. `try_menu_exit`, `player_profile_card` and `interactwithtoast` were not checked individually |
+| Sending `layout_increment` 2 to 20 times per button and counting | The counts were exact, but the global mappings depend on hover, so a press right after a pointer move sent the count of the previous button |
+| Chest screens | The 54 button IDs and the tab and layout toggles were pressed one by one. A small chest (1 run), a large chest (3 runs) and a chest minecart (3 runs) showed no inventory, container or interaction packet. One more run in the large chest without a packet filter showed no packet that followed the presses. With the same capture, pressing a real slot sent `ItemStackRequest` (4 presses). Horse and donkey screens were not measured. Buttons inside a chest use [slot presses](./menu-press-probes.mdx) |
+| Several global mappings on a chest slot | Two `container_take_all_place_all` gave one request, and two or three `slot_1` gave none. Pressing a panel outside the window with an item on the cursor dropped the item |
+| Several mappings on one control | Only the first one ran |
+
+The pack that presses button IDs one by one is a separate download.
+
+<AddonDownload id="screen-signal" />

@@ -1,0 +1,6 @@
+{
+  "ui_defs": [
+    "ui/bus.json",
+    "ui/guard.json"
+  ]
+}

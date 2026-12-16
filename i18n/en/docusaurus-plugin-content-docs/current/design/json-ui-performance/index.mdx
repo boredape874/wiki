@@ -10,7 +10,7 @@ sources:
 
 # JSON UI optimization
 
-Everything that makes JSON UI slow is on the client. Even if a server form is heavy, server TPS stays the same and only the screen of the player who opened the form freezes (community reports). This page gathers the performance rules and community reports scattered across other chapters, by the stage where the cost arises. Rule IDs point to the original text in each chapter.
+Screen creation and drawing run on the client. If a value updates late, check the server send queue too. Even if a server form is heavy, server TPS stays the same and only the screen of the player who opened the form freezes (community reports). This page gathers the performance rules and community reports scattered across other chapters, by the stage where the cost arises. Rule IDs point to the original text in each chapter.
 
 ## 1. Cost comes from three stages
 
@@ -70,7 +70,7 @@ When there are several screens or tabs, switching from "create everything and hi
 | One fixed button per cell | A fixed `collection_index` cell | A stack that walks whole buttons per row (a 48-cell grid + a material row) took 4~5 seconds to open, while a fixed layout that reads just one button per cell took about 1 second (COL-37, COL-06) |
 | A form with mixed row kinds | A row type factory | It creates a cell for every matching row, so count the cells. Push cells that are not their own row off screen (COL-13) |
 
-- A 2-column grid (30px cells) was fine up to 2000 buttons (about 30000px), and from 3000 (about 45000px) only the scroll range was long and the cells were drawn overlapping at the top. Whether the cause is the count or the height was not settled (COL-49). Beyond that, split into pages on the server.
+- A 2-column grid (30px cells) was fine up to 2000 buttons (about 30000px), and from 3000 (about 45000px) only the scroll range was long and the cells were drawn overlapping at the top. The cause is the height: when row count x cell height exceeds 32767, the cell spacing shrinks and the cells overlap (COL-49). Beyond that, split into pages on the server or use a [list that reuses its row controls](./field-suite.mdx).
 - To fix cells in two dimensions, put horizontal stack rows that have `collection_name` inside a vertical stack. If the cell parent was a `panel`, every cell drew button 0, and the `offset` of stack children did not move the cells (COL-50, LAY-56).
 - Factory cost is **cell size x count**. A screen with hundreds of controls in one node took several seconds to open if all tabs were sent, and it was solved by sending only the selected tab's node (COL-18).
 - Keep only one button per cell. Having both a pressable one and a non-pressable one doubles the controls (COL-37).
@@ -83,11 +83,20 @@ When there are several screens or tabs, switching from "create everything and hi
 - **Tabs and selection on the client**: if you make tabs and list cells radio toggles and put the details inside the `checked` state of a cell toggle, it changes without a server round trip and without closing the form. Send the server only actions it must know about, like a proceed button (INP-36). The details can be created by a `visible` condition factory the first time a cell is chosen (BND-32). The setup is in [Server form research screen](../server-form-research-screen.mdx).
 - **Hidden forms also stay in memory**: there is a report of merging into one toggle rather than hiding several forms with different styles (community report).
 - **Turn off open animations**: giving `third_party_server_screen` `"$screen_animations": []` and `"$background_animations": []` makes the form appear immediately without animation. On a screen where the menu is visited often, the next form does not overlap or flicker (HOST-43).
+- **Reuse a closed screen**: with `"cache_screen": true` on `third_party_server_screen`, reopening a custom screen with many cells froze the game for a shorter time. The value is the longest break between input packets while a form opens, as a median without the first open. `{measured}` (Windows 1.26.71.1, local world, 2 to 3 new worlds per setting)
+
+  | Screen | Default | `cache_screen: true` |
+  | --- | --- | --- |
+  | 1024 text cells, each with a `visible` binding | 212ms (32 opens) | 82ms (32 opens) |
+  | Custom screen without cells | 367ms (22 opens) | 322ms (22 opens) |
+  | Vanilla action form, 40 buttons | 176ms (31 opens) | 184ms (32 opens) |
+
+  A toggle and the scroll position went back to the start on reopening, and the next form showed no title or button of the previous one (1 try each). It cannot carry the state of a screen over. The raw data is `addons/ui-cost-lab/results/open-gap-1-26-71-1.csv`.
 - The rule of thumb that about 75 elements is fine was shared (community report).
 
 ## 6. Drawing cost
 
-- For elements you never use, turn them off with `ignored: true` rather than `visible: false`. `visible: false` keeps processing so an FPS cost remains (FILE-16, community report).
+- For elements you never use, turn them off with `ignored: true` rather than `visible: false`. With `visible: false` the controls are still created and stay (FILE-16). A community report says an FPS cost remains, but hiding 1024 cells at their parent did not add render time in the measurement of section 6.2.
 - Border markers such as `"debug": "red"` for checking layout are costly. Remove them when done checking (community report).
 - To hide only itself while keeping the children, use `alpha: 0` + `propagate_alpha: false`. A child's alpha is multiplied by the parent's alpha (community report).
 - If the text of a list in a scroll area looks empty until something touches it, it is a layer problem, not lag. It happens when a label is on the same layer as the background image. Put the icon on `layer: 2` and the label on `layer: 3`, above the background (LAY-55). Changing binding conditions or expressions did not fix it.
@@ -110,8 +119,38 @@ Windows 1.26.65.1, 2026-11-18. A grid of 4x4 cells in a server form window recei
 - **Drawn character count**: a label drawing the 16-character button text as is (f) was much slower at 2400 cells than one drawing a 4-character slice (e), 81 to 85 against 127 to 128, even though e had one more binding per cell. At this size the drawn characters cost more than one binding.
 - **Fixed-width records** (HOST-08): the view binding that cuts out the field added one binding per cell (668 to 1268 at 600 cells), yet the frame rate did not drop. Because of the character count difference above, the binding cost alone could not be separated.
 - **`clips_children`**: only 341 of 600 cells, and about 672 of 2400 (834 minus the 162 outside the window), were in the control tree for the grid inside the clipping panel, down to a little over one row below the visible rows. The unclipped grid had every cell. Its FPS was also the highest. Whether the engine did not create the clipped cells or the measurement tool could not read them was not separated (inferred).
-- **Screen flags**: `low_frequency_rendering: true` (d at 2400 cells 124 to 132) or `render_only_when_topmost: false` (122 to 125) on `third_party_server_screen` left the FPS unchanged (126 to 130 without them). `cache_screen: true` and `load_screen_immediately: true` did not change the open time either (about 0.7 to 1.3 seconds from Enter to the screen change).
+- **Screen flags**: `low_frequency_rendering: true` (d at 2400 cells 124 to 132) or `render_only_when_topmost: false` (122 to 125) on `third_party_server_screen` left the FPS unchanged (126 to 130 without them). `cache_screen: true` and `load_screen_immediately: true` did not change the open time either (about 0.7 to 1.3 seconds from Enter to the screen change). Section 5 has a finer measurement of `cache_screen`.
 - A grid seemed to create every cell of `grid_dimensions` even with a `#maximum_grid_items` binding (600 buttons into a 60x60 grid went past the 8192 control limit). This was not checked separately.
+
+### 6.2 Measured: binding conditions, animation and hidden cells
+
+1024 cells (32x32) were placed in the same area and only the way of drawing them changed. Every title is 8,000 bytes and every text is `Row `. The values are the render time (`AverageRenderTime`) and FPS in the `ServerBoundDiagnostics` packet the client sends. `{measured}` (Windows 1.26.71.1, vsync off, local world, one player, 3 runs per variant in random order, about 30 samples per run)
+
+| Variant | Median render time | 95% value | Median FPS | FPS per run |
+| --- | --- | --- | --- | --- |
+| Empty background | 5.3ms | 6.1ms | 80 | 78, 82, 80 |
+| `always` cells under a parent with `visible: false` | 5.4ms | 6.1ms | 80 | 80, 78, 80 |
+| Static image | 9.2ms | 10.5ms | 72 | 70, 74, 69 |
+| Static text | 10.4ms | 11.1ms | 66 | 64, 66, 68 |
+| Static text moved 2,000 off the screen | 10.6ms | 12.1ms | 64 | 64, 66, 60 |
+| Sliced once outside the factory, cells read the result (`always`) | 10.6ms | 12.0ms | 62 | 66, 62, 60 |
+| Sliced in every cell, `once` | 10.8ms | 11.7ms | 64 | 62, 64, 64 |
+| Sliced in every cell, `visible` | 10.9ms | 12.2ms | 62 | 62, 62, 61 |
+| Sliced once outside, 4,000 bytes in (`always`) | 11.2ms | 12.6ms | 60 | 60, 62, 58 |
+| Start sliced in every cell, `always` | 15.5ms | 17.5ms | 48 | 46, 48, 46 |
+| Sliced in every cell 4,000 bytes in, `always` | 15.8ms | 18.4ms | 46 | 46, 50, 42 |
+| Image with an `alpha` animation | 26.4ms | 30.2ms | 28 | 26, 30, 28 |
+
+- `always` is expensive when every cell computes the expression each time. It took 5.1ms more than static text, and moving the calculation to one place outside cut the difference to 0.2ms.
+- While the value does not change, the `once` and `visible` conditions cost about the same as static text.
+- Cells hidden by a parent with `visible: false` had the render time of the empty background even with `always` expressions. The cost of creating them and their memory were not measured.
+- Cells only moved off the screen cost the same as visible cells. Hide cells that are not shown instead of moving them.
+- An `alpha` animation that keeps running cost 2.9 times a static image. Reduce how many cells move at once.
+- Keep a shared value in a control outside the factory. With the value in a size-0 panel inside the screen the factory created, all 1024 cells were empty ([BND-07](../../json-ui/bindings.mdx)).
+
+<AddonDownload id="ui-cost-lab" />
+
+Each use of the test item opens the next variant. `/scriptevent bwiki:cost <variant>` opens one directly. The samples are in `addons/ui-cost-lab/results/frame-cost-1-26-71-1.csv`.
 
 ## 7. Checking order
 
@@ -123,13 +162,18 @@ Windows 1.26.65.1, 2026-11-18. A grid of 4x4 cells in a server form window recei
 
 ## 8. Sub-plans
 
-Two plans apply the rules of this page to a server form button list, and one covers how to write expressions for screens with many cells.
+For button lists, compare creation and binding counts. For HUDs, isolate expression cost and sender delay.
 
 | Document | What it covers |
 | --- | --- |
 | [Grid button list](./grid-button-list.mdx) | A router builds a window, a scroll area and a 2-column grid only for this form and draws thousands of buttons (sections 2 and 4), with an example add-on |
 | [Filling the first frame without always](./collection-view-order.mdx) | Putting the label bindings of a grid cell in collection then view order to drop `always`, a measured comparison with the old `always` cells, and the steps to move over |
 | [Binding expression caching](./binding-expression-caching.mdx) | Keeping one expression in the definition and passing only the position to each cell, with the measured cost of 64 to 512 cell HUDs |
+| [Sharing button content](./shared-grid.mdx) | A test add-on with three two-column layouts that vary state backgrounds and shared content |
+| [HUD scheduling](./hud-queue.mdx) | A 400-tick simulation comparing latest values and rotation for five channels |
+| [Screen transitions, bars and scroll retention](./motion-lab.mdx) | Browser preview and test add-on for replaying indicators while keeping list position |
+| [Catalog Lab](./catalog-lab.mdx) | Compare compact labels, bars and range selection |
+| [HUD sampling](./hud-sampling.mdx) | Compare read peaks and missed notifications |
 
 The two setups compared on the same grid (Windows 1.26.65, 2026-11-18, measured). The full figures and conditions are in [Filling the first frame without always](./collection-view-order.mdx).
 
@@ -235,3 +279,18 @@ In a jsonui-tester check with all five resource packs loaded, each title showed 
 | PAT-04 | [Pattern recipes](../../json-ui/recipes.mdx) | A computed length factory example |
 
 The evidence for items marked "community report" is private research (community conversations) and is at the level of a report by one or more people. Figures differ by device and version, so measure again on your own screen.
+
+## Build the measurement kit
+
+Run both commands from the repository root. Open `static/labs/field-kit/ui-field-kit.zip` for seventeen packs, Korean guides and recording sheets with 227 expected cases. Individual archives follow `test-packname.zip`. Enable one BP/RP pair per test world. Start with Motion Lab and Motion Reset in separate worlds.
+
+```sh
+npm run build-addons
+node scripts/build-ui-field-kit.mjs
+```
+
+Kit 10 tests [virtual slots and buttons](../invui/slot-dock.mdx) in the inventory and both chest sizes without moving items.
+
+Kit 11 covers [terrain and race minimaps](./radar-lab.mdx). Build the Geo variant separately.
+
+Kits 12–17 cover [field tests and regression checks](./field-suite.mdx) for HUDs, lists, maps, input and portraits.

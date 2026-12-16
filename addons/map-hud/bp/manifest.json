@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]map-hud-bp_v1.0.0",
+    "description": "v1.0.0 - filled map minimap trial. Use the test item in an isolated world.",
+    "uuid": "d523e589-be92-4de0-a450-8d3da8e99313",
+    "version": [ 1, 0, 0 ],
+    "min_engine_version": [ 1, 21, 90 ]
+  },
+  "modules": [
+    { "type": "data", "uuid": "ec9d6f33-b8de-4c30-b224-bb3ae14f0e6a", "version": [ 1, 0, 0 ] },
+    { "type": "script", "language": "javascript", "uuid": "e58254b3-536e-4009-90ca-866a75810c77", "entry": "scripts/main.js", "version": [ 1, 0, 0 ] }
+  ],
+  "dependencies": [
+    { "uuid": "c8967e5f-9884-4d30-95b0-2dfece0e6918", "version": [ 1, 0, 0 ] },
+    { "module_name": "@minecraft/server", "version": "2.0.0" }
+  ]
+}

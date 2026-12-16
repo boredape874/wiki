@@ -1,0 +1,64 @@
+---
+title: 지형과 레이싱 미니맵 만들기
+description: 서버 지표면 표본을 HUD로 보내고 두 회색 코스에 참가자 좌표를 표시하는 Radar Lab과 플레이어 렌더러 대조군
+sidebar_position: 9
+sources: [private-research, repo-jsonui-tester, bedrock-samples, race-minimap]
+---
+
+**레이싱은 미리 만든 도로 그림에 점만 갱신하고, 탐험은 주변 지표면을 나눠 읽는다.** 기본판은 플레이어 모델 수정과 손 아이템 없이 쓸 수 있다. 지도 ID를 알면 [지도 아이템의 그림](../../rendering/attachables-and-items.mdx#지도-그림을-json-ui에-표시)도 HUD에 띄울 수 있다.
+
+<AddonDownload id="radar-lab" />
+
+새 시험 월드에서 행동 팩과 리소스 팩을 함께 켠다. `/give @s bwiki:radar_lab_test`로 받은 아이템을 사용하면 합성 코스 A → B → 지형 → 손 모드 → 끄기 순으로 전환한다. 아래 명령은 시험 월드에서 채팅으로도 쓸 수 있다.
+
+```mcfunction
+/scriptevent bwiki:radar demo_a
+/scriptevent bwiki:radar demo_b
+/scriptevent bwiki:radar terrain
+/scriptevent bwiki:radar held
+/scriptevent bwiki:radar status
+/scriptevent bwiki:radar off
+```
+
+## 실제 참가자를 표시하는 순서
+
+전용 서버 콘솔에서 `scriptevent bwiki:course A 0 0`을 실행하면 오버월드 중심 X=0, Z=0에 A를 설정하고 플레이어의 코스 변경을 잠근다. B로 바꿀 때는 `scriptevent bwiki:course B 32 0`처럼 지정한다. [Server 출처](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/scripteventsource?view=minecraft-bedrock-stable)만 처리한다. 참가자는 웅크린 채 시험 아이템을 사용한다. 잠금 해제는 `scriptevent bwiki:course unlock`이다. 설정은 메모리에만 남는다.
+
+1. 잠금이 없는 월드에서 기준 플레이어가 시험장의 중심으로 가서 `/scriptevent bwiki:radar race_a`를 실행한다. 서버 스크립트가 그 차원의 코스와 중심을 정한다. `race_b`도 실행자 위치를 다시 중심으로 잡는다. 다른 사람은 `/scriptevent bwiki:radar join`으로 참여한다. 데모는 네 개의 합성 점을 쓴다. 실제 모드에서는 참가자 좌표를 쓴다.
+2. 북쪽이 위다. 본인은 청록, 동료는 주황·분홍·보라다. 동료 색은 보는 사람별로 유지한다. 같은 차원에서 먼저 배정한 세 자리를 쓰며, 거리 밖으로 나간 점은 숨기고 자리는 유지한다. 참여 종료 후에는 빈자리를 채운다. 차원 이동 후 다시 참여한다.
+3. 중심에서 동쪽 32블록, 북쪽 32블록, 서쪽 64블록, 동쪽 65블록을 반복한다. 지도 그림 폭의 약 1/4 오른쪽, 1/4 위쪽, 왼쪽 끝, 숨김 순서가 목표다. 같은 위치에서는 본인 점이 앞에 온다.
+
+코스는 가로세로 128블록의 정사각형이다. 월드에 길을 생성하지 않는다. `addons/radar-lab/bp/scripts/model.js`의 `tracks`는 코스 좌상단을 원점으로 둔 경유점이다. `node addons/radar-lab/tools/build.mjs`로 회색 반투명 PNG와 JSON UI를 다시 만든다. 실제 트랙에서는 월드 경계를 고정하고, 각 축을 `round(90 × (0.5 + (위치 − 중심) / 폭))`으로 바꾼다. 반올림 전에 범위를 검사한다. 90칸으로 양자화할 때 코스에서 축당 오차 상한은 128/180블록이다. 서버 배포 시 코스 선택 권한을 운영자에게 제한하고 경기별 방과 고정 원점을 지정한다. 이 시험판은 명령 실행자가 같은 차원의 설정을 바꿀 수 있다.
+
+## 지표면을 읽는 방법
+
+[Dimension.getTopmostBlock](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable)으로 지표 9×9칸을 4블록 간격으로 읽는다. 중심은 4블록 단위로 옮기며 겹치는 표본을 재사용한다. 같은 자리에서는 4틱마다 9개씩 읽어 9번에 한 바퀴를 돈다. 20 TPS 가정 시 한 명당 초당 45회 시도다. 여러 명은 각각 읽는다. 조회에 실패한 곳은 어둡게 표시한다.
+
+물과 얼음은 파랑, 나뭇잎은 진녹색, 풀과 흙은 연녹색, 모래는 황토색, 눈은 흰색, 용암은 주황, 기타는 회색 계열이다. 상단 블록 이름으로 분류하므로 수관·지붕·동굴에서 바닥과 달라진다. 바닐라 지도의 색상, 탐사 이력, 축척을 복제하지 않는다. `held`에서는 주 손에 시험 아이템이나 나침반, 채운 지도가 있을 때만 지형을 갱신한다. `off`로 같은 지도를 들고 비교한다. [손에 든 지도 렌더링](../../rendering/attachables-and-items.mdx)을 참고한다.
+
+## 서버 전송과 HUD
+
+제공 자료의 Magnificent Minimap에서 타이틀·부제목 수신과 방향별 이미지 선택을 검토했다. 여기서는 [setTitle](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/screendisplay?view=minecraft-bedrock-stable) 한 번에 `R7:`와 종류 한 글자, 점 네 개의 두 자리 X·Z, 지형이면 81자까지 보낸다. 빈 점은 `9999`다. ASCII 20자 또는 101자는 본문 길이다. 같은 값은 20틱 간격으로 새로 보내고 변경은 4틱마다 확인한다. 다른 타이틀 팩과 경쟁하며 종료 때 제목을 지운다. `status`의 frames는 서버 호출 수다.
+
+`{코드}` 테스터 `5615b8d`와 샘플 `v1.26.50.4`에서 Desktop·Pocket, 427×240·320×180, 지형·A·B를 시작점으로 한 12개 전환을 확인했다. `#anchored_offset_value_x/y`에 `좌표 * .011111111`을 쓴다. 이 테스터에서 `0.011111111`은 0으로 처리됐다. 0×0 부모를 먼저 옮기고 그 중심에 점을 놓아 가장자리 밀림을 줄인다. 81개 텍스처 키와 좌표 계산을 확인했으며 게임의 실제 갱신·잘림·프레임 시간은 미측정이다.
+
+## 플레이어 렌더러 대조군
+
+[레이스 미니맵 사례](../../guides/hud-server-data.mdx)의 동기화 속성 방식을 별도 Radar Geo 시험판으로 비교한다. 플레이어의 BP·RP 정의에 속성과 렌더 컨트롤러를 추가하고 `models/entity/player.geo.json`에 코스 두 장과 점 네 개용 평면을 둔다. 기존 스킨 뼈대는 유지한다. `live_player_renderer`의 몸을 화면 아래에 두고 본 높이를 `lift_60`, `lift_90`, `lift_120`, `lift_150`으로 바꾼다. 점은 `1 + X + 91 × Z`로 보내며 0은 숨김이다. 지형과 손 모드는 기본판에서 시험한다.
+
+인형에 붙인 본은 컨트롤보다 크게, 컨트롤 밖에도 그려진다. 44x44 컨트롤을 화면 아래 밖에 두고도 폭 약 140의 코스 그림과 점 네 개가 오른쪽 위에 나왔다. 그림은 화면 끝에서만 잘렸다. `{실측}` (Windows 1.26.71.1, GUI 480x270, 로컬 월드, 한 명, 경우마다 1회)
+
+- 원본 판과 Smooth 판 모두 A, B 코스에서 점이 길 위를 돌았다. `race_a`에서 동서남북으로 32블록 옮기면 점이 지도 폭의 약 1/4씩 그 방향으로 갔다.
+- 본은 3인칭 월드, 인벤토리 인형, 일시 정지 화면 인형에는 나오지 않았고 `off` 뒤에는 남지 않았다.
+- `scripts.animate`의 조건 값은 가중치로 쓰인다. 코스 번호 2를 그대로 넣으면 본의 위치가 두 배로 밀리므로 `> 0`으로 비교한다.
+- 본의 `position` X는 화면에서 오른쪽이 양수다.
+- 플레이어 정의는 게임 버전과 맞춘다. 1.26.71.1에서 1.26.50.4의 정의를 쓰자 `unhandled request for unknown variable 'variable.two_handed_map'` 같은 오류가 1분에 수만 줄 쌓였고, 1.26.70.3의 정의에서는 없었다.
+
+스킨 종류, 동기화 지연, 여러 명, 다른 플레이어 팩과의 충돌은 재지 않았다. `{미검증}` 동기화 속성은 개인 전용 통신으로 간주하지 않는다. **로컬 1.26.70 계열 시험 월드에 Geo만 설치한다.** 일반 애드온 빌드와 분리해 샘플 커밋 `8f675ac`(v1.26.70.3)에서 두 정의를 읽는다.
+
+```sh
+node scripts/check-radar-lab.mjs <json-ui-tester> <bedrock-samples/resource_pack>
+node addons/radar-lab/tools/build-geo.mjs <bedrock-samples-git>
+```
+
+[실측 키트](./index.mdx) 11번은 26개 조건이다. 별도 `test-radar-geo.zip`은 13개 조건이다. 추가 실측은 `native-notes/radar-lab-checks.md`에 둔다.

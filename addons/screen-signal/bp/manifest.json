@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]screen-signal-bp_v1.0.0",
+    "description": "v1.0.0 - Logs which script events fire while engine button IDs are pressed inside the player inventory and chest screens.",
+    "uuid": "8a4389ed-e8dc-49c5-b03f-b935a7396ea9",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    { "type": "data", "uuid": "a89ae245-5589-42fb-9006-12ab32c15c29", "version": [1, 0, 0] },
+    { "type": "script", "language": "javascript", "uuid": "6f44d9b2-857f-4b9f-82d4-5c2c0a009c6a", "entry": "scripts/main.js", "version": [1, 0, 0] }
+  ],
+  "dependencies": [
+    { "uuid": "43a79c2a-63f3-43c3-95ae-c33d0e72af8b", "version": [1, 0, 0] },
+    { "module_name": "@minecraft/server", "version": "2.12.0" }
+  ]
+}

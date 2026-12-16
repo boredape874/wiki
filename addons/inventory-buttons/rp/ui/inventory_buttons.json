@@ -1,0 +1,310 @@
+{
+  "namespace": "invbtn",
+  "button": {
+    "type": "toggle",
+    "toggle_name": "navigation_tab",
+    "toggle_on_button": "toggle.toggle_on",
+    "toggle_off_button": "toggle.toggle_off",
+    "radio_toggle_group": true,
+    "size": [
+      "100%",
+      18
+    ],
+    "layer": 2,
+    "focus_enabled": true,
+    "focus_magnet_enabled": true,
+    "sound_name": "random.click",
+    "sound_volume": 1,
+    "sound_pitch": 1,
+    "toggle_group_forced_index": "$code",
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.menu_select",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "button.menu_ok",
+        "mapping_type": "focused"
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "global",
+        "binding_name": "#is_creative_layout"
+      },
+      {
+        "binding_type": "global",
+        "binding_name": "#is_survival_layout"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+        "target_property_name": "#toggle_state"
+      }
+    ],
+    "checked_control": "default",
+    "unchecked_control": "default",
+    "checked_hover_control": "hover",
+    "unchecked_hover_control": "hover",
+    "checked_locked_control": "default",
+    "unchecked_locked_control": "default",
+    "checked_locked_hover_control": "hover",
+    "unchecked_locked_hover_control": "hover",
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.13,
+            0.2,
+            0.28
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.2,
+            0.45,
+            0.6
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "label": {
+          "type": "label",
+          "text": "$label",
+          "localize": false,
+          "layer": 2,
+          "color": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "restore": {
+    "type": "toggle",
+    "toggle_name": "navigation_tab",
+    "toggle_on_button": "toggle.toggle_on",
+    "toggle_off_button": "toggle.toggle_off",
+    "radio_toggle_group": true,
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "toggle_group_forced_index": 5,
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.menu_select",
+        "mapping_type": "global",
+        "consume_event": false
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "button.menu_ok",
+        "mapping_type": "global",
+        "consume_event": false
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "global",
+        "binding_name": "#is_creative_layout"
+      },
+      {
+        "binding_type": "global",
+        "binding_name": "#is_survival_layout"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+        "target_property_name": "#toggle_state"
+      }
+    ],
+    "checked_control": "blank",
+    "unchecked_control": "blank",
+    "checked_hover_control": "blank",
+    "unchecked_hover_control": "blank",
+    "checked_locked_control": "blank",
+    "unchecked_locked_control": "blank",
+    "checked_locked_hover_control": "blank",
+    "unchecked_locked_hover_control": "blank",
+    "controls": [
+      {
+        "blank": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      }
+    ]
+  },
+  "restorer": {
+    "type": "panel",
+    "size": [
+      1,
+      1
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "layer": 70,
+    "bindings": [
+      {
+        "binding_type": "global",
+        "binding_name": "#is_left_tab_search"
+      },
+      {
+        "binding_type": "global",
+        "binding_name": "#is_left_tab_construct"
+      },
+      {
+        "binding_type": "global",
+        "binding_name": "#is_left_tab_equipment"
+      },
+      {
+        "binding_type": "global",
+        "binding_name": "#is_left_tab_items"
+      },
+      {
+        "binding_type": "global",
+        "binding_name": "#is_left_tab_nature"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#is_left_tab_search or #is_left_tab_construct or #is_left_tab_equipment or #is_left_tab_items or #is_left_tab_nature))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "restore@invbtn.restore": {}
+      }
+    ]
+  },
+  "column": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      60,
+      "100%c"
+    ],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [
+      4,
+      0
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "button_0@invbtn.button": {
+          "$code": 101,
+          "$label": "Shop"
+        }
+      },
+      {
+        "gap_0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "button_1@invbtn.button": {
+          "$code": 102,
+          "$label": "Warp"
+        }
+      },
+      {
+        "gap_1": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "button_2@invbtn.button": {
+          "$code": 103,
+          "$label": "Quest"
+        }
+      },
+      {
+        "gap_2": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "button_3@invbtn.button": {
+          "$code": 104,
+          "$label": "Mail"
+        }
+      },
+      {
+        "gap_3": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "button_4@invbtn.button": {
+          "$code": 105,
+          "$label": "Party"
+        }
+      },
+      {
+        "gap_4": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "button_5@invbtn.button": {
+          "$code": 106,
+          "$label": "Settings"
+        }
+      },
+      {
+        "gap_5": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      }
+    ]
+  }
+}

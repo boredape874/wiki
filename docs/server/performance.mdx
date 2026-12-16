@@ -81,3 +81,5 @@ MS Learn의 `server.properties`에서 성능에 직접 닿는 키는 `max-player
 ## 클라이언트가 먼저 무거워진다
 
 블록 엔티티 약 5,000개를 틱하는 월드에서 서버 틱은 예산 50ms 의 20% 아래로 여유가 있었지만, 표시용 엔티티 1,000개와 커스텀 블록 모델 수천 개를 그리는 클라이언트가 렉을 일으켰다. 이런 규모에서는 서버보다 클라이언트 렌더링이 먼저 한도에 닿는다(출처: 비공개 조사).
+
+패킷을 직접 다루는 서버는 플레이어의 FPS를 물어보지 않고 알 수 있다. 클라이언트가 `ServerBoundDiagnostics`(315)를 약 1초에 1~2개 보내며, `AverageFramesPerSecond`와 밀리초 단위의 `AverageRenderTime`, `AverageInputTime`, `AverageClientSimTickTime`이 들어 있다. `{실측}` (Windows 1.26.71.1, 로컬 월드. 다른 플랫폼과 기본 설정에서도 보내는지는 `{미검증}`) 클라이언트가 보내는 값이므로 조작할 수 있다. 화면 효과를 줄이는 데만 쓰고 판정에는 쓰지 않는다.

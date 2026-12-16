@@ -1,0 +1,74 @@
+---
+title: Sharing content across three button states
+description: A two-column grid add-on comparing backgrounds and shared data, tester tree counts and press feedback
+sidebar_position: 4
+sources: [repo-guide, private-research, bedrock-samples, repo-jsonui-tester]
+---
+
+The [grid button list](./grid-button-list.mdx) changes only the background color across default, hover and press. Each state **instantiates** the same template separately, repeating the icon, name, description and progress bindings. This experiment keeps only the changing elements in the state branches. `{code}`
+
+<AddonDownload id="shared-grid" />
+
+Enable the behavior pack and its resource dependency in a test world. Use **Shared Grid Test** from Creative or `/give @s bwiki:shared_grid_test`. Select 10, 100, 500 or 2000 entries, then A, B or C. Clicking an item reports its number and zero-based response index in chat. Start with 10 and disable other server form packs for the first run.
+
+## Three variants
+
+| Mode | State-specific elements | Shared content |
+| --- | --- | --- |
+| A | A panel with background and content for each state | None |
+| B | One background image per state | Icon, name, detail, track and fill |
+| C | B plus a left rail on hover and press, and a smaller pressed background | Same as B. Only the window heading animates on entry |
+
+Make the three states and content **siblings** under the `controls` of `common.button`. Keep `collection_details` for `form_buttons` and the click mapping on the button itself. This shortened B fragment references templates in `ui/sglab.json`.
+
+```json
+{
+  "controls": [
+    { "default@sglab.surface": { "color": [0.282, 0.286, 0.29] } },
+    { "hover@sglab.surface": { "color": [0.184, 0.184, 0.184] } },
+    { "pressed@sglab.surface": { "color": [0.427, 0.427, 0.431] } },
+    { "icon@sglab.icon": {} },
+    { "name@sglab.name": {} },
+    { "desc@sglab.desc": {} },
+    { "bar_bg@sglab.bar_bg": {} },
+    { "bar@sglab.bar": {} }
+  ]
+}
+```
+
+A has one panel and six children per state. Including the button gives `1 + 3 × 7 = 22` controls. B has `1 + 3 + 5 = 9`. Each set has one icon binding, two each for name and detail and three for the bar. With one response binding on the button, A has 25 bindings and B and C have nine. `{code}`
+
+## Motion and input area
+
+C keeps the 100×30 cell and text positions fixed. A 2px vertical rail appears on hover. Pressing shrinks only the background from 98×28 to 96×26 and shifts it down 1px. The design keeps text still and gives a distinct pressed state even when touch skips hover. The heading slides left 8px over 0.18 seconds using `out_cubic` on window creation. Cells do not run individual animations. Use B for reduced motion.
+
+If hover changes a description, keep just that varying description in its state branch. Visibility changes alone do not restart an animation (ANI-37). Changing cell height in a scrolling list can also shift neighboring cells (ANI-13).
+
+## Tester results
+
+[JSON UI Tester](../../tools/jsonui-tester.mdx) `5615b8d`, vanilla sample `v1.26.50.4` (`46ba6ea`), 427×240, desktop and pocket models. Counts cover cell buttons and descendants, including hidden states and excluding window and scroll chrome. `{code}` (source: repo-jsonui-tester, bedrock-samples)
+
+| Items | A controls | B controls | C controls | A bindings | Bindings in B or C |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 220 | 90 | 110 | 250 | 90 |
+| 100 | 2,200 | 900 | 1,100 | 2,500 | 900 |
+| 500 | 11,000 | 4,500 | 5,500 | 12,500 | 4,500 |
+| 2,000 | 44,000 | 18,000 | 22,000 | 50,000 | 18,000 |
+
+B removes 59.1% of cell controls and 64% of bindings relative to A. C halves the control count. **Game frame times, memory and actual creation counts remain unmeasured.** Clipped grids may differ from [in-game observations](./index.mdx).
+
+- Across 24 combinations we checked every cell's text, icon path, bar ratio and geometry. Direct presses on the first, second, middle and last buttons returned the expected indexes. Scrolling and pointer hit testing remain untested.
+- On the first cell of the ten-item runs, hover and press preserved content positions. From 0 to 0.2 seconds in C the heading moved 8px and the first cell stayed still.
+- The tester reported COL-34 in all cases. Prior game reports vary by version. Open a short list after a long one and count the actual cells.
+
+```sh
+node scripts/check-shared-grid.mjs /path/to/json-ui-tester /path/to/bedrock-samples/resource_pack
+```
+
+## Next game tests
+
+1. Fix device, GUI scale and pack order. Warm up with 100 entries and alternate A→B→C and C→B→A at the same count. Record the longest opening frame, latency to first display and scroll frame times separately.
+2. Drag outside a pressed cell and scroll by touch. Check for unintended clicks, a rail left on the previous cell and the chat numbers for the first and last cells.
+3. Open 10 entries after 2,000. Look for empty cells and stale icons. Reproduce issues in B first. Like the original list this example disables cell focus, leaving controller navigation for a separate test.
+
+For late values in an otherwise responsive screen, measure sender delay separately as in the [HUD queue experiment](./hud-queue.mdx).

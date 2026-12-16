@@ -1,0 +1,28 @@
+{
+  "format_version": 2,
+
+  "header": {
+    "name": "[mcbe-dev-wiki]motion-lab-bp_v1.0.0",
+    "description": "v1.0.0 - Motion Lab. Use the test item for animated tabs or sneak and use for reduced motion.",
+    "uuid": "4f8f20bd-5c59-4ab3-b7e0-8a4c46c2fb0b",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+
+  "modules": [
+    {"type": "data", "uuid": "ebb75e2c-7bf6-4900-b1fa-456dd2e40127", "version": [1, 0, 0]},
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "be8ef305-d7e8-4f05-98c6-85377c700194",
+      "entry": "scripts/main.js",
+      "version": [1, 0, 0]
+    }
+  ],
+
+  "dependencies": [
+    {"uuid": "4b67f295-c000-422a-ac52-499cb9d22a89", "version": [1, 0, 0]},
+    {"module_name": "@minecraft/server", "version": "2.0.0"},
+    {"module_name": "@minecraft/server-ui", "version": "2.0.0"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]radar-plus-rp_v1.0.0",
+    "description": "v1.0.0 - radar-plus field trial. Use the test item in an isolated world.",
+    "uuid": "5d8630eb-302c-41ff-8bb4-74c6ccf6c64c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "070bd9b5-c59b-4b02-8084-edf2e6abd777",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

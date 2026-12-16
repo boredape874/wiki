@@ -1,0 +1,64 @@
+---
+title: Terrain and racing minimaps
+description: Compare Radar Lab surface sampling and two translucent racing courses with an experimental player renderer
+sidebar_position: 9
+sources: [private-research, repo-jsonui-tester, bedrock-samples, race-minimap]
+---
+
+**Races update dots on a prepared road image. Exploration samples the surrounding surface.** The default pack works hands free without changing player geometry. When the map ID is known, the HUD can also show the [picture of a filled map](../../rendering/attachables-and-items.mdx#showing-the-map-picture-in-json-ui).
+
+<AddonDownload id="radar-lab" />
+
+Enable both packs in a test world. Use the item from `/give @s bwiki:radar_lab_test` to cycle through synthetic A, B, terrain, held and off. Alternatively use the following commands.
+
+```mcfunction
+/scriptevent bwiki:radar demo_a
+/scriptevent bwiki:radar demo_b
+/scriptevent bwiki:radar terrain
+/scriptevent bwiki:radar held
+/scriptevent bwiki:radar status
+/scriptevent bwiki:radar off
+```
+
+## Live participants
+
+Use `scriptevent bwiki:course A 0 0` in the dedicated server console to lock the Overworld course at X=0, Z=0. Change it with `scriptevent bwiki:course B 32 0`. Only [Server events](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/scripteventsource?view=minecraft-bedrock-stable) are accepted. Sneak and use the item to join. Run `scriptevent bwiki:course unlock` to release the in-memory lock.
+
+1. In an unlocked world run `/scriptevent bwiki:radar race_a` at the center. The server script records a course and origin per dimension. `race_b` also resets the origin to the caller. Others run `/scriptevent bwiki:radar join`. Only the demos simulate four points.
+2. North is up. Your dot is cyan. Orange, pink and purple correspond to up to three peers per viewer. Off-map participants keep their slots while hidden. Leaving frees a slot. Rejoin after changing dimension.
+3. Move 32 blocks east, 32 north, 64 west and 65 east from the origin. Expect a quarter width right, a quarter up, the left boundary and a hidden dot. The viewer draws on top at overlaps.
+
+The square spans 128 blocks. The example creates no roads in the world. Edit normalized waypoints in `addons/radar-lab/bp/scripts/model.js` and run `node addons/radar-lab/tools/build.mjs` to rebuild grayscale translucent PNGs and JSON UI. Reject out-of-range coordinates before applying `round(90 × (0.5 + (position − origin) / span))` to each axis. Maximum rounding error per axis is 128/180 blocks. For production restrict course changes to operators and fix origins per race. Command users share one test configuration per dimension.
+
+## Surface samples
+
+[Dimension.getTopmostBlock](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable) supplies 9×9 surface samples four blocks apart. Snap to four-block centers, reuse overlaps and query nine columns every four ticks. At rest a full cycle takes nine batches, or 45 attempts per second per user at 20 TPS. Unknown samples are dark.
+
+Water and ice are blue, leaves dark green, grass and soil light green, sand ochre, snow white, lava orange and other blocks gray. Topmost block names can show canopies and roofs above caves. Vanilla exploration history, scale and colors differ. `held` gates the terrain HUD on the test item, compass or filled map in the main hand. Compare `off` while holding the same [native map](../../rendering/attachables-and-items.mdx).
+
+## HUD transport
+
+The supplied Magnificent Minimap illustrates title and subtitle reception with texture selection. Here one [setTitle](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/screendisplay?view=minecraft-bedrock-stable) call carries `R7:`, a mode letter, four two-digit X/Z pairs and optionally 81 terrain characters. `9999` hides a pin. Payload length is 20 or 101 ASCII characters. Check every four ticks and refresh unchanged values every 20. This competes with other titles and clears the title on exit. The status frame counter tracks server calls.
+
+`{code}` Tester `5615b8d` with samples `v1.26.50.4` checked 12 transitions across Desktop and Pocket, 427×240 and 320×180, starting from terrain, A and B. Use `coordinate * .011111111` with `#anchored_offset_value_x/y`. This tester interpreted `0.011111111` as zero. Move a zero-size parent and center the pin inside. Checks cover the 81 terrain texture keys and point positions. Actual clipping, refresh and frame costs need game testing.
+
+## Player renderer comparison
+
+Following the [race minimap research](../../guides/hud-server-data.mdx), Radar Geo adds synchronized properties and render controllers to BP and RP player definitions. `models/entity/player.geo.json` holds six dedicated planes and preserves the skin skeleton. Try `lift_60`, `lift_90`, `lift_120` and `lift_150` to calibrate the bones above an off-screen `live_player_renderer`. Pins use `1 + X + 91 × Z`, reserving zero for hidden. Use the default pack for terrain and held tests.
+
+Bones attached to the doll are drawn larger than the control and outside it. With a 44x44 control below the bottom edge of the screen, a course picture about 140 wide and four pins appeared at the top right. Only the edge of the screen cut the picture. `{measured}` (Windows 1.26.71.1, GUI 480x270, local world, one player, 1 try per case)
+
+- In both the plain and the Smooth build the pins ran along the road on courses A and B. In `race_a`, moving 32 blocks north, south, east and west moved the pin that way by about a quarter of the map width.
+- The bones did not appear in the third person world, on the inventory doll or on the pause screen doll, and nothing stayed after `off`.
+- The condition value in `scripts.animate` is used as a weight. Passing the course number 2 moved the bones twice as far, so compare it with `> 0`.
+- A positive `position` X on a bone is to the right on the screen.
+- Match the player definition to the game version. With the 1.26.50.4 definition on 1.26.71.1, errors such as `unhandled request for unknown variable 'variable.two_handed_map'` filled tens of thousands of log lines a minute. The 1.26.70.3 definition gave none.
+
+Skin types, sync delay, several players and conflicts with other player packs were not measured. `{unverified}` Treat synchronized properties as potentially visible to others. **Use Geo alone in a fresh local 1.26.70 series world.** It reads two definitions from sample revision `8f675ac` (v1.26.70.3) in an optional local build.
+
+```sh
+node scripts/check-radar-lab.mjs <json-ui-tester> <bedrock-samples/resource_pack>
+node addons/radar-lab/tools/build-geo.mjs <bedrock-samples-git>
+```
+
+[Kit 11](./index.mdx) has 26 cases. The separate `test-radar-geo.zip` has 13. See `native-notes/radar-lab-checks.md`.

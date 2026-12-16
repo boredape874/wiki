@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+
+  "header": {
+    "name": "[mcbe-dev-wiki]catalog-lab-rp_v1.0.0",
+    "description": "v1.0.0 - Compare label packing, progress displays and range selection with Catalog Lab Test.",
+    "uuid": "38d37640-9a02-48c9-a4b8-f992fd80958d",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+
+  "modules": [{"type": "resources", "uuid": "87aa3a80-ed74-4f2e-a2d4-ab31d494256c", "version": [1, 0, 0]}]
+}

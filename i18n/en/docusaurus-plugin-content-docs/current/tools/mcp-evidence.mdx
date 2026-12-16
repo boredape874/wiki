@@ -1,0 +1,50 @@
+---
+title: Comparing documentation and packs with MCP
+description: Configuring Microsoft Learn searches, choosing tools for models and UI, and recording evidence for AI tasks
+sidebar_position: 9
+sources: [private-research, ms-learn, blockbench-mcp-plugin]
+---
+
+Take the instruction to verify a declaration from the [task prompts](./ai-task-prompts.mdx) and split it into a search and a local check. The optional configuration below comes from official documentation. Check which servers and tools your client exposes.
+
+## A documentation-only example
+
+This is a `config.toml` example for [Codex MCP settings](https://developers.openai.com/codex/mcp/). Compare with any existing entry for the same server.
+
+```toml
+[mcp_servers.microsoft_learn]
+url = "https://learn.microsoft.com/api/mcp"
+enabled_tools = ["microsoft_docs_search", "microsoft_docs_fetch"]
+```
+
+The [Microsoft Learn developer reference](https://learn.microsoft.com/en-us/training/support/mcp-developer-reference) describes a Streamable HTTP server. Verify search and fetch in the connected client's tool list. For sample searches, check for `microsoft_code_sample_search` and add it to the allow list if needed. Use the names and arguments reported at connection time. Limit queries to public API names and target versions.
+
+## Test with a concrete question
+
+```text
+Investigate whether selection can be read after closing a form opened with ActionFormData.show.
+Search Microsoft Learn for ActionFormData, ActionFormResponse and FormResponse.
+Read each page. Record version, cancellation, selection type and inherited properties.
+Compare with local @minecraft/server-ui declarations and manifest. Tabulate differences.
+Prepare a blank observation table for button one, button two and closing the window.
+```
+
+| Input | Record | Bug to catch |
+| --- | --- | --- |
+| First button | Cancellation and raw selection | Ignoring a press because zero is falsy |
+| Second button | Selection and function called | Dispatching to the wrong handler after reordering |
+| Close | Cancellation, selection presence and side effects | Treating cancellation as a default press |
+
+If declarations and docs differ, keep both and check the target game. If the server is unavailable, inspect the official pages and local declarations directly and record that route.
+
+## Evidence by tool
+
+| Task | Tool and scope | Result |
+| --- | --- | --- |
+| Versions and APIs | Public Learn MCP search and local version check | URL, documentation version, declaration location and pack dependency |
+| Models | Inspect bones and pivots on a copy with [Blockbench MCP](./modeling.mdx) when available | Model ID, parent bone, pivot and exported JSON diff |
+| Screens | [JSON UI Tester](./jsonui-tester.mdx) and available browser tools | Pack order, GUI scale, predicted location and capture |
+| Game | Supported observation tools or manual play | Build, input, content log and actual response |
+| Review | Local Git diff restricted to target paths | Scope, generated files and rollback commit |
+
+Leave game observations blank if a tool only previews a screen. Scope model edits, world writes and publishing separately.

@@ -1,0 +1,482 @@
+{
+  "namespace": "bus",
+  "host": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "bus_latch": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "property_bag": {
+            "#saved": ""
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#saved",
+              "binding_condition": "visibility_changed"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.3s' * #hud_title_text_string) = 'V1:') and (not (#hud_title_text_string = #saved)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "bus_display": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            108,
+            100
+          ],
+          "color": [
+            0.035,
+            0.075,
+            0.12
+          ],
+          "layer": 20,
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            -8,
+            15
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.3s' * #saved) = 'V1:') and (not (#saved = 'V1:OFF')))",
+              "target_property_name": "#visible",
+              "source_control_name": "bus_latch"
+            }
+          ],
+          "controls": [
+            {
+              "SEQ": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  -27,
+                  -39
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('SEQ ' + (('%.6s' * #saved) - ('%.3s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "bus_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "HP": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  -27,
+                  -26
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('HP ' + (('%.9s' * #saved) - ('%.6s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "bus_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "MP": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  -27,
+                  -13
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('MP ' + (('%.12s' * #saved) - ('%.9s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "bus_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "QUEST": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  -27,
+                  0
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('QUEST ' + (('%.15s' * #saved) - ('%.12s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "bus_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "PARTY": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  -27,
+                  13
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('PARTY ' + (('%.18s' * #saved) - ('%.15s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "bus_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "COINS": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  -27,
+                  26
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('COINS ' + (('%.21s' * #saved) - ('%.18s' * #saved)))",
+                    "target_property_name": "#text",
+                    "source_control_name": "bus_latch"
+                  }
+                ]
+              }
+            },
+            {
+              "map": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  44,
+                  44
+                ],
+                "color": [
+                  0.13,
+                  0.26,
+                  0.32
+                ],
+                "layer": 1,
+                "offset": [
+                  26,
+                  -8
+                ],
+                "controls": [
+                  {
+                    "pin": {
+                      "type": "panel",
+                      "size": [
+                        0,
+                        0
+                      ],
+                      "use_anchored_offset": true,
+                      "controls": [
+                        {
+                          "dot": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "size": [
+                              4,
+                              4
+                            ],
+                            "color": [
+                              0.1,
+                              1,
+                              0.9
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(((('%.24s' * #saved) - ('%.21s' * #saved)) - 0) * .01)",
+                          "target_property_name": "#anchored_offset_value_x",
+                          "source_control_name": "bus_latch"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(((('%.27s' * #saved) - ('%.24s' * #saved)) - 0) * .01)",
+                          "target_property_name": "#anchored_offset_value_y",
+                          "source_control_name": "bus_latch"
+                        }
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "sub": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  41
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string",
+                    "binding_name_override": "#text"
+                  }
+                ]
+              }
+            },
+            {
+              "sidebar": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  59
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#objective_sidebar_name",
+                    "binding_name_override": "#text"
+                  }
+                ]
+              }
+            },
+            {
+              "boss0": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  72
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "boss_bars",
+                    "binding_name": "#bossName",
+                    "binding_name_override": "#text"
+                  }
+                ],
+                "collection_index": 0
+              }
+            },
+            {
+              "boss1": {
+                "type": "label",
+                "text": "#text",
+                "offset": [
+                  0,
+                  84
+                ],
+                "localize": false,
+                "layer": 6,
+                "color": [
+                  0.86,
+                  0.96,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "boss_bars",
+                    "binding_name": "#bossName",
+                    "binding_name_override": "#text"
+                  }
+                ],
+                "collection_index": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mapref": {
+    "type": "panel",
+    "size": [
+      86,
+      86
+    ],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [
+      -9,
+      16
+    ],
+    "layer": 21,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#raw"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((('%.3s' * #raw) = 'M1:') and (not (#raw = 'M1:off')))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            86,
+            86
+          ],
+          "color": [
+            0.11,
+            0.2,
+            0.32
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "ref": {
+          "type": "image",
+          "texture": "#texture",
+          "size": [
+            76,
+            76
+          ],
+          "layer": 2,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#raw = 'M1:control'))",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#raw - 'M1:')",
+              "target_property_name": "#texture"
+            }
+          ]
+        }
+      },
+      {
+        "known": {
+          "type": "image",
+          "texture": "textures/items/book_writable",
+          "size": [
+            60,
+            60
+          ],
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#raw"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#raw = 'M1:control')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

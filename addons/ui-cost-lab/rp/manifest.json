@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]ui-cost-lab-rp_v1.0.0",
+    "description": "v1.0.0 - Grids of 1024 cells with the same text and different bindings, chosen by the form title. Use with the behavior pack in an isolated world.",
+    "uuid": "fdbfb36d-ed75-4704-ba0c-4679773fbf46",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    { "type": "resources", "uuid": "15dd6d55-d6fc-48f2-9b97-d383461e36ae", "version": [1, 0, 0] }
+  ]
+}

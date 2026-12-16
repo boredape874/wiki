@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]motion-reset-rp_v1.0.0",
+    "description": "v1.0.0 - motion-reset comparison. Use the test item in a separate world.",
+    "uuid": "64dbaf8b-6e23-4b43-bfdc-f0ee3e787503",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5da61595-a2a4-4268-9d71-d20359a3dee2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

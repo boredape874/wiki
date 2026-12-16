@@ -1,0 +1,38 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]shared-grid-bp_v1.0.0",
+    "description": "v1.0.0 - Compare repeated faces, shared content and visual feedback with the Shared Grid Test item.",
+    "uuid": "5efc44cf-df6f-442b-a173-2ab70aff4efe",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a2014897-78e4-4e6f-8912-ed7dc9af9cf3",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "40da52c9-390e-4f9f-91ad-9c345e6a3a5c",
+      "entry": "scripts/main.js",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "da4efdcc-62e2-407c-b5c8-e8ea1daa8238",
+      "version": [1, 0, 0]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

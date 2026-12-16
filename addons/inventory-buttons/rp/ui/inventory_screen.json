@@ -1,0 +1,19 @@
+{
+  "namespace": "crafting",
+  "recipe_inventory_screen_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "invbtn_column@invbtn.column": {}
+          },
+          {
+            "invbtn_restorer@invbtn.restorer": {}
+          }
+        ]
+      }
+    ]
+  }
+}

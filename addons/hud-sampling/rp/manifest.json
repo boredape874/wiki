@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]hud-sampling-rp_v1.0.1",
+    "description": "v1.0.1 - hud-sampling comparison. Use the test item in a separate world.",
+    "uuid": "57756f08-d85c-458d-a0ce-2216a0494e6d",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a3803f31-f31e-410f-b4f8-dc606531a835",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

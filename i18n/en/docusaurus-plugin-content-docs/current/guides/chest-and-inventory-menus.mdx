@@ -343,6 +343,18 @@ Run `/scriptevent bwiki:hotbar_swap_buttons` to spawn an invisible chest entity 
 - A real literal starts with a dot (`.1`). `0.1` is 0 (EXP-27). Give `#clip_ratio` through a binding that reads a slot value. Fixed values left the bar empty.
 - `#hover_text` empties for about 50 to 100 ms on every slot press, so read data slots shown on screen through a BND-18 latch and test empty slots with `(#item_id_aux < 1)` (HOST-50).
 
+### Keeping slot numbers in sync across screens
+
+An example that bundles four entity menus generates the RP screens and a BP slot map in one build. The BP entry point selects a map by screen ID and passes it to that screen's setup function. The menu reads the durability bar's slot from `screen.slots.wear[0]` and the press marker's slot from `screen.buttons.press[0]`. Here `[0]` selects the first slot assigned to that name. The example's build tool supplies this map. `{code}` (source: private-research)
+
+After moving a slot, check the following in order. `{inferred}`
+
+1. Move the bar's slot in the screen definition and regenerate the RP and BP map together. Check that the data and button slots for the same screen ID do not overlap.
+2. Change only the bar value and inspect the actual slot named in the map. If a different slot changes, compare the builds and screen IDs of the deployed packs.
+3. If the slot is correct but durability stays unchanged, check when the script skips writes. The example skips the write only for a repeat of the previous step and calls `setItem` directly on the slot when the step changes. `{code}` (source: private-research) The value driving the bar can change while the item type and count stay the same.
+
+If just one icon goes missing, check how the RP was assembled. The example deduplicates ordinary files at the same path only when their bytes match. It merges each screen's `textures/item_texture.json` by key under `texture_data` and stops the build if two definitions for the same key differ after JSON serialization. `{code}` (source: private-research)
+
 ### Item icons (form method)
 
 - The `#item_id_aux` value is `numeric ID * 65536 + data value`, and the enchantment glint adds 32768 (ANI-06, ANI-23 `{unverified}`).

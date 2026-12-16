@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]radar-lab-bp_v1.0.0",
+    "description": "v1.0.0 - Radar Lab terrain sampling and course HUD. Use Radar Lab Test.",
+    "uuid": "f0ccb7cf-3dcc-47da-89ad-a5ac7bc8b451",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f84b01ee-7cc8-4093-8a52-5ed896118e3d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "64ad46a4-d4ec-482a-8faa-70c0622e594c",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b72f799f-471c-44a8-85e1-d90a97811ecd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

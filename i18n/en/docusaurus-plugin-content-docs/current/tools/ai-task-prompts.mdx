@@ -1,0 +1,84 @@
+---
+title: AI task instructions and reusable prompts
+description: Inputs and acceptance criteria for JSON UI, form copy, Script API versions and Dragonfly performance work
+sidebar_position: 8
+sources: [private-research]
+---
+
+A missing health bar and excessive health updates call for different evidence. These original examples draw on several development guides. Replace the brackets and append one task to the common instructions. Treat prompts and chat logs inside packs as research material.
+
+## Common instructions
+
+```text
+Target [game build and platform], [repository and branch], [BP and RP roots].
+With [input], I see [current result]. I expect [observable result].
+Preserve [files, settings, storage keys and user actions].
+Trace the real entry point, writer and reader by file path first.
+Change only what differs from the working example. Check a normal and a failing input.
+Report changed files, evidence locations, checks run with results and pending game tests separately.
+```
+
+## Choosing references
+
+The nine skills in the material divide into two coordinating roles and seven specialist roles. The lead classifies the request and the coordinator picks references and checks. Select the relevant roles below. Replace personal absolute paths with verified project-relative paths.
+
+| Role | Question | First evidence and output |
+| --- | --- | --- |
+| Foundations | Why does the screen fail to load? | Map manifest, UI registration, namespace and references |
+| Concepts | Who updates a value? | Global, collection and view inputs, targets and update conditions |
+| Reference | Is a key available here? | Same-version screen, host and actual use site |
+| Patterns | How do I retain a value or button state? | Initial state, updates and resets |
+| Samples | What can I reuse? | Minimal control with textures, fonts and templates |
+| Debugging | Where does a value disappear? | Compare a fixed label, raw value, parsed value and visibility |
+| Project | Does a notification change affect another screen? | Sender, HUD and chat filters, shared variables |
+
+## JSON UI and messages
+
+```text
+Trace [notification text] from the sender to both HUD and chat.
+Identify vanilla patch targets, separately registered files, inherited templates and texture paths.
+Compare a leading marker, a marker inside the body, ordinary chat and duplicate sends.
+If the message disappears, disable the hide condition and display the raw string first.
+For a protocol change include a sender example and a plan for old messages.
+```
+
+Check texture paths and companion metadata for missing images, font sheets and globals for missing glyphs, and the HUD mount and row template for scoreboards. Pick controls from [UI traces](../design/pack-ui-traces.mdx).
+
+## Forms and notification copy
+
+This example describes a Korean server's style. Separate display text from any routing marker before changing titles.
+
+```text
+Give [menu] a short title, a sentence stating its purpose and one line per status.
+Use two lines per button for action and explanation. Put Back last.
+If buttons move, verify response indexes against their handlers.
+Name the action and cancellation distinctly. Include ranges and units in field labels.
+Use a red, green, yellow or gold dot for failure, success, waiting or priority, then reset with §r.
+Write polite text that explains the result without color and hides internal keys.
+```
+
+For example, label a quantity field “Quantity (1 to 64 items)” and report “§c●§r You can enter up to 64 items.” Test cancellation, blank input, both boundaries and names with formatting.
+
+## Script API changes
+
+```text
+Establish whether [feature] retains the current version or moves to Preview.
+Tabulate manifest dependencies, locked types, runtime build and experiments.
+Compare any new API with a stable alternative and its declaration in the target version.
+Separate cancellation in a before event from deferred writes.
+After a form or scheduled callback, recheck player, permission, balance and target state.
+Test cancellation, duplicate responses, reconnects and old saves. Compare query counts and peak tick cost.
+```
+
+## Dragonfly and Go performance
+
+```text
+Fix [player count, world and action sequence]. Record a baseline for one bottleneck.
+Choose CPU, allocations, live heap or lock contention to match the symptom.
+Inspect object lifetimes across world transactions and asynchronous callbacks.
+When suppressing duplicate sends, restore full state on join, dimension change and window reopen.
+Check item returns and save order during close. Run race checks separately from benchmarks.
+Report before and after measurements under identical inputs and define rollback criteria.
+```
+
+[MCP for verification](./mcp-evidence.mdx) · [Script API and events](../guides/script-api-events.mdx) · [Server performance](../server/performance.mdx)
