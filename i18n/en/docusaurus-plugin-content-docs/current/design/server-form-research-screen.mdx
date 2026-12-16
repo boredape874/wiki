@@ -294,7 +294,7 @@ A mode that draws only a button list was placed in the same pack to see behavior
 - The open time and tab switching time of methods A to F were not measured.
 - Whether the radio toggles inside cells made by a grid or a factory are exclusive was not examined in this test (INP-35).
 - The configuration that also changes pages on the client ("Client pages" in section 8) was checked on mobile, but its opening time and page switching time were not measured.
-- Each time a form opens, the content log shows `JSON UI parse failure: The # sign cannot be used without quotes around it` (Windows 1.26.70.3). There were more lines with more server form router add-ons turned on together. The screens work and the cause is unknown.
+- Each time a form opens, the content log shows `JSON UI parse failure: The # sign cannot be used without quotes around it` (Windows 1.26.70.3). There were more lines with more server form router add-ons turned on together. The screens work. The router's `('#' + #title_text)` becomes a lone `#` while the title is empty, which raises the error. A prefix with a name character such as `#k` avoids it (EXP-58).
 - When Client pages opens, the content log has lines saying names such as `frsg_p0_1` and `frsg_p1_1` were not found (`JSON UI control name could not be resolved`, Windows 1.26.70.3). The page numbers work.
 - There is no numeric item ID table for 1.26.63. The apple of the item renderer version (section 8.1) shows as another item, so the numbers of the range from ID 852 need to be checked again in the game.
 
