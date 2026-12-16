@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Entity Timer and Delta Controls",
+    "description": "Melee timer and position delta observations",
+    "uuid": "7fa6458e-4f46-4369-b4a0-398c9645644c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "faf9ac74-3d66-4b0d-a871-380402702aa9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "dde8d38a-d7f7-4022-b583-6704bee193b1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

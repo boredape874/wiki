@@ -1,0 +1,237 @@
+{
+  "namespace": "boolean_probe",
+  "panel": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      10,
+      10
+    ],
+    "size": [
+      190,
+      100
+    ],
+    "layer": 120,
+    "controls": [
+      {
+        "precedence_left_label": {
+          "type": "label",
+          "text": "PAREN LEFT FALSE",
+          "localize": false,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            12
+          ],
+          "size": [
+            150,
+            12
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "precedence_left": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            166,
+            12
+          ],
+          "size": [
+            20,
+            12
+          ],
+          "layer": 3,
+          "visible": false,
+          "property_bag": {
+            "#gate": 1
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(((true or false) and false) and (#gate = 1))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "text": "ON",
+          "localize": false
+        }
+      },
+      {
+        "precedence_right_label": {
+          "type": "label",
+          "text": "PAREN RIGHT TRUE",
+          "localize": false,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            28
+          ],
+          "size": [
+            150,
+            12
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "precedence_right": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            166,
+            28
+          ],
+          "size": [
+            20,
+            12
+          ],
+          "layer": 3,
+          "visible": false,
+          "property_bag": {
+            "#gate": 1
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((true or (false and false)) and (#gate = 1))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "text": "ON",
+          "localize": false
+        }
+      },
+      {
+        "precedence_default_label": {
+          "type": "label",
+          "text": "UNPAREN DEFAULT FALSE",
+          "localize": false,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            44
+          ],
+          "size": [
+            150,
+            12
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "precedence_default": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            166,
+            44
+          ],
+          "size": [
+            20,
+            12
+          ],
+          "layer": 3,
+          "visible": false,
+          "property_bag": {
+            "#gate": 1
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((true or false and false) and (#gate = 1))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "text": "ON",
+          "localize": false
+        }
+      },
+      {
+        "always_visible_label": {
+          "type": "label",
+          "text": "ALWAYS VISIBLE",
+          "localize": false,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            60
+          ],
+          "size": [
+            150,
+            12
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "always_visible": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            166,
+            60
+          ],
+          "size": [
+            20,
+            12
+          ],
+          "layer": 3,
+          "visible": true,
+          "text": "ON",
+          "localize": false
+        }
+      },
+      {
+        "always_hidden_label": {
+          "type": "label",
+          "text": "ALWAYS HIDDEN",
+          "localize": false,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            76
+          ],
+          "size": [
+            150,
+            12
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "always_hidden": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            166,
+            76
+          ],
+          "size": [
+            20,
+            12
+          ],
+          "layer": 3,
+          "visible": false,
+          "text": "ON",
+          "localize": false
+        }
+      }
+    ]
+  }
+}

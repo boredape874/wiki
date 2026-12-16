@@ -1,0 +1,59 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.cpe.combo": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "stage_1": "v.attack_time > 0.0"
+            }
+          ]
+        },
+        "stage_1": {
+          "animations": [
+            "cpe_stage_1",
+            "cpe_window"
+          ],
+          "transitions": [
+            {
+              "stage_2": "query.any_animation_finished && v.attack_time > 0.0"
+            },
+            {
+              "default": "query.all_animations_finished"
+            }
+          ]
+        },
+        "stage_2": {
+          "animations": [
+            "cpe_stage_2",
+            "cpe_window"
+          ],
+          "transitions": [
+            {
+              "stage_3": "query.any_animation_finished && v.attack_time > 0.0"
+            },
+            {
+              "default": "query.all_animations_finished"
+            }
+          ]
+        },
+        "stage_3": {
+          "animations": [
+            "cpe_stage_3",
+            "cpe_window"
+          ],
+          "transitions": [
+            {
+              "stage_1": "query.any_animation_finished && v.attack_time > 0.0"
+            },
+            {
+              "default": "query.all_animations_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

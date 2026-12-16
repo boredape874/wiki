@@ -1,0 +1,754 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.6.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "structure-connection-controls",
+      "rows": {
+        "structure": [
+          {
+            "name": "fence",
+            "z": 2,
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "load": 1,
+            "immediate": [
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": true,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": true,
+                  "minecraft:connection_south": false
+                }
+              }
+            ],
+            "later": [
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": true,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": true,
+                  "minecraft:connection_south": false
+                }
+              }
+            ],
+            "standalone": {
+              "id": "minecraft:air",
+              "states": {}
+            }
+          },
+          {
+            "name": "pane",
+            "z": 5,
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "load": 1,
+            "immediate": [
+              {
+                "id": "minecraft:glass_pane",
+                "states": {
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": true,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:glass_pane",
+                "states": {
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": true,
+                  "minecraft:connection_south": false
+                }
+              }
+            ],
+            "later": [
+              {
+                "id": "minecraft:glass_pane",
+                "states": {
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": true,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:glass_pane",
+                "states": {
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": true,
+                  "minecraft:connection_south": false
+                }
+              }
+            ],
+            "standalone": {
+              "id": "minecraft:air",
+              "states": {}
+            }
+          },
+          {
+            "name": "wall_default",
+            "z": 8,
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "load": 1,
+            "immediate": [
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "short",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "none"
+                }
+              },
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "none",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "short"
+                }
+              }
+            ],
+            "later": [
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "short",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "none"
+                }
+              },
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "none",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "short"
+                }
+              }
+            ],
+            "standalone": {
+              "id": "minecraft:air",
+              "states": {}
+            }
+          },
+          {
+            "name": "wall_explicit",
+            "z": 11,
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "load": 1,
+            "immediate": [
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "short",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "none"
+                }
+              },
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "none",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "short"
+                }
+              }
+            ],
+            "later": [
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "short",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "none"
+                }
+              },
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "none",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "short"
+                }
+              }
+            ],
+            "standalone": {
+              "id": "minecraft:air",
+              "states": {}
+            }
+          }
+        ],
+        "stairs": [
+          {
+            "x": 8,
+            "side": "north",
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "after": [
+              {
+                "id": "scprobe:stair_north",
+                "states": {
+                  "minecraft:cardinal_direction": "north",
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false,
+                  "minecraft:vertical_half": "bottom",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": true
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              }
+            ]
+          },
+          {
+            "x": 13,
+            "side": "south",
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "after": [
+              {
+                "id": "scprobe:stair_south",
+                "states": {
+                  "minecraft:cardinal_direction": "south",
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false,
+                  "minecraft:vertical_half": "bottom",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": true,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:16:01:043 INFO] Pack Stack - [00] Structure Connection Controls (id: 31156076-d475-4ffd-8511-79470724edd8, version: 1.0.0) @ behavior_packs/structconnect70-1-e19d0394"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "structure-connection-controls",
+      "rows": {
+        "structure": [
+          {
+            "name": "fence",
+            "z": 2,
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "load": 1,
+            "immediate": [
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": true,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": true,
+                  "minecraft:connection_south": false
+                }
+              }
+            ],
+            "later": [
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": true,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": true,
+                  "minecraft:connection_south": false
+                }
+              }
+            ],
+            "standalone": {
+              "id": "minecraft:air",
+              "states": {}
+            }
+          },
+          {
+            "name": "pane",
+            "z": 5,
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "load": 1,
+            "immediate": [
+              {
+                "id": "minecraft:glass_pane",
+                "states": {
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": true,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:glass_pane",
+                "states": {
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": true,
+                  "minecraft:connection_south": false
+                }
+              }
+            ],
+            "later": [
+              {
+                "id": "minecraft:glass_pane",
+                "states": {
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": true,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:glass_pane",
+                "states": {
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": true,
+                  "minecraft:connection_south": false
+                }
+              }
+            ],
+            "standalone": {
+              "id": "minecraft:air",
+              "states": {}
+            }
+          },
+          {
+            "name": "wall_default",
+            "z": 8,
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "load": 1,
+            "immediate": [
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "short",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "none"
+                }
+              },
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "none",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "short"
+                }
+              }
+            ],
+            "later": [
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "short",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "none"
+                }
+              },
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "none",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "short"
+                }
+              }
+            ],
+            "standalone": {
+              "id": "minecraft:air",
+              "states": {}
+            }
+          },
+          {
+            "name": "wall_explicit",
+            "z": 11,
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "load": 1,
+            "immediate": [
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "short",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "none"
+                }
+              },
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "none",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "short"
+                }
+              }
+            ],
+            "later": [
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "short",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "none"
+                }
+              },
+              {
+                "id": "minecraft:cobblestone_wall",
+                "states": {
+                  "wall_block_type": "cobblestone",
+                  "wall_post_bit": true,
+                  "wall_connection_type_north": "none",
+                  "wall_connection_type_east": "none",
+                  "wall_connection_type_south": "none",
+                  "wall_connection_type_west": "short"
+                }
+              }
+            ],
+            "standalone": {
+              "id": "minecraft:air",
+              "states": {}
+            }
+          }
+        ],
+        "stairs": [
+          {
+            "x": 8,
+            "side": "north",
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "after": [
+              {
+                "id": "scprobe:stair_north",
+                "states": {
+                  "minecraft:cardinal_direction": "north",
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false,
+                  "minecraft:vertical_half": "bottom",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": true
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              }
+            ]
+          },
+          {
+            "x": 13,
+            "side": "south",
+            "before": [
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              },
+              {
+                "id": "minecraft:air",
+                "states": {}
+              }
+            ],
+            "after": [
+              {
+                "id": "scprobe:stair_south",
+                "states": {
+                  "minecraft:cardinal_direction": "south",
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false,
+                  "minecraft:vertical_half": "bottom",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": false,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              },
+              {
+                "id": "minecraft:oak_fence",
+                "states": {
+                  "wood_type": "oak",
+                  "minecraft:connection_north": true,
+                  "minecraft:connection_east": false,
+                  "minecraft:connection_west": false,
+                  "minecraft:connection_south": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:16:08:417 INFO] Pack Stack - [00] Structure Connection Controls (id: 31156076-d475-4ffd-8511-79470724edd8, version: 1.0.0) @ behavior_packs/structconnect70-1-e19d0394"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

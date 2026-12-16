@@ -1,0 +1,14 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cvc.comma": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [0, 0, 0]
+          "rotation": [0, 0, 45]
+        }
+      }
+    }
+  }
+}

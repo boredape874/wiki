@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "World Pack Resolution singular",
+    "description": "Dedicated world pack resolution controls",
+    "uuid": "69929563-2bdc-4efb-a529-5542ed0dbef2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "d30a794f-210a-43c4-8cd0-24a876bcdf11",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

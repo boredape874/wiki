@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:blend_premultiplied",
+      "materials": {
+        "default": "cec_premultiplied"
+      },
+      "textures": {
+        "default": "textures/cec/bands"
+      },
+      "geometry": {
+        "default": "geometry.cec.blend_premultiplied"
+      },
+      "render_controllers": [
+        "controller.render.cec_blend_premultiplied"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

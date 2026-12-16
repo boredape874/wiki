@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BDS Controller and Target Controls",
+    "description": "Independent console probes for state transitions and entity selection",
+    "uuid": "622d820f-ae3c-4a9f-b4e7-8c163e22055b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "523c98b6-d7ba-4b4d-b312-f89e30bf85c1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "b08e7e94-6fa9-4ff9-8fde-359e593a42ea",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

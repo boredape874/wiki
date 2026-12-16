@@ -1,0 +1,461 @@
+{
+  "api": "2.6.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "block-trait-controls",
+      "rows": {
+        "landings": [
+          {
+            "id": "plain",
+            "label": "west",
+            "start": {
+              "x": 2.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 2.125,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "plain",
+            "label": "north",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 4.125
+            },
+            "end": {
+              "x": 2.5,
+              "y": 200,
+              "z": 4.125
+            }
+          },
+          {
+            "id": "plain",
+            "label": "center",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 2.5,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "rotated",
+            "label": "west",
+            "start": {
+              "x": 6.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 6.125,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "rotated",
+            "label": "north",
+            "start": {
+              "x": 6.5,
+              "y": 203,
+              "z": 4.125
+            },
+            "end": {
+              "x": 6.5,
+              "y": 201,
+              "z": 4.125
+            }
+          },
+          {
+            "id": "rotated",
+            "label": "center",
+            "start": {
+              "x": 6.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 6.5,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "stone",
+            "label": "west",
+            "start": {
+              "x": 10.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 10.125,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "stone",
+            "label": "north",
+            "start": {
+              "x": 10.5,
+              "y": 203,
+              "z": 4.125
+            },
+            "end": {
+              "x": 10.5,
+              "y": 201,
+              "z": 4.125
+            }
+          },
+          {
+            "id": "stone",
+            "label": "center",
+            "start": {
+              "x": 10.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 10.5,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "air",
+            "label": "west",
+            "start": {
+              "x": 13.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 13.125,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "air",
+            "label": "north",
+            "start": {
+              "x": 13.5,
+              "y": 203,
+              "z": 4.125
+            },
+            "end": {
+              "x": 13.5,
+              "y": 200,
+              "z": 4.125
+            }
+          },
+          {
+            "id": "air",
+            "label": "center",
+            "start": {
+              "x": 13.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 13.5,
+              "y": 200,
+              "z": 4.5
+            }
+          }
+        ],
+        "support": [
+          {
+            "id": "re12:trait_stair",
+            "states": {
+              "minecraft:cardinal_direction": "south",
+              "minecraft:vertical_half": "bottom"
+            },
+            "immediate": "minecraft:torch",
+            "after": "minecraft:air"
+          },
+          {
+            "id": "re12:trait_no_support",
+            "states": {
+              "minecraft:cardinal_direction": "south",
+              "minecraft:vertical_half": "bottom"
+            },
+            "immediate": "minecraft:torch",
+            "after": "minecraft:torch"
+          },
+          {
+            "id": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            },
+            "immediate": "minecraft:torch",
+            "after": "minecraft:torch"
+          },
+          {
+            "id": "minecraft:air",
+            "states": {},
+            "immediate": "minecraft:torch",
+            "after": "minecraft:air"
+          }
+        ],
+        "entities": [
+          {
+            "requested": "re12:trait_clean",
+            "actual": "re12:trait_clean",
+            "health": 8
+          },
+          {
+            "requested": "re12:trait_unknown",
+            "actual": "re12:trait_unknown",
+            "health": 8
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 19:07:40:871 INFO] Pack Stack - [00] RE12 Block Trait Controls (id: ec24c80c-a526-4601-9c1c-1425949d9038, version: 1.0.0) @ behavior_packs/traits70-1-d4361afc"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "block-trait-controls",
+      "rows": {
+        "landings": [
+          {
+            "id": "plain",
+            "label": "west",
+            "start": {
+              "x": 2.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 2.125,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "plain",
+            "label": "north",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 4.125
+            },
+            "end": {
+              "x": 2.5,
+              "y": 200,
+              "z": 4.125
+            }
+          },
+          {
+            "id": "plain",
+            "label": "center",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 2.5,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "rotated",
+            "label": "west",
+            "start": {
+              "x": 6.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 6.125,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "rotated",
+            "label": "north",
+            "start": {
+              "x": 6.5,
+              "y": 203,
+              "z": 4.125
+            },
+            "end": {
+              "x": 6.5,
+              "y": 201,
+              "z": 4.125
+            }
+          },
+          {
+            "id": "rotated",
+            "label": "center",
+            "start": {
+              "x": 6.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 6.5,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "stone",
+            "label": "west",
+            "start": {
+              "x": 10.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 10.125,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "stone",
+            "label": "north",
+            "start": {
+              "x": 10.5,
+              "y": 203,
+              "z": 4.125
+            },
+            "end": {
+              "x": 10.5,
+              "y": 201,
+              "z": 4.125
+            }
+          },
+          {
+            "id": "stone",
+            "label": "center",
+            "start": {
+              "x": 10.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 10.5,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "air",
+            "label": "west",
+            "start": {
+              "x": 13.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 13.125,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "id": "air",
+            "label": "north",
+            "start": {
+              "x": 13.5,
+              "y": 203,
+              "z": 4.125
+            },
+            "end": {
+              "x": 13.5,
+              "y": 200,
+              "z": 4.125
+            }
+          },
+          {
+            "id": "air",
+            "label": "center",
+            "start": {
+              "x": 13.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 13.5,
+              "y": 200,
+              "z": 4.5
+            }
+          }
+        ],
+        "support": [
+          {
+            "id": "re12:trait_stair",
+            "states": {
+              "minecraft:cardinal_direction": "south",
+              "minecraft:vertical_half": "bottom"
+            },
+            "immediate": "minecraft:torch",
+            "after": "minecraft:air"
+          },
+          {
+            "id": "re12:trait_no_support",
+            "states": {
+              "minecraft:cardinal_direction": "south",
+              "minecraft:vertical_half": "bottom"
+            },
+            "immediate": "minecraft:torch",
+            "after": "minecraft:torch"
+          },
+          {
+            "id": "minecraft:stone",
+            "states": {
+              "stone_type": "stone"
+            },
+            "immediate": "minecraft:torch",
+            "after": "minecraft:torch"
+          },
+          {
+            "id": "minecraft:air",
+            "states": {},
+            "immediate": "minecraft:torch",
+            "after": "minecraft:air"
+          }
+        ],
+        "entities": [
+          {
+            "requested": "re12:trait_clean",
+            "actual": "re12:trait_clean",
+            "health": 8
+          },
+          {
+            "requested": "re12:trait_unknown",
+            "actual": "re12:trait_unknown",
+            "health": 8
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 19:07:50:813 INFO] Pack Stack - [00] RE12 Block Trait Controls (id: ec24c80c-a526-4601-9c1c-1425949d9038, version: 1.0.0) @ behavior_packs/traits70-1-d4361afc"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

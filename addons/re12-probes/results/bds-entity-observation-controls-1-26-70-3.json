@@ -1,0 +1,1130 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "entity-observation-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "relocate": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "start": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 3.5
+                },
+                "end": {
+                  "x": 5.5,
+                  "y": 200,
+                  "z": 3.5
+                },
+                "sameReplacementId": false,
+                "immediate": {
+                  "stay": {
+                    "x": 2.5,
+                    "y": 200,
+                    "z": 5.5
+                  },
+                  "moved": {
+                    "x": 5.5,
+                    "y": 200,
+                    "z": 3.5
+                  },
+                  "replacement": {
+                    "x": 5.5,
+                    "y": 200,
+                    "z": 7.5
+                  },
+                  "oldStillPresent": false
+                }
+              },
+              {
+                "afterTwo": {
+                  "stay": {
+                    "x": 2.5,
+                    "y": 200,
+                    "z": 5.5
+                  },
+                  "moved": {
+                    "x": 5.5,
+                    "y": 200,
+                    "z": 3.5
+                  },
+                  "replacement": {
+                    "x": 5.5,
+                    "y": 200,
+                    "z": 7.5
+                  },
+                  "oldStillPresent": false
+                }
+              }
+            ]
+          },
+          "impulse": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "mode": "none",
+                "step": 0,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 0,
+                "applied": true,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 0,
+                "applied": true,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 13.5
+                }
+              },
+              {
+                "mode": "none",
+                "step": 1,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 1,
+                "applied": false,
+                "before": {
+                  "x": 0.15000009536743164,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.15000009536743164,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.6500000953674316,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 1,
+                "applied": true,
+                "before": {
+                  "x": 0.15000009536743164,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.15000009536743164,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.6500000953674316,
+                  "y": 200,
+                  "z": 13.5
+                }
+              },
+              {
+                "mode": "none",
+                "step": 2,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 2,
+                "applied": false,
+                "before": {
+                  "x": 0.08190011978149414,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.08190011978149414,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.731900215148926,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 2,
+                "applied": true,
+                "before": {
+                  "x": 0.23189997673034668,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.23189997673034668,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.8819000720977783,
+                  "y": 200,
+                  "z": 13.5
+                }
+              },
+              {
+                "mode": "none",
+                "step": 3,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 3,
+                "applied": false,
+                "before": {
+                  "x": 0.04471731185913086,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.04471731185913086,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.7766175270080566,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 3,
+                "applied": true,
+                "before": {
+                  "x": 0.27661752700805664,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.27661752700805664,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 3.158517599105835,
+                  "y": 200,
+                  "z": 13.5
+                }
+              },
+              {
+                "mode": "none",
+                "step": 4,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 4,
+                "applied": false,
+                "before": {
+                  "x": 0.02441573143005371,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.02441573143005371,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.8010332584381104,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 4,
+                "applied": true,
+                "before": {
+                  "x": 0.30103302001953125,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.30103302001953125,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 3.459550619125366,
+                  "y": 200,
+                  "z": 13.5
+                }
+              }
+            ]
+          },
+          "hurt": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "cancel": false,
+                "initial": 20,
+                "applied": true,
+                "health": 17,
+                "trace": [
+                  {
+                    "phase": "before",
+                    "tick": 69,
+                    "damage": 3,
+                    "cause": "magic",
+                    "cancel": false
+                  },
+                  {
+                    "phase": "after",
+                    "tick": 69,
+                    "damage": 3,
+                    "cause": "magic"
+                  }
+                ]
+              },
+              {
+                "cancel": true,
+                "initial": 20,
+                "applied": true,
+                "health": 20,
+                "trace": [
+                  {
+                    "phase": "before",
+                    "tick": 71,
+                    "damage": 3,
+                    "cause": "magic",
+                    "cancel": true
+                  }
+                ]
+              }
+            ]
+          },
+          "range": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "origin": {
+                  "x": 8.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "minDistance": 0,
+                "maxDistance": 2,
+                "matched": [
+                  0,
+                  1,
+                  2
+                ],
+                "positions": [
+                  {
+                    "x": 8.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 11,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 12.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 13,
+                    "y": 200,
+                    "z": 9.5
+                  }
+                ]
+              },
+              {
+                "origin": {
+                  "x": 8.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "minDistance": 2,
+                "maxDistance": 4,
+                "matched": [
+                  2,
+                  3,
+                  4
+                ],
+                "positions": [
+                  {
+                    "x": 8.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 11,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 12.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 13,
+                    "y": 200,
+                    "z": 9.5
+                  }
+                ]
+              },
+              {
+                "origin": {
+                  "x": 8.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "minDistance": 0,
+                "maxDistance": 4,
+                "matched": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "positions": [
+                  {
+                    "x": 8.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 11,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 12.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 13,
+                    "y": 200,
+                    "z": 9.5
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:44:49:595 INFO] Pack Stack - [00] Entity Observation Controls (id: de663b4e-d5a5-47f0-95a6-368fda92fe5c, version: 1.0.0) @ behavior_packs/eoc70-1-9dbe0870"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "entity-observation-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "relocate": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "start": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 3.5
+                },
+                "end": {
+                  "x": 5.5,
+                  "y": 200,
+                  "z": 3.5
+                },
+                "sameReplacementId": false,
+                "immediate": {
+                  "stay": {
+                    "x": 2.5,
+                    "y": 200,
+                    "z": 5.5
+                  },
+                  "moved": {
+                    "x": 5.5,
+                    "y": 200,
+                    "z": 3.5
+                  },
+                  "replacement": {
+                    "x": 5.5,
+                    "y": 200,
+                    "z": 7.5
+                  },
+                  "oldStillPresent": false
+                }
+              },
+              {
+                "afterTwo": {
+                  "stay": {
+                    "x": 2.5,
+                    "y": 200,
+                    "z": 5.5
+                  },
+                  "moved": {
+                    "x": 5.5,
+                    "y": 200,
+                    "z": 3.5
+                  },
+                  "replacement": {
+                    "x": 5.5,
+                    "y": 200,
+                    "z": 7.5
+                  },
+                  "oldStillPresent": false
+                }
+              }
+            ]
+          },
+          "impulse": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "mode": "none",
+                "step": 0,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 0,
+                "applied": true,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 0,
+                "applied": true,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 13.5
+                }
+              },
+              {
+                "mode": "none",
+                "step": 1,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 1,
+                "applied": false,
+                "before": {
+                  "x": 0.15000009536743164,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.15000009536743164,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.6500000953674316,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 1,
+                "applied": true,
+                "before": {
+                  "x": 0.15000009536743164,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.15000009536743164,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.6500000953674316,
+                  "y": 200,
+                  "z": 13.5
+                }
+              },
+              {
+                "mode": "none",
+                "step": 2,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 2,
+                "applied": false,
+                "before": {
+                  "x": 0.08190011978149414,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.08190011978149414,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.731900215148926,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 2,
+                "applied": true,
+                "before": {
+                  "x": 0.23189997673034668,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.23189997673034668,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.8819000720977783,
+                  "y": 200,
+                  "z": 13.5
+                }
+              },
+              {
+                "mode": "none",
+                "step": 3,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 3,
+                "applied": false,
+                "before": {
+                  "x": 0.04471731185913086,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.04471731185913086,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.7766175270080566,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 3,
+                "applied": true,
+                "before": {
+                  "x": 0.27661752700805664,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.27661752700805664,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 3.158517599105835,
+                  "y": 200,
+                  "z": 13.5
+                }
+              },
+              {
+                "mode": "none",
+                "step": 4,
+                "applied": false,
+                "before": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                }
+              },
+              {
+                "mode": "single",
+                "step": 4,
+                "applied": false,
+                "before": {
+                  "x": 0.02441573143005371,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.02441573143005371,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 2.8010332584381104,
+                  "y": 200,
+                  "z": 11.5
+                }
+              },
+              {
+                "mode": "repeat",
+                "step": 4,
+                "applied": true,
+                "before": {
+                  "x": 0.30103302001953125,
+                  "y": 0,
+                  "z": 0
+                },
+                "immediate": {
+                  "x": 0.30103302001953125,
+                  "y": 0,
+                  "z": 0
+                },
+                "position": {
+                  "x": 3.459550619125366,
+                  "y": 200,
+                  "z": 13.5
+                }
+              }
+            ]
+          },
+          "hurt": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "cancel": false,
+                "initial": 20,
+                "applied": true,
+                "health": 17,
+                "trace": [
+                  {
+                    "phase": "before",
+                    "tick": 69,
+                    "damage": 3,
+                    "cause": "magic",
+                    "cancel": false
+                  },
+                  {
+                    "phase": "after",
+                    "tick": 69,
+                    "damage": 3,
+                    "cause": "magic"
+                  }
+                ]
+              },
+              {
+                "cancel": true,
+                "initial": 20,
+                "applied": true,
+                "health": 20,
+                "trace": [
+                  {
+                    "phase": "before",
+                    "tick": 71,
+                    "damage": 3,
+                    "cause": "magic",
+                    "cancel": true
+                  }
+                ]
+              }
+            ]
+          },
+          "range": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "origin": {
+                  "x": 8.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "minDistance": 0,
+                "maxDistance": 2,
+                "matched": [
+                  0,
+                  1,
+                  2
+                ],
+                "positions": [
+                  {
+                    "x": 8.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 11,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 12.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 13,
+                    "y": 200,
+                    "z": 9.5
+                  }
+                ]
+              },
+              {
+                "origin": {
+                  "x": 8.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "minDistance": 2,
+                "maxDistance": 4,
+                "matched": [
+                  2,
+                  3,
+                  4
+                ],
+                "positions": [
+                  {
+                    "x": 8.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 11,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 12.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 13,
+                    "y": 200,
+                    "z": 9.5
+                  }
+                ]
+              },
+              {
+                "origin": {
+                  "x": 8.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "minDistance": 0,
+                "maxDistance": 4,
+                "matched": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "positions": [
+                  {
+                    "x": 8.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 10.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 11,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 12.5,
+                    "y": 200,
+                    "z": 9.5
+                  },
+                  {
+                    "x": 13,
+                    "y": 200,
+                    "z": 9.5
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:44:56:296 INFO] Pack Stack - [00] Entity Observation Controls (id: de663b4e-d5a5-47f0-95a6-368fda92fe5c, version: 1.0.0) @ behavior_packs/eoc70-1-9dbe0870"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

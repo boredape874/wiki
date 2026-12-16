@@ -1,0 +1,18 @@
+{
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "re12_board@re12_ui.board": {}
+          },
+          {
+            "re12_hudlab_board@re12_hudlab.board": {}
+          }
+        ]
+      }
+    ]
+  }
+}

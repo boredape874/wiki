@@ -1,0 +1,155 @@
+{
+  "version": "1.26.65.1",
+  "api": "2.6.0",
+  "runs": [
+    {
+      "run": 1,
+      "rows": {
+        "connection": {
+          "before": [
+            {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            },
+            {}
+          ],
+          "placed": [
+            {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            },
+            {}
+          ],
+          "removed": [
+            {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            },
+            {}
+          ]
+        },
+        "liquid": [
+          {
+            "type": "re12:neighbor_allow",
+            "can": true,
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "re12:neighbor_deny",
+            "can": false,
+            "before": false,
+            "error": "Block type cannot be waterlogged.",
+            "after": false
+          }
+        ],
+        "redstone": {
+          "initial": [
+            [
+              "re12:neighbor_red0",
+              0
+            ]
+          ],
+          "powered": [
+            [
+              "re12:neighbor_red1",
+              15
+            ],
+            [
+              "re12:neighbor_red0",
+              15
+            ]
+          ],
+          "removed": [
+            [
+              "re12:neighbor_red0",
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": 2,
+      "rows": {
+        "connection": {
+          "before": [
+            {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            },
+            {}
+          ],
+          "placed": [
+            {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": true,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            },
+            {}
+          ],
+          "removed": [
+            {
+              "minecraft:connection_north": false,
+              "minecraft:connection_east": false,
+              "minecraft:connection_west": false,
+              "minecraft:connection_south": false
+            },
+            {}
+          ]
+        },
+        "liquid": [
+          {
+            "type": "re12:neighbor_allow",
+            "can": true,
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "re12:neighbor_deny",
+            "can": false,
+            "before": false,
+            "error": "Block type cannot be waterlogged.",
+            "after": false
+          }
+        ],
+        "redstone": {
+          "initial": [
+            [
+              "re12:neighbor_red0",
+              0
+            ]
+          ],
+          "powered": [
+            [
+              "re12:neighbor_red0",
+              15
+            ],
+            [
+              "re12:neighbor_red1",
+              15
+            ]
+          ],
+          "removed": [
+            [
+              "re12:neighbor_red0",
+              0
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "evidenceType": "BDS runtime capture",
+  "blockFormat": "1.26.60",
+  "observationWaitTicks": 5
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client screen controls RP",
+    "uuid": "5d0a7c3e-92b4-4e18-8f6d-1b7c9a2e4f03",
+    "description": "Chat, tooltip, scroll, transition, and title controls",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5d0a7c3e-92b4-4e18-8f6d-1b7c9a2e4f04",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

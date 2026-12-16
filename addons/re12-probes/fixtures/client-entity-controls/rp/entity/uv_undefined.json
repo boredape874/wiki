@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:uv_undefined",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/bands"
+      },
+      "geometry": {
+        "default": "geometry.cec.uv_undefined"
+      },
+      "render_controllers": [
+        "controller.render.cec_uv_undefined"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

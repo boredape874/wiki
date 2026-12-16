@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 command state",
+    "description": "Isolated command semantics probe",
+    "uuid": "11aaf652-97ed-4f95-9249-12032ccf406e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "acdaa752-9437-49d9-9623-e85746bb23b4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "f81406fb-8966-426d-832e-99d658062773",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

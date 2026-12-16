@@ -99,6 +99,7 @@ BP 컨트롤러는 `on_entry`와 `on_exit`에 슬래시 명령(`/say hi`), 엔�
 ## 마지막 프레임 유지와 깜빡임
 
 - hold-on-last-frame은 불안정하다. 모든 본의 마지막 키프레임을 선형으로 하면 된다는 보고가 있고, `loop: "hold_on_last_frame"`이 마지막 자세를 유지한다.
+- `entity.playAnimation`에서 `stopExpression`을 생략하면 길이 없는 `loop` 애니메이션과 1초짜리 `hold_on_last_frame`이 약 5초 뒤 원래 자세로 돌아와 있었고, `stopExpression: "0"`을 주면 그 자세가 남았다. `animation_length`를 1000000으로 한 `hold_on_last_frame`은 생략해도 17초 뒤까지 남았다 `{실측}`([실측 기록](../design/content-rendering-claims.mdx#16-엔티티-머티리얼과-애니메이션의-화면-대조), 2026-12-16 Windows 1.26.71.1).
 - 루프 애니메이션 끝에서 기본 자세로 튀면 첫 키프레임과 마지막 키프레임을 같게 하고(본이 시작 자세로 돌아와야 한다) 마지막 키프레임을 smooth가 아닌 linear로 한다.
 - 상태 사이에 간격이 있으면 컨트롤러 전환에서도 같은 깜빡임이 생기니 대기 끝 자세와 공격 끝 자세가 같은지 확인한다.
 - 마지막 타임스탬프에 키프레임이 없으면 눕기 루프 중 엔티티가 사라졌다. `animation_length`에 같은 키프레임을 추가한다.

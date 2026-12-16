@@ -58,6 +58,7 @@ playsound random.glass @a ~ ~ ~
 
 - Scoreboard timers, movement detection, player join/death/respawn detection and entity counters are covered by the wiki commands section (mcfunctions, scoreboard-timers, on-player-death and so on).
 - Play an animation with `/playanimation @p <anim> <next_state> <blend_out_time> "<stop_expression>" <controller>` and set a variable with the stop expression (for example `playanimation @s animation.first_person.attack_rotation_item x 900 "v.attack_time=1;"`).
+  - In Mojang's public `v1.26.70.3` samples, the player entity maps the alias `first_person_attack_rotation_item` to `animation.player.first_person.attack_rotation_item`. The command example above uses a name with the `player` segment omitted. The corresponding normal and VR branches reference `first_person_attack_rotation` and `first_person_vr_attack_rotation`, respectively. The two public animation files checked contain no definition for the `_item` target. These files establish the public alias mapping and the references in those branches. Command-name compatibility and playback remain unverified. [Player entity](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/entity/player.entity.json#L146) · [Controller](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/animation_controllers/player.animation_controllers.json#L78-L90) · [Player animations](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/animations/player.animation.json) · [Humanoid animations](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/animations/humanoid.animation.json)
 - Force aggro: `damage @s 0 entity_attack entity <target>` (melee only).
 - Restrict movement: `/inputpermission set <player> movement disabled`. Hide the horse health bar: `/hud @s hide horse_health` (restore with `/hud @s reset horse_health`).
 - Give equipment: `replaceitem entity @s slot.armor.feet 1 id`, `/loot replace entity @s slot.armor.chest 0 loot "..."`. Item locking is the `item_lock` mode `lock_in_slot`. `/replaceitem entity @a slot.weapon.mainhand 0 keep air` succeeds only when the hand is empty, so it can detect an empty main hand. A suggested method puts a marker item with `keep`, tags the players for whom it succeeded, then removes the marker `{unverified}`.
@@ -72,6 +73,13 @@ playsound random.glass @a ~ ~ ~
 - `/camera @s fade ...` can cover the screen with a solid color. Updating `/camera` every tick looks choppy to players who are not the host, and curved movement is only the spline mode. Using `camera ... facing @s` together with `execute at @s` made the screen flicker in one case (unresolved).
 - Game rule facts: turning off `dofiretick` also stops fire caused by lightning, and turning off `showtags` hides the locked item indicator. A day is 24000 ticks.
 - `/spreadplayers` makes a safe random teleport. The result placed by `/place feature minecraft:coal_ore_feature` sometimes does not show until the world is reopened. Commands alone cannot make particles that look different per player.
+
+- In Bedrock, `c=-1` selects the farthest matching entity from the command's execution position. Narrow the candidates first with `type` or `tag`. The [1.21.111 changelog](https://www.minecraft.net/en-us/article/the-copper-age---minecraft--bedrock-edition-1-21-111-changelog) records the fix for selecting the wrong entity. On Windows BDS 1.26.70.3, two armor stands with the same tag were 3 and 10 blocks from the command origin. `/testfor` returned a success count of 1 for both `c=1` and `c=-1`. A tag command using the same selector identified the nearer and farther entity, respectively.
+- On Windows 1.26.70.3, `execute positioned ^ ^ ^100000 facing <coordinates>` computed rotation without moving an entity into the distant execution position. Two horizontal directions returned the same rotations at 10 and 100,000 blocks. This does not establish an error bound for arbitrary angles.
+- Count both ends on every axis when calculating a `/fill` volume. On Windows 1.26.70.3, the command changed all 32,768 blocks at the limit and changed none for a 32,769-block volume. Both regions were loaded. For larger operations, check chunk loading and the volume limit separately before splitting the region. [Measurements](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+- Two fresh flat worlds on Windows BDS 1.26.65.1 reproduced the boundary. After a one-block control at Y=80 in the loaded area, the console reported 32,768 blocks filled for a 16×128×16 region and rejected a 9×331×11 region with a volume error. A subsequent dirt-only replacement with glass counted 32,670 and 99 blocks across the two parts of the rejected region. Every target was still dirt after the failed command. [BDS console results](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-fill-limit-1-26-65-1.json)
+
+- **`/xp` observation on Windows 1.26.70.3.** The player started at level/progress `0/0`. Running `/xp 1L @s` gave `1/0`. At that point, `/xp -1 @s` failed with the raw key `commands.xp.failure.widthdrawXp`, and the HUD stayed at level 1. `/xp -1L @s` restored `0/0`. In a separate run, client attributes read `0/0 → 0/0` after `/xp -1L @s`, `0/0 → 1/0` after `/xp 1L @s`, and `1/0 → 0/0` after `/xp -2L @s`. The two negative edge inputs have attribute readings only because separate command responses were not captured. XP was verified at exactly zero before the world was saved and exited normally. The bare negative failure is a single observation at zero progress. [Microsoft Learn `/xp`](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/xp?view=minecraft-bedrock-stable)
 
 ## 4. Case study: drawing damage numbers with particles
 
@@ -297,3 +305,53 @@ The enums in the official JSON (1.26.50.4) are as follows `{vanilla}`.
 ## 8. Full reference
 
 The command list and introduction documents are included as MS Learn original excerpts in the [command list](./reference/commands-1.mdx).
+
+### A rawtext selector with no target inside translation arguments
+
+In a dedicated, pack-free Windows Bedrock 1.26.70.3 test world, the format string was supplied inline to `translate` and `with` contained a `rawtext` object. Four literal arguments first confirmed the formatting order. The second argument was then replaced by a selector. A matching selector put the name in the second position. With no match, that argument was omitted, `BRAVO` and `CHARLIE` shifted left, and the final `%4` appeared literally.
+
+Run these commands as a player in a dedicated test world. `EMPTY_OK` appears when no player has the `rawtext_probe_absent` tag. The example uses a generic tag and `@s` to reproduce the comparison.
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"FORMAT [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"text":"MID"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+/execute if entity @s run tellraw @s {"rawtext":[{"text":"SELF_OK"}]}
+/execute unless entity @a[tag=rawtext_probe_absent] run tellraw @s {"rawtext":[{"text":"EMPTY_OK"}]}
+/tellraw @s {"rawtext":[{"translate":"MATCH [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"selector":"@s"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+/tellraw @s {"rawtext":[{"translate":"EMPTY [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"selector":"@a[tag=rawtext_probe_absent]"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+```
+
+```text
+FORMAT [ALPHA][MID][BRAVO][CHARLIE]
+SELF_OK
+EMPTY_OK
+MATCH [ALPHA][<test player name redacted>][BRAVO][CHARLIE]
+EMPTY [ALPHA][BRAVO][CHARLIE][%4]
+```
+
+The observation covers this build's inline format and object-form `with`. Translation keys and array-form `with` remain untested.
+
+### Index zero in an inline rawtext format
+
+In Windows Bedrock 1.26.70.3 chat, the three commands below used the same string array. The outputs were `IDX0 [%0]`, `IDX1 [ALPHA]`, and `IDX2 [BRAVO]`, respectively. The zero index selected no argument and displayed the literal single-percent token `%0`. This test used fixed inline strings. [Microsoft Learn rawtext format](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson)
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"IDX0 [%%0]","with":["ALPHA","BRAVO"]}]}
+/tellraw @s {"rawtext":[{"translate":"IDX1 [%%1]","with":["ALPHA","BRAVO"]}]}
+/tellraw @s {"rawtext":[{"translate":"IDX2 [%%2]","with":["ALPHA","BRAVO"]}]}
+```
+
+### Choosing an argument by score
+
+With `translate` set to `%%%%s` (four percent signs and `s`) and a score in the first slot of `with`, the score picks which of the following slots is shown. In `tellraw` and `titleraw title` on Windows Bedrock 1.26.71.1, scores 1, 2, and 3 gave `ALPHA`, `BRAVO`, and `CHARLIE`. Score 4 has no slot to pick, and `tellraw` showed `%4` as is. Score 0 picks none of the following slots and shows only `0`, so add 1 to a score that counts from 0. With `%%s` the score itself is shown.
+
+```mcfunction
+/scoreboard objectives add pick dummy
+/scoreboard players set choice pick 2
+/titleraw @s title {"rawtext":[{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"choice","objective":"pick"}},{"text":"ALPHA"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+```
+
+Putting the same structure in each slot picks one entry by two scores. Row 2 and column 1 gave `B1`, row 2 and column 3 gave `B3`, and row 1 and column 3 gave `A3` (measured with three columns).
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"row","objective":"pick"}},{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"col","objective":"pick"}},{"text":"A1"},{"text":"A2"}]}},{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"col","objective":"pick"}},{"text":"B1"},{"text":"B2"}]}}]}}]}
+```

@@ -1,0 +1,77 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "etc:gated",
+      "is_summonable": true,
+      "properties": {
+        "etc:timer": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {},
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.8
+      },
+      "minecraft:movement": {
+        "value": 0.25
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {},
+      "minecraft:timer": {
+        "looping": false,
+        "time": 5,
+        "time_down_event": {
+          "event": "etc:timer",
+          "target": "self"
+        }
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": false,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "etc_target"
+            },
+            "max_dist": 6
+          }
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 2,
+        "attack_once": true,
+        "track_target": true
+      }
+    },
+    "events": {
+      "etc:timer": {
+        "set_property": {
+          "etc:timer": true
+        },
+        "add": {
+          "component_groups": [
+            "etc:armed"
+          ]
+        }
+      }
+    },
+    "component_groups": {
+      "etc:armed": {
+        "minecraft:attack": {
+          "damage": 3
+        }
+      }
+    }
+  }
+}

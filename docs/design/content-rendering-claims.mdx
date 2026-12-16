@@ -102,7 +102,7 @@ sources:
 |---|---|---|---|
 | 본 이름 대소문자 | 어태처블 본 `Head`와 `head`(피벗 `[0, 24, 0]`)에 얼굴 앞 막대, 고개를 위아래로 | 둘 다 고개를 따라 움직임 | items |
 
-- 결합(`binding`)을 쓴 어태처블은 1.12.0 지오메트리에서 상자가 발밑(루트)에 그려졌다. 1.16.0으로 고친 뒤에는 `'rightitem'` 문자열 결합과 `q.item_slot_to_bone_name(c.item_slot)` 결합 모두 상자를 화면에서 찾지 못했고 로그도 없었다. 그래서 문자열 결합, 어태처블 `uv_anim`, 어태처블 `pre_animation`의 `loop`와 `slot.hotbar` 조회는 판단하지 못했고 애드온에서 뺐다.
+- 결합(`binding`)을 쓴 어태처블은 1.12.0 지오메트리에서 상자가 발밑(루트)에 그려졌다. 1.16.0으로 고친 뒤에는 `'rightitem'` 문자열 결합과 `q.item_slot_to_bone_name(c.item_slot)` 결합 모두 상자를 화면에서 찾지 못했고 로그도 없었다. 1.26.71.1에서는 같은 결합의 상자가 1인칭과 3인칭에서 보였다([19절](#19-어태처블과-플레이어)). 그래서 문자열 결합, 어태처블 `uv_anim`, 어태처블 `pre_animation`의 `loop`와 `slot.hotbar` 조회는 판단하지 못했고 애드온에서 뺐다.
 - 창 변수는 게임에서 재지 않고 파일로 확인했다. 바닐라 1.26.50 `player.entity.json`이 `variable.fp_melee_spear_use_attachable_rotation_z`, `tp_melee_spear_use_attachable_rotation_z`, `fp_melee_spear_attack_attachable_rotation_z`, `tp_melee_spear_attack_attachable_position_z`를 `public`으로 선언하고, 바닐라 `spear.animation_controllers.json`이 `c.owning_entity->query.ticks_since_last_kinetic_weapon_hit`를 읽는다.
 
 ## 9. 블록
@@ -199,3 +199,251 @@ sources:
 
 - 판정은 이 환경(안정판, 실험 끔)에서의 결과다. `onNeighborChanged`는 "Upcoming Creator Features"를 켜면 달라질 수 있으나 켜서 재지는 않았다.
 - `menu_category` `"none"` 아이템은 등록되고 스크립트로 줄 수 있었다. 크리에이티브 메뉴에서 숨었는지는 확인하지 않았다.
+
+## 14. 스크립트 도형, 파티클, 본, 구조물 엔티티의 화면 대조
+
+2026-12-16, Windows 1.26.71.1, 안정 `@minecraft/server` 2.12.0, 실험 토글 없는 평지 월드다. 팩은 `addons/re12-probes/fixtures/client-visual-controls`에 있고 장면은 `/scriptevent cvc:<장면>`으로 띄운다. 월드 두 곳에서 쟀고, 한 곳에서만 잰 항목은 `client-visual-controls-1-26-71-1.json`에 표시했다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 공백만 있는 `TextPrimitive` | 공백 10개와 30개, 빨간 `backgroundColorOverride` | 배경 판이 그려지고 30개 쪽이 더 넓음 | world-and-dimensions |
+| `TextPrimitive` `depthTest` | 돌벽 뒤에 `false`와 `true` 하나씩 | `false`만 벽을 뚫고 보임 | world-and-dimensions |
+| `backgroundColorOverride` 범위 | 빨강 `1`, `0.5`, `0.05` | 밝은 빨강, 어두운 빨강, 거의 검정. 범위는 0~1 | world-and-dimensions |
+| `setVector3("variable.dir", v)` | 색을 `variable.dir.x`, `.y`, `.z`로 두고 단위 벡터 셋 | 빨강, 초록, 파랑 | particles |
+| `spawnParticle`과 `particle_motion_parametric` | `relative_position` `[0, 1.5, 0]`, 같은 위치에 움직임 없는 대조 | 대조보다 위에 그려짐 | particles |
+| `particle_expire_if_in_blocks` | `["minecraft:glass"]`. 유리 안, 공기 안, 떠 있는 입자 자리에 나중에 유리 놓기, 컴포넌트 없는 대조 | 유리 안의 것은 안 보임. 나중에 놓아도 1초 안에 사라지고 유리를 치워도 돌아오지 않음. 대조는 유리 안에서도 남음 | particles |
+| 바닐라 파티클에 `variable.color` | `setColorRGB`로 초록과 파랑. `colored_flame_particle`과 `redstone_wire_dust_particle` | 앞은 초록과 파랑, 뒤는 둘 다 빨강. `/particle`로 띄운 `colored_flame_particle`은 `variable.color.g` 오류를 내고 검게 그려짐 | particles |
+| 본 회전의 여러 문장 | `"variable.a = 30; return variable.a + 15;"`, 대조는 상수 45 | 상수 45와 같은 기울기 | animations-and-controllers |
+| 쉼표 빠진 애니메이션 JSON | 본 안 `position`과 `rotation` 사이 쉼표 없음 | 회전하지 않음. 콘텐츠 로그 `can't find animation pose` | animations-and-controllers |
+| 한글 본 이름 | 지오메트리 본 이름 `머리`. 같은 이름의 애니메이션이 있는 엔티티와 없는 엔티티 | 둘 다 그림자만 보이고 상자가 그려지지 않음. 본 이름만 `body`인 대조는 그려짐 | models-and-geometry |
+| 엔티티 `poly_mesh` | 정점 5개의 피라미드, 지오메트리 `1.12.0` | 그려짐 | models-and-geometry |
+| 큐브 없는 손 본 | 본 하나뿐인 지오메트리에 `replaceitem`으로 돌과 다이아몬드 검. 본 이름 `rightItem`(`enable_attachables` 있음, 없음), `rightitem`, `other` | 앞의 셋은 돌과 검이 모두 보임. `other`는 안 보임 | attachables-and-items |
+| 수레 `DisplayBlock` | 구조물의 `CustomDisplayTile` 1과 0, 블록은 금 블록 | 1은 수레 안에 금 블록, 0은 빈 수레 | world-and-dimensions |
+| 수레 `DisplayOffset` 32 | 표시 블록을 1.5블록과 2블록 받침 위의 `DisplayOffset` 0 수레와 비교 | 1.5블록 받침 쪽과 높이가 같음. 표시 블록이 0.75배로 그려지므로 16이 0.75블록 | world-and-dimensions |
+| `area_effect_cloud` `ParticleColor` | `-16711936`(`0xFF00FF00`), `-65536`(`0xFFFF0000`) | 초록 입자, 빨간 입자 | world-and-dimensions |
+| 슬라임 `Size` 80 | 구조물의 바이트 4와 80 | 화면 크기가 같음 | world-and-dimensions |
+| 작은 대문자와 아래 첨자 | 채팅에 `ᴀʙᴄᴅᴇꜰɢʜɪ`, `₀₁₂₃₄₅₆₇₈₉` | 네모 없이 모두 그려짐 | file-formats |
+| `translate`에 UI 키 | `createWorldScreen.tileDrops`, 없는 키 `cvc.no.such.key`. 게임 언어 한국어 | `타일 아이템`, 없는 키는 글자 그대로 | file-formats |
+| 액션바 줄바꿈 | `TOP LINE` 뒤에 줄바꿈 12개, 대조는 줄바꿈 없음 | 글자가 위로 올라가고 배경 판이 아래로 길어짐 | hud-and-titles |
+
+## 15. 파티클 식, 수명, 방향의 화면 대조
+
+2026-12-16, Windows 1.26.71.1, 안정 `@minecraft/server` 2.12.0, 실험 토글 없는 평지 월드 한 곳이다. 그래픽 모드는 기본값(`graphics_mode` 1)이었다. 팩은 `addons/re12-probes/fixtures/client-particle-controls`에 있고 장면은 `/scriptevent cpc:<장면>`으로 띄운다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 이미터 하나의 파티클 수 | `emitter_rate_instant` 500, 1000, 2000. `emitter_rate_steady` `spawn_rate` 57600에 `max_particles` 2000(`active_time` 1)과 10000(`active_time` 0.01). 파티클마다 번호로 50칸씩 줄을 지어 놓음 | 10줄, 20줄, 20줄. steady 둘도 20줄. 한 이미터가 1000개에서 멈춤 | particles |
+| 빌보드 `size` `[1, 1]` | 1블록 체크무늬 벽 바로 앞 | 가로세로 2블록을 덮음 | particles |
+| `uv`와 `uv_size` 식 | 네 색 띠 텍스처. `uv`는 `v.particle_age`로 띠를 고르고, `uv_size`는 4초 뒤 16에서 64로 | 살아 있는 파티클의 띠가 바뀌고, 4초 뒤 네 띠가 한꺼번에 보임. 상수 대조는 그대로 | particles |
+| `relative_position` 원소 순서 | `["v.a = 1; return 0;", "v.a * 1.5", "v.a = 0; return 0;"]`와 1, 0을 바꾼 대조 | 앞은 1.5블록 위, 대조는 제자리. 원소는 x, y, z 순서로 계산되고 앞 원소가 넣은 값을 뒤 원소가 읽음 | particles |
+| 크기 식과 색 식의 순서 | 빌보드 크기 `v.t`, `particle_appearance_tinting` 색 식이 `v.t = 0.35`. `per_render_expression`이 `v.t = 0.08`로 되돌리는 둘은 JSON에서 두 컴포넌트의 앞뒤만 바꿈. 대조는 되돌리지 않고 크기가 `v.t ?? 0.08` | 둘 다 0.08로 작고 대조는 0.35로 큼. JSON 순서와 관계없이 크기 식이 색 식보다 먼저 계산되고, 색 식이 넣은 값은 다음 프레임의 크기에 쓰임 | particles |
+| 값 없는 변수 | 색의 빨강 `1 + v.cpc_missing`, 초록 `1 - v.cpc_missing * 5`, 크기 `0.3 + v.cpc_missing` | 빨강 0(검정), 초록 0, 크기 0(안 보임). 변수만이 아니라 식 전체가 0이 됨. 로그 `unhandled request for unknown variable` | particles |
+| `MolangVariableMap` 이름의 `v.` | `setFloat("v.got", 1)`과 `setFloat("variable.got", 1)` | `v.`로 넣은 값은 읽히지 않고 `unknown variable 'variable.got'`. `variable.`은 읽힘 | particles |
+| `setSpeedAndDirection` | `"variable.mv"`, 속력 1, 3, 5와 단위 벡터 셋. 폭 `v.mv.speed * 0.1`, 색 `v.mv.direction_x`, `_y`, `_z` | 폭이 1:3:5로 넓어지고 빨강, 초록, 파랑 | particles |
+| `setFloat`으로 크기와 회전 | 폭 0.2, 0.5와 `particle_initial_spin.rotation` 0, 45 | 발사마다 폭이 다르고 45는 기울어짐 | particles |
+| 수명에 담은 큰 정수 | `max_lifetime` `1200100000 + 159`를 `v.particle_lifetime`에서 `math.mod`로 풀어 색으로. 대조는 `100000 + 159` | 백만과 천 자리(200, 100)는 맞고 마지막 159는 96으로 읽힘. 작은 수 대조는 159. 32비트 실수의 간격(이 크기에서 128)과 맞음 | particles |
+| 아주 긴 `max_lifetime` | 9999999, 이미터 `active_time` 1. 하나는 `expiration_expression` 없이, 둘은 `v.particle_age > 1 / 24`와 `> 6` | 이미터가 끝난 뒤 10초가 넘어도 남음. 식이 있는 것은 각각 첫 캡처 전과 6초 뒤에 사라짐. 1/24초라는 시각 자체는 재지 않음 | particles |
+| 이미터 타임라인이 바꾼 변수 | `emitter_lifetime_events.timeline` 6초에 `v.kill = 1;`, 파티클 `expiration_expression`은 `v.kill` | 이미 나온 파티클이 사라짐. 타임라인이 없는 대조는 남음 | particles |
+| `pre_effect_expression` | `creation_event`가 `type` `emitter`로 자식을 띄움. `v.got = 1;`과 `v.got = v.mark;`(`v.mark`는 부모 `creation_expression`의 값) | 상수는 자식에 닿음. 부모 변수는 `unknown variable 'variable.mark'`로 읽히지 않음 | particles |
+| `max_lifetime` = 거리 / 속력 | 거리 3.2, 속력 1과 4, `particle_motion_dynamic`. 만료 이벤트가 그 자리에 표식을 띄움 | 둘 다 3.2블록 근처에서 끝남. 빠른 쪽이 약 0.1블록 더 감 | particles |
+| 방향을 따르는 빌보드 | `emitter_shape_point.direction`에 `v.dir`, 속력 0.001, `direction` `derive_from_velocity`, 크기 `[0.15, 0.6]` | `lookat_direction`은 긴 변이 방향과 나란하고 카메라를 봄. `direction_x`, `_y`, `_z`는 카메라와 상관없이 고정되어, 같은 자리에서 얇게 보이거나 안 보이는 것이 있음 | particles |
+| `emitter_transform_*`의 앞뒤 | `xy`, `xz`, `yz`를 `particles_alpha`, `particles_opaque`, `particles_blend`로 한 줄씩 띄우고 네 방향에서 봄 | `xz`는 바닥과 나란함. `particles_alpha`와 `particles_opaque`의 `xy`는 +z 쪽에서만, `yz`는 +x 쪽에서만 보임. `particles_blend`는 양쪽에서 보임. `particles_alpha` 여섯 장으로 만든 정육면체는 어느 쪽에서 봐도 면이 빠짐 | particles |
+| 중심이 화면 밖인 긴 빌보드 | `lookat_y`, 크기 `[0.5, 32]`, 중심이 화면 아래로 벗어나게 위를 봄 | 위쪽이 잘리지 않고 그려짐 | particles |
+| 변수 없이 `/particle` | `v.mv.direction_x`를 읽는 파티클 | `unable to find member variable`과 `unhandled request` 오류가 남고, 파티클은 다른 색과 크기로 그려짐 | particles |
+
+## 16. 엔티티 머티리얼과 애니메이션의 화면 대조
+
+2026-12-16, Windows 1.26.71.1, 안정 `@minecraft/server` 2.12.0, 실험 토글 없는 평지 월드 한 곳이다. 그래픽 모드는 기본값(`graphics_mode` 1)이었고, 캡처를 눈으로 읽었다. 팩은 `addons/re12-probes/fixtures/client-entity-controls`에 있고 장면은 `/scriptevent cec:<장면>`으로 띄운다. `graphics_mode` 2로 바꾼 화면도 기본 모드와 다른 점이 보이지 않아 Vibrant Visuals의 근거로 쓰지 않는다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 동작하는 블렌드 쌍 | 검정, 흰색, 회색, 반투명 빨강 띠를 파랑과 흰 줄무늬 벽 앞에 놓음. 엔티티와 파티클에 각각 14쌍 | `SourceAlpha`/`OneMinusSrcAlpha`, `One`/`One`, `DestColor`/`Zero`, `OneMinusDestColor`/`OneMinusSrcColor`, `DestColor`/`SourceColor`, `SourceAlpha`/`One`, `One`/`OneMinusSrcAlpha`는 섞이고 `One`/`Zero`는 불투명. `Zero`/`SourceColor`, `DestColor`/`One`, `Zero`/`One`은 섞이지 않고 불투명하게 그려짐 | materials-and-shaders |
+| 없는 블렌드 계수 이름 | `OneMinusDestAlpha`와 `NoSuchFactor`를 `Zero`와, `NoSuchFactor`를 `One`과 짝지음 | `Zero` 짝은 둘 다 `DestColor`/`Zero`(곱하기)와 같은 화면. `One` 짝은 `DestColor`/`One`처럼 불투명. 콘텐츠 로그에 계수 이름 오류 없음 | materials-and-shaders |
+| `alphaSrc`, `alphaDst` | 알파 블렌드에 `One`/`One`, `Zero`/`Zero` | 둘 다 지정하지 않은 것과 같은 화면 | materials-and-shaders |
+| 커스텀 파티클 머티리얼 | `materials/particles.material`에 `particles_blend`를 상속한 이름 | 그려짐. `One`/`One`은 검은 띠가 안 보이고, `DestColor`/`Zero`는 흰 띠가 안 보이며 뒤가 어두워짐 | materials-and-shaders |
+| 스텐실 외곽선 | 본체 `Always`/`Replace`, 2픽셀 큰 껍질 `NotEqual`/`Keep`, `stencilRef` 1, 2, 32. 대조는 스텐실 없는 껍질 | 셋 다 본체 안쪽에는 껍질이 없고 테두리만 보임. 대조는 껍질이 본체를 덮음 | materials-and-shaders |
+| `DisableColorWrite`만 더한 `entity` | 마스크 상자 뒤에 빨강 상자와 벽 | 빨강 상자가 마스크 모양으로 사라지고 벽과 땅은 보임. 마스크를 먼저 소환한 것과 나중에 소환한 것이 같았음. 그려지는 순서 자체는 재지 않음 | materials-and-shaders |
+| 두께 0인 면 하나 | `up` 면만 있는 큐브, `entity_alphatest`. 대조는 `-states` `DisableCulling` | 위와 아래 양쪽에서 보임. 대조는 아래에서 안 보임 | models-and-geometry |
+| 같은 평면의 두 면 | `north` 빨강, `south` 파랑, `entity_alphatest`. 대조는 `-states` `DisableCulling` | 정지 화면 세 장에서 깜빡임이 없고 양쪽 모두 빨강. 대조는 면마다 자기 색 | models-and-geometry |
+| 위 면과 아래 면의 UV 방향 | 여섯 면에 같은 화살표 그림과 같은 `uv`, `uv_size` | 위 면은 그림 아래쪽이, 아래 면은 그림 위쪽이 북쪽 모서리에 닿음. 북쪽 면의 화살표가 위아래 면으로 이어지는 방향 | models-and-geometry |
+| 부모 크기와 자식 회전 | 부모 본 `scale` `[2.5, 1, 1]`, 자식 본 Y 45도 | 자식 상자가 비스듬한 평행사변형으로 그려짐. 부모 크기가 1인 대조는 정사각형 | animations-and-controllers |
+| `uv_anim` | `offset` 0.5, `scale` 0.25. `USE_UV_ANIM`을 더한 머티리얼과 `entity_alphatest` | 정의한 쪽만 텍스처 범위가 바뀜 | render-controllers |
+| `visible_bounds` | 16블록 막대, `1x1`과 `40x40`. 원점이 화면 밖으로 나가게 위를 봄 | `1x1`은 막대 전체가 사라지고 `40x40`은 남음 | models-and-geometry |
+| `playAnimation` 컨트롤러 이름 | 왼쪽과 오른쪽 상자를 올리는 애니메이션 둘을 약 4초 사이로 재생. 다른 이름, 같은 이름, 생략 | 다른 이름은 둘 다 올라감. 같은 이름과 생략은 뒤의 것만 남음 | animations-and-controllers |
+| `playAnimation` 기본 종료식 | 길이 없는 `loop` 애니메이션, 1초 `hold_on_last_frame`, 1초 한 번 재생. 종료식 생략과 `"0"` | 약 5초 뒤 생략한 셋은 모두 원래 자세. `"0"`은 앞의 둘이 올라간 채 남고 한 번 재생은 원래 자세 | animations-and-controllers |
+| 아주 긴 `animation_length` | 1000000과 `hold_on_last_frame`, `playAnimation` 한 번 | 약 17초 뒤에도 올라간 채 남음 | animations-and-controllers |
+| 소환 직후의 `playAnimation` | 소환하고 0, 1, 2, 5, 20틱 뒤 | 같은 틱(0)은 반영되지 않고 나머지는 반영됨. 로컬 월드 한 번의 결과 | animations-and-controllers |
+| 종료식으로 변수 넣기 | `stopExpression` `"v.rx = 45;"`, `"v.uhead.xrot = 45;"`. 본 회전이 `v.rx ?? 0`, `v.uhead.xrot`을 읽음 | 해당 본이 각각 기울고 변수를 넣지 않은 엔티티는 그대로. 값이 없는 `v.uhead.xrot`은 로그에 `unable to find member variable`을 남기고, `v.rx`만 넣은 엔티티에서는 이 본도 기울어 값을 믿을 수 없었음 | animations-and-controllers |
+| 구조체 변수와 `??` | `v.uhead.xrot ?? 0` | 로그 `found left-hand-side of ?? expression that isn't a direct-variable reference`. 그 애니메이션은 적용되지 않고 `can't find animation pose`가 남음 | molang |
+| `q.delta_time`, `q.anim_time` | `pre_animation`에서 `q.delta_time`을 더한 값과 `q.anim_time`을 `q.life_time`과 나란히 놓음. 하나는 화면 밖에서 소환해 8초 뒤에 봄 | 세 값이 같은 높이. `q.delta_time`은 초이고, `q.anim_time`은 화면에 들어온 때부터 다시 세지 않음 | animations-and-controllers |
+| 키프레임 값의 속성 식 | 8초 회전의 끝 키프레임이 `q.property('cec:p')`. 시작 전에 90으로 바꾼 것과 4초에 바꾼 것 | 앞은 90도에서 끝남. 뒤는 바꾼 순간 앞과 같은 각도로 튀고 이어서 움직임 | animations-and-controllers |
+| `pre_effect_script`의 속성 | `particle_effects`의 `pre_effect_script`가 `client_sync` 속성을 읽어 파티클 색으로 | 속성 0은 빨강, 16은 초록 | particles |
+| `client_sync` `false` | 막대 높이를 그 속성으로 | 막대가 움직이지 않음. 로그 `query.property: property does not exist, consider using query.has_property.` | entities |
+| 정수 속성 하나에 18비트 | 범위 0~262143, 값 262143, 174763, 131073. 본 18개가 비트 하나씩 읽음 | 세 값 모두 비트가 맞음 | entities |
+| `should_update_bones_and_effects_offscreen` | 원점은 화면 밖, 파티클 로케이터는 화면 안. `true`와 `false` | `true`만 파티클이 나옴. 원점이 화면 안이면 둘 다 나옴 | entities |
+| `runtime_identifier` | `minecraft:armor_stand`에 `playAnimation`, `minecraft:ender_crystal`은 리소스 팩 정의 없음 | 앞은 애니메이션 컨트롤러 없이 재생됨. 뒤는 아무것도 그려지지 않음 | entities |
+
+## 17. 카메라, 입력 권한, 안개, 누르는 아이템
+
+2026-12-16, 위 16절과 같은 게임, 월드, 그래픽 모드다. 팩은 `addons/re12-probes/fixtures/client-player-controls`에 있고 장면은 `/scriptevent cpl:<장면>`으로 띄운다. 마우스와 키 입력은 자동 조작 도구로 넣었다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 자유 카메라 중 `getRotation` | `minecraft:free`, 마우스를 같은 양만큼 두 번 움직임 | 0도에서 52.0도, 103.9도로 바뀜. 화면은 그대로 | world-and-dimensions |
+| `InputPermissionCategory.Camera` 끔 | 같은 카메라, 마우스 이동 | 회전이 바뀌지 않음. `camera.clear()` 뒤에도 권한은 `false`이고 마우스로 시점이 돌지 않음 | entities-and-components |
+| `setFov`의 `easeOptions` | `fov` 30, `easeTime` 4, `Linear`, 8초에 `clear()` | 벽이 서서히 커지고 `clear()` 뒤 원래 시야로 돌아옴 | world-and-dimensions |
+| 애니메이션 `timeline`의 `/camera` | BP 애니메이션 3.0초에 `/camera @a set minecraft:free`와 `/scriptevent`, 6.0초에 `/camera @a clear` | 소환하고 60틱 뒤 실행되어 시점이 바뀌고, 그 뒤 원래 시점으로 돌아옴 | world-and-dimensions |
+| 이동 권한을 끈 상태의 점프 버튼 | `Movement`, `Jump` 끔. 점프 키를 누르고 뗌 | `getButtonState`가 누르는 동안 `Pressed`, 떼면 아님. 높이는 그대로 | events |
+| `use_duration`이 긴 아이템 | `minecraft:use_modifiers` `use_duration` 3600, `use_animation` `bow`. 오른쪽 버튼을 약 2초 누름 | 누를 때 같은 틱에 `itemUse`, `itemStartUse`(`useDuration` 72000). 뗄 때 같은 틱에 `itemReleaseUse`, `itemStopUse`(`useDuration`은 지난 틱만큼 줄어 71957, 71959) | events |
+| 물 안개 | `water` `fog_start` 200, `fog_end` 400, `fixed`. 물을 채운 유리 수조 안에서 `fog push` 전후 | 전에는 10블록 앞 기둥도 안 보이고, 뒤에는 49블록 앞 끝까지 보임 | fog-and-sky |
+| `fog push`와 재접속 | `air` 4, 12, 빨강, `fixed`를 넣고 월드를 나갔다가 다시 들어감 | 넣은 직후에는 하늘부터 바뀌고 몇 초에 걸쳐 짙어짐. 다시 들어가도 남아 있음 | fog-and-sky |
+
+## 18. 블록 모델, 컬링, 블록 아이템
+
+2026-12-16, 16절과 같은 게임, 그래픽 모드의 평지 월드다. 팩은 `addons/re12-probes/fixtures/client-block-controls`에 있고 장면은 `/scriptevent cbc:<장면>`으로 띄운다. 화면 캡처를 눈으로 읽었다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 플립북 `frames` 반복 | `ticks_per_frame` 40, `[0, 1]`과 `[0, 0, 0, 1]` | 뒤쪽은 0번 프레임이 세 번 이어진 만큼 오래 보임 | textures-and-atlases |
+| `terrain_texture`에 없는 `atlas_tile` | `flipbook_textures`에만 이름을 적고 블록 `material_instances`에서 사용 | `Missing referenced asset` 오류가 남지만 블록에는 텍스처가 그려지고 움직임 | textures-and-atlases |
+| 모델 크기 한도 | 한 축 30, 31, 32픽셀. 블록 밖으로 13, 14, 15픽셀 | 30픽셀과 14픽셀까지 그려짐. 31픽셀은 `greater than 1 + 14/16ths`, 15픽셀은 `outside the error bounds` 오류가 남고 안 그려짐. 한도를 넘긴 블록을 놓으면 같은 서브청크의 다른 커스텀 블록도 사라지고, 치우면 다시 보임. 옆 서브청크의 커스텀 블록은 그대로 보임 | blocks |
+| `same_block` 컬링 | 같은 유리 블록 두 개를 붙임 | 규칙을 쓴 쪽은 맞닿은 면이 사라짐. `minecraft:geometry`에 `culling`을 적지 않은 쪽은 남음 | blocks |
+| 꺼진 본의 컬링 규칙 | `bone_visibility`로 끈 본을 가리키는 규칙을 더함 | 나머지 규칙은 그대로 동작하고 오류가 없음 | blocks |
+| `bone_visibility`의 식 | `q.block_state('cbc:on')`, 그리고 16값 상태 두 개의 비트로 8조각 본을 켜고 끔 | `permutations` 없이 상태대로 본이 켜지고 꺼짐. 고른 몇 조합만 확인 | blocks |
+| uv의 `material_instance` | 큐브 하나의 면에 `cbc_named`를 적고 블록 `material_instances`에 같은 키 | 그 큐브만 해당 텍스처 | blocks |
+| `uv_lock` | z축 90도 `transformation`, 화살표 텍스처 | `true`이면 앞면 화살표가 위를 그대로 가리키고, 없으면 같이 돌아감. 옆면 하나는 `true`에서도 화살표가 아래를 가리킴 | blocks |
+| 겹친 반투명 면 | 알파 15/255인 검은 면 40장, `blend` | 뒤의 (163, 168, 168)이 (15, 16, 16)이 됨. 약 9.5퍼센트 | block-rendering |
+| 먼 거리의 렌더 방식 | 렌더 거리 6청크, 55블록 떨어짐 | `alpha_test`, `alpha_test_single_sided`는 사라지고 `alpha_test_single_sided_to_opaque`는 남아 투명 픽셀이 검게 채워짐 | block-rendering |
+| 겹친 면의 간격 | 간격 0과 0.025픽셀, 비스듬히 봄 | 7블록에서는 0만 깜빡이고 0.025는 깨끗함. 약 66블록과 137블록에서는 0.025도 일부 깜빡임 | block-rendering |
+| `item_display_transforms` | 지오메트리 1.21.110, `gui` 회전 0과 `fit_to_frame` `false`, 1인칭 크기 축소 | 칸에서는 평평하고 손에서는 작게 그려짐. `firstperson_righthand`에 `fit_to_frame`을 적으면 파일 전체가 거부되고 손의 블록이 안 보임 | attachables-and-items |
+| 아이콘 없는 `block_placer` 아이템 | 플립북 블록을 연결 | 칸과 손 모두 블록 모델로 그려지고 텍스처도 움직임 | items |
+| 놓을 수 없는 `use_on` | `use_on`에 `minecraft:reserved6`만 적음 | 블록처럼 보이지만 우클릭해도 놓이지 않음. 제한이 없는 아이템은 놓임 | items |
+| 표지판 글자 화면 | 꽉 찬 블록 문자 9글자 4줄, 표지판을 나란히 | 글자 사이의 가는 틈과 표지판 테두리가 보여 한 장으로 이어지지 않음 | text-and-localization |
+
+화면 제목에 찍은 `§` 색 코드의 실제 픽셀 값은 다음과 같다.
+
+| 코드 | 색 | 코드 | 색 | 코드 | 색 | 코드 | 색 |
+|---|---|---|---|---|---|---|---|
+| `§0` | `#000000` | `§1` | `#0000aa` | `§2` | `#00aa00` | `§3` | `#00aaaa` |
+| `§4` | `#aa0000` | `§5` | `#aa00aa` | `§6` | `#ffaa00` | `§7` | `#aaaaaa` |
+| `§8` | `#545454` | `§9` | `#447fff` | `§a` | `#54ff54` | `§b` | `#54ffff` |
+| `§c` | `#ff5454` | `§d` | `#ff54ff` | `§e` | `#ffff54` | `§f` | `#ffffff` |
+| `§g` | `#efce16` | `§h` | `#d9ccb8` | `§i` | `#a9b4b7` | `§j` | `#8f727d` |
+| `§m` | `#ee222c` | `§n` | `#c87363` | `§p` | `#ffbf1e` | `§q` | `#13a045` |
+| `§s` | `#5fecff` | `§t` | `#577bff` | `§u` | `#b66cdd` | `§v` | `#ff6a00` |
+
+## 19. 어태처블과 플레이어
+
+2026-12-16, 18절과 같은 조건이다. 팩은 `addons/re12-probes/fixtures/client-attachable-controls`에 있고 장면은 `/scriptevent cac:<장면>`으로 띄운다. 플레이어는 한 명이고, 행동 팩의 `player.json`은 속성과 애니메이션 컨트롤러를 넣은 자체 최소 정의다. 게임 옵션 `gfx_hidehand`가 1이면 자유 카메라로 본 3인칭에서도 손의 어태처블이 그려지지 않아서 0으로 두고 쟀다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 바닐라 식별자 어태처블 | `minecraft:stick` | 손의 모델이 바뀌고 칸의 아이콘은 그대로 | attachables-and-items |
+| `q.item_slot_to_bone_name(c.item_slot)` 결합 | 지오메트리 1.16.0, 같은 아이템을 양손에 | 1인칭과 3인칭에서 보이고 주 손과 보조 손이 각각 제 손에 붙음 | attachables-and-items |
+| 결합한 본의 이름 | `hold`, `body`, `root` | 셋 다 손에 붙음. 플레이어의 `body`나 `root`를 따라가지 않음 | attachables-and-items |
+| `c.item_slot` 비교 | 어태처블 애니메이션 식 `c.item_slot == 'main_hand'`, `'off_hand'` | 주 손과 보조 손에서 각각 하나만 참 | attachables-and-items |
+| `texture_meshes` | `texture`에 어태처블 `textures`의 키, 마름모 모양 텍스처 | 픽셀 모양대로 얇은 입체가 그려짐 | attachables-and-items |
+| 렌더 컨트롤러의 `q.anim_time` | 텍스처 배열 인덱스 `math.mod(q.anim_time, 3)` | 빨강, 초록, 파랑이 차례로 바뀜 | render-controllers |
+| 든 플레이어의 속성 | `q.property`로 막대 높이와 텍스처 배열 인덱스를 정함 | `client_sync` `true`이면 값대로 바뀜. `false`이면 0이고 `property does not exist` 오류 | entities |
+| 매 틱 바꾼 속성 | `client_sync` `true`인 float를 틱마다 1씩 올리고, 값이 그대로인 연속 프레임 수를 셈. 대조는 `q.life_time` | 같은 값이 최대 6에서 7프레임 이어짐. 대조는 0. 클라이언트가 값을 보간하지 않음 | entities |
+| 아이템에 없는 쿨다운 분류 | `startItemCooldown('cac_free', 200)`, `q.cooldown_time_remaining('cac_free') / 10` | 막대가 거의 가득 찬 높이에서 시작해 5초 뒤 절반. 단위는 초 | items |
+| 쿨다운과 재접속 | 2000틱을 걸고 바로 나갔다가 다시 들어감 | `getItemCooldown`이 1999에서 0이 됨 | items |
+| `variable.attack_time` | BP 컨트롤러 전환 `variable.attack_time > 0` | 허공을 칠 때와 블록을 칠 때 모두 한 번씩 전환됨 | animations-and-controllers |
+| `v.tcos0` | `playAnimation`으로 건 애니메이션에서 머리 높이 `v.tcos0 * 0.5` | 걷는 동안 머리가 오르내림 | animations-and-controllers |
+| `waist` 회전 | `waist` x축 회전을 360도까지 | 머리, 몸, 팔, 다리와 든 아이템이 함께 구름 | animations-and-controllers |
+| 손의 블록 크기 | `rightitem` 회전 `[-20, 44, 0]`, 위치 `[10.8, 9.84, 10.8]`, 크기 2.67, TNT | 거의 축에 맞은 한 칸 크기. 팔의 흔들림만큼 조금 기움 | animations-and-controllers |
+| `q.get_default_bone_pivot('rightarm', 1)` | 기본 스킨 | 22. 슬림 스킨의 피벗은 재지 않음 | models-and-geometry |
+| `q.position_delta` | 머리 높이로 100배 값을 읽음 | 가만히 서 있어도 y는 약 -0.08. 걷는 동안 수평 크기는 약 0.118로, 한 틱 이동 거리 약 0.216보다 작음. 프레임 제한을 30으로 바꿔도 세 축 크기가 같음 | molang |
+| `animation.elytra.gliding` 덮기 | 같은 이름으로 `leftwing`, `rightwing` z축 60, -60도 | 활공 중 날개가 수평으로 펴짐. 빼면 위로 비스듬한 바닐라 각도 | animations-and-controllers |
+| `/playanimation`의 중지 식 | `animation.creeper.swelling`, 중지 식에서 `v.swelling_scale1`, `v.swelling_scale2`에 1.6 대입 | 머리, 몸, 팔이 커짐. 다리는 그대로. 첫 프레임에 변수를 모른다는 오류. `getAABB`의 반지름은 0.3, 0.9로 그대로 | animations-and-controllers |
+
+## 20. 아이템 사용, 엔티티 동기화, 카메라, 대화창
+
+2026-12-16, 18절과 같은 조건이다. 팩은 `addons/re12-probes/fixtures/client-gameplay-controls`에 있고 장면은 `/scriptevent cgp:<장면>`으로 띄운다. 플레이어는 한 명이고 화면은 약 60프레임이었다. 화면 캡처, 채팅에 찍은 이벤트와 틱, 콘텐츠 로그를 읽었다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 빈 `minecraft:food` | `"minecraft:food": {}`, 배고픔이 가득 찬 서바이벌 | 먹기가 시작되고 끝남. `can_always_eat` `false`를 적은 커스텀 음식도 똑같이 먹힘. 대조인 바닐라 빵은 `itemUse`만 나고 시작되지 않음 | items |
+| `minecraft:cooldown`의 `type` | 3초, `attack`과 `use` | `attack`은 엔티티를 때렸을 때만 59틱이 걸리고 허공 휘두르기와 사용에는 걸리지 않음. 남은 시간 동안 사용도 막지 않음. `use`는 사용에만 걸림 | items |
+| `minecraft:kinetic_weapon` 피해 | `damage_conditions.min_relative_speed` 4 | 들고 걸어가 부딪히면 5의 `entityAttack` 피해. 서서 3초 들고 있으면 피해 없음 | items |
+| `dismount_conditions.min_speed` 9 | 커스텀 엔티티에 태운 커스텀 엔티티 | 걷는 속도(초당 약 4.3블록)로 지나가면 그대로 타고 있고, 초당 약 24블록으로 밀린 다음 틱에 내려짐. 플레이어가 탄 경우는 재지 않음 | items |
+| 한 이벤트에서 바꾼 값 | 매 틱 속성 두 개, `minecraft:variant`, `minecraft:mark_variant`를 함께 바꾸고 다른 프레임을 셈 | 속성끼리, 그리고 `variant`와 `mark_variant`끼리는 9초 동안 어긋난 프레임이 없음. `variant`와 속성은 90프레임 넘게 어긋남 | entities |
+| `q.cape_flap_amount` | 망토가 없는 커스텀 엔티티를 `applyImpulse`와 매 틱 순간이동으로 수평 이동 | 이동 속도 쿼리는 올라가지만 이 값은 0 근처에 머묾 | molang |
+| 엔티티 순간이동 | 7틱마다 6블록을 오가는 `teleport`, 대조는 지우고 다시 소환 | 순간이동은 중간 위치가 화면에 보이고, 다시 소환하면 두 자리에만 보임 | entities-and-components |
+| 플레이어 순간이동 | 매 틱 0.25, 0.5, 2블록씩 수평 `teleport`, 1인칭 | 캡처 22장 중 21장에서 카메라가 틱마다의 위치에 그대로 있음. 프레임 사이를 메우지 않아 끊겨 보임 | entities-and-components |
+| 활공 중 `applyImpulse` | 매 틱 z축 0.05, 대조는 0 | 2.5초 뒤 속도가 2.32까지 쌓임. 대조는 1.11 | entities-and-components |
+| `minecraft:ender_dragon` 재정의 | BP와 RP에서 같은 식별자를 최소 정의로 바꾸고 일반 커스텀 엔티티와 같은 모델 사용 | 75블록과 약 115블록에서 드래곤만 보임. 일반 엔티티는 63블록에서 보이고 75블록에서는 안 보임 | entities |
+| 재정의한 드래곤의 동작 | `minecraft:boss` 없음, 오버월드 | 날지 않고 그 자리에 있음. 주변 블록을 부수고 닿은 엔티티에 5의 피해를 줌. 보스 막대는 없음 | entities |
+| 변수가 없는 파티클 | `minecraft:colored_flame_particle`을 변수 없이 소환 | 검은 불꽃이 그려지고 `variable.color.r`, `.g`, `.b`마다 Molang 오류가 매 프레임 남음 | particles |
+| 한 틱의 큰 작업 | `setPermutation` 40,960번 | 464 ms가 걸리고 `[Watchdog] Slowdown` 경고가 이어짐. 스크립트는 멈추지 않음 | overview-and-modules |
+| 표지판 49개 갱신 | 8틱마다 4줄을 모두 바꿈 | 대기 상태와 비교해 프레임 속도가 떨어지지 않음. 이 PC 한 대의 결과 | world-and-dimensions |
+| 휠과 `selectedSlotIndex` | 25 ms마다 한 칸, 매 틱 읽음 | 한 틱에 두 칸을 건너뛴 값이 나옴(3에서 5, 8에서 1). 9칸 고리에서 가까운 쪽을 고르면 방향은 알 수 있음. 숫자 키로 바꾼 것과는 구분되지 않음 | entities-and-components |
+| 대화 다시 열기 | `on_close_commands`에서 같은 장면을 엶, Escape로 닫음 | `dialogue open @initiator @initiator`는 선택한 액터에 NPC 구성 요소가 없다는 오류로 열리지 않음. `dialogue open @e[type=npc,c=1] @initiator`는 다시 열림 | screen-hosts-and-data |
+| 프리셋 상속 | `minecraft:follow_orbit`를 상속해 `radius` 4, `view_offset` [2, 1]만 바꿈 | 카메라가 가까워지고 플레이어가 화면 중앙에서 옆으로 밀림 | camera-and-input |
+| 1인칭 시야각 | 시야각 옵션 60, 16:9 창 | `gfx_field_of_view_toggle` 0이면 1인칭이 세로 60도이고, 발에서 1.62블록 위에 둔 `minecraft:free`와 겹침. 1이면 서 있어도 세로 약 66.3도이고 `minecraft:free`는 60도 | camera-and-input |
+| 아주 긴 액션바 | `titleraw` 글자 3,000자와 210,000자 | 3,000자는 한 줄로 표시됨. 210,000자는 클라이언트가 2분 넘게 응답하지 않아 강제 종료함 | text-and-localization |
+
+## 21. 팩과 텍스트, 블록 모양, 구조물 플레이어, 소리, 플레이어 엔티티 파일
+
+2026-12-16, 18절과 같은 조건이다. 픽스처는 `addons/re12-probes/fixtures/` 아래 `client-pack-controls`, `client-pack-overlay`, `client-pack-beta-full`, `client-pack-beta-short`, `client-height-controls`, `client-sound-controls`, `client-player-entity-controls`다. 소리는 게임 프로세스의 Windows 오디오 세션 피크를 읽었고, 사람이 듣고 판정하지 않았다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| manifest 이름의 lang 키 | `pack.name`, `pack.description`과 en_US, ko_KR lang | 한국어 게임의 월드 설정에 BP와 RP 모두 한국어 이름과 설명이 나옴. 다른 언어는 재지 않음 | manifest |
+| 베타 모듈 버전 문자열 | `@minecraft/server`에 `2.13.0-beta.1.26.70-stable`과 `2.13.0-beta` | 앞의 것은 `requested invalid version`으로 거부됨. 뒤의 것은 이름을 알아보고 Beta APIs 실험이 꺼져 있다는 다른 오류를 냄 | manifest |
+| 글리프의 진행 폭 | 1440x1440 `glyph_E5.png`, 90px 칸에 왼쪽부터 90, 50, 25px를 채움 | 화면 폭 243, 136, 69.5px. 채운 폭에 비례함. 시트는 16x16칸으로 바르게 나뉨. `glyph_E0.png`는 재지 않음 | text-and-localization |
+| 큐브맵 크기 | `overworld_cubemap` 1024x1024와 417x417 | 둘 다 그려짐 | textures |
+| 팩 순서와 lang | 같은 키를 가진 리소스 팩 두 개의 순서를 바꿈 | 위에 있는 팩의 문자열이 나옴 | manifest |
+| 긴 Molang 식 | 문장을 이어 붙인 40, 54, 57, 70 KB 식 | 모두 동작함. 깊게 중첩한 덧셈 식은 재지 않음 | molang |
+| lang 값의 `§k` | `enchantment.damage.all`을 `§kSharpness`로 덮음, 한국어 게임 | 툴팁과 아이템 이름 팝업에 작은 점의 줄로 나옴. 영문만 있는 문장에서는 글자가 흐트러짐 | text-and-localization |
+| 구조물의 `minecraft:player` | 구조물 NBT의 식별자를 `minecraft:player`로 바꿔 불러옴, 대조는 돼지 | 이름표와 그림자만 보이고 모델은 없음. `@a`와 `@e[type=player]`에 잡히지 않고 `@e[name=...]`과 `@e[r=10]`에 잡힘. 월드를 다시 열어도 남음 | entities |
+| 픽셀마다 큐브 하나 | `alpha_test` 블록 지오메트리 | 두께 있는 입체로 보임 | blocks |
+| `minecraft:facing_direction` | 플레이어 설치, 북향 모델 | `down`은 `[-90, 0, 0]`, `up`은 `[90, 0, 0]`이 맞음. 이번 설치에서는 남, 위, 아래만 나왔고 나머지 수평 방향은 시도하지 않음 | blocks |
+| 커스텀 계단의 모서리 | `minecraft:cornerable_stairs` 태그, 참나무 계단과 맞댐 | 참나무 계단과 같은 `minecraft:corner` 값이 나오고 모양도 이어짐 | blocks |
+| 뒤집은 계단 | `vertical_half` `top`에 `rotation` z 180, 참나무 계단을 아래에서 본 모양과 비교 | 모서리 본은 왼쪽과 오른쪽을 바꿔야 맞음. 동쪽과 서쪽의 y 회전도 서로 바꿔야 함 | blocks |
+| 같은 값의 `setProperty` | 200틱 동안 매 틱 같은 값, 대조는 매 틱 다른 값 | 같은 값이어도 `SetActorData`가 틱마다 하나씩 200개 나감. 다른 값도 틱마다 하나씩 나감. 값이 바뀔 때만 부르면 그만큼 줄어듦 | entities-and-components |
+| `collision_box`가 없는 몹 | 걷는 커스텀 엔티티, 서버 위치에 매 틱 파티클, 대조는 0.8x1 상자 | 기본 상자는 폭 0.6, 높이 1.8이고 위치 중앙에 있음. 걷는 동안 모델과 서버 위치가 어긋나 보이지 않음 | entities |
+| Ore UI 색 | 플레이 화면 캡처의 픽셀 | 주 버튼 `#3c8527`, 패널과 탭 `#48494a` | customizer-tool |
+| 오버월드 높이 | 형식 1.19.0, `min` -512, `max` 512, `void`, 실험 없음, 이미 만든 평지 월드에 추가 | `heightRange`가 `-512..512`. Y=-512와 511에 블록이 놓임. 기존 청크의 기반암과 잔디는 남고 3000블록 밖의 새 청크는 비어 있음 | world-and-dimensions |
+| `playMusic`의 `fade`와 `loop` | `fade` 4와 2, 0. 앞뒤 곡의 크기를 다르게 함 | 앞 곡이 그 시간 동안 일정하게 줄어 0이 된 뒤 새 곡이 처음부터 온전한 크기로 시작함. 겹치지 않음. 0이면 바로 바뀜. `loop` `true`이면 3초 곡이 12초 넘게 이어지고 `false`이면 한 번만 남 | sounds |
+| `minecraft:swing_sounds` | 커스텀 소리 이름, 아이템 형식 1.26.70과 1.21.130 | 1.26.70에서는 허공을 치면 `attack_miss`, 소를 때리면 `attack_hit`가 나고 블록을 치면 둘 다 나지 않음. 1.21.130은 `LevelSoundEvent` 목록에 없는 이름이라며 아이템을 거부함 | items |
+| 음반의 `max_distance` | `record.cat` 128, 대조는 값이 없는 `record.13` | 128이면 30, 64, 100, 124블록에서 20.7, 13.1, 5.7, 0.8로 줄고 140블록에서는 배경 수준. 값이 없으면 64블록에서 이미 들리지 않음 | sounds |
+| 음반의 `is3D` | `record.blocks`에 `false` | 300블록 떨어져도 좌우가 같고 크기도 그대로임 | sounds |
+| 공격 콤보 컨트롤러 | 0.6초 `hold_on_last_frame`과 1.6초 빈 애니메이션을 함께 재생. `query.any_animation_finished && v.attack_time > 0.0`이면 다음 단계, `query.all_animations_finished`이면 기본 | 멈춘 동안 다시 공격하면 다음 단계로, 1초를 넘기면 기본으로 돌아감 | animations-and-controllers |
+| 콤보와 누르고 있는 공격 버튼 | 같은 컨트롤러 | 블록을 캐는 동안에는 단계가 저절로 넘어감. 허공에서는 한 번만 휘둘러 첫 단계 뒤 기본으로 돌아감 | animations-and-controllers |
+| 활공 중 `v.tcos0` | 공식 1.26.70.3 `player.entity.json`에 `query.is_gliding`이면 0으로 만드는 식을 추가 | 다리의 흔들림이 없어짐. 원래 파일에서도 활공 중 흔들림은 화면에서 몇 픽셀뿐임. 팔의 대기 동작은 남음 | animations-and-controllers |
+| 창 변수가 없는 플레이어 파일 | 공식 1.26.70.3 파일에서 `melee_spear` 변수만 뺌 | 3인칭에서 사용해도 창 자세가 그대로임. 원래 파일은 비스듬히 들다가 사용하면 수평으로 겨눔. 3인칭 컨트롤러에서 `variable.melee_spear_equipped` 오류가 이어짐. 1인칭 컨트롤러의 같은 오류는 원래 파일에서도 남음 | entities-items-appendix |
+| 1.21.130.3 플레이어 파일 | 공식 샘플의 파일을 그대로 사용 | 3인칭에서 들고 있는 자세가 창 변수를 뺀 경우와 같고 1인칭에서는 창이 보이지 않음. 창 변수와 함께 `mainhand_map_or_photo`, `offhand_map_or_photo`, `two_handed_map` 오류가 남 | entities-items-appendix |
+
+## 22. Vibrant Visuals의 하늘, 로컬 조명, 머티리얼
+
+2026-12-16, Windows 1.26.71.1, 실험 토글 없는 평지 월드다. `graphics_mode`를 2로 바꾸고 게임을 다시 시작한 뒤 캡처를 눈으로 읽었다. 픽스처는 `addons/re12-probes/fixtures/client-deferred-controls`이고, 머티리얼 장면은 16절의 `client-entity-controls`를 함께 켰다. 빨간 커스텀 하늘이 같은 화면에 보이는 것으로 Vibrant Visuals가 켜졌음을 확인했다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 생물군계마다 다른 하늘 | client biome의 `minecraft:atmosphere_identifier`와 `minecraft:lighting_identifier`. `plains`는 빨강, `the_end`는 초록 | 평원 하늘은 빨강, End 하늘은 초록. 한 차원 안의 두 생물군계 경계는 재지 않음 | vv-settings |
+| 횃불 빛 색 | `local_light_settings`의 `minecraft:torch`에 `#00ff00` | 바닥, 벽, 방어구 거치대에 초록 빛이 비침. `point_light`와 `static_light` 모두 같음 | local-lighting |
+| `pbr` capability | 같은 팩에서 manifest의 `capabilities`만 뺌 | 횃불 빛과 하늘이 모두 바닐라 색이고 일반 렌더링으로 보임 | local-lighting |
+| 횃불의 그림자 | 횃불 옆에 방어구 거치대와 돌, 바로 뒤에 벽. `block_light_quality` 3 | `static_light`와 `point_light` 모두 벽에 그림자가 없음. `point_light`가 그림자를 만드는 조건은 찾지 못함 | local-lighting |
+| `overworld_cubemap` | 면마다 색이 다른 512x512 이미지 6장, 빨간 하늘 설정과 함께 | 큐브맵이 보이고 커스텀 하늘 색을 덮음. 구름과 조명은 Vibrant Visuals 그대로 | fog-and-sky |
+| 블렌드 쌍 | 16절의 엔티티 14쌍 | 섞이는 쌍과 불투명하게 그려지는 쌍이 기본 모드와 같음 | materials-and-shaders |
+| 블렌드 쌍의 색 | 같은 장면 | `DestColor`/`Zero`의 흰 띠가 사라지지 않고 뒤를 푸르게 어둡게 함. `OneMinusDestColor`/`OneMinusSrcColor`는 흰 벽 앞의 흰 띠가 반전되지 않고 밝게 남음. `One`/`One`의 검은 띠는 기본 모드처럼 안 보임 | materials-and-shaders |
+| 스텐실 외곽선 | 16절의 `stencilRef` 1, 2, 32 | 셋 다 테두리만 보이고 깨지지 않음. 스텐실 없는 대조는 껍질이 본체를 덮음 | materials-and-shaders |
+
+- `client-entity-controls`와 `pbr` capability가 없는 다른 팩만 켠 월드는 `graphics_mode` 2에서도 일반 렌더링으로 보였다. 원인은 가려내지 않았다. 옵션 값만으로 Vibrant Visuals가 켜졌다고 판단할 수 없다.
+
+## 23. 스킨팩과 클래식 스킨
+
+2026-12-16, Windows 1.26.71.1, 실험 토글 없는 평지 월드다. 픽스처는 `addons/re12-probes/fixtures/client-skin-controls`다. `.mcpack`으로 가져온 스킨팩의 스킨을 탈의실 미리보기와 월드 캡처로 읽었다. 플레이어 파일은 공식 샘플의 1.26.0 형식 파일에 `scripts.scale` 0.7과 머리를 1.6배로 키우는 애니메이션을 표식으로 더했고, 조건마다 게임을 다시 시작했다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 가져온 위치 | `.mcpack` 열기 | `Users\Shared\games\com.mojang\skin_packs`에 들어감. 계정 폴더에 직접 복사한 팩은 목록에 나오지 않음 | pack-structure |
+| `cape` 항목 | 같은 팩에 `cape`가 있는 스킨과 없는 스킨 | 둘 다 목록에 나옴. 월드에서도 `cape`가 없는 스킨이 정상으로 보임. `cape`가 있는 스킨의 망토는 월드에서 보이지 않음 | models-and-geometry |
+| 내장 모델 이름 | `geometry.humanoid.customSlim` | 탈의실과 월드에서 얇은 팔로 보임 | models-and-geometry |
+| 자체 모델 | 머리가 큰 `geometry.csk.*`. `geometry.json`은 1.10.0과 1.8.0의 이름 열쇠 형식, 1.12.0의 `minecraft:geometry` 목록 형식 | 세 형식 모두 탈의실에서 표준 몸으로 보임. 자체 모델이 보인 조건이 없어 어느 형식이 읽히는지 가릴 수 없음 | models-and-geometry |
+| 플레이어 파일 1.26.0 | `min_engine_version` 없음, 1.8.0 | 둘 다 스킨 유지. 크기가 줄어듦. 머리 애니메이션은 1.8.0에서만 재었고 적용됨 | models-and-geometry |
+| 플레이어 파일 1.10.0 | 같은 내용에서 `format_version`만 바꿈. `min_engine_version` 없음, 1.8.0 | 둘 다 스킨 유지. 크기와 머리 표식이 모두 적용되지 않음. 원인은 가려내지 않음 | models-and-geometry |
+| `variable.chest_layer_visible` | 가슴 어태처블의 `parent_setup`에 0.0, 대조는 `parent_setup` 없음 | 둘 다 스킨의 재킷 층이 그대로 보임. 바닐라 3인칭 렌더 컨트롤러는 이 변수로 `bodyArmor`, `leftArmArmor`, `rightArmArmor`, `belt`만 숨김 | items |
+
+- Marketplace 스킨과 캐릭터 생성기 스킨은 재지 않았다.

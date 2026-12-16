@@ -1,0 +1,644 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "variant": "aligned",
+      "version": "1.26.70.3",
+      "row": {
+        "source": "Server",
+        "players": 0,
+        "camera": [
+          {
+            "preset": "minecraft:free",
+            "success": 0
+          },
+          {
+            "preset": "lcc:lower",
+            "success": 0
+          },
+          {
+            "preset": "lcc:upper",
+            "success": 0
+          },
+          {
+            "preset": "lcc:missing",
+            "success": 0
+          }
+        ],
+        "vertical": [
+          {
+            "mode": "still",
+            "initial": -10000,
+            "before": 0,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event lcc:read does not exist on lcc:still"
+          },
+          {
+            "mode": "fall",
+            "initial": -10000,
+            "before": -0.0784149169921875,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event lcc:read does not exist on lcc:fall"
+          },
+          {
+            "mode": "rise",
+            "initial": -10000,
+            "before": 0.4499969482421875,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event lcc:read does not exist on lcc:rise"
+          }
+        ],
+        "height": {
+          "min": -16,
+          "max": 256,
+          "rows": [
+            {
+              "y": 64,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": -17,
+              "status": "exception",
+              "error": "LocationOutOfWorldBoundariesError"
+            },
+            {
+              "y": -16,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": -15,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": 254,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": 255,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": 256,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": 257,
+              "status": "exception",
+              "error": "LocationOutOfWorldBoundariesError"
+            }
+          ]
+        }
+      },
+      "proof": [
+        "[2026-12-15 20:02:28:950 INFO] Pack Stack - [00] Loader Boundary aligned (id: b3eb0368-7acf-48f3-8b71-0204b7218da4, version: 1.0.0) @ behavior_packs/lcc70-aligned-1760f248",
+        "[2026-12-15 20:02:28:950 INFO] Pack Stack - [01] Loader Boundary upper (id: e5a0649a-cc39-4d93-818c-5ce74f196881, version: 1.0.0) @ behavior_packs/lcc70-upper-1760f248",
+        "[2026-12-15 20:02:29:035 WARN] [Scripting] LCC_STABLE_ENTRY",
+        "[2026-12-15 20:02:29:503 ERROR] [Molang] lcc70-world-aligned-1760f248 | actor_definitions | behavior_packs/lcc70-aligned-1760f248 | lcc:still | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | Failed to resolve query query.vertical_speed.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 20:02:29:503 ERROR] [Molang] lcc70-world-aligned-1760f248 | actor_definitions | behavior_packs/lcc70-aligned-1760f248 | lcc:still | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | unrecognized token: query.vertical_speed)",
+        "[2026-12-15 20:02:29:504 ERROR] [Molang] lcc70-world-aligned-1760f248 | actor_definitions | behavior_packs/lcc70-aligned-1760f248 | lcc:rise | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | Failed to resolve query query.vertical_speed.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 20:02:29:504 ERROR] [Molang] lcc70-world-aligned-1760f248 | actor_definitions | behavior_packs/lcc70-aligned-1760f248 | lcc:rise | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | unrecognized token: query.vertical_speed)",
+        "[2026-12-15 20:02:29:505 ERROR] [Molang] lcc70-world-aligned-1760f248 | actor_definitions | behavior_packs/lcc70-aligned-1760f248 | lcc:fall | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | Failed to resolve query query.vertical_speed.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 20:02:29:505 ERROR] [Molang] lcc70-world-aligned-1760f248 | actor_definitions | behavior_packs/lcc70-aligned-1760f248 | lcc:fall | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | unrecognized token: query.vertical_speed)",
+        "[2026-12-15 20:02:30:574 ERROR] [Camera] Failed to load the contents of file cameras/presets/upper.json; it will be skipped."
+      ],
+      "stop": true,
+      "verticalTransitionRun": {
+        "world": "lcc70-world-aligned-1760f248",
+        "row": {
+          "source": "Server",
+          "rows": [
+            {
+              "mode": "still",
+              "velocity": [
+                {
+                  "tick": 133,
+                  "y": 0
+                },
+                {
+                  "tick": 134,
+                  "y": 0
+                },
+                {
+                  "tick": 135,
+                  "y": 0
+                },
+                {
+                  "tick": 136,
+                  "y": 0
+                },
+                {
+                  "tick": 137,
+                  "y": 0
+                },
+                {
+                  "tick": 138,
+                  "y": 0
+                },
+                {
+                  "tick": 139,
+                  "y": 0
+                },
+                {
+                  "tick": 140,
+                  "y": 0
+                },
+                {
+                  "tick": 141,
+                  "y": 0
+                },
+                {
+                  "tick": 142,
+                  "y": 0
+                }
+              ],
+              "entries": [
+                {
+                  "state": "zero",
+                  "tick": 134
+                },
+                {
+                  "state": "zero",
+                  "tick": 136
+                },
+                {
+                  "state": "zero",
+                  "tick": 138
+                },
+                {
+                  "state": "zero",
+                  "tick": 140
+                },
+                {
+                  "state": "zero",
+                  "tick": 142
+                }
+              ]
+            },
+            {
+              "mode": "fall",
+              "velocity": [
+                {
+                  "tick": 143,
+                  "y": 0
+                },
+                {
+                  "tick": 144,
+                  "y": -1.52587890625e-05
+                },
+                {
+                  "tick": 145,
+                  "y": -0.0784149169921875
+                },
+                {
+                  "tick": 146,
+                  "y": -0.155242919921875
+                },
+                {
+                  "tick": 147,
+                  "y": -0.23052978515625
+                },
+                {
+                  "tick": 148,
+                  "y": -0.3043212890625
+                },
+                {
+                  "tick": 149,
+                  "y": -0.3766326904296875
+                },
+                {
+                  "tick": 150,
+                  "y": -0.447509765625
+                },
+                {
+                  "tick": 151,
+                  "y": -0.5169525146484375
+                },
+                {
+                  "tick": 152,
+                  "y": -0.58502197265625
+                }
+              ],
+              "entries": [
+                {
+                  "state": "zero",
+                  "tick": 144
+                },
+                {
+                  "state": "falling",
+                  "tick": 146
+                },
+                {
+                  "state": "falling",
+                  "tick": 148
+                },
+                {
+                  "state": "falling",
+                  "tick": 150
+                },
+                {
+                  "state": "falling",
+                  "tick": 152
+                }
+              ]
+            },
+            {
+              "mode": "rise",
+              "velocity": [
+                {
+                  "tick": 153,
+                  "y": 0
+                },
+                {
+                  "tick": 154,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 155,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 156,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 157,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 158,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 159,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 160,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 161,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 162,
+                  "y": 0.350006103515625
+                }
+              ],
+              "entries": [
+                {
+                  "state": "zero",
+                  "tick": 154
+                },
+                {
+                  "state": "rising",
+                  "tick": 156
+                },
+                {
+                  "state": "rising",
+                  "tick": 158
+                },
+                {
+                  "state": "rising",
+                  "tick": 160
+                },
+                {
+                  "state": "rising",
+                  "tick": 162
+                }
+              ]
+            }
+          ]
+        },
+        "stop": true,
+        "proof": [
+          "[2026-12-15 20:03:35:304 INFO] Pack Stack - [00] Vertical Query Transitions (id: 8786a929-e26a-42e2-b954-2eb8cbf9dee0, version: 1.0.0) @ behavior_packs/lccvertical-227d4c4f"
+        ]
+      }
+    },
+    {
+      "variant": "offset",
+      "version": "1.26.70.3",
+      "row": {
+        "source": "Server",
+        "players": 0,
+        "camera": [
+          {
+            "preset": "minecraft:free",
+            "success": 0
+          },
+          {
+            "preset": "lcc:lower",
+            "success": 0
+          },
+          {
+            "preset": "lcc:upper",
+            "success": 0
+          },
+          {
+            "preset": "lcc:missing",
+            "success": 0
+          }
+        ],
+        "vertical": [
+          {
+            "mode": "still",
+            "initial": -10000,
+            "before": 0,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event lcc:read does not exist on lcc:still"
+          },
+          {
+            "mode": "fall",
+            "initial": -10000,
+            "before": -0.0784149169921875,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event lcc:read does not exist on lcc:fall"
+          },
+          {
+            "mode": "rise",
+            "initial": -10000,
+            "before": 0.4499969482421875,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event lcc:read does not exist on lcc:rise"
+          }
+        ],
+        "height": {
+          "min": -64,
+          "max": 320,
+          "rows": [
+            {
+              "y": 64,
+              "status": "block",
+              "type": "minecraft:stone"
+            },
+            {
+              "y": -17,
+              "status": "block",
+              "type": "minecraft:deepslate"
+            },
+            {
+              "y": -16,
+              "status": "block",
+              "type": "minecraft:deepslate"
+            },
+            {
+              "y": -15,
+              "status": "block",
+              "type": "minecraft:deepslate"
+            },
+            {
+              "y": 254,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": 255,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": 256,
+              "status": "block",
+              "type": "minecraft:air"
+            },
+            {
+              "y": 257,
+              "status": "block",
+              "type": "minecraft:air"
+            }
+          ]
+        }
+      },
+      "proof": [
+        "[2026-12-15 20:02:35:638 INFO] Pack Stack - [00] Loader Boundary offset (id: 7dd419e7-d304-438d-a882-8dca84524c25, version: 1.0.0) @ behavior_packs/lcc70-offset-1760f248",
+        "[2026-12-15 20:02:35:638 INFO] Pack Stack - [01] Loader Boundary upper (id: e5a0649a-cc39-4d93-818c-5ce74f196881, version: 1.0.0) @ behavior_packs/lcc70-upper-1760f248",
+        "[2026-12-15 20:02:35:727 WARN] [Scripting] LCC_STABLE_ENTRY",
+        "[2026-12-15 20:02:36:213 ERROR] [Molang] lcc70-world-offset-1760f248 | actor_definitions | behavior_packs/lcc70-offset-1760f248 | lcc:still | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | Failed to resolve query query.vertical_speed.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 20:02:36:213 ERROR] [Molang] lcc70-world-offset-1760f248 | actor_definitions | behavior_packs/lcc70-offset-1760f248 | lcc:still | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | unrecognized token: query.vertical_speed)",
+        "[2026-12-15 20:02:36:214 ERROR] [Molang] lcc70-world-offset-1760f248 | actor_definitions | behavior_packs/lcc70-offset-1760f248 | lcc:rise | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | Failed to resolve query query.vertical_speed.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 20:02:36:215 ERROR] [Molang] lcc70-world-offset-1760f248 | actor_definitions | behavior_packs/lcc70-offset-1760f248 | lcc:rise | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | unrecognized token: query.vertical_speed)",
+        "[2026-12-15 20:02:36:216 ERROR] [Molang] lcc70-world-offset-1760f248 | actor_definitions | behavior_packs/lcc70-offset-1760f248 | lcc:fall | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | Failed to resolve query query.vertical_speed.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 20:02:36:216 ERROR] [Molang] lcc70-world-offset-1760f248 | actor_definitions | behavior_packs/lcc70-offset-1760f248 | lcc:fall | minecraft:entity | events | lcc:read | set_property | lcc:value | math.round(100 * query.vertical_speed) | unrecognized token: query.vertical_speed)",
+        "[2026-12-15 20:02:37:338 ERROR] [Camera] Failed to load the contents of file cameras/presets/upper.json; it will be skipped."
+      ],
+      "stop": true,
+      "verticalTransitionRun": {
+        "world": "lcc70-world-offset-1760f248",
+        "row": {
+          "source": "Server",
+          "rows": [
+            {
+              "mode": "still",
+              "velocity": [
+                {
+                  "tick": 133,
+                  "y": 0
+                },
+                {
+                  "tick": 134,
+                  "y": 0
+                },
+                {
+                  "tick": 135,
+                  "y": 0
+                },
+                {
+                  "tick": 136,
+                  "y": 0
+                },
+                {
+                  "tick": 137,
+                  "y": 0
+                },
+                {
+                  "tick": 138,
+                  "y": 0
+                },
+                {
+                  "tick": 139,
+                  "y": 0
+                },
+                {
+                  "tick": 140,
+                  "y": 0
+                },
+                {
+                  "tick": 141,
+                  "y": 0
+                },
+                {
+                  "tick": 142,
+                  "y": 0
+                }
+              ],
+              "entries": [
+                {
+                  "state": "zero",
+                  "tick": 134
+                },
+                {
+                  "state": "zero",
+                  "tick": 136
+                },
+                {
+                  "state": "zero",
+                  "tick": 138
+                },
+                {
+                  "state": "zero",
+                  "tick": 140
+                },
+                {
+                  "state": "zero",
+                  "tick": 142
+                }
+              ]
+            },
+            {
+              "mode": "fall",
+              "velocity": [
+                {
+                  "tick": 143,
+                  "y": 0
+                },
+                {
+                  "tick": 144,
+                  "y": -1.52587890625e-05
+                },
+                {
+                  "tick": 145,
+                  "y": -0.0784149169921875
+                },
+                {
+                  "tick": 146,
+                  "y": -0.155242919921875
+                },
+                {
+                  "tick": 147,
+                  "y": -0.23052978515625
+                },
+                {
+                  "tick": 148,
+                  "y": -0.3043212890625
+                },
+                {
+                  "tick": 149,
+                  "y": -0.3766326904296875
+                },
+                {
+                  "tick": 150,
+                  "y": -0.447509765625
+                },
+                {
+                  "tick": 151,
+                  "y": -0.5169525146484375
+                },
+                {
+                  "tick": 152,
+                  "y": -0.58502197265625
+                }
+              ],
+              "entries": [
+                {
+                  "state": "zero",
+                  "tick": 144
+                },
+                {
+                  "state": "falling",
+                  "tick": 146
+                },
+                {
+                  "state": "falling",
+                  "tick": 148
+                },
+                {
+                  "state": "falling",
+                  "tick": 150
+                },
+                {
+                  "state": "falling",
+                  "tick": 152
+                }
+              ]
+            },
+            {
+              "mode": "rise",
+              "velocity": [
+                {
+                  "tick": 153,
+                  "y": 0
+                },
+                {
+                  "tick": 154,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 155,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 156,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 157,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 158,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 159,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 160,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 161,
+                  "y": 0.350006103515625
+                },
+                {
+                  "tick": 162,
+                  "y": 0.350006103515625
+                }
+              ],
+              "entries": [
+                {
+                  "state": "zero",
+                  "tick": 154
+                },
+                {
+                  "state": "rising",
+                  "tick": 156
+                },
+                {
+                  "state": "rising",
+                  "tick": 158
+                },
+                {
+                  "state": "rising",
+                  "tick": 160
+                },
+                {
+                  "state": "rising",
+                  "tick": 162
+                }
+              ]
+            }
+          ]
+        },
+        "stop": true,
+        "proof": [
+          "[2026-12-15 20:03:42:940 INFO] Pack Stack - [00] Vertical Query Transitions (id: 8786a929-e26a-42e2-b954-2eb8cbf9dee0, version: 1.0.0) @ behavior_packs/lccvertical-227d4c4f"
+        ]
+      }
+    }
+  ]
+}

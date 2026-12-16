@@ -1,0 +1,90 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minecraft:player",
+      "is_spawnable": false,
+      "is_summonable": false,
+      "properties": {
+        "cac:synced": {
+          "type": "int",
+          "range": [
+            0,
+            10
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "cac:local": {
+          "type": "int",
+          "range": [
+            0,
+            10
+          ],
+          "default": 0,
+          "client_sync": false
+        },
+        "cac:smooth": {
+          "type": "float",
+          "range": [
+            0.0,
+            1000.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        }
+      },
+      "animations": {
+        "swing": "controller.animation.cac.swing"
+      },
+      "scripts": {
+        "animate": [
+          "swing"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "player"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.8
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:attack": {
+        "damage": 1
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": -1
+      },
+      "minecraft:can_climb": {},
+      "minecraft:player.saturation": {
+        "value": 20
+      },
+      "minecraft:player.exhaustion": {
+        "value": 0,
+        "max": 20
+      },
+      "minecraft:player.level": {
+        "value": 0,
+        "max": 24791
+      },
+      "minecraft:player.experience": {
+        "value": 0,
+        "max": 1
+      }
+    }
+  }
+}

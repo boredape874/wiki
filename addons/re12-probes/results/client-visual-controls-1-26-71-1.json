@@ -1,0 +1,52 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-visual-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "Two flat test worlds without experiments, called A and B below",
+  "evidence": "Visual readings of game window captures. No bulk pixel comparison was made.",
+  "language": "ko_KR",
+  "hud": {
+    "worlds": ["A", "B"],
+    "rows": {
+      "C0": "12,34",
+      "A1": "12",
+      "A2": "13",
+      "B1": "false",
+      "B2": "true",
+      "B3": "true",
+      "D1": "true",
+      "D2": "false",
+      "E1": "12",
+      "E2": "12",
+      "E3": "30",
+      "F1": "20",
+      "G0": "false false",
+      "G1": "true false",
+      "G2": "false false",
+      "assembledNameWithoutProperty": "",
+      "assembledNameWithEmptyProperty": "H stat two"
+    },
+    "contentLog": "JSON UI binding loop detected: View bindings on property '#count' form a cycle"
+  },
+  "scenes": [
+    { "scene": "text", "worlds": ["A", "B"], "observed": { "spaces10": "red plate", "spaces30": "red plate, wider than spaces10", "red0.5": "dark red plate", "red0.05": "almost black plate", "behindWallDepthTestFalse": "visible", "behindWallDepthTestTrue": "not visible" } },
+    { "scene": "particles", "worlds": ["A", "B"], "observed": { "dirX": "red", "dirY": "green", "dirZ": "blue", "parametric": "above the motionless control", "expireInsideGlass": "not visible", "expireInsideAir": "visible", "controlInsideGlass": "visible" } },
+    { "scene": "particles, then setblock on the living particle", "worlds": ["B"], "observed": { "glassPlaced": "particle gone in the capture about 1 second later", "glassRemoved": "particle stays gone" } },
+    { "scene": "dust", "worlds": ["A", "B"], "observed": { "coloredFlameGreen": "green", "coloredFlameBlue": "blue", "coloredFlameFromCommand": "black, content log errors for variable.color.g and variable.color.b", "redstoneWireDustGreen": "red", "redstoneWireDustBlue": "red" } },
+    { "scene": "poses", "worlds": ["A", "B"], "observed": { "still": "upright", "constant": "tilted", "statements": "tilted like constant", "hangul": "shadow only", "comma": "upright, content log: can't find animation pose", "poly": "pyramid drawn" } },
+    { "scene": "poses, entity hangul_still", "worlds": ["B"], "observed": { "hangul_still": "shadow only" } },
+    { "scene": "hands and swords", "worlds": ["B"], "observed": { "hand_on": "stone and sword visible", "hand_off": "stone and sword visible", "hand_lower": "stone and sword visible", "hand_other": "nothing visible" } },
+    { "scene": "carts", "worlds": ["A"], "observed": { "cart_low": "gold block inside the cart", "cart_high": "gold block floating above the cart", "cart_off": "empty cart" } },
+    { "scene": "offset", "worlds": ["A", "B"], "observed": { "cart_high": "gold block level with the DisplayOffset 0 cart on a 1.5-block support, below the one on a 2-block support" } },
+    { "scene": "clouds", "worlds": ["A", "B"], "observed": { "cloud_green": "green particles", "cloud_red": "red particles" } },
+    { "scene": "slimes", "worlds": ["A", "B"], "observed": { "slime_4": "same size as slime_80", "slime_80": "same size as slime_4" } },
+    { "scene": "raw", "worlds": ["A", "B"], "observed": { "fourPercentS": { "1": "ALPHA", "2": "BRAVO", "3": "CHARLIE", "4": "%4" }, "twoPercentS": "the score itself", "createWorldScreen.tileDrops": "타일 아이템", "cvc.no.such.key": "cvc.no.such.key", "glyphs": "all drawn" }, "note": "Scores 1 and 4 were run in world B only." },
+    { "scene": "title", "worlds": ["A"], "observed": { "1": "ALPHA", "2": "BRAVO", "3": "CHARLIE" } },
+    { "scene": "actionbar", "worlds": ["A", "B"], "observed": { "twelveLineBreaks": "text near the screen center, plate extends down to the hotbar", "control": "text above the hotbar" }, "note": "The control was captured in world A only." }
+  ],
+  "unmeasured": [
+    "Other devices and graphics modes",
+    "Other Hangul bone names and geometry format versions"
+  ]
+}

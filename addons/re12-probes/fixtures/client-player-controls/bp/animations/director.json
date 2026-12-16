@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cpl.director": {
+      "animation_length": 8,
+      "timeline": {
+        "3.0": [
+          "/camera @a set minecraft:free pos ~ ~12 ~ facing ~ ~ ~0.1",
+          "/scriptevent cpl:log timeline"
+        ],
+        "6.0": [
+          "/camera @a clear"
+        ]
+      }
+    }
+  }
+}

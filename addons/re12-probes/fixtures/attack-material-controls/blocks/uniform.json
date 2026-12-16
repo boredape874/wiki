@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "amc:uniform"
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "glass",
+          "render_method": "alpha_test"
+        },
+        "east": {
+          "texture": "glass",
+          "render_method": "alpha_test"
+        }
+      }
+    }
+  }
+}

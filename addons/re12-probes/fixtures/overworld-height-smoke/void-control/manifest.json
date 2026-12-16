@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Overworld Height Smoke - void-control",
+    "description": "Read-only height and block access probe",
+    "uuid": "bea51636-15e0-41b1-83eb-242d93d8a172",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "8837d09b-21ed-4956-9840-6ea6c91107b3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "a0693416-3efd-42aa-9d3c-82c37c4fbb4a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

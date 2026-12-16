@@ -1,0 +1,250 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "cec_alpha:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "cec_add:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "One",
+      "blendDst": "One"
+    },
+    "cec_multiply:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "Zero"
+    },
+    "cec_opaque:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "One",
+      "blendDst": "Zero"
+    },
+    "cec_exclude:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "OneMinusSrcColor"
+    },
+    "cec_multiply_twice:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "SourceColor"
+    },
+    "cec_add_alpha:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "One"
+    },
+    "cec_premultiplied:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "One",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "cec_zero_source_color:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "SourceColor"
+    },
+    "cec_dest_color_one:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "One"
+    },
+    "cec_zero_one:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "One"
+    },
+    "cec_dest_alpha_zero:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "OneMinusDestAlpha",
+      "blendDst": "Zero"
+    },
+    "cec_unknown_one:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "NoSuchFactor",
+      "blendDst": "One"
+    },
+    "cec_unknown_zero:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "NoSuchFactor",
+      "blendDst": "Zero"
+    },
+    "cec_alpha_one_one:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "OneMinusSrcAlpha",
+      "alphaSrc": "One",
+      "alphaDst": "One"
+    },
+    "cec_alpha_zero_zero:entity_alphablend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "OneMinusSrcAlpha",
+      "alphaSrc": "Zero",
+      "alphaDst": "Zero"
+    },
+    "cec_culled:entity_alphatest": {
+      "-states": [
+        "DisableCulling"
+      ]
+    },
+    "cec_uv:entity_alphatest": {
+      "+defines": [
+        "USE_UV_ANIM"
+      ]
+    },
+    "cec_body_1:entity_alphatest": {
+      "+states": [
+        "EnableStencilTest",
+        "StencilWrite"
+      ],
+      "stencilRef": 1,
+      "frontFace": {
+        "stencilFunc": "Always",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Replace"
+      },
+      "backFace": {
+        "stencilFunc": "Always",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Replace"
+      }
+    },
+    "cec_shell_1:entity_alphatest": {
+      "+states": [
+        "EnableStencilTest",
+        "StencilWrite"
+      ],
+      "stencilRef": 1,
+      "frontFace": {
+        "stencilFunc": "NotEqual",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Keep"
+      },
+      "backFace": {
+        "stencilFunc": "NotEqual",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Keep"
+      }
+    },
+    "cec_body_2:entity_alphatest": {
+      "+states": [
+        "EnableStencilTest",
+        "StencilWrite"
+      ],
+      "stencilRef": 2,
+      "frontFace": {
+        "stencilFunc": "Always",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Replace"
+      },
+      "backFace": {
+        "stencilFunc": "Always",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Replace"
+      }
+    },
+    "cec_shell_2:entity_alphatest": {
+      "+states": [
+        "EnableStencilTest",
+        "StencilWrite"
+      ],
+      "stencilRef": 2,
+      "frontFace": {
+        "stencilFunc": "NotEqual",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Keep"
+      },
+      "backFace": {
+        "stencilFunc": "NotEqual",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Keep"
+      }
+    },
+    "cec_body_32:entity_alphatest": {
+      "+states": [
+        "EnableStencilTest",
+        "StencilWrite"
+      ],
+      "stencilRef": 32,
+      "frontFace": {
+        "stencilFunc": "Always",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Replace"
+      },
+      "backFace": {
+        "stencilFunc": "Always",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Replace"
+      }
+    },
+    "cec_shell_32:entity_alphatest": {
+      "+states": [
+        "EnableStencilTest",
+        "StencilWrite"
+      ],
+      "stencilRef": 32,
+      "frontFace": {
+        "stencilFunc": "NotEqual",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Keep"
+      },
+      "backFace": {
+        "stencilFunc": "NotEqual",
+        "stencilFailOp": "Keep",
+        "stencilDepthFailOp": "Keep",
+        "stencilPassOp": "Keep"
+      }
+    },
+    "cec_mask:entity": {
+      "+states": [
+        "DisableColorWrite"
+      ]
+    }
+  }
+}

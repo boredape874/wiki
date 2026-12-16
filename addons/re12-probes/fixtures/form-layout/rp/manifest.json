@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Layout Probe RP",
+    "description": "RE12 clip, offset and width comparison",
+    "uuid": "3185101e-c93a-417c-9d50-0ad9851616ed",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8452588e-b46c-457d-b484-a0eb53bae98a",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

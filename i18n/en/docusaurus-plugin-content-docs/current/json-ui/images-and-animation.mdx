@@ -209,3 +209,18 @@ A rule carries an ID in the form `[chapter abbreviation-number]`, and the `{…}
 | `CPR` | Windows measurement with the chest screen probe pack built to check community reports (research repository `community-probe` v1.0.0, 2026-11-16) |
 | `UKP` | Touch input device measurement with the renderer property_bag probe pack (research repository `ui-key-probe` v1.0.0~v1.0.1, 2026-11-17) |
 | `UII` | Windows measurement with the item trim text URL image test pack (research repository `url-item-image` v1.0.1~v1.0.2, 2026-11-16) |
+
+### Green pixel coverage for `down` and `up` in a server form
+
+The same Windows Bedrock 1.26.70.3 form capture provided the green intervals below. Screen Y increases downward. Each interval includes the first coordinate and excludes the last.
+
+| `clip_ratio` | `down` Y | `up` Y | Detected height |
+| --- | --- | --- | --- |
+| 0 | [296,348) | [392,444) | 52px |
+| 0.25 | [306,354) | [386,434) | 48px |
+| 0.75 | [338,354) | [386,402) | 16px |
+| 1 | None detected | None detected | 0px |
+
+Between 0.25 and 0.75, `down` kept the bottom edge fixed and `up` kept the top edge fixed. Decreasing the ratio over that interval fills `down` from the bottom upward and `up` from the top downward. The 48px and 16px heights agree with the retained fraction of the 16-GUI-unit, 64px logical image. The 52px at ratio zero is the detected height of the green pixels. The reason it differs from 64px remains unverified.
+
+Tester inspection covered the effect properties and preclip bounds. No Tester-to-game pixel comparison was performed. The separate static references are NB-571 and NB-566 in `native-binary/json-ui-1.26.70.3/13-image.md`.

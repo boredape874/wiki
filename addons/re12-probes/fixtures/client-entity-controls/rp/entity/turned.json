@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:turned",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/red"
+      },
+      "geometry": {
+        "default": "geometry.cec.turned"
+      },
+      "render_controllers": [
+        "controller.render.cec_turned"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      },
+      "animations": {
+        "pose": "animation.cec.turned.pose"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      }
+    }
+  }
+}

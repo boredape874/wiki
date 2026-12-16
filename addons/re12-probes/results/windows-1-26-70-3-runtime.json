@@ -1,0 +1,92 @@
+{
+  "client": {
+    "version": "1.26.70.3",
+    "platform": "Windows",
+    "experiments": false,
+    "serverApi": "2.6.0"
+  },
+  "packVersion": "1.0.2",
+  "command": "/scriptevent re12:run runtime",
+  "cases": {
+    "item_copy": {
+      "beforeWrite": [
+        4,
+        null
+      ],
+      "afterWrite": [
+        2,
+        "Probe copy"
+      ]
+    },
+    "invalid_entity": {
+      "id": true,
+      "typeId": "minecraft:armor_stand",
+      "isValid": false,
+      "location": {
+        "throws": "InvalidEntityError"
+      },
+      "nameTag": {
+        "throws": "InvalidEntityError"
+      },
+      "dimension": {
+        "throws": "InvalidEntityError"
+      }
+    },
+    "item_entity_property": {
+      "type": "minecraft:item",
+      "value": "probe"
+    },
+    "molang_methods": {
+      "setRGBA": "undefined",
+      "setColorRGB": "function",
+      "setColorRGBA": "function",
+      "setVector3": "function"
+    },
+    "sign_text": {
+      "visible": 36,
+      "characters": 111,
+      "exact": true
+    },
+    "distant_facing": [
+      {
+        "yaw": 0,
+        "near": {
+          "success": 1,
+          "rotation": {
+            "x": 0,
+            "y": -180
+          }
+        },
+        "far": {
+          "success": 1,
+          "rotation": {
+            "x": 0,
+            "y": -180
+          }
+        }
+      },
+      {
+        "yaw": 90,
+        "near": {
+          "success": 1,
+          "rotation": {
+            "x": 0,
+            "y": -90
+          }
+        },
+        "far": {
+          "success": 1,
+          "rotation": {
+            "x": 0,
+            "y": -90
+          }
+        }
+      }
+    ]
+  },
+  "repeatability": {
+    "runs": 4,
+    "distinctLocalPositions": 4,
+    "allSixCasesIdentical": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "header": {
+    "name": "csk_keyed",
+    "uuid": "2e9a7c41-58d3-4b06-a1f7-c3d80e5b9601",
+    "version": [
+      1,
+      0,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "skin_pack",
+      "uuid": "2e9a7c41-58d3-4b06-a1f7-c3d80e5b9602",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

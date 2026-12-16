@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 Step Controls",
+    "description": "Block body and step event controls",
+    "uuid": "50d4ecf1-b94d-4f89-ab2b-d32cb8d0382f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "03470f1b-3112-45fc-b727-aec797f12381",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

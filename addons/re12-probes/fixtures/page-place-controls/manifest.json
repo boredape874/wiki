@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 page and placement controls",
+    "description": "Disposable BDS test world",
+    "uuid": "b93b9dca-d3d2-44ad-8a6b-82a4ae781203",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "dee9ad1c-061d-4e9b-8b35-4b217a0300e7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "b1a2ddd2-f6f0-4f88-ba18-07aea4ade0cd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

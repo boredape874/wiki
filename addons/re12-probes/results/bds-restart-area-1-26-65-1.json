@@ -1,0 +1,298 @@
+{
+  "server": "Windows BDS 1.26.65.1",
+  "api": "2.6.0",
+  "worlds": [
+    {
+      "swapped": false,
+      "prepare": [
+        {
+          "name": "registration",
+          "result": {
+            "id": "enum",
+            "type": "Float",
+            "registered": true
+          }
+        },
+        {
+          "name": "registration",
+          "result": {
+            "id": "literal",
+            "type": "Float",
+            "registered": true
+          }
+        },
+        {
+          "name": "grid",
+          "result": {
+            "offset": 1.51,
+            "success": 1
+          }
+        },
+        {
+          "name": "grid",
+          "result": {
+            "offset": 1.99,
+            "success": 1
+          }
+        },
+        {
+          "name": "grid",
+          "result": {
+            "offset": 2.01,
+            "success": 0
+          }
+        },
+        {
+          "name": "grid",
+          "result": {
+            "offset": 2.49,
+            "success": 0
+          }
+        },
+        {
+          "name": "receiver",
+          "result": {
+            "method": "world",
+            "value": false
+          }
+        },
+        {
+          "name": "receiver",
+          "result": {
+            "method": "other",
+            "error": "ReferenceError"
+          }
+        },
+        {
+          "name": "receiver",
+          "result": {
+            "method": "bound",
+            "value": false
+          }
+        },
+        {
+          "name": "argument",
+          "result": {
+            "id": "enum",
+            "value": 1.25
+          }
+        },
+        {
+          "name": "call",
+          "result": {
+            "id": "enum",
+            "success": 1
+          }
+        },
+        {
+          "name": "argument",
+          "result": {
+            "id": "literal",
+            "value": 1.25
+          }
+        },
+        {
+          "name": "call",
+          "result": {
+            "id": "literal",
+            "success": 1
+          }
+        },
+        {
+          "name": "prepared",
+          "result": {
+            "swapped": false
+          }
+        }
+      ],
+      "restart": [
+        {
+          "name": "registration",
+          "result": {
+            "id": "enum",
+            "type": "Float",
+            "registered": true
+          }
+        },
+        {
+          "name": "registration",
+          "result": {
+            "id": "literal",
+            "type": "Float",
+            "registered": true
+          }
+        },
+        {
+          "name": "restart",
+          "result": {
+            "first": 122,
+            "probes": [
+              {
+                "x": -1728,
+                "preload": false,
+                "firstAttempt": 122,
+                "firstSuccess": 150,
+                "initial": "undefined",
+                "block": "minecraft:iron_block"
+              },
+              {
+                "x": 1728,
+                "preload": true,
+                "firstAttempt": 122,
+                "firstSuccess": 150,
+                "initial": "undefined",
+                "block": "minecraft:gold_block"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "swapped": true,
+      "prepare": [
+        {
+          "name": "registration",
+          "result": {
+            "id": "enum",
+            "type": "Float",
+            "registered": true
+          }
+        },
+        {
+          "name": "registration",
+          "result": {
+            "id": "literal",
+            "type": "Float",
+            "registered": true
+          }
+        },
+        {
+          "name": "grid",
+          "result": {
+            "offset": 1.51,
+            "success": 1
+          }
+        },
+        {
+          "name": "grid",
+          "result": {
+            "offset": 1.99,
+            "success": 1
+          }
+        },
+        {
+          "name": "grid",
+          "result": {
+            "offset": 2.01,
+            "success": 0
+          }
+        },
+        {
+          "name": "grid",
+          "result": {
+            "offset": 2.49,
+            "success": 0
+          }
+        },
+        {
+          "name": "receiver",
+          "result": {
+            "method": "world",
+            "value": true
+          }
+        },
+        {
+          "name": "receiver",
+          "result": {
+            "method": "other",
+            "error": "ReferenceError"
+          }
+        },
+        {
+          "name": "receiver",
+          "result": {
+            "method": "bound",
+            "value": true
+          }
+        },
+        {
+          "name": "argument",
+          "result": {
+            "id": "enum",
+            "value": 1.25
+          }
+        },
+        {
+          "name": "call",
+          "result": {
+            "id": "enum",
+            "success": 1
+          }
+        },
+        {
+          "name": "argument",
+          "result": {
+            "id": "literal",
+            "value": 1.25
+          }
+        },
+        {
+          "name": "call",
+          "result": {
+            "id": "literal",
+            "success": 1
+          }
+        },
+        {
+          "name": "prepared",
+          "result": {
+            "swapped": true
+          }
+        }
+      ],
+      "restart": [
+        {
+          "name": "registration",
+          "result": {
+            "id": "enum",
+            "type": "Float",
+            "registered": true
+          }
+        },
+        {
+          "name": "registration",
+          "result": {
+            "id": "literal",
+            "type": "Float",
+            "registered": true
+          }
+        },
+        {
+          "name": "restart",
+          "result": {
+            "first": 122,
+            "probes": [
+              {
+                "x": -1728,
+                "preload": true,
+                "firstAttempt": 122,
+                "firstSuccess": 148,
+                "initial": "undefined",
+                "block": "minecraft:iron_block"
+              },
+              {
+                "x": 1728,
+                "preload": false,
+                "firstAttempt": 122,
+                "firstSuccess": 153,
+                "initial": "undefined",
+                "block": "minecraft:gold_block"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

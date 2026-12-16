@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client block controls RP",
+    "uuid": "7b1d4c92-6a35-4e8f-b2c7-5f0e9a3d1c64",
+    "description": "Block models, culling, textures, and block items",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7b1d4c92-6a35-4e8f-b2c7-5f0e9a3d1c65",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

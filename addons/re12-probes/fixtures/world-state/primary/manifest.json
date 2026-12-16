@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 world state primary",
+    "description": "Disposable BDS test world",
+    "uuid": "c03a1cb4-0410-485f-a30a-5c7ad179d8fa",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ffa27ace-c493-493b-a39c-25e98ab56bf8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "05a60932-9329-4f45-ab88-05630c74d653",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

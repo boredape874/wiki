@@ -1,0 +1,47 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sgc:clamp",
+      "is_summonable": true,
+      "properties": {
+        "sgc:value": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0
+        },
+        "sgc:dt": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0
+        },
+        "sgc:goal": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0
+        }
+      }
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    },
+    "events": {
+      "sgc:step": {
+        "set_property": {
+          "sgc:value": "query.property('sgc:value') + math.clamp(query.property('sgc:goal') - query.property('sgc:value'), -query.property('sgc:dt') * 2.5, query.property('sgc:dt') * 2.5)"
+        }
+      }
+    }
+  }
+}

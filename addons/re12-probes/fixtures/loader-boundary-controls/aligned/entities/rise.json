@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "lcc:rise",
+      "is_summonable": true,
+      "properties": {
+        "lcc:value": {
+          "type": "int",
+          "range": [
+            -10000,
+            10000
+          ],
+          "default": -10000
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    },
+    "events": {
+      "lcc:read": {
+        "set_property": {
+          "lcc:value": "math.round(100 * query.vertical_speed)"
+        }
+      }
+    }
+  }
+}

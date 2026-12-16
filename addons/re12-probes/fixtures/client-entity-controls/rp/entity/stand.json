@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:stand",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/yellow"
+      },
+      "geometry": {
+        "default": "geometry.cec.stand"
+      },
+      "render_controllers": [
+        "controller.render.cec_stand"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

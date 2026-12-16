@@ -157,12 +157,12 @@
         "code"
       ],
       "ko": {
-        "text": "`'%.Ns' * X`는 바인딩(`#…`), 바인딩을 포함한 식(`('%.7s' * (#text - ('%.6s' * #text)))`), 문자열 리터럴을 모두 자른다. Windows 1.26.65.1에서 `(('%.3s' * 'abcdef') + (#v - #v))`는 `abc`였다. 같은 식에서 `#` 속성을 빼면 `Must define a source property name in the binding!` 오류로 바인딩이 성립하지 않는다(BND-05, [실측 기록](../design/json-ui-claims.mdx#23-ns-자르기)). 생성 시점 상수 식 `\"$cut\": \"('%.3s' * 'abcdef')\"`도 `abc`로 잘린다. `#`가 없는 식은 읽을 때 바로 계산되고 결과가 `#`로 시작하지 않으면 바인딩 이름이 없어서 그 오류가 난다.",
-        "sources": "BC-facts, AP 4.5, CN, NB-720, NB-735 (Windows 1.26.70.3), 실측: jui70-exp (Windows 1.26.70.3, 2026-12-11)"
+        "text": "`'%.Ns' * X`는 바인딩(`#…`), 바인딩을 포함한 식(`('%.7s' * (#text - ('%.6s' * #text)))`), 문자열 리터럴을 모두 자른다. Windows 1.26.65.1에서 `(('%.3s' * 'abcdef') + (#v - #v))`는 `abc`였다. 같은 식에서 `#` 속성을 빼면 `Must define a source property name in the binding!` 오류로 바인딩이 성립하지 않는다(BND-05, [실측 기록](../design/json-ui-claims.mdx#23-ns-자르기)). 생성 시점 상수 식 `\"$cut\": \"('%.3s' * 'abcdef')\"`도 `abc`로 잘린다. `#`가 없는 식은 읽을 때 바로 계산되고 결과가 `#`로 시작하지 않으면 바인딩 이름이 없어서 그 오류가 난다. 포맷 문자열은 왼쪽에 둔다. Windows 1.26.70.3에서 `#word`가 `Quartz`일 때 `('%.3s' * #word)`는 `Qua`, `(#word * '%.3s')`는 `%.3s`였다.",
+        "sources": "BC-facts, AP 4.5, CN, NB-720, NB-735 (Windows 1.26.70.3), 실측: jui70-exp (Windows 1.26.70.3, 2026-12-11), 실측: RE12 (Windows 1.26.70.3, 2026-12-15)"
       },
       "en": {
-        "text": "`'%.Ns' * X` cuts bindings (`#…`), expressions containing bindings (`('%.7s' * (#text - ('%.6s' * #text)))`) and string literals alike. On Windows 1.26.65.1 `(('%.3s' * 'abcdef') + (#v - #v))` was `abc`. Removing the `#` property from the same expression makes the binding fail with `Must define a source property name in the binding!` (BND-05, [measurement record](../design/json-ui-claims.mdx#23-ns-cuts)). A creation-time constant expression `\"$cut\": \"('%.3s' * 'abcdef')\"` is also cut to `abc`. An expression without `#` is computed as soon as it is read, and when the result does not start with `#` there is no binding name, hence that error.",
-        "sources": "BC-facts, AP 4.5, CN, NB-720, NB-735 (Windows 1.26.70.3), measured: jui70-exp (Windows 1.26.70.3, 2026-12-11)"
+        "text": "`'%.Ns' * X` cuts bindings (`#…`), expressions containing bindings (`('%.7s' * (#text - ('%.6s' * #text)))`) and string literals alike. On Windows 1.26.65.1 `(('%.3s' * 'abcdef') + (#v - #v))` was `abc`. Removing the `#` property from the same expression makes the binding fail with `Must define a source property name in the binding!` (BND-05, [measurement record](../design/json-ui-claims.mdx#23-ns-cuts)). A creation-time constant expression `\"$cut\": \"('%.3s' * 'abcdef')\"` is also cut to `abc`. An expression without `#` is computed as soon as it is read, and when the result does not start with `#` there is no binding name, hence that error. Put the format on the left. On Windows 1.26.70.3, with `#word` set to `Quartz`, `('%.3s' * #word)` returned `Qua`, while `(#word * '%.3s')` returned `%.3s`.",
+        "sources": "BC-facts, AP 4.5, CN, NB-720, NB-735 (Windows 1.26.70.3), measured: jui70-exp (Windows 1.26.70.3, 2026-12-11), measured: RE12 (Windows 1.26.70.3, 2026-12-15)"
       }
     },
     {
@@ -253,12 +253,12 @@
         "inferred"
       ],
       "ko": {
-        "text": "문자열을 숫자로 바꾸는 확실한 방법은 `(#v - 0)`이다. `(#v + 0)`은 이어 붙이기(`'350'`)가 된다. `(#v * 1)`은 쓰지 않는다: 문자열 `*` 숫자는 빈 문자열이다(EXP-31). Windows 1.26.65.1에서 `('4' * 1)`은 빈 문자열, `(('4' * 1) = 4)`는 거짓, `(('4' - 0) = 4)`는 참이었다. `* 1`이 동작하는 팩은 피연산자가 이미 숫자인 경우다(`'%.3s'`로 자른 `'042'`는 곧바로 정수 42, EXP-30). `(0 + #v)`도 동작한다: 상자 슬롯 수량 4에서 `((0 + #inventory_stack_count) = 4)`가 게임에서 참이었다(EXP-17).",
-        "sources": "BC-S12, BC-S9, BC-facts, BA-원본, AP 4.5, BW-type, CN-run, CPR, NB-733, NB-734, NB-735, NB-737 (Windows 1.26.70.3)"
+        "text": "문자열을 숫자로 바꾸는 확실한 방법은 `(#v - 0)`이다. `(#v + 0)`은 이어 붙이기(`'350'`)가 된다. `(#v * 1)`은 쓰지 않는다: 문자열 `*` 숫자는 빈 문자열이다(EXP-31). Windows 1.26.65.1에서 `('4' * 1)`은 빈 문자열, `(('4' * 1) = 4)`는 거짓, `(('4' - 0) = 4)`는 참이었다. `* 1`이 동작하는 팩은 피연산자가 이미 숫자인 경우다(`'%.3s'`로 자른 `'042'`는 곧바로 정수 42, EXP-30). `(0 + #v)`도 동작한다: 상자 슬롯 수량 4에서 `((0 + #inventory_stack_count) = 4)`가 게임에서 참이었다(EXP-17). `+ 0`의 양쪽을 바꿔도 같은 형 변환이 되는 것은 아니다. Windows 1.26.70.3에서 `#v`가 `tail`일 때 `(#v + 0)`은 문자열 `tail0`, `(0 + #v)`는 정수 `0`이었다. 결합 순서가 숫자로 재분류할 앞부분을 바꾼다.",
+        "sources": "BC-S12, BC-S9, BC-facts, BA-원본, AP 4.5, BW-type, CN-run, CPR, NB-733, NB-734, NB-735, NB-737 (Windows 1.26.70.3), 실측: RE12 (Windows 1.26.70.3, 2026-12-15)"
       },
       "en": {
-        "text": "The sure way to turn a string into a number is `(#v - 0)`. `(#v + 0)` becomes concatenation (`'350'`). Do not use `(#v * 1)`: string `*` number is an empty string (EXP-31). On Windows 1.26.65.1 `('4' * 1)` was an empty string, `(('4' * 1) = 4)` false and `(('4' - 0) = 4)` true. A pack where `* 1` works applies it to an operand that is already a number (`'042'` cut with `'%.3s'` is immediately the integer 42, EXP-30). `(0 + #v)` works too: with a chest slot count of 4, `((0 + #inventory_stack_count) = 4)` was true in game (EXP-17).",
-        "sources": "BC-S12, BC-S9, BC-facts, BA-original, AP 4.5, BW-type, CN-run, CPR, NB-733, NB-734, NB-735, NB-737 (Windows 1.26.70.3)"
+        "text": "The sure way to turn a string into a number is `(#v - 0)`. `(#v + 0)` becomes concatenation (`'350'`). Do not use `(#v * 1)`: string `*` number is an empty string (EXP-31). On Windows 1.26.65.1 `('4' * 1)` was an empty string, `(('4' * 1) = 4)` false and `(('4' - 0) = 4)` true. A pack where `* 1` works applies it to an operand that is already a number (`'042'` cut with `'%.3s'` is immediately the integer 42, EXP-30). `(0 + #v)` works too: with a chest slot count of 4, `((0 + #inventory_stack_count) = 4)` was true in game (EXP-17). Swapping the operands of `+ 0` is not a symmetric conversion. On Windows 1.26.70.3, with `#v` set to `tail`, `(#v + 0)` returned text `tail0`, while `(0 + #v)` returned integer `0`. The concatenation order changes the prefix available for numeric reclassification.",
+        "sources": "BC-S12, BC-S9, BC-facts, BA-original, AP 4.5, BW-type, CN-run, CPR, NB-733, NB-734, NB-735, NB-737 (Windows 1.26.70.3), measured: RE12 (Windows 1.26.70.3, 2026-12-15)"
       }
     },
     {

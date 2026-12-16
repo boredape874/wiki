@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client player controls RP",
+    "uuid": "7a3d2f10-4b8e-4c61-8f27-6d0e9b5c2a04",
+    "description": "Camera, input, fog, and item use",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7a3d2f10-4b8e-4c61-8f27-6d0e9b5c2a05",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

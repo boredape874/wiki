@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Entity Height Controls",
+    "description": "Console controls for scaled and tall entity collision",
+    "uuid": "bbcc661a-1a4c-4186-befd-4ba79be2f24c",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "58107b8d-5232-4b83-9df5-49fa3cc808ff",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "91cc6b81-89ed-47ff-9c3a-463cc95f829f",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "resource_pack_name": "renderpair",
+  "texture_data": {
+    "renderpair_blue": {
+      "textures": "textures/blocks/renderpair/blue"
+    },
+    "renderpair_cyan": {
+      "textures": "textures/blocks/renderpair/cyan"
+    },
+    "renderpair_gray": {
+      "textures": "textures/blocks/renderpair/gray"
+    },
+    "renderpair_red": {
+      "textures": "textures/blocks/renderpair/red"
+    }
+  },
+  "texture_name": "atlas.terrain"
+}

@@ -1,0 +1,53 @@
+{
+  "format_version": "1.17.30",
+  "animation_controllers": {
+    "controller.animation.bpcheck.clock": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "on_entry": [
+            "/scriptevent bpcheck:entry default"
+          ],
+          "transitions": [
+            {
+              "forbidden": "0.0"
+            },
+            {
+              "first": "1.0"
+            }
+          ]
+        },
+        "forbidden": {
+          "on_entry": [
+            "/scriptevent bpcheck:entry forbidden"
+          ]
+        },
+        "first": {
+          "on_entry": [
+            "/scriptevent bpcheck:entry first"
+          ],
+          "transitions": [
+            {
+              "second": "1.0"
+            }
+          ]
+        },
+        "second": {
+          "on_entry": [
+            "/scriptevent bpcheck:entry second"
+          ],
+          "transitions": [
+            {
+              "third": "1.0"
+            }
+          ]
+        },
+        "third": {
+          "on_entry": [
+            "/scriptevent bpcheck:entry third"
+          ]
+        }
+      }
+    }
+  }
+}

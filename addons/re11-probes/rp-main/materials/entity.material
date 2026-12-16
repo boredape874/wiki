@@ -1,0 +1,658 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "re11_mask:entity": {
+      "+states": [
+        "DisableColorWrite"
+      ]
+    },
+    "re11_b00:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "DestColor"
+    },
+    "re11_b01:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "SourceColor"
+    },
+    "re11_b02:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "Zero"
+    },
+    "re11_b03:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "One"
+    },
+    "re11_b04:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b05:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b06:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b07:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b08:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "re11_b10:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "DestColor"
+    },
+    "re11_b11:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "SourceColor"
+    },
+    "re11_b12:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "Zero"
+    },
+    "re11_b13:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "One"
+    },
+    "re11_b14:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b15:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b16:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b17:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b18:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceColor",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "re11_b20:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "DestColor"
+    },
+    "re11_b21:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "SourceColor"
+    },
+    "re11_b22:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "Zero"
+    },
+    "re11_b23:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "One"
+    },
+    "re11_b24:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b25:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b26:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b27:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b28:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "re11_b30:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "DestColor"
+    },
+    "re11_b31:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "SourceColor"
+    },
+    "re11_b32:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "Zero"
+    },
+    "re11_b33:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "One"
+    },
+    "re11_b34:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b35:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b36:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b37:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b38:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "One",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "re11_b40:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "DestColor"
+    },
+    "re11_b41:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "SourceColor"
+    },
+    "re11_b42:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "Zero"
+    },
+    "re11_b43:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "One"
+    },
+    "re11_b44:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b45:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b46:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b47:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b48:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "re11_b50:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "DestColor"
+    },
+    "re11_b51:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "SourceColor"
+    },
+    "re11_b52:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "Zero"
+    },
+    "re11_b53:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "One"
+    },
+    "re11_b54:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b55:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b56:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b57:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b58:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSourceColor",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "re11_b60:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "DestColor"
+    },
+    "re11_b61:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "SourceColor"
+    },
+    "re11_b62:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "Zero"
+    },
+    "re11_b63:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "One"
+    },
+    "re11_b64:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b65:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b66:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b67:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b68:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "re11_b70:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "DestColor"
+    },
+    "re11_b71:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "SourceColor"
+    },
+    "re11_b72:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "Zero"
+    },
+    "re11_b73:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "One"
+    },
+    "re11_b74:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b75:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b76:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b77:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b78:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestAlpha",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "re11_b80:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "DestColor"
+    },
+    "re11_b81:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "SourceColor"
+    },
+    "re11_b82:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "Zero"
+    },
+    "re11_b83:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "One"
+    },
+    "re11_b84:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "OneMinusDestColor"
+    },
+    "re11_b85:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "OneMinusSourceColor"
+    },
+    "re11_b86:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "SourceAlpha"
+    },
+    "re11_b87:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "DestAlpha"
+    },
+    "re11_b88:entity_alphablend": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "OneMinusSrcAlpha",
+      "blendDst": "OneMinusSrcAlpha"
+    }
+  }
+}

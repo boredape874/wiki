@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 Stable Block Events",
+    "description": "Named ticks and neighbor change controls",
+    "uuid": "5041f4b5-56fb-4051-ace3-2db2cb6e4dd8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "16fdc2fe-a5d1-40af-9b58-137350a3ab28",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

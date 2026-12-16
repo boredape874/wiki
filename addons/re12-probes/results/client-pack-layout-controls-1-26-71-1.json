@@ -1,0 +1,44 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-pack-layout-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "Flat test worlds without experiments",
+  "evidence": "Visual readings of game window captures, chat lines, content log lines, and captured packets.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "resource packs",
+      "observed": {
+        "loose": "loose",
+        "archive": "archive",
+        "loose and archive, pack_optimization_version": "archive",
+        "loose and archive, no pack_optimization_version": "archive"
+      }
+    },
+    {
+      "scene": "behavior packs",
+      "observed": {
+        "behavior_packs": "script runs",
+        "behavior_pack": "script does not run"
+      }
+    },
+    {
+      "scene": "player.json, vanilla",
+      "observed": {
+        "bad_omen in a village": "raid_omen for 600 ticks, then a raid"
+      }
+    },
+    {
+      "scene": "player.json without environment_sensor",
+      "observed": {
+        "bad_omen for 60 s": "unchanged",
+        "gain_raid_omen called by command": "raid_omen, then a raid"
+      }
+    }
+  ],
+  "unmeasured": [
+    ".mcworld import",
+    "Archives for folders other than ui"
+  ]
+}

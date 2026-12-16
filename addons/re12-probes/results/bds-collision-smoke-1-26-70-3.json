@@ -1,0 +1,305 @@
+{
+  "api": "2.6.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per case",
+  "runs": [
+    {
+      "fixture": "step-controls",
+      "modern": false,
+      "rows": {
+        "landings": [
+          {
+            "name": "full-0.5",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 2.5,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "short-0.5",
+            "start": {
+              "x": 5.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 5.5,
+              "y": 200.25,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "split-0.125",
+            "start": {
+              "x": 8.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 8.125,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "split-0.5",
+            "start": {
+              "x": 8.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 8.5,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "split-0.875",
+            "start": {
+              "x": 8.875,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 8.875,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "empty-0.5",
+            "start": {
+              "x": 11.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 11.5,
+              "y": 200,
+              "z": 4.5
+            }
+          }
+        ],
+        "steps": [
+          {
+            "name": "split-0.875",
+            "type": "re12:step_split"
+          },
+          {
+            "name": "split-0.125",
+            "type": "re12:step_split"
+          },
+          {
+            "name": "full-0.5",
+            "type": "re12:step_full"
+          },
+          {
+            "name": "short-0.5",
+            "type": "re12:step_short"
+          }
+        ]
+      },
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "mixed-controls",
+      "modern": false,
+      "rows": {
+        "blocks": [
+          {
+            "id": "re12:mixed_regular",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 2.5,
+              "y": 200.375,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_fraction",
+            "start": {
+              "x": 5.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 5.5,
+              "y": 200.40625,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_minmax",
+            "start": {
+              "x": 8.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 8.5,
+              "y": 201,
+              "z": 3.5
+            }
+          },
+          {
+            "id": "re12:mixed_legacy",
+            "start": {
+              "x": 11.5,
+              "y": 203,
+              "z": 3.5
+            },
+            "end": {
+              "x": 11.5,
+              "y": 200.375,
+              "z": 3.5
+            }
+          }
+        ],
+        "damage": [
+          {
+            "id": "re12:mixed_yes",
+            "before": 20,
+            "accepted": true,
+            "after": 17
+          },
+          {
+            "id": "re12:mixed_true",
+            "before": 20,
+            "accepted": true,
+            "after": 17
+          },
+          {
+            "id": "re12:mixed_no",
+            "before": 20,
+            "accepted": false,
+            "after": 20
+          }
+        ]
+      },
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "step-controls",
+      "modern": true,
+      "rows": {
+        "landings": [
+          {
+            "name": "full-0.5",
+            "start": {
+              "x": 2.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 2.5,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "short-0.5",
+            "start": {
+              "x": 5.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 5.5,
+              "y": 200.25,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "split-0.125",
+            "start": {
+              "x": 8.125,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 8.125,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "split-0.5",
+            "start": {
+              "x": 8.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 8.5,
+              "y": 200,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "split-0.875",
+            "start": {
+              "x": 8.875,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 8.875,
+              "y": 201,
+              "z": 4.5
+            }
+          },
+          {
+            "name": "empty-0.5",
+            "start": {
+              "x": 11.5,
+              "y": 203,
+              "z": 4.5
+            },
+            "end": {
+              "x": 11.5,
+              "y": 200,
+              "z": 4.5
+            }
+          }
+        ],
+        "steps": [
+          {
+            "name": "split-0.875",
+            "type": "re12:step_split"
+          },
+          {
+            "name": "split-0.125",
+            "type": "re12:step_split"
+          },
+          {
+            "name": "full-0.5",
+            "type": "re12:step_full"
+          },
+          {
+            "name": "short-0.5",
+            "type": "re12:step_short"
+          }
+        ]
+      },
+      "packVerified": true,
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

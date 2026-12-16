@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:blend_alpha",
+      "materials": {
+        "default": "cec_alpha"
+      },
+      "textures": {
+        "default": "textures/cec/bands"
+      },
+      "geometry": {
+        "default": "geometry.cec.blend_alpha"
+      },
+      "render_controllers": [
+        "controller.render.cec_blend_alpha"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

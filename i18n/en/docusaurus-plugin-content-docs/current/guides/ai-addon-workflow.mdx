@@ -1,0 +1,114 @@
+---
+title: An AI-assisted add-on verification loop
+description: Separate MCP tools, task prompts, and reusable skills to build and verify a Bedrock add-on
+sidebar_position: 17
+sources:
+  - ms-learn
+  - bedrock-samples
+---
+
+Quality comes from shortening the loop between an expected behavior and a measured one. Start with **one observable, one control, and one game build**.
+
+## Separate MCP tools by role
+
+| Role | First choice | Evidence |
+| --- | --- | --- |
+| Public docs and schemas | [Microsoft Learn MCP](https://learn.microsoft.com/en-us/training/support/mcp-developer-reference), [Mojang schemas](https://github.com/Mojang/bedrock-schemas) | API version, stable versus Preview, vanilla sample commit |
+| Build and static analysis | Use the repository CLI first; add a reviewed, pinned local binary reader only when needed | Build log, target build and hash, function location, limits of inference |
+| JSON UI prediction | [JSON UI Tester](https://github.com/mcbe-dev/json-ui-tester) with a local browser tool | Expected coordinates and states with matching pack order, input, resolution, and GUI scale |
+| In-game measurement | Approved local game adapter or manual test | Pack load signal, Content Log, actual coordinates, responses, or frames |
+| Change review | Local Git; use the read-only scope of the [official GitHub MCP](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md) only for collaboration context | Diff, tests, approved publication scope |
+
+[Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) uses `command` and `args` for a STDIO server, or `url` for a Streamable HTTP server. Check the server's tool names before adding a narrow allowlist. The example below searches public documentation only; game adapter tool names vary.
+
+```toml
+[mcp_servers.microsoft_learn]
+url = "https://learn.microsoft.com/api/mcp"
+enabled_tools = ["microsoft_docs_search", "microsoft_docs_fetch"]
+default_tools_approval_mode = "prompt"
+```
+
+Do not send private paths, tokens, or unpublished material to a public docs server. Prefer a game adapter on the same PC, bound to loopback and restricted to the disposable world. A cloud task's `localhost` is not the desktop PC. The MCP allowlist does not replace OS or workspace permissions. Review and pin the server, and separate screenshot/log access from world mutation and Git publication. If browser automation is useful, use an isolated [Playwright MCP](https://github.com/microsoft/playwright-mcp) profile for the local tester only.
+
+## Example prompt
+
+```text
+Create files only under addons/probe-offset/ in this worktree.
+Use the official schema and make new solid-color assets. Compare an X-offset block with a zero-offset control.
+Build both packs. Verify that both load in a disposable single-player world. Measure three positions from a fixed camera and repeat after rejoining.
+Record the game build, renderer, observations and limits in the README. Keep display outlines separate from physical collision.
+If the Tester predicts the expected result but none of the target controls appears in the game HUD, record the test pack as unconfirmed and the behavior as unmeasured, not as a mismatch.
+```
+
+For the handoff, assign repeated runs and simple file edits to a lightweight model. Reserve a stronger model for tracing disagreements and reviewing evidence. Give both the same raw results and scope limits.
+
+Put recurring procedures in a skill, such as the repository's `skills/bedrock-addon-probe/SKILL.md`. `AGENTS.md` holds repository conventions, a prompt defines the current job and scope, and a skill packages a repeatable workflow. MCP connects tools; it is not an instruction file. Reuse the verified client and BDS folder, changing only the approved isolated world and test pack connection. See the [debugging guide](../scripting/debugging-and-tooling.mdx) for server setup and log checks.
+
+## Before handing a form test over to the game
+
+This layout example pins the [Mojang vanilla RP v1.26.70.3](https://github.com/Mojang/bedrock-samples/tree/v1.26.70.3/resource_pack) and [JSON UI Tester `5615b8d`](https://github.com/mcbe-dev/json-ui-tester/tree/5615b8d761d491e5f0d3602d8e1443b122c14f20). Run it from the Tester checkout and substitute the actual paths. Pass GUI units to `--w` and `--h`. For another form, match the title, body, buttons, platform, and language to the real host inputs.
+
+```bash
+node cli.mjs --vanilla /path/to/bedrock-samples/resource_pack \
+  --pack /path/to/wiki/addons/re12-probes/fixtures/form-layout/rp \
+  --root server_form.third_party_server_screen --host server_form \
+  --title "RE12 Layout Probe" \
+  --body "Fallback: if you see this text, the layout panel did not route." \
+  --buttons "0;0.1;0.5" --platform desktop --w 480 --h 265 \
+  --language en_US --json > form-model.json
+```
+
+| Decision | Evidence |
+| --- | --- |
+| Ready for an in-game comparison | Read `READY`, at least one host-fed `RAW` value, and one independent static marker in the intended model branch. Check the three signals separately in game. |
+| REVIEW | If fallback body text remains or a marker is covered, inspect routing and occlusion. Retain the text and location of pack warnings and record whether they can be attributed. |
+| Unmeasured | When only `READY` and static markers appear and the actual host value is unbound, leave the formatting result unresolved. |
+
+A CLI exit code of 0 means the model reported no pack errors. Pack warnings, incorrect routing, and visual differences may still be present. Preserve the original model JSON, client capture, and log with the tested pack SHA-256, Tester and RP versions, host inputs, GUI dimensions, and language. Identify static file or binding inspection, synthetic-host model results, and Windows observations separately.
+
+In a separate v1.0.1 formatting probe, model `RAW` and A/B controls passed. Windows showed `READY`, `STATIC_OK`, and the outline, while `JOIN_UNBOUND` and `RAW_UNBOUND` remained. All formatting results stayed unmeasured. The file responsible for the `#` warning was unconfirmed.
+
+## Acceptance criteria
+
+1. Confirm both packs actually load, not just that files were installed.
+2. Separate expectations, static evidence, tester output, and game observations. Use a screen, Content Log entry, or Script API return value that directly observes the behavior.
+3. When results differ, check the first diverging layer: pack load, host data, binding, layout/rendering, then input response.
+4. Document new assets and reproducible results. Preserve public-source attribution or license terms where required, and confirm cleanup scope first.
+
+See the [debugging guide](../scripting/debugging-and-tooling.mdx) and [pack delivery and debugging](./pack-delivery-debugging.mdx).
+
+## Worked example: Verdigris Greenhouse 1.0.1
+
+Use the exact v1.0.1 BP/RP for the Windows Bedrock 1.26.70.3 baseline. The tested package was 36,776 bytes with SHA-256 `2111050fe9d10e5ad5865c994500c1c231ab3f2c9425bef7213472e452ae8fe0`. The archive member list, CRCs, and manifest dependency were checked. The pack sources and exact authored generator are unavailable in this checkout. The prompts below define a reviewable design, without reproducing the original asset bytes.
+
+**Design prompt**
+
+```text
+Design a greenhouse vent and a mechanical pollinator for Bedrock 1.26.70.3.
+Use fixed vent geometry with separate patina, brass, gasket, slat and pulse materials.
+Make four 16×16 tiles and a 16×128 pulse strip of eight 16×16 frames.
+Give the pollinator a 64×32 texture and independent body, wing and antenna bones.
+Use a client-synced vg:active boolean for idle/work, with explicit wake and rest events.
+For generated textures, record the tool and version, inputs and seed, palette, canvas dimensions and PNG hashes.
+```
+
+**Review prompt**
+
+```text
+Check both manifest versions and their dependency before imports.
+Trace each per-face UV material key through the block's material instance and terrain atlas to an existing PNG.
+Use a solid-color face as a UV control. Check the 16×128 strip's eight frame indices and four ticks per frame.
+Trace vg:wake and vg:rest through vg:active, the client entity alias and the controller to the named bones.
+Keep static file checks, command responses, single-frame appearance and timed motion as separate results.
+```
+
+Use public docs and schemas for the file contracts and the repository CLI to package available sources. The untested Blockbench MCP options are documented in [Modeling and texture tools](../tools/modeling.mdx). A local game test provides command responses and actual frames.
+
+| Evidence | Windows 1.26.70.3 in a fresh world |
+| --- | --- |
+| Placement and spawn | `/setblock 8 80 11 vg:vent` and `/summon vg:pollinator 10.5 80 11.5` succeeded and both IDs were verified. |
+| Appearance | A game frame showed the vent and pollinator together. |
+| Event commands | The `vg:wake` and `vg:rest` commands each reported a success count of 1. |
+| Motion | In 18 fixed-camera PNGs over 8.21 seconds, with capture intervals of 343–1155 ms, the vent panel differed from frame 1 by 207–672 pixels. The stationary trim and floor controls each differed by 0 pixels. With one pollinator and six sampled frames per phase (before wake, working, after rest), the wings changed angle during work and returned near horizontal after rest. The exact flipbook period, eight distinct visual states, precise animation timing and antenna motion were not established. |
+
+Use a fixed camera and timestamped frames to compare the vent's full cycle and the pollinator's idle/work states. Retain the pack hash and the command results with the frames.

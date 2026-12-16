@@ -71,6 +71,12 @@ player.onScreenDisplay.setTitle("§6환영합니다", { fadeInDuration: 10, stay
 
 커스텀 차원은 `system.beforeEvents.startup`에서 `dimensionRegistry`로 등록하며, 26.30 무렵 안정화됐다(1.26.20이라는 보고도 있다). 아래 노트가 등록 방식과 한계를 정리한다.
 
+## 구조물 배치 직후 엔티티 조회
+
+Windows 1.26.70.3의 로드된 청크에서, 갑옷 거치대 한 개만 저장한 메모리 구조물을 `includeEntities: true`, `includeBlocks: false`로 배치했다. 대상 위치의 `dimension.getEntities()` 결과는 배치 전 0, 같은 틱의 배치 직후 1, 다음 틱 1이었다. 이 경우 지연이 필요하지 않았다. 다른 설정에서는 배치 결과를 위치·종류로 좁혀 확인하고, 바로 나타나지 않을 때만 제한된 횟수로 다시 조회한다. [실측값](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+
+Windows 1.26.70.3 안정판 server 2.6.0 프로필에서 `typeof dimension.getWeather`는 함수가 아니었다. Preview 문서의 메서드를 사용하는 경우 매니페스트에 고정한 버전에서 함수의 노출 여부부터 확인한다.
+
 ## 커뮤니티 노트
 
 아래는 커뮤니티 조사로 모은 블록, 청크, 구조물, 효과 관련 세부와 우회법이다.
@@ -90,6 +96,7 @@ player.onScreenDisplay.setTitle("§6환영합니다", { fadeInDuration: 10, stay
 - **침대**: 색 상태 없음(블록 엔티티에 저장, `localizationKey`는 항상 white; 일부 버전에서 `getItemStack().localizationKey.split('.')[2]`가 동작). 그래서 색 침대는 구조물로만. 배치는 두 반쪽 모두: `BlockPermutation.resolve("minecraft:bed", {head_piece_bit, direction})`, direction 0..3 = south, west, north, east(머리 오프셋 z+1, x-1, z-1, x+1). 커스텀 침대용 수면 자세 텔레포트 기능이 생겼다.
 - **상태 관련 사실**: 물은 항상 `minecraft:water`(원천/흐름은 liquid depth 상태), `block.isWaterlogged`, `setWaterlogged(bool)`, `canContainLiquid("Water")`/`BlockPermutation.canContainLiquid`, `isLiquid`. 반블록 `minecraft:vertical_half`는 아래쪽과 이중이 같음(이중 반블록 id 사용). `direction`과 `cardinal_direction`은 같은 방향의 두 형식. 레버 `open_bit`, 디스펜서 `triggered_bit`, 잎 `persistent_bit`. 작물 나이 `getState('growth')`. 자연 생성 vs 설치 구분 불가(설치 시 기록). 이상한 id: `minecraft:darkoak_standing_sign`, `golden_rail`(파워 레일), `reeds`, `tropicalfish`, `zombie_villager_v2`, `closed_eyeblossom`/`open_eyeblossom`, `small_dripleaf_block`. `BlockTypes.getAll()`엔 미출시 블록도 포함.
 - **기타 Block API**: `block.hasTag/getTags`, `getLightLevel()`/`dimension.getLightLevel(pos)`(stable), `getSkyLightLevel`(아래 방향 레이캐스트이지 태양 위치 아님), `getRedstonePower`, `getMapColor()`(한때 beta, 0~1 RGB float, 많은 바닐라 블록에서 undefined; `minecraft:map_color` 컴포넌트는 일부 블록만; 1084개 블록 맵 색 정적 테이블 생성 사례), `getItemStack()`(pick-block), `localizationKey`, `SignComponent.setText(text, SignSide.Front)`/`setWaxed`(발광 setter 없음), `isAir`, `isSolid`(2026-11에도 beta라 stable 2.11에서는 undefined, `isAir`/`isLiquid`도 같다는 단일 보고; 안정화 계획 없음, 대안은 `getBlockFromRay` `includePassableBlocks:false`나 8모서리 레이캐스트 풀블록 판정), `isValid`. 블록 충돌 박스 변경 불가(상태/퍼뮤테이션으로), 블록 동적 틴트 불가(엔티티 렌더 컨트롤러), 폭발 저항 비공개(테이블). `minecraft:replaceable`은 퍼뮤테이션으로 끌 수 없다. 연결형 테이블/의자는 `minecraft:connection_rule`.
+- **`setText()` 실측:** Windows 1.26.70.3, API 2.6.0에서 일반 표지판에 색 코드가 붙은 글자 9개씩 4줄을 썼다. `getText()`는 색 코드와 줄바꿈을 포함한 입력 111자를 그대로 돌려줬다. 화면 표시나 최대 길이를 측정한 것은 아니다.
 
 #### 블록 조회, 채우기, 레이캐스트
 
@@ -190,3 +197,429 @@ function fix(hit){ const f = hit.faceLocation;
 - **안개**: stable엔 `/fog` push/pop만(제거는 push할 때의 사용자 문자열로 pop, 안개 ID 아님; 전환 시간 설정 불가), beta에 FogSettings(`https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/fogsettings?view=minecraft-bedrock-experimental`). 지역별 안개는 스크립트 + `/fog`.
 - **조준 보조(beta)**: `BP/aim_assist/presets/*.json`(`minecraft:aim_assist_preset`: `identifier`, `item_settings`, `default_item_settings`, `hand_settings`, `exclusion_list`, `liquid_targeting_list`; format 1.21.50~1.21.110)과 `BP/aim_assist/categories/categories.json`(`minecraft:aim_assist_categories`), 카메라 프리셋 `aim_assist.preset`. JSON으로는 새 카테고리를 만들 수 없음(`minecraft:bucket`, `empty_hand`, `default`만 덮어쓰기)이므로 빈 카테고리를 선언하고 스크립트에서 `new AimAssistCategorySettings("ns:name")`, `setBlockPriorities`, `world.getAimAssist().addCategory(...)`, 그다음 `new AimAssistPresetSettings(id)`, `setItemSettings`, `addPreset`(카테고리 먼저, `system.run` 안에서; 2.7.0-beta 테스트). 기본 프리셋 `minecraft:aim_assist_default`.
 - **로케이터 바**: `player.locatorBar.addWaypoint(...)`, `getAllWaypoints()`, `LocationWaypoint`, `WaypointTexture.Circle`, `CustomTexture`(0.0~1.0 단위, 작은 텍스처). 좌표를 가리키는 가장 성능 좋은 방법(액션바, 커스텀 나침반이 대안). 바닐라 플레이어 웨이포인트는 게임룰로만. `playerSpawn`에서 추가한 웨이포인트가 재입장 후 사라지는 문제(버그 의심, DP에 저장 후 재추가). 문서: `https://stirante.com/script/server/2.8.0-beta.1.26.20-preview.23/classes/LocatorBar.html`
+
+Windows BDS 1.26.65.1에서 서로 다른 두 원격 좌표에 실행 중 ticking area를 추가했다. preload false/true 모두 추가 직후와 +2틱에 `getBlock`은 undefined, +40틱에는 공기였다. 로드된 최초 틱과 월드 시작 시 효과는 미측정이다. 스크립트 명령으로 영역 10개까지 추가됐고 11번째는 성공 수 0이었다. 하나를 제거하자 다음 추가가 성공했다. [공식 tickingarea 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/tickingareacommand?view=minecraft-bedrock-stable)
+
+같은 구조물을 로드된 목적지에 배치한 별도 두 시험에서 태그된 갑옷 거치대 수는 배치 전 모두 0이었다. `includeBlocks:false`에서 `includeEntities:false/true`를 비교하자 같은 틱·+1·+5틱 모두 각각 0/1대였고 금 블록은 유지됐다. 블록만 포함한 대조에서는 같은 틱에 돌로 바뀌고 거치대는 0대였다.
+
+## 저장한 틱 영역의 재시작 측정
+
+Windows BDS 1.26.65.1과 Script API 2.6.0에서 두 격리 월드의 원격 틱 영역을 저장하고 서버를 재시작했다. 각 월드에서 `worldLoad`가 호출된 122틱부터 매 틱 같은 좌표를 조회했다. 첫 조회는 네 곳 모두 `undefined`였다. 표의 값은 저장해 둔 철 블록 또는 금 블록을 처음 읽은 서버 틱이다.
+
+| 월드 | x = −1728 (철) | x = 1728 (금) |
+| --- | --- | --- |
+| A | preload false · 150틱 | preload true · 150틱 |
+| B | preload true · 148틱 | preload false · 153틱 |
+
+공식 문서는 preload를 시작 시 청크 로딩 옵션으로 설명한다. 이 실험은 스크립트에서 블록이 보이는 시점을 측정했다. 월드별 재시작 1회로 옵션 간 일정한 시간차나 엔진 내부의 로딩 순서를 판단할 수 없다. [공식 틱 영역 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/tickingareacommand?view=minecraft-bedrock-stable)
+
+같은 두 월드에서 다음 결과를 각각 재현했다.
+
+- 사용자 명령의 필수 인수 타입에 `CustomCommandParamType.Float`와 문자열 `"Float"`를 지정한 두 명령 모두 등록됐고, 호출 시 콜백은 숫자 1.25를 받았다.
+- 양의 x축에서 돌·흙 경계 양옆을 한 블록 크기의 `execute if blocks … all`로 돌과 비교했다. 기준 x=1728에서 오프셋 1.51과 1.99는 성공했고 2.01과 2.49는 실패했다. 시선 방향 및 음수 좌표는 미측정이다.
+- `world.getDynamicProperty`를 다른 객체의 메서드로 호출하면 두 월드 모두 `ReferenceError`가 났다. 직접 호출과 `.call(world, …)`는 각 월드에 저장한 불리언(false 또는 true)을 반환했다.
+
+## 음수 좌표와 실행 방향
+
+Windows BDS 1.26.65.1, Script API 2.6.0의 격리 월드 두 곳에서 같은 결과를 얻었다. x 경계 −4와 4 바로 왼쪽에 돌, 경계에는 흙을 놓고 한 블록의 `execute if blocks … all`로 돌과 비교했다. 두 경계 모두 −0.01 오프셋에서 성공했고 경계와 +0.01에서는 실패했다. 특히 −4.01에서 −5의 돌이 선택되어 이 조건의 x 좌표 변환이 floor와 일치한다.
+
+(0.5, 200.5, 0.5)에서 yaw/pitch를 (0,0), (90,0), (0,90)으로 바꿨다. 돌과 비교한 `~ ~ ~2`는 세 경우 모두 성공했고 `^ ^ ^2`는 처음에만 성공했다. 회전이 전방 두 칸의 비교 결과를 바꾸는 양성 대조다.
+
+같은 두 월드에서 `for...in`은 `world.afterEvents`의 키 65개를 열거했고 `entitySpawn.subscribe`는 함수였다. 전체 버전의 이벤트 목록은 이 측정으로 정할 수 없다. `script_eval` 없는 팩에서 상수식을 담은 `new Function`은 TypeError였고 일반 함수는 5를 반환했다. 일반 소 한 마리에 매 틱 `applyDamage(1)`을 20회 호출하면 모두 true였지만 실제 체력은 상대 틱 0과 10에서만 각각 1씩 감소했다.
+
+## 서버에서 날씨 전환과 명령 실패 구분하기
+
+현재 공식 문서는 `Dimension.getWeather()`가 현재 날씨를 반환한다고 설명한다. Windows BDS 1.26.65.1에서 `@minecraft/server` 2.6.0을 선언한 팩은 오버월드의 같은 메서드를 조회할 때 `undefined`를 얻었다. 격리 월드 두 곳에서 날씨 명령 실행 중 `weatherChange` 이벤트로 Clear → Rain → Thunder → Clear를 관찰했다. `weather query`의 성공 횟수는 매번 1이어서 그 값만으로는 상태를 구별할 수 없었다. 원시 로그에는 명령 대조가 끝난 뒤의 날씨 이벤트도 포함한다. [공식 Dimension API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable)
+
+같은 점수 1을 비교한 `execute if score`는 조건이 1이면 `successCount: 1`, 조건이 2이면 `successCount: 0`을 반환했다. 인수가 부족한 `scoreboard players`는 동기적으로 `CommandError`를 던졌다.
+
+서로 다른 헤더 UUID의 팩 두 개가 같은 월드 속성 키에 각각 primary와 peer를 썼다. 첫 팩에서 `world.clearDynamicProperties()`를 호출하면 첫 팩의 값은 사라지고 다른 팩에서는 peer가 그대로 조회됐다. 이 결과는 호출 팩에 선언된 속성을 지운다는 공식 설명과 일치한다. [공식 World API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world?view=minecraft-bedrock-stable)
+
+갑옷 거치대의 수평 시선(yaw 0°, 90°)과 로컬 좌표로 놓은 전방 좌우 표적을 비교했다. `atan2(view.x * dz - view.z * dx, view.x * dx + view.z * dz)`는 두 방향 모두 왼쪽에서 약 −0.464, 오른쪽에서 약 +0.464라디안이었다. pitch +90°에서 실제 시선 벡터의 수평 길이는 0이고 수평 성분을 이 길이로 나누면 NaN이었다. −90°에서는 약 8.74×10⁻⁸이 남아 나눗셈 결과가 유한했다. 플레이어 시선은 이 실험의 측정 대상에 포함되지 않았다.
+
+**BDS 실측, 1회씩** — Windows BDS 1.26.65.1과 Script API 2.6.0의 별도 격리 월드에서 기본 gamerule은 두 곳 모두 true였다. 동일한 Clear/Rain/Thunder/Clear 명령을 각 60초로 실행한 뒤 1200틱을 관측했다. true 조건에서는 68틱에 Clear→Thunder가 한 번 더 발생했고, false 조건에서는 추가 변경이 없었다. 두 월드에서 gamerule은 관측 종료 후 true였다. 두 월드에서 한 번씩만 측정한 결과이며 원인을 판단하지 않는다. 원시 결과는 `addons/re12-probes/results/bds-weather-cycle-1-26-65-1.json`에 저장했다.
+
+### 구조물 저장 시 엔티티 포함 범위
+
+Windows BDS 1.26.65.1과 Script API 2.6.0의 독립 월드 두 곳에서 `createFromWorld`의 `includeEntities`만 바꿨다. 선택 상자 안팎에 서로 다른 태그의 갑옷 거치대를 두고, 두 배치 모두 블록을 제외했다. 목적지에서 배치 전 태그 수는 각각 0이었다. 배치 5틱 뒤 `true`로 저장한 구조물에서는 내부 태그가 1개, 외부 태그가 0개였다. `false`로 저장한 구조물에서는 둘 다 0개였다. [측정값](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-structure-capture-1-26-65-1.json)
+
+### BDS 레이캐스트·전리품·보트 대조
+
+Windows BDS 1.26.65.1과 Script API 2.6.0에서 새 월드 두 곳을 각각 시험했다. 200칸 아래의 돌을 찾는 하향 레이캐스트와 블록 순회는 모두 128회씩 같은 블록을 찾았다. 실행 순서를 번갈아 측정한 16쌍에서 `Date.now()` 기준 레이캐스트는 4–7ms, 순회는 192–263ms였다. 이 값은 공기로 비운 수직 기둥과 해당 서버의 측정값이다.
+
+막대기 하나를 내도록 설정한 커스텀 블록 두 개에 `fill … air destroy`를 실행하자 두 월드에서 각각 막대기 두 개가 나왔다. `replace`에서는 드롭이 없었고, 돌을 파괴한 대조에서는 조약돌 두 개가 나왔다. 두 파괴 조건에서 명령의 `successCount`는 0이었다.
+
+수조에서 빈 보트에 매 틱 Y축으로 −0.03의 충격량을 60회 적용하자 보트의 Y가 두 월드에서 약 1.45칸 내려갔다. 충격량을 주지 않은 보트의 Y는 약 0.05–0.07칸 올라갔다. 이 시험은 서버 좌표만 기록했다.
+
+[Raw data](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-ordinary-bds-1-26-65-1.json)
+
+### 목표 평면을 향한 엔티티 이동
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0의 독립 월드 두 곳에서 갑옷 거치대를 x=2.5에서 시작해 x=6.5 평면까지의 편차를 10틱 동안 기록했다. 장애물이 없는 바닥 위에서 매 틱 `Entity.teleport`로 x만 바꿨다. 두 월드의 좌표가 일치했다.
+
+- 남은 거리의 절반씩 이동하면 산술 편차는 이동 n회 후 4/2ⁿ칸이다. 실측에서는 9틱에 처음 0.01칸 이내에 들었고 10틱의 편차는 0.00390625칸이었다.
+- 2칸씩 고정 이동한 대조군은 2틱에 평면에 닿았고 계속 이동해 10틱의 편차가 16칸이었다.
+- 정지 대조군의 편차는 4칸으로 유지됐다.
+
+이 결과는 지정한 순간 이동과 좌표 조회에 한정된다. 8틱 예비 시험에서는 절반 이동의 마지막 편차가 0.015625칸이었다. 재현 팩은 `addons/re12-probes/fixtures/plane-convergence`이고 원시 결과는 `addons/re12-probes/results/bds-plane-convergence-1-26-65-1.json`에 있다. 격리 월드의 서버 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+### 충돌 상자 형식, 레드스톤 콜백, 아이템 동적 속성
+
+Windows BDS 1.26.65.1과 안정 Script API 2.6.0에서 아래 세 조건을 같은 행동 팩으로 독립 월드 두 곳에서 재현했다.
+
+- 블록 형식 1.26.60에서 같은 크기와 원점의 충돌 상자를 단일 객체로 지정하자 로더에 `expected an array`가 기록됐고 블록을 해석할 수 없었다. 상자 하나를 담은 배열과 바닐라 돌은 `BlockPermutation.resolve`가 성공했다. 실제 충돌 모양은 측정하지 않았다.
+- 동일한 `onRedstoneUpdate`를 등록한 두 블록에 레드스톤 블록을 인접 배치하자, `minecraft:redstone_consumer`와 `min_power: 1`을 지정한 블록만 전력 15를 보고했다. 전원 투입 전과 제거 후 각각 5틱 관측 구간에는 콜백이 없었다. 소비자가 없는 대조군에는 로더 진단이 남았다.
+- 수량 1로 만든 막대기(최대 64)는 `ItemStack.setDynamicProperty`에서 `UnsupportedFunctionalityError`를 던졌고 값이 비어 있었다. 나무 검(최대 1)은 같은 문장으로 쓴 숫자 17을 읽었다. 메모리의 스택을 관찰했으며 인벤토리나 재시작 후 저장 여부는 측정하지 않았다.
+
+`addons/re12-probes/fixtures/component-controls`를 연결한 전용 월드에서 `scriptevent re12:batch`를 실행한다. 원시 결과는 `addons/re12-probes/results/bds-component-controls-1-26-65-1.json`에 있다.
+
+### 인접 블록 변경과 액체 수용
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 같은 픽스처를 독립 월드 두 곳에서 실행했다. 예제와 원시 결과는 각각 `addons/re12-probes/fixtures/neighbor-controls`와 `addons/re12-probes/results/bds-neighbor-controls-1-26-65-1.json`에 있다. 전용 월드의 서버 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- `minecraft:connection`의 `minecraft:cardinal_connections`를 켠 블록에서 동쪽에 돌을 놓고 제거하자, 각 명령 5틱 뒤 읽은 동쪽 상태가 false → true → false였다. 나머지 세 방향은 false였고 트레이트 없는 대조 블록에는 연결 상태가 없었다. 반영에 걸린 최소 틱과 렌더링은 측정하지 않았다.
+- 물 감지 규칙의 `can_contain_liquid`만 다르게 한 경우 `canContainLiquid(Water)`는 각각 true와 false를 반환했다. 처음에 둘 다 물이 없었고, `setWaterlogged(true)` 후 허용 블록만 물이 찼다. 거부 블록은 예외를 던졌다. 자연 유입은 측정하지 않았다.
+- 앞선 레드스톤 시험은 서로 다른 블록 형식과 전원 변경 경로를 썼다. 이번에는 같은 콜백과 5틱 관측 구간을 사용하고 `min_power`만 0과 1로 달리했다. 두 월드 모두 전력 값이 각각 0 → 15 → 0과 15였다. 15 콜백의 블록 간 순서는 두 월드에서 달랐다. 이 조건에서 임계값 차이로 앞선 두 관측을 재현했다.
+
+### 블록 레이캐스트의 충돌 상자와 선택 상자
+
+공식 API 문서는 지정한 시작점과 방향의 블록 레이캐스트를 설명한다. [Microsoft Learn: Dimension.getBlockFromRay](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable#getblockfromray)
+
+Windows BDS 1.26.65.1과 안정 Script API 2.6.0의 독립 월드 두 곳에서 블록 (3, 200, 4)에 +Z 방향으로 수평 광선을 쐈다. 시작점 X는 3.125, 3.5, 3.875였고 Y=200.5, Z=1.5, 최대 거리는 4칸으로 고정했다.
+
+- 공기는 세 광선 모두 미검출이었다. 돌과 전체 충돌·선택 상자를 가진 사용자 블록은 세 광선 모두 북쪽 면에 맞았다.
+- 선택 상자를 그대로 두고 충돌 상자만 사이가 빈 두 상자로 바꿔도 세 광선 모두 맞았다. 가운데 광선의 블록 내 적중 좌표는 (0.5, 0.5, 0)이었다.
+- 충돌 상자를 그대로 두고 선택 상자만 폭 4로 좁히자 X=3.875에서만 맞았다. 이 조건에서 레이캐스트는 선택 상자 변경에 반응했다. 이동 충돌은 미측정이다.
+
+격리 월드에서 `addons/re12-probes/fixtures/shape-rays`를 활성화하고 `scriptevent re12:batch`를 실행한다. 좌표와 면은 `addons/re12-probes/results/bds-shape-rays-1-26-65-1.json`에 있다.
+
+### 나뉜 충돌 상자의 낙하 접촉과 onStepOn
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0의 독립 월드 두 곳에서 갑옷 거치대를 Y=203에서 떨어뜨리고 50틱 뒤 위치와 콜백을 기록했다. 두 월드의 결과가 일치했다.
+
+- Y=200에 둔 두 충돌 상자의 좌우 구역에서는 거치대가 Y=201에 멈췄다. 가운데 빈 구역과 충돌 상자를 끈 블록에서는 Y=200의 바닥까지 내려갔다.
+- 전체 높이 상자와 높이 4/16칸 상자 위에서 각각 Y=201, Y=200.25에 멈췄으며 둘 다 `onStepOn`이 기록됐다. 빈 구역과 충돌을 끈 대조에서는 콜백이 없었다. 플레이어가 걸어서 올라가는 경우는 미측정이다.
+
+전용 월드에서 `addons/re12-probes/fixtures/step-controls`를 연결하고 `scriptevent re12:batch`를 실행한다. 원시 결과는 `addons/re12-probes/results/bds-step-controls-1-26-65-1.json`에 있다.
+
+### 인접 청크의 블록 틱과 구조물 상태 저장
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 독립 월드 두 곳으로 반복했다.
+
+- 동일한 틱 영역 안에서 X=7, 15, 16, 24의 사용자 블록을 관찰했다. 40틱 창의 시작과 끝에 각 위치 옆 금 블록 및 시험 블록을 읽을 수 있었고, 네 위치 모두 `onTick`을 매 틱 한 번씩 총 40회 기록했다. 이 조건은 이미 읽을 수 있는 두 청크의 콜백을 비교한다.
+- `re12:flag`가 각각 false, true인 사용자 블록 두 개를 구조물로 저장했다. 블록을 포함해 배치하자 공기였던 목적지에 같은 종류와 상태가 복원됐다. `includeBlocks: false`로 배치한 별도 목적지의 금 블록 두 개는 그대로였다. 상태는 배치 직후 읽었으며 서버 재시작 후 보존은 미측정이다.
+
+전용 월드에서 `addons/re12-probes/fixtures/tick-structure`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 기록은 `addons/re12-probes/results/bds-tick-structure-1-26-65-1.json`에 있다.
+
+### 투사체 속도, enum 전이와 블록 감지
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 독립 월드 두 곳으로 반복했다.
+
+- 사용자 투사체를 빈 공간에 발사했다. `shoot`의 X가 1일 때 엔티티 정의의 `power`가 1과 3인 두 발은 첫 틱에 약 1.91칸 이동했고, 이후 3틱의 좌표도 일치했다. `power: 3`에서 X를 0.5로 줄인 대조의 첫 이동은 약 0.955칸이었다. 이 조건에서는 입력 1이 틱당 1칸이라는 예측과 달랐다.
+- 행동 팩 애니메이션 컨트롤러는 enum 값이 `active`인 엔티티에서만 전이했다. `on_entry`가 설정하는 불리언을 15틱 뒤 읽었고, `idle` 대조 두 개는 false를 유지했다.
+- `minecraft:environment_sensor`의 `in_block`에 커스텀 블록 식별자를 주자 해당 블록 안에서만 센서 이벤트가 기록됐다. 돌과 공기는 각각 음성 대조였다. 시험은 진입 여부가 아닌 시작 위치에서의 감지를 관찰했다.
+
+전용 월드에서 `addons/re12-probes/fixtures/entity-signals`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 좌표와 속도, 속성은 `addons/re12-probes/results/bds-entity-signals-1-26-65-1.json`에 있다.
+
+### 컴포넌트 그룹으로 바꾼 지상 추적 이동
+
+공식 컴포넌트 문서는 `minecraft:movement`의 `value`를 엔티티 이동 속도로 정의한다. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/entitycomponents/minecraftcomponent_movement)
+
+Windows BDS 1.26.65.1과 안정 Script API 2.6.0의 독립 월드 두 곳에서 커스텀 엔티티가 평지의 갑옷 거치대를 추적하게 했다. `re12:speed_up` 이벤트가 추가하는 그룹은 `minecraft:movement`만 0.1에서 0.2로 바꿨다. 처리군의 API 조회값은 0틱에 약 0.1, 5틱에 약 0.2였다.
+
+두 월드 모두 40틱 후 기본군은 X 방향으로 약 0.553칸, 처리군은 약 2.300칸 이동했다. 표적이 없는 칸의 엔티티는 제자리에 있었다. 35~40틱 사이의 X 이동량도 약 0.108칸과 0.432칸으로, 이 추적 설정에서 관측한 이동량은 컴포넌트 값의 2배 비율과 달랐다. 플레이어 달리기는 측정 범위 밖이다.
+
+전용 월드에서 `addons/re12-probes/fixtures/movement-groups`를 사용하고 `scriptevent re12:batch`를 실행한다. 시점별 좌표와 컴포넌트 조회값은 `addons/re12-probes/results/bds-movement-groups-1-26-65-1.json`에 있다.
+
+### 엔티티 기본 속성, 중력과 넉백 입력
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0의 두 격리 월드에서 다음을 관찰했다.
+
+- float 범위를 JSON에 `[0.0, 1.0]`으로 지정했다. 월드마다 새 엔티티 8개를 소환했으며 `math.random(0, 1)` 기본값은 개체마다 달랐고 고정 대조는 모두 0.5였다. 예비 실행에서 정수 표기 배열은 로더가 float 범위로 받지 않았다.
+- Y=206에서 소환한 중력 활성 사용자 엔티티는 20틱 후 Y=200에 있었고, 중력을 끈 사용자 대조와 바닐라 엔더 수정은 Y=206에 머물렀다. 엔더 수정의 정의를 바꾼 경우는 미측정이다.
+- 돼지에 `applyKnockback({x: 0.4, z: 0}, 0.3)`을 호출하자 다음 틱에 X 약 +0.16, Y 약 +0.30을 기록했다. 0 벡터와 0 수직값을 받은 대조는 움직이지 않았다. 즉시 읽은 속도는 두 조건 모두 0이었다. 이 결과는 안정 API의 입력 형태를 확인한다. [Microsoft Learn의 Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable#applyknockback)
+
+전용 월드에 `addons/re12-probes/fixtures/entity-api-controls`를 연결하고 `scriptevent re12:batch`를 실행한다. 원시 기록은 `addons/re12-probes/results/bds-entity-api-controls-1-26-65-1.json`에 있다.
+
+### 행동 팩 센서와 복합 이벤트
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 엔티티 형식 1.21.80의 두 격리 월드에서 결과가 같았다.
+
+- `environment_sensor`가 `has_tag`로 검사하는 태그를 10틱 동안 추가했다가 제거했다. 큐에 넣은 점수 증가 명령의 누계는 초기, 태그 없음 10틱 뒤, 태그 있음 10틱 뒤, 제거 10틱 뒤에 각각 0, 0, 10, 10이었다.
+- `damage_sensor`에서 같은 피해에 일치하는 두 트리거의 순서만 바꿨다. 두 트리거는 각각 점수를 1 또는 10 더하도록 했다. 5틱 뒤 점수는 정순에서 1, 역순에서 10이었다. 둘 다 피해를 막아 체력 20을 유지했다.
+- 한 이벤트에 `add`, `remove`, `queue_command`를 함께 넣었다. 5틱 뒤 탑승 컴포넌트는 사라졌고, 인벤토리 슬롯 5개가 생겼으며, 점수는 0에서 100이 됐다. 이 관찰은 실행 순서까지 판별하지 않는다.
+
+격리 월드에 `addons/re12-probes/fixtures/event-controls`를 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 결과는 `addons/re12-probes/results/bds-event-controls-1-26-65-1.json`에 있다.
+
+### 충돌 상자 수치와 피해 센서 값 비교
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0에서 두 격리 월드의 결과가 일치했다.
+
+- 블록 형식 1.26.60의 충돌 상자 배열에서 갑옷 거치대를 떨어뜨리자, 높이 6인 상자는 Y=200.375, 높이 6.5인 상자는 Y=200.40625에서 멈췄다. 위치는 45틱 뒤 읽었다.
+- 블록 형식 1.26.0에서 `min: [0,0,0]`과 `max: [16,6,16]`만 지정한 상자를 놓을 수 있었지만, 거치대는 Y=201에서 멈췄다. 같은 형식의 `origin/size` 대조는 Y=200.375였다. 따라서 이 입력의 `min/max`는 같은 높이의 상자를 재현하지 못했으며 좌표 원점 규칙은 미확정이다.
+- 엔티티 형식 1.21.80에서 3 피해를 준 뒤 `deals_damage: "yes"`의 체력은 20에서 17로 줄었고, `"no"`는 20을 유지했다. 불리언 `true`에서도 체력이 17이 됐지만 보고된 허용 형식은 문자열이었다. 같은 체력 결과만으로 불리언이 유효한 설정이라고 볼 수 없다.
+
+격리 월드에 `addons/re12-probes/fixtures/mixed-controls`를 연결하고 콘솔에서 `scriptevent re12:batch`를 실행한다. 원시 결과와 로더 진단은 `addons/re12-probes/results/bds-mixed-controls-1-26-65-1.json`에 있다.
+
+### 울타리 연결 규칙의 방향
+
+공식 문서는 블록의 `components.minecraft:connection_rule.accepts_connections_from`이 주변 블록으로부터 받는 연결을 제어한다고 설명한다. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_connection_rule?view=minecraft-bedrock-stable)
+
+Windows BDS 1.26.65.1, 안정 Script API 2.6.0, 블록 형식 1.26.60에서 연결 트레이트를 공유하는 사용자 블록 네 변형을 두 격리 월드에서 읽었다. 네 변형 모두 배치됐으며, 동쪽 이웃을 바꾸고 5틱 후 양쪽 상태를 조회했다.
+
+- 동쪽이 공기 또는 참나무 울타리이면 사용자 블록의 동쪽 상태는 네 변형에서 모두 false였다. 동쪽이 돌인 경우는 모두 true였다.
+- 동쪽 참나무 울타리의 서쪽 상태는 사용자 블록의 규칙이 `only_fences`, `all`, 미지정일 때 true였고, `none`일 때 false였다.
+- 동쪽 이웃도 규칙 없는 사용자 블록이면 그 이웃의 서쪽 상태는 서쪽 블록의 규칙도 미지정인 경우에만 true였다. 이 결과는 시험한 두 블록의 상태에 한정된다. 충돌과 렌더는 미측정이다.
+
+전용 월드에 `addons/re12-probes/fixtures/fence-rules`를 연결하고 콘솔에서 `scriptevent re12:batch`를 실행한다. 좌표와 양쪽 상태는 `addons/re12-probes/results/bds-fence-rules-1-26-65-1.json`에 있다.
+
+### Windows BDS 1.26.70.3 충돌 상자 재검증
+
+안정 Script API 2.6.0으로 기존 두 픽스처를 새 평지 월드에서 각각 한 번 재실행했다. 양쪽과 중앙의 갑옷 거치대 착지 Y는 각각 201, 200, 201이었다. 높이 6과 6.5인 상자는 각각 200.375와 200.40625였으며, 이 좌표는 모두 1.26.65.1 기록과 일치했다.
+
+별도 UUID의 `step-controls-minmax`는 분할 블록만 형식 1.26.70의 `min`/`max` 배열로 바꾼 대조다. 서버의 Pack Stack 로그에서 해당 팩 경로를 확인했고 충돌 상자 진단은 없었다. 좌·중앙·우 착지 Y는 201, 200, 201이었다. 이 시험의 범위는 상자 두 개와 갑옷 거치대 착지다. 원시 결과는 `bds-collision-smoke-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3의 named tick과 이웃 변경
+
+[26.70 변경 내역](https://www.minecraft.net/ko-kr/article/minecraft--bedrock-edition-26-70-changelog)은 두 콜백의 안정 API를 설명한다. `stable-block-events` 픽스처는 `@minecraft/server` 2.12.0을 명시한다. 실험 기능을 켜지 않은 새 평지 월드 두 곳에서 팩 스택과 스크립트 시작 마커를 확인했다. `scriptevent re12:batch`로 실행하며 원시 결과는 `bds-stable-block-events-1-26-70-3.json`에 있다.
+
+- **Named tick.** `keep`과 `remove`를 각각 12틱 뒤에 예약하자 개수가 0에서 2로 늘었다. `removeScheduledNamedTicks('remove')` 이후에는 `keep`만 남았다. 24틱 관측 중 `keep`만 예약 12틱 뒤에 한 번 호출됐고 `isMine()`은 `true`였다. 종료 시 예약 개수는 0이었다.
+- **이웃 변경.** `minecraft:neighbor_change`의 `neighbor_directions`를 `['east']`로 설정했다. 동쪽 칸이 공기에서 돌로, 돌에서 공기로 바뀌었을 때 각각 `East` 콜백이 한 번 기록됐다. 명령 없는 대기와 동일한 돌을 다시 지정한 대조에서는 각각 4틱 동안 콜백이 없었다.
+
+### Windows BDS 1.26.70.3 호환성 대조
+
+기존 `world-state`의 두 팩과 `raw-page-area` 팩을 수정 없이 안정 API 2.6.0으로 각각 새 평지 월드에서 한 번 실행했다. `clearDynamicProperties()` 뒤 호출 팩의 키는 사라졌고 동료 팩은 같은 이름의 키에서 `peer`를 계속 읽었다. 이 네 관측 행은 1.26.65.1 기록과 일치했다.
+
+책 관측 9행도 1.26.65.1과 일치했다. 일반 문자열 대조는 모두 통과했다. RawMessage 리터럴 230/231, 중첩 216/217, 번역 인수 195/196에서는 앞 값이 통과하고 뒤 값은 `ExceedsMaxPageLength`였다. 이 입력에서 계산한 compact JSON 크기는 각각 241/242바이트였다. 메모리와 통 슬롯 결과가 일치했다. 이 수치는 입력을 JS에서 직렬화한 크기이며 엔진의 내부 직렬화나 클라이언트 표시를 측정한 값은 아니다. 원시 결과는 `bds-compatibility-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 블록 회전과 지지 검사
+
+안정 API 2.6.0의 `block-trait-controls`를 새 평지 월드 두 곳에서 `scriptevent re12:batch`로 실행했다. 형식 1.26.70의 두 상자 배열에서 서쪽·북쪽·중앙 거치대의 착지 Y는 기본 블록에서 `201 / 200 / 200`, Y축 90° 회전 블록에서 `200 / 201 / 200`이었다. 돌에서는 모두 201, 공기에서는 모두 200이었다.
+
+남향 하단 기본 상태에 `minecraft:support`의 `shape: stair`를 준 블록 바로 위에 `/setblock`으로 설치한 횃불은 직후 읽혔지만 5틱 뒤 사라졌다. 같은 상태에서 컴포넌트를 생략한 블록과 돌에서는 남았고 공기에서는 사라졌다. 수동 배치나 다른 계단 상태는 이 시험 범위 밖이다. `description.run_identifier`를 추가한 엔티티와 생략한 대조는 모두 정상 소환되어 체력 8을 반환했다. 두 실행의 콘솔에서 해당 키의 진단은 관측되지 않았다. 원시 결과는 `bds-block-trait-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 블록 방향 대조
+
+안정 API 2.6.0에서 `direction-controls`를 새 평지 월드 두 곳에 실행했다. `/setblock`로 지정한 여섯 `minecraft:facing_direction` 값을 모두 그대로 읽었다. 플레이어 배치와 `down`의 렌더 회전은 미측정이다.
+
+동쪽만 허용한 블록은 Y축 0°와 90°에서 모두 동쪽 참나무 울타리의 `connection_west`만 참이었다. 같은 90°에서 허용 방향을 북쪽으로 바꾸면 북쪽 울타리의 `connection_south`만 참이었다. 공기와 시험용 커스텀 이웃 대조에서는 참인 연결 상태가 없었다. 코너 대조는 안정 월드에서 시험 계단 permutation을 해석하지 못해 미측정이다. `bds-direction-controls-1-26-70-3.json`에 좌표와 상태를 기록했다.
+
+**모서리 상태 후속 실측.** Windows BDS 1.26.70.3과 안정 Script API 2.12.0의 새 평지 월드에서 실험 기능을 켜지 않고 시험했다. `minecraft:tags` 배열로 `minecraft:cornerable_stairs`를 선언한 북향 하단 커스텀 계단 옆에 이웃을 놓고 `minecraft:corner`를 읽었다. 공기와 돌은 각 8회 모두 `none`이었다. 같은 커스텀 계단과 바닐라 참나무 계단은 각각 8배치에서 같은 결과를 냈다. 직각 배치 4개는 `outer_right`, `outer_left`, `inner_right`, `inner_left`로 바뀌었고 나머지 4개는 `none`이었다. 서버 상태 관측이며 화면과 플레이어 배치는 미측정이다. 재현 팩 `stair-corner-controls`와 원시 결과 `bds-stair-corner-controls-1-26-70-3.json`을 참고한다.
+
+### Windows BDS 1.26.70.3 피해 이벤트와 명령 대조
+
+안정 API 2.12.0으로 새 평지 월드 두 곳에서 `bds-three-controls`를 실행했다. 팩을 설치하기 전에 `python generate-functions.py <팩 경로>`로 함수를 생성하고, 서버 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- 공격자를 지정한 `applyDamage`의 `damage_sensor` 이벤트에서 `queue_command`의 `self`는 센서에 11점을, `other`는 공격자에 37점을 더했다. 공격자를 생략하면 센서의 11점만 기록됐다.
+- 점수 1,000개 중 경계를 포함한 입력 6개에서 평면과 트리의 선택 결과가 일치했다. 방문 수와 함수 소스 기준으로 평면은 비교 1,000줄을 포함한 1,001줄, 트리는 비교 18~20줄을 포함한 29~32줄이었다. 엔진 카운터와 실행 시간은 미측정이다.
+- `rym=179,ry=-179`는 시험한 각도에서 두 일반 범위 `179..180`과 `-180..-179`의 합집합과 일치했다. 요청한 `180`은 API에서 `-180`으로 읽혔다. 원시 결과는 `bds-three-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 좌표·속성·이벤트 대조
+
+안정 API 2.12.0을 선언한 `roundtrip-controls`와 `console-event-and-hands`를 새 평지 월드 두 곳에 함께 연결하고 서버 콘솔에서 `scriptevent re12:batch`를 실행했다. 두 월드의 관측이 일치했다.
+
+- **좌표.** 해당 청크가 읽히는 것을 확인하고 X에 `±12345.678`을 지정했다. 즉시와 2틱 뒤 모두 `±12345.677734375`를 읽었다. 원점과 복귀 X는 0이었다. 이 시험에서 스코어보드 좌표 변환은 측정하지 않았다.
+- **속성.** 1개와 32개 정의 모두 기본값이 일치했다. 읽기 대상으로 고른 속성은 값을 지정한 직후 이전 값을, 2틱 뒤 `0`, `262142`, `262143`, `1`을 각각 반환했다. `client_sync` 켜짐과 꺼짐을 서버에서 읽었으며 클라이언트 복원과 정의 상한은 미측정이다.
+- **이벤트 호출.** 직접 `subscribe`는 콜백을 반환하고 서버 이벤트에서 한 번 호출됐다. 투명 Proxy에서 같은 메서드를 호출하자 `ReferenceError`가 발생했고 콜백은 호출되지 않았다.
+- **손 필터.** 세 장비 대조 모두 커스텀 엔티티에서 Script API 장비 컴포넌트를 얻지 못했다. 슬롯과 필터 결과는 미측정이다.
+
+원시 결과는 `bds-roundtrip-event-hands-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 오버월드 높이 대조
+
+시드 `743519`의 새 월드 세 곳에서 실험 기능 없이 안정 API 2.12.0으로 비교했다. `overworld-height-smoke`의 변형 하나를 선택해 서버 콘솔에서 `scriptevent height:read <variant>`를 실행한다. 기본 월드와 동일 높이의 void 대조는 `heightRange`가 `-64..320`이었다. [공식 형식 1.18.0 예제](https://learn.microsoft.com/en-us/minecraft/creator/documents/datadrivenoverworldheight?view=minecraft-bedrock-stable)를 사용한 `documented`는 같은 void 생성기에서 `-16..256`으로 읽혔다. 형식 1.19.0의 `-512..512`도 실험 없이 적용됐고, 기존 청크는 그대로이며 새 청크만 비어 있었다 `{실측}`(Windows 1.26.71.1, 2026-12-16).
+
+공통 열 `(8, 8)`의 Y=64 읽기가 모두 성공했다. 문서 예제에서는 Y=-16, 255, 256이 공기를 반환했고 Y=-17, 257은 `LocationOutOfWorldBoundariesError`였다. 기본 월드와 void 대조에서는 Y=320도 공기를 반환했다. 이는 `getBlock` 반환 관측이며 블록 배치 허용 범위나 저장 결과는 미측정이다. 기존 청크와 미생성 청크의 비교는 수행하지 않았다.
+
+별도의 정수 대조에서는 입력 `0`, `±12345.678`에 1000을 곱했다. `Math.round`와 `Math.trunc` 모두 `0`, `±12345678`을 계산했고 명시적으로 넣은 점수를 그대로 읽었다. 이 입력에서는 두 계산 결과가 같았다. 원시 결과는 `bds-overworld-height-smoke-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 장비·속성·근접 공격 대조
+
+안정 API 2.12.0을 선언한 `stand-sensor-controls`를 두 격리 월드에서 콘솔 `scriptevent re12:batch`로 실행했다. 원시 결과는 `bds-stand-sensor-controls-1-26-70-3.json`에 있다.
+
+- **손 필터.** 거치대의 주손 막대기와 보조손 방패에 대한 `/replaceitem`은 각각 성공 1을 반환했다. 그러나 빈손·주손만·보조손만 세 조건에서 Script API 장비 컴포넌트가 없어 전후 장비와 `all_slots_empty`는 미측정이다. 태그 센서 감지 단계에도 이르지 않았다.
+- **속성 경계.** 초기 정의의 정수 표기 기본값 `32`를 로더가 float 타입과 맞지 않는다고 거부했다. 소수 표기 `32.0`으로 선언한 팩에서 기본값 32와 직접 지정한 30, 34가 읽혔다. 두 월드에서 범위별 16회씩 `math.random(30, 34)`와 `math.random(30.1, 33.9)`를 호출했다. 관측 범위는 각각 약 30.257–33.566, 30.137–33.868이었다. 두 월드의 관측열이 같았으며 유한 표본으로 난수의 끝값 포함 여부를 판정할 수 없다.
+- **근접 공격.** 대상 없는 40틱 대조에는 피해와 `on_attack` 플래그가 없었다. 대상이 1칸 떨어져 있을 때 두 월드 모두 3 피해가 기록된 틱에 `on_attack`이 쓴 플래그를 처음 읽었고 대상 체력은 20에서 17로 줄었다. 틱 내부 순서는 이 대조에서 측정하지 않았다.
+
+### Windows BDS 1.26.70.3 컨트롤러 진입과 대상 선택
+
+안정 API 2.12.0의 `bp-check`를 새 평지 월드 두 곳에서 콘솔 `scriptevent re12:batch`로 실행했다. `bpcheck:controller`와 `bpcheck:targets` 신호로 개별 실행할 수 있다.
+
+- **컨트롤러 진입.** 초기 상태를 `default`로 선언했다. 소환 틱 62 이후 `first`, `second`, `third` 명령 신호를 틱 63, 64, 65에 받았다. 15틱 관측에서 `default`나 거짓 전이 `forbidden` 신호는 없었다. [공식 컨트롤러 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/animationsreference/examples/animationcontroller?view=minecraft-bedrock-stable)는 초기 상태에서 시작하는 규칙을 설명한다. 여기서 기록한 틱은 Script API 수신 시각이며, 초기 상태가 건너뛰어졌거나 컨트롤러 내부에 보편적인 틱 상한이 있다는 판정은 할 수 없다.
+- **대상 선택.** `(8.5, 200.5, 8.5)`에서 +X 방향 레이 한 번과, 같은 방향으로 1블록 간격의 반경 1 선택자 18개를 `/tag`로 비교했다. 축 위 두 대상은 양쪽에서, 축에서 0.75칸 벗어난 대상은 반경에서만 선택됐다. 3칸 벗어난 대조는 두 방법 모두 선택하지 않았다. 실제 피해·무적 시간·사망은 시험하지 않았다.
+
+두 월드의 원시 결과는 `bds-controller-and-target-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 타이머와 이동 쿼리
+
+새 평지 월드 두 곳에서 안정 API 2.12.0과 `entity-timer-delta-controls`를 사용했다. 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- **공격과 타이머.** 처음부터 `minecraft:attack`이 있는 엔티티는 시험 시작 +26틱에 3 피해를 주었고 타이머 플래그는 +101틱에 처음 읽혔다. 공격 컴포넌트가 없는 대조에서는 피해가 없었다. 타이머가 공격 컴포넌트를 추가하는 조건에서는 +120틱에 3 피해를 주었다. 두 월드에서 동일했다. 이 수치는 테스트 엔티티 소환 이후의 틱이며 공격이 즉시 실행된다는 뜻은 아니다.
+- **이동량.** 서버 엔티티 이벤트 `set_property`의 `query.position_delta(0..2)`를 로더가 해석하지 못했고 이벤트도 호출되지 않았다. 정지와 이동의 쿼리 결과 및 단위는 미측정이다. [공식 쿼리 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_position_delta?view=minecraft-bedrock-stable)는 플레이어 애니메이션에서의 사용을 설명한다.
+
+원시 결과는 `bds-entity-timer-delta-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3의 MoLang 속성 조회와 표현식
+
+안정 API 2.12.0과 `molang-query-controls`를 새 평지 월드 두 곳에서 사용했다. 콘솔의 `scriptevent re12:batch` 또는 `mqcheck:lookup`, `mqcheck:cos`, `mqcheck:not` 신호로 실행한다.
+
+- **속성 조회.** 정의된 키는 7을 반환했고 결과를 -1로 초기화한 뒤 미정의 키를 조회하자 이벤트 진입 플래그가 참이고 결과가 0이었다. 두 월드 모두 미정의 키의 콘텐츠 오류가 별도 기록됐다. [공식 엔티티 속성 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/introductiontoentityproperties?view=minecraft-bedrock-stable)
+- **코사인.** `cos(0)`, `cos(math.pi * 1)`, `cos(180)`을 각각 1000배해 반올림한 결과는 `1000`, `998`, `-1000`이었다. [공식 cosine 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/mathfunctions/math_cos?view=minecraft-bedrock-stable)
+- **부정과 비교.** 입력 값이 0일 때 `!v == 2`와 `(!v) == 2`는 모두 0, `!(v == 2)`는 1이었다. `!v == 0`도 0이었지만 그 식만으로는 결합 순서를 가를 수 없다. 이 시험에서 `v`는 속성 조회 표현식의 축약이다.
+
+두 월드의 원시 결과와 누락 진단은 `bds-molang-query-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 점수와 명령 호출 대조
+
+안정 API 2.12.0으로 새 평지 월드 두 곳에서 `score-command-controls`를 실행했다. 먼저 `bds-three-controls/generate-functions.py`를 사용해 이 팩 폴더에 함수를 생성한 뒤 서버 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- **분기 호출.** 동일한 1,000개 입력 범위를 가진 평면·트리 함수에 대표 값 6개를 넣고 호출 순서를 번갈았다. 선택값과 방문 카운터가 대조와 일치했다. `Date.now()`로 동기 호출 전후를 잰 값은 평면 3–5ms, 트리 0–1ms였다. 시작·종료 `system.currentTick`은 각 호출에서 같았다. 0ms는 시계 해상도상 구분되지 않은 값이며 서버 전체 틱 시간은 미측정이다.
+- **실제 좌표에서 점수로.** X에 `±12345.678`을 지정한 뒤 2틱에 서버 좌표 `±12345.677734375`를 읽었다. 실제 읽은 좌표를 1000배한 뒤 `Math.round`는 `±12345678`, `Math.trunc`는 `±12345677`을 만들었고, 스코어보드에서 그대로 돌아왔다. 원점과 복귀는 0이었다.
+- **음수 뺄셈.** 바닐라 `/scoreboard players operation`의 `-=`에서 `8 - (-5)`는 13, `-8 - (-5)`는 -3이었다. 양수 및 0 피연산자도 통과했다. 결과는 명시한 명령에 한정한다.
+
+두 월드의 결과는 `bds-score-command-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3의 부위와 방향 상태 조합
+
+형식 1.21.50의 `block-state-controls`를 실험 기능 없는 새 평지 월드 두 곳에서 안정 API 2.12.0으로 실행했다. 콘솔에서 `scriptevent re12:batch`를 실행한다. `bscheck:parts`와 `bscheck:facing` 신호는 각 대조를 따로 실행한다.
+
+- **부위:** `bscheck:part`는 `bank` 세 값과 `index` 여섯 값의 조합 18개가 모두 해석됐다. 같은 블록 ID의 18개 조합을 각각 배치한 뒤 2틱에 상태를 그대로 읽었다.
+- **부위와 방향:** `bscheck:part_facing`은 위 조합에 네 방향을 더한 72개를 모두 해석했다. 첫 부위 `(0, 0)`와 마지막 부위 `(2, 5)`의 네 방향씩 총 8개는 배치 후 같은 상태로 읽었다. 나머지 64개는 해석만 확인했다.
+
+두 대조 모두 빈 칸에는 부위 상태가 없었고, 변경한 칸은 전부 공기로 복원했다. 이 시험의 범위는 해석 및 스크립트 배치다. 다칸 자동 배치, 플레이어 동작, 렌더, 충돌, 최대 상태 한도는 미측정이다. 원시 결과는 `bds-block-state-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 엔티티 위치·속도·피격·거리 대조
+
+안정 API 2.12.0과 `entity-observation-controls`를 새 평지 월드 두 곳에서 사용했다. 서버 콘솔에서 `scriptevent re12:batch`를 실행한다. 네 대조의 원시 결과는 `bds-entity-observation-controls-1-26-70-3.json`에 있다.
+
+- **위치와 ID.** 순간이동한 엔티티와 제거 후 새로 소환한 엔티티의 목적지 X는 즉시 및 +2틱에 모두 5.5였다. 정지 대조는 2.5였고 새 엔티티 ID는 제거한 엔티티와 달랐다. 클라이언트 보간은 미측정이다.
+- **충격량.** 장비와 중력이 없는 시험 엔티티에 X 충격량 0.15를 주었다. 네 틱 뒤 호출 전 X 속도는 정지 대조 0, 한 번 적용 약 0.0244, 매 틱 적용 약 0.3010이었다. 이 값은 서버 `getVelocity()`의 해당 표본이며 플레이어 활강은 시험하지 않았다.
+- **피격 취소.** `applyDamage(3, { cause: magic })`의 무취소 대조는 `entityHurt` 전후 신호를 모두 받았고 체력이 20에서 17로 감소했다. before 콜백에서 취소한 조건은 체력 20을 유지했고 after 신호가 없었다. `applyDamage`는 양쪽에서 `true`를 반환했다. 구조물 저장 필드의 무적 효과는 미측정이다.
+- **거리 경계.** 같은 높이의 X 오프셋 0, 1.5, 2, 2.5, 4, 4.5에서 `getEntities`의 0..2 범위는 0, 1.5, 2를, 2..4 범위는 2, 2.5, 4를 반환했다. 시험한 두 경계가 포함됐다.
+
+### Windows BDS 1.26.70.3 재질 및 배치 아이템의 로더 대조
+
+안정 API 2.12.0과 `json-loader-controls`를 새 평지 월드 두 곳에서 실행했다. 서버 콘솔에서 `scriptevent re12:batch`를 실행하거나 `jsoncheck:material`과 `jsoncheck:placer`를 각각 실행한다.
+
+- **블록 재질:** `chiseled_packed_ice`와 `dark_oak_planks`를 각각 참조한 BP 블록은 별도 리소스 팩 없이 해석 및 배치됐고 ID가 그대로 읽혔다. 매번 시험 칸을 공기로 복원했다. 이 대조로 텍스처가 화면에 올바르게 표시되는지는 판정할 수 없다. [재질 인스턴스 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_material_instances)
+- **아이템 배치:** `use_on` 생략과 `use_on: ["minecraft:stone"]`의 두 정의 모두 등록됐으며 해당 ID의 수량 1 스택을 생성했다. 두 스택의 Script API 열거 목록에는 `minecraft:block_dynamic_properties`만 있었다. 실제 플레이어 배치 허용·차단이나 아이템 외형은 미측정이다. [블록 배치 아이템 문서](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents/minecraft_block_placer)
+
+두 월드의 원시 등록 및 읽기 결과는 `bds-json-loader-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 구조물의 엔티티·상자 데이터 대조
+
+새 평지 월드 두 곳에서 안정 API 2.12.0을 사용했다. `structure-data-controls`를 설치하기 전에 `python generate-structures.py <팩 경로>`로 직접 작성한 작은 구조물들을 생성하고 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- **돼지의 `Invulnerable`:** 같은 구조물에서 바이트 값만 `0`과 `1`로 바꿨다. 값 `0`에서 `applyDamage`의 반환은 `true`, `/damage`의 성공 수는 1이었다. 각 경로에서 체력은 10→8이고 피격 전후 신호가 하나씩 있었다. 값 `1`에서는 각각 `false`와 0, 체력 10 유지, 피격 신호 0건이었다. 양쪽 경로 모두 `magic` 피해 2를 사용했다.
+- **슬라임의 `Size`:** 바이트 `0`과 `3`을 각각 배치했을 때 서버 AABB 반폭은 약 0.26과 1.04였다. 발 기준 Y=0.2의 수평 레이는 둘 다 맞았고 0.7과 1.2는 `Size=3`에만 맞았다. 화면은 미측정이다.
+- **상자 슬롯:** 빈 상자의 0번 슬롯은 비어 있었다. 정상 돌 아이템의 `Name`만 넣은 경우와 같은 돌의 `Block` 태그를 추가한 경우 모두 0번 슬롯에서 `minecraft:stone` 한 개를 읽었다. 획득 불가능한 아이템은 범위 밖이다.
+
+원시 결과는 `bds-structure-data-controls-1-26-70-3.json`에 있다.
+
+`saved-entity-controls`는 저장된 엔티티의 필드 하나만 다른 구조물을 비교한다. 시뮬레이션 플레이어를 쓰므로 Beta APIs 실험을 켠 새 평지 월드가 필요하다. 구조물은 `python generate.py`로 다시 만들 수 있고 콘솔에서 `scriptevent saved:run`으로 실행한다. 두 월드의 결과가 같았다.
+
+- **서바이벌 공격과 `Invulnerable`:** 서바이벌 시뮬레이션 플레이어의 `attackEntity`는 값 `0`인 돼지의 체력을 10에서 9로 줄였고 `entityHitEntity`와 `entityHurt`가 발생했다. 값 `1`에서는 `entityHitEntity`만 발생하고 체력은 10을 유지했다. 때린 것을 감지하려면 `entityHitEntity`를 쓴다. 실제 클라이언트 입력은 미측정이다.
+- **`area_effect_cloud`의 `Duration`:** 값 `60`인 구름은 배치 24틱 뒤에 있었고 104틱 뒤에는 없었다. 값 `2147483647`인 구름은 1,300틱 뒤에도 남아 있었다. 그보다 긴 시간과 월드 재시작 뒤의 유지 여부는 미측정이다.
+- **큰 슬라임 `Size`:** 바이트 `1`, `4`, `80`의 서버 AABB 반폭은 약 0.26, 1.04, 1.04였다. `80`을 넣어도 서버 판정 상자는 `4`보다 커지지 않았고 체력은 1이었다(`4`는 16). Windows 1.26.71.1 화면에서도 `80`과 `4`는 같은 크기로 보였다.
+
+원시 결과는 `bds-saved-entity-controls-1-26-70-3.json`에 있다.
+
+저장된 수레의 `CustomDisplayTile` 1과 `DisplayBlock`은 수레 안에 블록을 그린다. Windows 1.26.71.1 화면에서 `DisplayOffset` 32는 그 블록을 1.5블록 올렸다. `area_effect_cloud`의 `ParticleColor`는 부호 있는 32비트 ARGB 값이고 `-16711936`(`0xFF00FF00`)은 초록 입자였다. 비교 구성은 [화면 대조 기록](../design/content-rendering-claims.mdx#14-스크립트-도형-파티클-본-구조물-엔티티의-화면-대조)에 있다.
+
+### Windows BDS 1.26.70.3 서버 시각 대조
+
+안정 API 2.12.0의 `server-clock-controls`를 두 전용 월드에서 콘솔 `scriptevent sdcheck:clock`으로 실행했다. 숫자 입력 `18000`, `0`, `6000`, `12000`은 각각 그대로 `getTimeOfDay()`에서 읽혔다. 공식 `TimeOfDay` 열거형은 `Midnight=18000`, `Sunrise=23000`, `Noon=6000`, `Sunset=12000`이었고 각 설정값을 그대로 읽었다. [TimeOfDay API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/timeofday?view=minecraft-bedrock-stable)
+
+초기 실행에서는 일주기 속성 이름의 대소문자가 잘못돼 설정 뒤 시간이 1틱 진행했다. 공식 이름 `doDayLightCycle`로 수정한 재실행에서 시각이 고정됐고 종료 시 시작 절대 시각, 하루 시각, 일주기 설정을 모두 원복했다.
+
+두 실행에서 엔티티 `set_property`의 `query.time_of_day`를 로더가 해석하지 못해 `sdcheck:read` 이벤트가 등록되지 않았다. 이 문맥에서는 MoLang 반환값을 읽지 못했다. 서브청크 저장 형식도 미측정이다. 원시 수치와 오류는 `bds-server-clock-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 import, Hermite 곡선, 충돌 상자 좌표
+
+안정 API 2.12.0과 `direct-claim-controls`의 `control`, `extensionless` 팩을 새 평지 월드 두 곳에 함께 연결했다. 서버 콘솔에서 `scriptevent re12:batch`를 실행한다.
+
+- **상대 import:** 두 팩에 같은 `helper.js`를 넣었다. `./helper.js`와 `./helper` 모두 시작 로그에서 가져온 값 `7`을 출력했다. 이 빌드와 같은 폴더의 로컬 상대 경로에서 확장자 생략이 로딩을 막지 않았다.
+- **Hermite:** `math.hermite_blend(t)`를 100만 배해 반올림한 결과가 0과 1을 포함한 9개 입력에서 공식 `3t²−2t³` 계산값과 일치했다. 0→0.01과 0.99→1 구간 할선 기울기는 0.0298, 0.49→0.51은 1.4998이었다. 끝점 미분값 0은 공식 식을 미분한 결과이고, 실측은 그 식과 유한 표본이 일치함을 확인했다. [공식 Hermite 함수](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/mathfunctions/math_hermite_blend?view=minecraft-bedrock-stable)
+- **충돌 상자의 X 기준:** 형식 1.26.70의 `min`/`max` 배열에서 X `0..4`는 서쪽, `12..16`은 동쪽에서 거치대가 착지했다. 형식 1.26.60의 폭 4인 `origin`/`size` 배열은 `origin.x=-2`에서 중앙, `-8`에서 동쪽, `4`에서 서쪽이었다. 시험한 축에서 `min`/`max`는 모서리 기준, `origin`은 중앙 기준이며 구형 입력의 X 방향은 이 착지 대조에서 반대로 나타났다. 다른 축이나 플레이어 충돌에 일반화하지 않는다.
+
+첫 시도의 별칭 대조는 서버 `set_property`가 대입을 허용하지 않아 미판정이다. 두 실행의 원시 결과는 `bds-direct-claim-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3 높이 정렬, 프리셋 로더, 수직 속도
+
+안정 API 2.12.0에서 `loader-boundary-controls`의 `aligned` 또는 `offset` 변형과 공통 `upper` 팩을 전용 새 월드에 연결하고 `scriptevent re12:batch`를 실행한다. 두 월드는 같은 시드와 void 선언을 사용했다.
+
+- **높이 정렬:** `-16..256`은 적용됐고 Y=64는 공기였다. 한 단위씩 안쪽인 `-15..255`는 `heightRange`가 기본 `-64..320`이고 Y=64에서 돌이 읽혔다. 두 번째 월드에서는 높이 뿐 아니라 함께 선언한 void 생성 결과도 관측되지 않았다. 시험한 비정렬 쌍에 한정한다. [공식 오버월드 높이 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/datadrivenoverworldheight)
+- **프리셋 폴더:** 두 월드 모두 `Cameras/Presets/upper.json` 선언을 로더가 읽지 못해 건너뛴다고 기록했다. `cameras/presets/lower.json`에는 같은 진단이 없었다. 플레이어가 없어서 내장 프리셋과 미등록 프리셋을 포함한 `/camera` 호출은 모두 성공 수 0이었다. 실제 카메라 적용은 미측정이다.
+- **수직 속도:** `set_property` 문맥에서 쿼리를 해석하지 못했다. 별도 `vertical-query-transitions` 팩을 같은 전용 월드 두 곳에 연결해 대입 없는 전이 조건으로 읽었다. 정지는 `zero`만, 낙하와 상승은 첫 `zero` 이후 각각 `falling`, `rising` 신호를 냈다. 별도로 읽은 API 속도의 부호와 일치했다. 쿼리 수치나 단위는 이 대조에서 직접 읽지 않았다. [공식 수직 속도 쿼리](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_vertical_speed)
+
+원시 관측은 `bds-loader-boundary-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3의 BP 시계 전이와 시간 기반 애니메이션
+
+안정 API 2.12.0의 `time-transition-controls`를 새 평지 월드 두 곳에서 `scriptevent re12:batch`로 실행했다. 시각 대조에서는 요청·실제 틱이 일치했고 각 대조 후 절대 시각, 하루 시각, 일주기 설정이 복원됐다.
+
+- **시계 쿼리:** BP 컨트롤러 조건에서 숫자 `18000`, `0`, `6000`, `12000`은 각각 MoLang 구간 `[0, 0.0005)`, `[0.2495, 0.2505)`, `[0.4995, 0.5005)`, `[0.7495, 0.7505)`에 들어갔다. `17976`과 `18024`는 각각 약 `0.999`와 `0.001` 구간, API `Sunrise=23000`은 약 `0.2083` 구간이었다. 진입 표지 이후에만 분기를 읽었고 항상 거짓인 조건은 실행되지 않았다. 이는 구간 관측이다. 이전 `set_property` 문맥에서는 동일 쿼리를 로더가 해석하지 못했다.
+- **애니메이션 시간:** 같은 `0.125`와 `0.375` 표지를 둔 기본 BP 타임라인은 자정에 시간을 고정해도 각각 소환 후 +3, +8틱에 신호를 냈다. `anim_time_update: query.time_of_day` 타임라인은 자정의 12틱 동안 신호가 없었고, 서버 시각을 `0`, `6000`으로 바꾼 뒤 각각 다음 수신 틱에 첫째·둘째 신호를 냈다. 이 시험은 고정 시각과 수동 변경을 비교했다.
+- **코사인 보간:** `0.5 × (1 − cos(180 × progress))`를 0부터 1까지 20단계로 실행하고 결과를 10,000배한 정수로 읽었다. 첫값·중간값·끝값은 `0`, `5000`, `10000`이며 첫 구간 증분 `62`가 중간 구간 `782`보다 작았다. 처음과 마지막 읽기 간격은 20서버 틱이었다. 클라이언트 보간과 벽시계 시간은 미측정이다.
+
+원시 구간, 수신 틱, 복원 확인은 `bds-time-transition-controls-1-26-70-3.json`에 있다.
+
+### Windows BDS 1.26.70.3의 BP 컨트롤러 변수 별칭
+
+안정 API 2.12.0의 `alias-controller`를 두 새 평지 월드에서 실행했다. 서버 콘솔에서 `scriptevent acalias:run`을 사용한다. 기본 상태에서 `seed`로 전이한 뒤 `v.x = 3`과 독립 변수 `variable.control = 11`을 대입한다. 두 값을 읽은 뒤 `variable.x = 7`을 실행했다. 두 표기로 `x=7`을 읽고 독립 변수는 11을 유지했을 때만 `alias_match`가 발행된다. 두 월드 모두 Script API 틱 63, 64, 65에 `entered → seed_read → alias_match`를 받았다.
+
+이 결과는 BP 컨트롤러 `on_entry` 및 전이 조건에 해당한다. 서버 엔티티 이벤트 `set_property`가 동일 대입을 거부했던 결과는 별도로 보존한다. [공식 MoLang 별칭 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/molang/syntax-guide#aliases) · 원시 결과 `bds-alias-controller-1-26-70-3.json`.
+
+### 구조물의 연결 상태와 계단형 블록의 울타리 연결
+
+Windows BDS 1.26.70.3과 안정 Script API 2.6.0을 사용한 두 새 평지 월드에서, 직접 생성한 `.mcstructure`로 참나무 울타리·유리판·조약돌 담장을 각각 두 칸씩 불러왔다. 팔레트의 상태를 비워도 울타리와 유리판은 서로를 향한 연결 플래그가 `true`였고, 담장의 동쪽·서쪽 연결도 각각 `short`였다. 동쪽을 `short`로 지정한 담장 대조에서도 같은 값을 읽었다. 네 구조물 모두 명령 직후와 5틱 뒤의 상태가 같았다.
+
+별도 계단형 블록 두 변형에 `minecraft:support`의 `shape: "stair"`와 `minecraft:connection_rule`의 단일 허용 방향을 지정했다. 북쪽 변형에서는 북쪽에 놓은 참나무 울타리의 남쪽 연결만, 남쪽 변형에서는 남쪽에 놓은 울타리의 북쪽 연결만 켜졌다. 계단형 블록 자체의 연결 플래그는 모두 꺼져 있었다. 이 시험에서 읽은 값은 서버 블록 상태이며, 화면에서의 모양과 플레이어 배치는 미측정이다.
+
+### 혼합 재질의 콘텐츠 경고와 근접 공격 변수
+
+Windows BDS 1.26.70.3과 안정 Script API 2.6.0의 새 평지 월드 두 곳에서 `minecraft:material_instances`의 기본 면과 동쪽 면을 모두 `alpha_test`로 설정한 블록과 동쪽 면만 `blend`로 바꾼 블록을 비교했다. 서버는 두 블록을 등록했고 Script API로 배치한 뒤 각 ID를 읽을 수 있었다. 각 서버 시작 로그에는 모든 면에 같은 `render_method`를 사용하라는 경고가 한 번 나왔다. 실제 면의 렌더링 방식은 미측정이다.
+
+같은 환경에서 커스텀 몹의 BP 애니메이션 컨트롤러가 `v.attack_time`의 부호를 분기하도록 했다. 몹을 생성한 62틱 이후, 표적을 소환하기 전인 63틱에 `zero` 분기 신호를 받았다. 표적 소환은 74틱, 피해 3을 보고한 `entityHurt` 수신은 98틱, `positive` 신호 수신은 101틱, 다음 `zero` 신호 수신은 105틱이었다. 두 월드에서 공격 플래그가 참으로 바뀌었고 표적 체력은 17이었다. 이 사례에서는 표적 소환 전 분기가 음수가 아니었다. 신호의 수신 틱으로 엔진 내부 공격 시작 시각까지는 판정할 수 없다.
+
+### 엔티티 충돌 상자 높이와 스케일
+
+Windows BDS 1.26.70.3 및 안정 Script API 2.6.0의 두 새 평지 월드에서 같은 좌표에 플랫폼 엔티티를 만들고, 수평 엔티티 레이캐스트와 위에서 떨어지는 커스텀 엔티티를 따로 관찰했다. 바닥의 윗면과 플랫폼 원점은 Y=180이었다. 높이 1인 플랫폼은 높이 오프셋 0.5에서만 맞았고 낙하 개체는 Y=181에 섰다. 높이 1에 스케일 9를 적용한 플랫폼은 8.5에서 맞고 9.5에서 빗나갔다. `minecraft:is_collidable`이 있으면 낙하 개체는 Y=189에 멈췄고, 해당 컴포넌트를 뺀 대조에서는 레이캐스트 결과가 같아도 Y=180까지 떨어졌다.
+
+스케일 1 및 높이 24를 선언한 플랫폼은 23.5에서 맞고 24.5에서 빗나갔으며 낙하 개체는 Y=204에 멈췄다. 결과 범위는 이 서버 버전의 커스텀 엔티티이며, 1.21.130에서의 동작과 실제 플레이어의 착지·도약은 미측정이다. 첫 두 실행은 낙하 대조 개체가 무효화되어 읽기를 마치지 못했다. 체력을 늘린 후 얻은 두 결과를 판정에 사용했다.
+
+### 폭발의 기본 드롭과 스크립트 드롭
+
+Windows BDS 1.26.70.3의 새 평지 월드 두 곳에서 `@minecraft/server` 2.12.0을 선언한 팩으로 반경 1의 폭발을 비교했다. 공기 칸에는 영향받은 블록이나 드롭이 없었다. 흙 한 칸은 기본 처리만 두었을 때 흙 아이템 한 개를 떨어뜨렸다. 같은 흙에 `beforeEvents.explosion`에서 `generateLootFromBlock(block)`을 호출하고, 반환된 흙 한 개를 `system.run`에서 생성했을 때는 폭발 뒤 흙 아이템 두 개가 관찰됐다. 기본 폭발을 취소하거나 영향받는 블록 목록을 바꾸지 않았다. 이 결과는 해당 한 칸 대조의 관측이다.
+
+### 블록 중심으로 삼각형 평면 채우기
+
+작은 삼각형의 XZ 내부를 무게중심 좌표로 고른 뒤, 블록 중심에서 평면까지의 수직 거리가 허용 두께 이내인 칸을 돌로 배치하고 읽었다. Windows BDS 1.26.70.3 확장 시험의 두 월드에서 같은 값을 얻었다. 여기서 전체 두께 0.75는 평면 양쪽으로 각각 0.375칸이다.
+
+평면을 블록 중심 높이 Y=200.5에 놓으면 시험한 내부 열 13개가 모두 채워졌다. 평면을 Y=201에 두면 가장 가까운 블록 중심이 0.5칸 떨어져 전체 두께 0.5와 0.75에서 모두 13개가 비었다. 기울기 0.2의 대조에서 빈 열은 각각 11개와 4개였다. 전체 두께 1 또는 평면 양쪽 각각 0.75의 거리 허용값은 시험한 배치에서 빈 열이 없었다. 결과 범위는 이 표본 방식의 내부 열이며, 경계 처리와 임의 기울기의 보장은 별개다.
+
+### 구조물 회전과 계단 방향 상태
+
+Windows BDS 1.26.70.3의 두 전용 월드에서 참나무 계단과 동쪽 금 블록을 두 칸짜리 메모리 구조물로 저장했다. `StructureManager.place`의 회전을 없음·90·180·270도로 바꾸어 빈 목적지에 배치했다. `weirdo_direction`은 각각 0·2·1·3이었고 `upside_down_bit`는 네 경우 모두 `false`였다. 배치 원점에서 블록을 읽으면 없음과 90도에서는 먼저 계단이 놓이고 금 블록이 각각 +X와 +Z에 있었다. 180도와 270도에서는 원점이 금 블록이고 계단이 각각 +X와 +Z에 있었다. 이 결과는 폭 2, 깊이 1 구조물의 순열과 좌표 읽기에 한정한다.
+
+### 구조물 상자의 레거시 블록 항목
+
+Windows BDS 1.26.70.3과 안정 `@minecraft/server` 2.12.0을 선언한 팩으로 두 전용 월드에서 자체 작성한 상자 구조물을 비교했다. `minecraft:stone`과 `minecraft:farmland`는 아이템 조회 및 `replaceitem block` 대조를 통과했다. `minecraft:lit_furnace`는 아이템 조회에 없었고 `give`와 `replaceitem block` 모두 인자 분석에서 해당 ID를 거부했다.
+
+상자 슬롯은 `Name`만 쓴 구조물과 `Name`과 `Block`을 함께 쓴 구조물 모두에서 `minecraft:lit_furnace` 한 개로 읽혔다. 플레이어가 접속하지 않은 전용 서버에서 명령의 인자 처리와 상자 읽기를 비교한 결과다. 표시와 장착·사용 동작은 미측정이다.
+
+### Windows 클라이언트의 바닐라 텍스처 참조 확인
+
+Windows Bedrock 1.26.70.3의 전용 월드에서 `JSON Loader Controls` 1.0.0의 UUID가 로더 로그에 나타났고 커스텀 두 블록과 바닐라 대조 두 블록의 ID를 확인했다. 같은 화면에서 같은 옆면을 비교했을 때 `chiseled_packed_ice`를 참조한 커스텀 블록은 바닐라 얼음 대조와, `dark_oak_planks`를 참조한 커스텀 블록은 바닐라 판자 대조와 각각 같은 패턴으로 보였다. 시험 팩은 해당 텍스처를 별도로 정의하지 않는다. 이 결과는 옆면의 육안 대조이며 픽셀 해시와 전면 동일성은 미확인이다. 앞선 BDS 기록은 블록 등록과 ID 읽기 근거다.
+
+아이템 배치는 `use_on`이 없는 대조 아이템을 돌 윗면에 사용한 한 시도에서 공기가 흙으로, 스택 수량은 2에서 1로 바뀌었다. 뒤이은 두 양성 대조에서 예상 블록을 확인하지 못했고 한 시도는 실행하지 않았다. 당시 대조만으로는 배치 제한을 판정할 수 없었다.
+
+### `block_placer.use_on`의 표면 대조
+
+Windows Bedrock 1.26.70.3에서 앞선 불완전 대조와 별도로 네 조건을 다시 실행했다. 돌과 참나무 판자의 윗면을 사용하고, 각 시도에서 같은 조준과 목적지로 아이템 두 개를 든 상태에서 한 번 클릭했다. `use_on`이 없는 일반 아이템은 두 표면 모두에서 공기를 흙으로 바꾸고 아이템을 하나 소비했다. `use_on: ["minecraft:stone"]`인 아이템도 돌에서는 흙을 놓고 하나를 소비했다. 참나무 판자에서는 공기가 유지됐고 수량도 두 개 그대로였다.
+
+이 후속 결과는 해당 두 표면과 두 아이템 정의의 대조다. 다른 블록 목록이나 얻을 수 없는 블록만 지정한 변형은 미검증이다.
+
+### 부분 상태 일치와 순열 사본
+
+Windows BDS 1.26.70.3의 새 전용 월드 두 곳에서 안정 `@minecraft/server` 2.12.0을 선언한 팩으로 커스텀 블록의 순열을 대조했다. `withState`로 두 상태 중 하나를 바꾼 뒤 원래 순열은 이전 값을 유지했고, 반환된 순열과 월드에서 다시 읽은 블록만 바뀐 값을 가졌다. `matches`는 같은 블록 ID에 빈 상태 객체 또는 맞는 상태 하나를 넘기면 참이었다. 틀린 상태를 지정하거나 다른 블록 ID를 넘기면 거짓이었다.

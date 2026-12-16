@@ -1,0 +1,27 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.renderpair.uv_keys"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "render_method": "opaque",
+          "texture": "renderpair_gray"
+        },
+        "signal_a": {
+          "render_method": "opaque",
+          "texture": "renderpair_red"
+        },
+        "signal_b": {
+          "render_method": "opaque",
+          "texture": "renderpair_blue"
+        }
+      }
+    },
+    "description": {
+      "identifier": "renderpair:uv_keys"
+    }
+  }
+}

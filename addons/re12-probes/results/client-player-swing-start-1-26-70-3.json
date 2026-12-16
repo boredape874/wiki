@@ -1,0 +1,126 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.70.3",
+  "world": "new isolated flat world",
+  "pack": {
+    "name": "Swing BP",
+    "version": "1.0.0",
+    "module": "@minecraft/server",
+    "moduleVersion": "2.12.0",
+    "moduleChannel": "stable",
+    "generalPackWarning": true,
+    "executionConfirmedBy": [
+      "BEGIN",
+      "received swing events"
+    ]
+  },
+  "runtime": [
+    {
+      "condition": "empty-hand air swing",
+      "event": "SWING",
+      "source": "Attack",
+      "tick": 1896,
+      "sequence": 9
+    },
+    {
+      "condition": "actual dirt placement",
+      "event": "SWING",
+      "source": "Build",
+      "tick": 2220,
+      "sequence": 13,
+      "blockUpdate": "minecraft:dirt",
+      "restoration": {
+        "event": "PLACE_RESTORED",
+        "block": "minecraft:air",
+        "tick": 2225
+      }
+    },
+    {
+      "condition": "Creative swing aimed at armor stand",
+      "event": "SWING",
+      "source": "Attack",
+      "tick": 1620,
+      "sequence": 6,
+      "targetConfirmation": "failed",
+      "reason": "The stand disappeared and HIT_TARGET was not captured."
+    },
+    {
+      "condition": "Survival hit on designated armor stand",
+      "distanceBlocksApprox": 2.5,
+      "events": [
+        {
+          "event": "HIT_TARGET",
+          "type": "minecraft:armor_stand",
+          "tick": 3356,
+          "sequence": 3
+        },
+        {
+          "event": "SWING",
+          "source": "Attack",
+          "held": null,
+          "tick": 3356,
+          "sequence": 4
+        },
+        {
+          "event": "TARGET_REMOVED",
+          "tick": 3362
+        },
+        {
+          "event": "END",
+          "tick": 3362
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "originalGameMode": "Creative",
+    "originalGameModeRestored": true,
+    "fixturesRestored": true,
+    "normalSaveAndExit": true
+  },
+  "disposition": {
+    "status": "measured-scoped",
+    "claim": "Distinguishing Attack swings from a confirmed Build placement on this build and fixture.",
+    "unmeasured": [
+      "general cross-event order",
+      "all player actions",
+      "None semantics"
+    ]
+  },
+  "staticEvidence": {
+    "type": "raw executable strings",
+    "sha256": "5c4e95001e6c63124f01c3dd0c45e2c740ea06c8303efe7a86cd2dc3a573efe2",
+    "offsetKind": "raw file offset",
+    "strings": [
+      {
+        "offset": "0x10803123",
+        "label": "playerSwingStart"
+      },
+      {
+        "offset": "0x10807bfa",
+        "label": "PlayerSwingStartAfterEvent"
+      },
+      {
+        "offset": "0x108e47c0",
+        "label": "swingSource"
+      },
+      {
+        "offset": "0x108e47cc",
+        "label": "EntitySwingSource"
+      },
+      {
+        "offset": "0x10a16bc6",
+        "label": "filtered signal type name"
+      }
+    ],
+    "unverified": [
+      "registration",
+      "enum mapping or boxing",
+      "dispatch"
+    ]
+  },
+  "references": [
+    "https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/playerswingstartafterevent?view=minecraft-bedrock-stable",
+    "https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entityswingsource?view=minecraft-bedrock-stable"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "entity-timer-delta-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "attack": {
+            "rows": [
+              {
+                "mode": "immediate",
+                "start": 62,
+                "timerTick": 101,
+                "hits": [
+                  {
+                    "elapsed": 26,
+                    "damage": 3
+                  }
+                ],
+                "health": 17
+              },
+              {
+                "mode": "missing",
+                "start": 163,
+                "timerTick": 101,
+                "hits": [],
+                "health": 20
+              },
+              {
+                "mode": "gated",
+                "start": 264,
+                "timerTick": 101,
+                "hits": [
+                  {
+                    "elapsed": 120,
+                    "damage": 3
+                  }
+                ],
+                "health": 17
+              }
+            ],
+            "marker": "DONE"
+          },
+          "delta": {
+            "rows": [],
+            "marker": "FAIL",
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event etc:query does not exist on etc:delta"
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:34:22:530 INFO] Pack Stack - [00] Entity Timer and Delta Controls (id: 7fa6458e-4f46-4369-b4a0-398c9645644c, version: 1.0.0) @ behavior_packs/etc70-1-1634ba58"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 19:34:23:029 ERROR] [Molang] etc70-run-1-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:x | query.position_delta(0) | Failed to resolve query query.position_delta.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 19:34:23:029 ERROR] [Molang] etc70-run-1-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:x | query.position_delta(0) | unrecognized token: query.position_delta(0)",
+        "[2026-12-15 19:34:23:029 ERROR] [Molang] etc70-run-1-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:y | query.position_delta(1) | Failed to resolve query query.position_delta.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 19:34:23:029 ERROR] [Molang] etc70-run-1-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:y | query.position_delta(1) | unrecognized token: query.position_delta(1)",
+        "[2026-12-15 19:34:23:029 ERROR] [Molang] etc70-run-1-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:z | query.position_delta(2) | Failed to resolve query query.position_delta.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 19:34:23:029 ERROR] [Molang] etc70-run-1-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:z | query.position_delta(2) | unrecognized token: query.position_delta(2)"
+      ]
+    },
+    {
+      "fixture": "entity-timer-delta-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "attack": {
+            "rows": [
+              {
+                "mode": "immediate",
+                "start": 62,
+                "timerTick": 101,
+                "hits": [
+                  {
+                    "elapsed": 26,
+                    "damage": 3
+                  }
+                ],
+                "health": 17
+              },
+              {
+                "mode": "missing",
+                "start": 163,
+                "timerTick": 101,
+                "hits": [],
+                "health": 20
+              },
+              {
+                "mode": "gated",
+                "start": 264,
+                "timerTick": 101,
+                "hits": [
+                  {
+                    "elapsed": 120,
+                    "damage": 3
+                  }
+                ],
+                "health": 17
+              }
+            ],
+            "marker": "DONE"
+          },
+          "delta": {
+            "rows": [],
+            "marker": "FAIL",
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event etc:query does not exist on etc:delta"
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:34:44:626 INFO] Pack Stack - [00] Entity Timer and Delta Controls (id: 7fa6458e-4f46-4369-b4a0-398c9645644c, version: 1.0.0) @ behavior_packs/etc70-1-1634ba58"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 19:34:45:120 ERROR] [Molang] etc70-run-2-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:x | query.position_delta(0) | Failed to resolve query query.position_delta.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 19:34:45:120 ERROR] [Molang] etc70-run-2-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:x | query.position_delta(0) | unrecognized token: query.position_delta(0)",
+        "[2026-12-15 19:34:45:120 ERROR] [Molang] etc70-run-2-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:y | query.position_delta(1) | Failed to resolve query query.position_delta.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 19:34:45:120 ERROR] [Molang] etc70-run-2-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:y | query.position_delta(1) | unrecognized token: query.position_delta(1)",
+        "[2026-12-15 19:34:45:120 ERROR] [Molang] etc70-run-2-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:z | query.position_delta(2) | Failed to resolve query query.position_delta.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 19:34:45:120 ERROR] [Molang] etc70-run-2-f7f327d6 | actor_definitions | behavior_packs/etc70-1-1634ba58 | etc:delta | minecraft:entity | events | etc:query | set_property | etc:z | query.position_delta(2) | unrecognized token: query.position_delta(2)"
+      ]
+    }
+  ]
+}

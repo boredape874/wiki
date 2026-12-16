@@ -152,7 +152,8 @@ The example shows only the line that changes. The real file must be the whole cu
 - `min_engine_version` is not read when `format_version` is lower than 1.8.0 `{code}`.
 - The file is dropped when its value is higher than the manifest `min_engine_version` of the top pack. In a pack with manifest `[1, 21, 0]`, `"1.26.0"` left the edit unapplied and `"1.13.0"` applied it `{measured, code}`.
 - Two or more packs with the same value are merged again, which blocks persona skins `{code}`.
-- Classic skins, which are not persona, are applied to a merged definition too `{code}`.
+- Classic skins, which are not persona, are applied to a merged definition too `{code}`. A skin from an imported skin pack was kept both without `min_engine_version` and with 1.8.0 `{measured}`(Windows 1.26.71.1, 2026-12-16).
+- When only `format_version` of the official 1.26.0-format file was changed to 1.10.0, the skin was kept, but `scripts.scale` and an added animation did not apply `{measured}`(Windows 1.26.71.1, 2026-12-16).
 
 A skin brings its own geometry, so each way of changing the model gives a different result `{measured, code}`. The measured skin is a persona skin.
 
@@ -186,7 +187,7 @@ Keep the other vanilla entries of `geometry`, `textures` and `render_controllers
 - The paper doll (pause screen) ignores `player.json` variables and queries, so it draws all or none of the extra geometry and textures ([Paper doll and NetEase](./paper-doll-and-netease.mdx)).
 - NPC texture swaps are in the pack's `textures/entity/npc/` (74 files).
 - The player model geometry names are `geometry.humanoid.custom` (wide arms) and `geometry.humanoid.customSlim` in `mobs.json`.
-- Some example player.json packs lack `"min_engine_version": "1.8.0"`, so copying them breaks Marketplace skins. The default Steve files are in `C:\XboxGames\Minecraft for Windows\Content\data\skin_packs\vanilla\` (steve.png, geometry.json). There is a report that the skin texture limit is 128x128 `{single report}`. Custom entities cannot use custom skins, so pre-load them as variants. Add-ons that edit player.json conflict with each other (Actions & Stuff, gun add-ons).
+- Some example player.json packs lack `"min_engine_version": "1.8.0"`, and there is a report that copying them breaks Marketplace skins `{single report}`. A classic skin from an imported skin pack did not break without this value `{measured}`(Windows 1.26.71.1, 2026-12-16). `cape` can be left out of `skins.json` in a skin pack `{measured}`(Windows 1.26.71.1, 2026-12-16). The default Steve files are in `C:\XboxGames\Minecraft for Windows\Content\data\skin_packs\vanilla\` (steve.png, geometry.json). There is a report that the skin texture limit is 128x128 `{single report}`. Custom entities cannot use custom skins, so pre-load them as variants. Add-ons that edit player.json conflict with each other (Actions & Stuff, gun add-ons).
 - Slim skin detection (Molang): `v.is_slim_skin = !v.is_paperdoll && !q.is_in_ui && q.get_default_bone_pivot('rightarm', 1) < 21.75;` (the rightArm pivot y is 22 for custom and 21.5 for customSlim). It gives an error in `pre_animation`, so compute inside an animation. Character Creator skins have different values and `v.short_arm_offset_*` does not work. Armor trim detection cannot be done with Molang or a resource pack.
 
 ## Other model tips

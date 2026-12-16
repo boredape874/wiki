@@ -58,6 +58,7 @@ playsound random.glass @a ~ ~ ~
 
 - 점수판 타이머, 이동 감지, 플레이어 접속/사망/리스폰 감지, 엔티티 카운터는 위키 commands 섹션이 다룬다(mcfunctions, scoreboard-timers, on-player-death 등).
 - `/playanimation @p <anim> <next_state> <blend_out_time> "<stop_expression>" <controller>`로 애니메이션을 재생하고 stop expression으로 변수를 설정한다(예: `playanimation @s animation.first_person.attack_rotation_item x 900 "v.attack_time=1;"`).
+  - Mojang 공개 샘플 `v1.26.70.3`의 플레이어 엔티티는 별칭 `first_person_attack_rotation_item`을 `animation.player.first_person.attack_rotation_item`에 연결한다. 위 명령 예제에는 `player`가 빠진 별도 이름이 쓰인다. 공개 컨트롤러의 해당 일반·VR 분기는 각각 `first_person_attack_rotation`과 `first_person_vr_attack_rotation`을 참조하며, 공개 애니메이션 파일 두 곳에서는 `_item` 대상의 본문 정의를 확인하지 못했다. 이 자료로 확인되는 범위는 공개 별칭 등록과 해당 분기의 참조까지다. 명령 이름의 호환성과 실제 재생은 미확인이다. [플레이어 엔티티](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/entity/player.entity.json#L146) · [컨트롤러](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/animation_controllers/player.animation_controllers.json#L78-L90) · [플레이어 애니메이션](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/animations/player.animation.json) · [휴머노이드 애니메이션](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/animations/humanoid.animation.json)
 - 어그로 강제: `damage @s 0 entity_attack entity <target>`(근거리만).
 - 이동 제한: `/inputpermission set <player> movement disabled`. 말 체력 바 숨기기: `/hud @s hide horse_health`(되돌리기 `/hud @s reset horse_health`).
 - 장비 지급: `replaceitem entity @s slot.armor.feet 1 id`, `/loot replace entity @s slot.armor.chest 0 loot "..."`. 아이템 잠금은 `item_lock` 모드 `lock_in_slot`이다. `/replaceitem entity @a slot.weapon.mainhand 0 keep air`는 손이 비어 있을 때만 성공하므로 빈 주손 감지에 쓸 수 있다. 표식 아이템을 `keep`으로 넣고 성공한 플레이어에게 태그를 붙인 뒤 표식을 지우는 방식이 제안됐다 `{미검증}`.
@@ -72,6 +73,13 @@ playsound random.glass @a ~ ~ ~
 - `/camera @s fade ...`로 화면을 단색으로 덮을 수 있다. 매 틱 `/camera`를 갱신하면 호스트가 아닌 플레이어에게 끊겨 보이고, 곡선 이동은 spline 모드뿐이다. `camera ... facing @s`를 `execute at @s`와 함께 쓰면 화면이 깜빡인 사례가 있다(미해결).
 - 게임룰 사실: `dofiretick`을 끄면 번개가 만드는 불도 막고, `showtags`를 끄면 잠긴 아이템 표시가 숨겨진다. 하루는 24000틱이다.
 - `/spreadplayers`로 안전한 무작위 텔레포트를 만든다. `/place feature minecraft:coal_ore_feature`로 놓은 결과는 월드를 다시 열기 전까지 보이지 않는 경우가 있다. 명령만으로는 플레이어별로 다르게 보이는 파티클을 만들 수 없다.
+
+- 베드락에서 `c=-1`은 명령 실행 위치에서 가장 먼 일치 대상 하나를 고른다. 먼저 `type`이나 `tag`로 후보를 좁힌다. [1.21.111 변경 내역](https://www.minecraft.net/en-us/article/the-copper-age---minecraft--bedrock-edition-1-21-111-changelog)에서 가장 먼 대상을 고르지 않던 문제를 수정했다. Windows BDS 1.26.70.3 실측에서 같은 태그를 가진 갑옷 거치대 두 개를 명령 실행 위치에서 각각 3블록과 10블록에 뒀다. `/testfor`의 성공 수는 `c=1`, `c=-1` 모두 1이었으며, 같은 선택자를 사용한 태그 명령으로 각각 가까운 개체와 먼 개체의 ID를 확인했다.
+- `execute positioned ^ ^ ^100000 facing <좌표>`는 Windows 1.26.70.3에서 먼 실행 위치의 청크에 엔티티를 옮기지 않고 회전을 계산했다. 수평 두 방향에서 10칸 대조군과 100,000칸의 결과가 같았다. 이 결과는 임의의 각도에서의 오차 상한을 뜻하지 않는다.
+- `/fill`의 부피는 각 축의 양 끝 좌표를 모두 포함해 계산한다. Windows 1.26.70.3에서 32,768블록은 전부 변경됐고, 32,769블록은 하나도 변경되지 않았다. 비교 영역은 모두 로드된 청크였다. 큰 영역은 청크 로드와 부피 상한을 각각 확인하고 나눈다. [실측값](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+- Windows BDS 1.26.65.1의 별도 평지 월드 두 곳에서도 같은 경계를 확인했다. 로드된 영역의 Y=80에서 1블록 대조를 통과한 뒤, 16×128×16 영역은 32,768개 채움으로 보고됐고 9×331×11 영역은 부피 오류로 거부됐다. 실패 직후 두 구간에서 흙만 유리로 교체해 32,670개와 99개를 확인했다. 대상 전체가 실패 직전과 같은 흙이었다. [BDS 콘솔 결과](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-fill-limit-1-26-65-1.json)
+
+- **`/xp` 실측 · Windows 1.26.70.3.** 시작 시 레벨/진행도는 `0/0`이었다. 실제 플레이어가 `/xp 1L @s`를 실행하자 `1/0`이 됐다. 이 상태에서 `/xp -1 @s`는 원시 키 `commands.xp.failure.widthdrawXp`로 실패했고 HUD 레벨은 1을 유지했다. `/xp -1L @s`로 `0/0`을 복구했다. 별도 시험에서 클라이언트 속성은 `/xp -1L @s` 뒤 `0/0 → 0/0`, `/xp 1L @s` 뒤 `0/0 → 1/0`, `/xp -2L @s` 뒤 `1/0 → 0/0`이었다. 두 음수 경계 입력의 개별 명령 응답은 캡처되지 않아 속성값만 기록한다. 마지막에 경험치가 정확히 0인 상태를 확인하고 월드를 정상 저장·종료했다. 접미사가 없는 음수 실패는 진행도가 0인 단일 관측이다. [Microsoft Learn `/xp`](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/xp?view=minecraft-bedrock-stable)
 
 ## 4. 사례: 데미지 숫자를 파티클로 그리기
 
@@ -297,3 +305,53 @@ attacker.spawnParticle("pdi:damage_glyph", pos, vars);
 ## 8. 전체 레퍼런스
 
 명령 목록과 소개 문서는 [명령 목록](./reference/commands-1.mdx)에 MS Learn 원문 발췌로 실었다.
+
+### 일치 대상이 없는 rawtext 선택자와 번역 인자
+
+팩을 쓰지 않은 Windows Bedrock 1.26.70.3 전용 시험 월드에서 `translate`에 형식 문자열을 직접 넣고 `with`에는 `rawtext` 객체를 넣었다. 네 개의 고정 인자가 형식 순서대로 표시되는 것을 먼저 확인했다. 이어 두 번째 인자를 선택자로 바꿨다. 대상이 있으면 두 번째 자리에 이름이 표시됐다. 대상이 없으면 그 인자가 빠져 `BRAVO`와 `CHARLIE`가 앞으로 당겨졌고 마지막 `%4`는 문자 그대로 남았다.
+
+전용 월드에서 플레이어로 아래 명령을 실행한다. `rawtext_probe_absent` 태그가 붙은 플레이어가 없을 때 `EMPTY_OK`가 표시된다. 아래 명령은 시험 내용을 재현할 수 있도록 일반 태그와 `@s`를 사용한다.
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"FORMAT [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"text":"MID"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+/execute if entity @s run tellraw @s {"rawtext":[{"text":"SELF_OK"}]}
+/execute unless entity @a[tag=rawtext_probe_absent] run tellraw @s {"rawtext":[{"text":"EMPTY_OK"}]}
+/tellraw @s {"rawtext":[{"translate":"MATCH [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"selector":"@s"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+/tellraw @s {"rawtext":[{"translate":"EMPTY [%1][%2][%3][%4]","with":{"rawtext":[{"text":"ALPHA"},{"selector":"@a[tag=rawtext_probe_absent]"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+```
+
+```text
+FORMAT [ALPHA][MID][BRAVO][CHARLIE]
+SELF_OK
+EMPTY_OK
+MATCH [ALPHA][<시험 플레이어 이름 가림>][BRAVO][CHARLIE]
+EMPTY [ALPHA][BRAVO][CHARLIE][%4]
+```
+
+결과는 이 빌드의 인라인 형식과 객체형 `with`에 한정한다. 번역 키나 배열형 `with`는 별도로 검증하지 않았다.
+
+### 인라인 rawtext의 0번 자리표시자
+
+Windows Bedrock 1.26.70.3의 채팅에서 다음 세 명령을 같은 문자열 배열로 비교했다. 출력은 차례대로 `IDX0 [%0]`, `IDX1 [ALPHA]`, `IDX2 [BRAVO]`였다. `%%0`은 인자를 선택하지 않았고, 퍼센트 하나가 남은 `%0`이 그대로 표시됐다. 이 시험의 입력은 고정된 인라인 문자열이었다. [Microsoft Learn rawtext 형식](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson)
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"IDX0 [%%0]","with":["ALPHA","BRAVO"]}]}
+/tellraw @s {"rawtext":[{"translate":"IDX1 [%%1]","with":["ALPHA","BRAVO"]}]}
+/tellraw @s {"rawtext":[{"translate":"IDX2 [%%2]","with":["ALPHA","BRAVO"]}]}
+```
+
+### 점수로 인자 고르기
+
+`translate`를 `%%%%s`(퍼센트 넷과 `s`)로 두고 `with`의 첫 칸에 점수를 넣으면, 점수가 그다음 칸들 가운데 몇 번째를 보일지 고른다. Windows Bedrock 1.26.71.1의 `tellraw`와 `titleraw title`에서 점수 1, 2, 3은 `ALPHA`, `BRAVO`, `CHARLIE`였다. 점수 4는 고를 칸이 없어 `tellraw`에 `%4`가 그대로 보였다. 점수 0은 다음 칸을 고르지 못하고 `0`만 보이므로, 0부터 세는 점수에는 1을 더해 쓴다. `%%s`로 두면 점수 자체가 보인다.
+
+```mcfunction
+/scoreboard objectives add pick dummy
+/scoreboard players set choice pick 2
+/titleraw @s title {"rawtext":[{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"choice","objective":"pick"}},{"text":"ALPHA"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+```
+
+고를 칸마다 같은 구조를 한 번 더 넣으면 점수 두 개의 조합으로 하나를 고른다. 행 2와 열 1은 `B1`, 행 2와 열 3은 `B3`, 행 1과 열 3은 `A3`이었다(열이 셋인 판에서 측정).
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"row","objective":"pick"}},{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"col","objective":"pick"}},{"text":"A1"},{"text":"A2"}]}},{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"col","objective":"pick"}},{"text":"B1"},{"text":"B2"}]}}]}}]}
+```

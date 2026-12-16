@@ -1,0 +1,50 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 block signals",
+    "description": "Isolated BDS controls",
+    "uuid": "a674509d-ae87-4983-b085-c28974457962",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      65
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f5f753c3-cfc2-4e73-bbaf-cc4c60dd71e6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "bf48755c-a913-41e4-9c1b-223851f16090",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    },
+    {
+      "module_name": "@minecraft/server-gametest",
+      "version": "1.0.0-beta"
+    }
+  ]
+}

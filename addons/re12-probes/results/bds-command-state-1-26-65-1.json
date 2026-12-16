@@ -1,0 +1,129 @@
+{
+  "runtime": "Windows BDS 1.26.65.1",
+  "scriptModule": "@minecraft/server 2.0.0",
+  "entry": "BDS console scriptevent re12:commands",
+  "arithmeticColumns": [
+    "left",
+    "operator",
+    "right",
+    "leftAfter",
+    "successCount"
+  ],
+  "arithmeticInBothRuns": [
+    [
+      7,
+      "/=",
+      3,
+      2,
+      1
+    ],
+    [
+      -7,
+      "/=",
+      3,
+      -2,
+      1
+    ],
+    [
+      7,
+      "/=",
+      -3,
+      -2,
+      1
+    ],
+    [
+      -7,
+      "/=",
+      -3,
+      2,
+      1
+    ],
+    [
+      6,
+      "*=",
+      7,
+      42,
+      1
+    ],
+    [
+      -6,
+      "*=",
+      7,
+      -42,
+      1
+    ],
+    [
+      65536,
+      "*=",
+      65536,
+      65536,
+      0
+    ],
+    [
+      2147483647,
+      "*=",
+      2,
+      2147483647,
+      0
+    ]
+  ],
+  "schedule": {
+    "delay": "1",
+    "mode": "append",
+    "samples": "[ticks since scheduling, accumulated digits]",
+    "runs": [
+      {
+        "message": "run",
+        "submitted": [
+          3,
+          1,
+          2
+        ],
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            312
+          ],
+          [
+            2,
+            312
+          ],
+          [
+            3,
+            312
+          ]
+        ]
+      },
+      {
+        "message": "reverse",
+        "submitted": [
+          2,
+          1,
+          3
+        ],
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            213
+          ],
+          [
+            2,
+            213
+          ],
+          [
+            3,
+            213
+          ]
+        ]
+      }
+    ]
+  }
+}

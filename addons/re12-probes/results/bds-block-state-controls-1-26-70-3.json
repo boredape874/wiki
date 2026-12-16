@@ -1,0 +1,2260 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "block-state-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "parts": {
+            "marker": "DONE",
+            "id": "bscheck:part",
+            "resolved": [
+              {
+                "bscheck:index": 0,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:bank": 2
+              }
+            ],
+            "placed": [
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 1
+                },
+                "actual": {
+                  "bscheck:index": 1,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 2
+                },
+                "actual": {
+                  "bscheck:index": 2,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 3
+                },
+                "actual": {
+                  "bscheck:index": 3,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 4
+                },
+                "actual": {
+                  "bscheck:index": 4,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 5
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 0
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 1
+                },
+                "actual": {
+                  "bscheck:index": 1,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 2
+                },
+                "actual": {
+                  "bscheck:index": 2,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 3
+                },
+                "actual": {
+                  "bscheck:index": 3,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 4
+                },
+                "actual": {
+                  "bscheck:index": 4,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 5
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 0
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 1
+                },
+                "actual": {
+                  "bscheck:index": 1,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 2
+                },
+                "actual": {
+                  "bscheck:index": 2,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 3
+                },
+                "actual": {
+                  "bscheck:index": 3,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 4
+                },
+                "actual": {
+                  "bscheck:index": 4,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:bank": 2
+                }
+              }
+            ],
+            "distinct": 18,
+            "air": {
+              "position": {
+                "x": 14,
+                "y": 200,
+                "z": 10
+              },
+              "id": "minecraft:air",
+              "hasPartState": false
+            },
+            "restore": [
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              }
+            ]
+          },
+          "facing": {
+            "marker": "DONE",
+            "id": "bscheck:part_facing",
+            "resolved": [
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              }
+            ],
+            "placed": [
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0,
+                  "bscheck:facing": "north"
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:facing": "north",
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0,
+                  "bscheck:facing": "east"
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:facing": "east",
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0,
+                  "bscheck:facing": "south"
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:facing": "south",
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0,
+                  "bscheck:facing": "west"
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:facing": "west",
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5,
+                  "bscheck:facing": "north"
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:facing": "north",
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5,
+                  "bscheck:facing": "east"
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:facing": "east",
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5,
+                  "bscheck:facing": "south"
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:facing": "south",
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5,
+                  "bscheck:facing": "west"
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:facing": "west",
+                  "bscheck:bank": 2
+                }
+              }
+            ],
+            "distinct": 72,
+            "air": {
+              "position": {
+                "x": 14,
+                "y": 200,
+                "z": 10
+              },
+              "id": "minecraft:air",
+              "hasPartState": false
+            },
+            "restore": [
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:41:28:820 INFO] Pack Stack - [00] Block State Controls (id: 0b13c5ef-71fa-4c44-b958-b459619c4361, version: 1.0.0) @ behavior_packs/bs70-1-aaba3572"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "block-state-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "parts": {
+            "marker": "DONE",
+            "id": "bscheck:part",
+            "resolved": [
+              {
+                "bscheck:index": 0,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:bank": 2
+              }
+            ],
+            "placed": [
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 1
+                },
+                "actual": {
+                  "bscheck:index": 1,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 2
+                },
+                "actual": {
+                  "bscheck:index": 2,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 3
+                },
+                "actual": {
+                  "bscheck:index": 3,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 4
+                },
+                "actual": {
+                  "bscheck:index": 4,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 5
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 0
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 1
+                },
+                "actual": {
+                  "bscheck:index": 1,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 2
+                },
+                "actual": {
+                  "bscheck:index": 2,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 3
+                },
+                "actual": {
+                  "bscheck:index": 3,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 4
+                },
+                "actual": {
+                  "bscheck:index": 4,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 1,
+                  "bscheck:index": 5
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:bank": 1
+                }
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 0
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 1
+                },
+                "actual": {
+                  "bscheck:index": 1,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 2
+                },
+                "actual": {
+                  "bscheck:index": 2,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 3
+                },
+                "actual": {
+                  "bscheck:index": 3,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 4
+                },
+                "actual": {
+                  "bscheck:index": 4,
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 8
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:bank": 2
+                }
+              }
+            ],
+            "distinct": 18,
+            "air": {
+              "position": {
+                "x": 14,
+                "y": 200,
+                "z": 10
+              },
+              "id": "minecraft:air",
+              "hasPartState": false
+            },
+            "restore": [
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 8
+                },
+                "id": "minecraft:air",
+                "air": true
+              }
+            ]
+          },
+          "facing": {
+            "marker": "DONE",
+            "id": "bscheck:part_facing",
+            "resolved": [
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "north",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "east",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "south",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "west",
+                "bscheck:bank": 0
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "north",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "east",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "south",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "west",
+                "bscheck:bank": 1
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 0,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 1,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 2,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 3,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 4,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "north",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "east",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "south",
+                "bscheck:bank": 2
+              },
+              {
+                "bscheck:index": 5,
+                "bscheck:facing": "west",
+                "bscheck:bank": 2
+              }
+            ],
+            "placed": [
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0,
+                  "bscheck:facing": "north"
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:facing": "north",
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0,
+                  "bscheck:facing": "east"
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:facing": "east",
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0,
+                  "bscheck:facing": "south"
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:facing": "south",
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 0,
+                  "bscheck:index": 0,
+                  "bscheck:facing": "west"
+                },
+                "actual": {
+                  "bscheck:index": 0,
+                  "bscheck:facing": "west",
+                  "bscheck:bank": 0
+                }
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5,
+                  "bscheck:facing": "north"
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:facing": "north",
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 6
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5,
+                  "bscheck:facing": "east"
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:facing": "east",
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5,
+                  "bscheck:facing": "south"
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:facing": "south",
+                  "bscheck:bank": 2
+                }
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 7
+                },
+                "expected": {
+                  "bscheck:bank": 2,
+                  "bscheck:index": 5,
+                  "bscheck:facing": "west"
+                },
+                "actual": {
+                  "bscheck:index": 5,
+                  "bscheck:facing": "west",
+                  "bscheck:bank": 2
+                }
+              }
+            ],
+            "distinct": 72,
+            "air": {
+              "position": {
+                "x": 14,
+                "y": 200,
+                "z": 10
+              },
+              "id": "minecraft:air",
+              "hasPartState": false
+            },
+            "restore": [
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 10,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 11,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 12,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 13,
+                  "y": 200,
+                  "z": 6
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              },
+              {
+                "position": {
+                  "x": 9,
+                  "y": 200,
+                  "z": 7
+                },
+                "id": "minecraft:air",
+                "air": true
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:41:35:055 INFO] Pack Stack - [00] Block State Controls (id: 0b13c5ef-71fa-4c44-b958-b459619c4361, version: 1.0.0) @ behavior_packs/bs70-1-aaba3572"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

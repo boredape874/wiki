@@ -1,0 +1,29 @@
+{
+  "format_version": "1.17",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "re12_npc_order_831e",
+        "npc_name": "Order Probe",
+        "text": "Click the test button, or close without clicking.",
+        "on_open_commands": [
+          "/tellraw @initiator {\"rawtext\":[{\"text\":\"[NPC-ORDER] OPEN\"}]}",
+          "/scriptevent npcorder:mark OPEN"
+        ],
+        "on_close_commands": [
+          "/tellraw @initiator {\"rawtext\":[{\"text\":\"[NPC-ORDER] CLOSE\"}]}",
+          "/scriptevent npcorder:mark CLOSE"
+        ],
+        "buttons": [
+          {
+            "name": "Test button",
+            "commands": [
+              "/tellraw @initiator {\"rawtext\":[{\"text\":\"[NPC-ORDER] BUTTON\"}]}",
+              "/scriptevent npcorder:mark BUTTON"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

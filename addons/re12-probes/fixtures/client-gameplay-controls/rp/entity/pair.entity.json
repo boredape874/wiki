@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cgp:pair",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cgp/palette"
+      },
+      "geometry": {
+        "default": "geometry.cgp.gauge"
+      },
+      "render_controllers": [
+        "controller.render.cgp_gauge"
+      ],
+      "scripts": {
+        "animate": [
+          "pose"
+        ],
+        "initialize": [
+          "v.frames = 0;",
+          "v.variant = 0;",
+          "v.mark = 0;",
+          "v.twin = 0;",
+          "v.between = 0;",
+          "v.seen = -1;",
+          "v.last = q.position(0);"
+        ],
+        "pre_animation": [
+          "v.twin = v.twin + (q.property('cgp:twin') != q.property('cgp:state'));",
+          "v.variant = v.variant + (q.variant != q.property('cgp:state'));",
+          "v.mark = v.mark + (q.variant != q.mark_variant);"
+        ]
+      },
+      "animations": {
+        "pose": "animation.cgp.pair"
+      }
+    }
+  }
+}

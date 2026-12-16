@@ -1,0 +1,94 @@
+{
+  "client": {
+    "version": "1.26.70.3",
+    "platform": "Windows",
+    "experiments": false,
+    "multiplayer": false,
+    "api": "2.6.0",
+    "gameSize": [
+      1920,
+      1080
+    ],
+    "guiSize": [
+      480,
+      270
+    ]
+  },
+  "selector": [
+    {
+      "origin": 0,
+      "c": 1,
+      "matched": 2
+    },
+    {
+      "origin": 0,
+      "c": -1,
+      "matched": 8
+    },
+    {
+      "origin": 10,
+      "c": 1,
+      "matched": 8
+    },
+    {
+      "origin": 10,
+      "c": -1,
+      "matched": 2
+    }
+  ],
+  "command": {
+    "successCount": 1,
+    "hasThen": false,
+    "hasCatch": false,
+    "invalidThrew": true
+  },
+  "weather": {
+    "available": false
+  },
+  "impulse": {
+    "beforeY": 0,
+    "immediateY": 0,
+    "nextY": 0.10160064697265625
+  },
+  "swing": {
+    "airClick": true,
+    "source": "Attack"
+  },
+  "entityHitEntity": {
+    "attacker": "minecraft:player",
+    "target": "minecraft:sheep",
+    "unfiltered": 1,
+    "playerFilter": 1,
+    "sheepFilter": 0
+  },
+  "expressions": {
+    "digitNameDistinct": true,
+    "sumTailLeft": "tail0",
+    "sumTailRight": 0,
+    "truncationFormatLeft": "Qua",
+    "truncationFormatRight": "%.3s",
+    "reverseDidNotMatchPrefix": true
+  },
+  "particleCollision": {
+    "packVersion": "1.0.1",
+    "contactExpiryMarkerBeforeNaturalExpiry": true,
+    "controlNaturalExpiryMarker": true,
+    "hitCoordinatesMeasured": false
+  },
+  "offsetFixture": {
+    "packVersion": "1.0.1",
+    "placedAndReset": true,
+    "visualComparison": "inconclusive",
+    "selectionAndCollisionMeasured": false
+  },
+  "tester": {
+    "revision": "5615b8d761d491e5f0d3602d8e1443b122c14f20",
+    "vanillaRevision": "46ba6ea985fb5a92d79a9419198f10dda14c199d",
+    "root": "hud.hud_screen",
+    "diagnostics": 0,
+    "visibleMatches": 6,
+    "hiddenMatches": 2,
+    "comparison": "label visibility",
+    "pixelParityMeasured": false
+  }
+}

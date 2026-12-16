@@ -223,3 +223,9 @@ This rewrites the techniques of Chest-UI (`115d95c`, CC BY 4.0) (Source: chest-u
 5. Keep numeric values as strings with a letter prefix, and convert with `(#v - 0)` when a number is needed.
 6. With many slots, use fixed `collection_index` and fixed pixel sizes. The control count is the opening time.
 7. Avoid structures that compete with other packs over `controls` (MOD-20).
+
+### Row-major button indices
+
+For a rectangular grid added in row-major order, subtract the number of preceding buttons from the selection to obtain `index`. With `columns` columns, the zero-based row is `Math.floor(index / columns)` and the column is `index % columns`. First check that the index is an integer in `0 <= index < rows * columns`.
+
+In two dedicated worlds on Windows BDS 1.26.70.3, a server script declaring stable `@minecraft/server` 2.12.0 checked every coordinate of a 30-row by 11-column grid. All 330 coordinates matched both with and without one preceding button. Without subtracting the preceding button, selection 1 for the first grid cell mapped to column 1. The inputs were synthetic selection indices. Actual form responses and client layout remain unmeasured.

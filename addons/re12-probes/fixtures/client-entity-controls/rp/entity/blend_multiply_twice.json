@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:blend_multiply_twice",
+      "materials": {
+        "default": "cec_multiply_twice"
+      },
+      "textures": {
+        "default": "textures/cec/bands"
+      },
+      "geometry": {
+        "default": "geometry.cec.blend_multiply_twice"
+      },
+      "render_controllers": [
+        "controller.render.cec_blend_multiply_twice"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

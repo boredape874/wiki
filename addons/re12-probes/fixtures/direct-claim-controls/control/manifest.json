@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Direct Claim Controls control",
+    "description": "Script import and independent data probes",
+    "uuid": "cfd95e1a-f09e-44ab-ba2e-b9184e4d198a",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "d9802d7a-4a9a-48b0-b2b4-a17403aba42f",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "c251b608-286b-43ca-8955-5374ff97fd3d",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

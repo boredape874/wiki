@@ -1,0 +1,37 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "re12:step_split"
+    },
+    "components": {
+      "minecraft:collision_box": [
+        {
+          "origin": [
+            -8,
+            0,
+            -8
+          ],
+          "size": [
+            4,
+            16,
+            16
+          ]
+        },
+        {
+          "origin": [
+            4,
+            0,
+            -8
+          ],
+          "size": [
+            4,
+            16,
+            16
+          ]
+        }
+      ],
+      "re12:step": {}
+    }
+  }
+}

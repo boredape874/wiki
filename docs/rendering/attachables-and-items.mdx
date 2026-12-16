@@ -19,12 +19,16 @@ sources: [private-research, bedrock-wiki, bedrock-samples, repo-guide, bedrock-n
 - `geometry`, `animations`
 - `scripts.animate`: `first_person_hold`는 `c.is_first_person`, `third_person_hold`는 `!c.is_first_person`
 
+Windows 1.26.70.3에서 마법이 부여되지 않은 `handpositive:cyan_grip` 1개를 주손에 들었을 때 1인칭과 3인칭 정면에서 두께가 있는 청록 몸체와 밝은 돌기가 보였다. 3인칭 후면은 손이 가려져 판정하지 못했다. 콘텐츠 로그에는 `controller.render.item_default`의 `texture.enchanted`와 `material.enchanted` 미정의 경고가 표시됐다. 경고 위치에는 아이템 ID가 표시됐으며 파일명은 확인할 수 없었다. 이 관측은 시험한 아이템의 일반 표시 범위에 한정된다.
+
+**GripZAB 두께 대조.** Windows Bedrock 1.26.70.3에서 캡처마다 확인한 아이템 1개를 주손에 들었다. 1.0.0 팩의 두 변형은 같은 `controller.render.item_default`, 재질, 32×32 텍스처와 박스 UV 좌표를 사용한다. 별도 ID와 표시 이름 외에 설계에서 바꾼 값은 청록 몸체 큐브의 Z 크기다. A(`gripzab:a`, `[4, 4, 8]`)는 1인칭에서 두께가 보였고 3인칭 정면에서 넓게 보였다. B(`gripzab:b`, `[4, 4, 0]`)는 1인칭에서 얇은 청록 평면, 3인칭 정면에서 좁은 청록 띠로 보였다. 공통 `[2, 3, 3]` 밝은 돌기는 판독한 화면에서 계속 보였고 입체감도 확인됐다. 일반 팩 경고의 원인은 확인되지 않았다. 인챈트 상태와 후면 시점은 미확인이다. 이 대조에는 박스 UV를 적용한 직육면체를 사용했다. 관측 기록은 `addons/re12-probes/results/client-grip-z-ab-1-26-70-3.json`에 있다. [지오메트리 1.16.0 스키마](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/visualreference/geometry.v1.16.0?view=minecraft-bedrock-stable) · [장착물 가이드](https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable)
+
 바닐라 아이템을 3D 모델로 바꾸려면 어태처블 식별자를 바닐라 것으로 한다(예: `minecraft:mace`). 오류 없이 아이템이 안 보이면 바닐라 어태처블(예: 활)을 복사해서 조금씩 고친다. 커스텀 횃불 어태처블이 조용히 실패하다가 콘텐츠 로그로 원인을 찾은 사례가 있다.
 
 ## 바인딩
 
-- 지오메트리 루트 본에 `"binding": "q.item_slot_to_bone_name(c.item_slot)"`이 필요하다. `binding`은 지오메트리 포맷 1.16.0 이상이어야 한다(1.12.0은 무시해서 아이템이 발밑에 생긴다). Windows 실측에서도 1.12.0에서는 상자가 발밑에 그려졌지만, 1.16.0에서는 `'rightitem'` 결합과 `q.item_slot_to_bone_name(c.item_slot)` 결합 모두 상자가 화면에 보이지 않았다([실측 기록](../design/content-rendering-claims.mdx#8-어태처블)). 다른 실측(2026-12-04, BDS 1.26.65.1, [작업 가이드 예제](../guides/custom-items-3d.mdx))에서는 1.16.0 지오메트리에 `q.item_slot_to_bone_name(c.item_slot)` 결합과 바닐라 활의 `wield` 값을 쓴 상자가 1인칭 손에 그려졌고, 3인칭에서는 오른손에 붙어 팔과 겹쳐 그려졌고, 일시정지 화면 인형에서는 크게 그려졌다. 결합 자체는 동작하고, 3인칭 위치와 크기는 애니메이션 값으로 맞춰야 한다. 앞 실측에서 보이지 않은 원인은 가리지 못했다 `{실측}`.
-- 바인딩된 최상위 본은 하나만 두고 나머지는 자식으로 둔다. 플레이어 본과 같은 이름(`body`)은 바꾼다.
+- 지오메트리 루트 본에 `"binding": "q.item_slot_to_bone_name(c.item_slot)"`이 필요하다. `binding`은 지오메트리 포맷 1.16.0 이상이어야 한다(1.12.0은 무시해서 아이템이 발밑에 생긴다). Windows 실측에서도 1.12.0에서는 상자가 발밑에 그려졌지만, 1.16.0에서는 `'rightitem'` 결합과 `q.item_slot_to_bone_name(c.item_slot)` 결합 모두 상자가 화면에 보이지 않았다([실측 기록](../design/content-rendering-claims.mdx#8-어태처블)). 다른 실측(2026-12-04, BDS 1.26.65.1, [작업 가이드 예제](../guides/custom-items-3d.mdx))에서는 1.16.0 지오메트리에 `q.item_slot_to_bone_name(c.item_slot)` 결합과 바닐라 활의 `wield` 값을 쓴 상자가 1인칭 손에 그려졌고, 3인칭에서는 오른손에 붙어 팔과 겹쳐 그려졌고, 일시정지 화면 인형에서는 크게 그려졌다. 결합 자체는 동작하고, 3인칭 위치와 크기는 애니메이션 값으로 맞춰야 한다. 앞 실측에서 보이지 않은 원인은 가리지 못했다. 게임 옵션 `gfx_hidehand`가 1이면 손의 어태처블은 3인칭에서도 그려지지 않으므로 먼저 확인한다([1.26.71.1 실측](../design/content-rendering-claims.mdx#19-어태처블과-플레이어)) `{실측}`.
+- 바인딩된 최상위 본은 하나만 두고 나머지는 자식으로 둔다. 플레이어 본과 같은 이름(`body`)은 바꾸는 편이 헷갈리지 않는다. 1.26.71.1에서는 결합한 최상위 본의 이름이 `body`나 `root`여도 손에 붙었다 `{실측}`.
 - Blockbench에서는 루트 폴더 우클릭, Edit binding, item slot 순서다.
 - 바인딩이 어긋나 보이면 아이템 본들을 감싸는 루트 본을 추가한다. 어태처블 본 구조는 플레이어의 손 본을 따라야 한다. `q.item_slot_to_bone_name('leftArm')`처럼 플레이어 지오메트리(`humanoid.geo.json`)의 본 이름에 바인딩할 수도 있다.
 - 아이템이 플레이어 발밑이나 가운데에 렌더링되면 손 바인딩이 없는 것이다(바닐라 활 샘플 참고). 애니메이션 파일도 필요하다.
@@ -92,6 +96,7 @@ sources: [private-research, bedrock-wiki, bedrock-samples, repo-guide, bedrock-n
 표기: `{코드}`는 Android 1.26.52.3 클라이언트 바이너리를 읽은 결론, `{실측}`은 2026-11-17 시험 팩으로 게임에서 본 결과다(출처: repo-guide).
 
 - 엔진은 아이템을 그리는 맥락을 이름 10개로 나눈다: `gui`, `firstperson_righthand`, `firstperson_lefthand`, `thirdperson_righthand`, `thirdperson_lefthand`, `ground`, `fixed`(액자), `head`, `embedded`, `shelf`. 이것이 블록 지오메트리 `item_display_transforms`의 열 이름이고, 항목마다 `translation`, `rotation`, `scale`, `rotation_pivot`, `scale_pivot`을 받는다(`gui`만 `fit_to_frame`을 더 받는다). 모르는 이름은 조용히 무시된다. 값 범위는 이동 -80~80, 회전 -360~360, 크기 0~4다. `embedded`는 지오메트리 형식 1.21.110 이상에서, `shelf`는 1.26.40 이상에서 받는다. 바닐라 모델은 `embedded`, `shelf`를 쓰지 않는다. 이 맥락 변환은 블록 모양으로 그려지는 아이템에만 쓰이고, 평면 아이콘 아이템의 위치와 크기는 렌더러 상수다. `{코드}`
+- 공식 1.26.40 변경 내역에 따르면 1.26.40 이전에 작성된 콘텐츠에서는 액자의 `fixed` 변환을 선반의 `shelf`에 복사한다. 1.26.40부터 두 변환을 독립적으로 지정할 수 있다. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40#item-display-transforms)
 - 맥락마다 그리는 곳(Windows 1.26.65, 위 순서대로 0부터 센 번호): 0 `gui`는 인벤토리 아이콘과 블록 썸네일, 1·2는 1인칭 주 손·보조 손, 3·4는 엔티티가 든 주 손·보조 손 아이템(지오메트리의 `rightitem`, `leftitem` 뼈), 5 `ground`는 바닥 아이템 엔티티, 6 `fixed`는 액자, 7 `head`는 머리 갑옷 칸(`head` 뼈), 8 `embedded`는 화분 속 식물로 보인다(추론), 9 `shelf`는 선반이다. 금고, 장식 단지, 구리 골렘, 알레이 입, 여우 입, 판다, 돌고래는 이 변환을 읽지 않는다. `{코드}`
 - 지오메트리가 어떤 맥락을 선언하지 않으면 다른 맥락으로 대신하지 않고 그 맥락의 기본값을 쓴다. `fixed`만 선언한 블록 아이템은 선반에서 `fixed`가 아니라 `shelf` 기본값으로 그려졌다. 기본값은 아래와 같고 기준점(`rotation_pivot`, `scale_pivot`)은 모두 0이다. 이 표의 값을 10개 맥락에 모두 적은 블록과 아무것도 적지 않은 블록이 인벤토리, 1인칭, 3인칭, 액자, 선반에서 똑같이 그려졌다. `{코드, 실측}` (2026-12-04 Windows 1.26.65)
 

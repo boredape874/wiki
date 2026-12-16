@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "handpositive:cyan_grip"
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Cyan Grip Control"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "stick"
+        }
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

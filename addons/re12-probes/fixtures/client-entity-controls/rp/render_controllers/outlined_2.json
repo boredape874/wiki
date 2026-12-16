@@ -1,0 +1,45 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.cec_outlined_2": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "shell": false
+        }
+      ]
+    },
+    "controller.render.cec_outlined_2_shell": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.shell"
+        }
+      ],
+      "textures": [
+        "Texture.shell"
+      ],
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "shell": true
+        }
+      ]
+    }
+  }
+}

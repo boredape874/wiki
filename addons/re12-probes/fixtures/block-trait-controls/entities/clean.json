@@ -1,0 +1,16 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "re12:trait_clean",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 8,
+        "max": 8
+      }
+    }
+  }
+}

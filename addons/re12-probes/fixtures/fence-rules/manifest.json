@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RE12 Fence Rules",
+    "description": "Connection rule direction controls",
+    "uuid": "cdcfec8f-9efa-4815-ac90-88e6d0624aed",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "f68a78df-595d-48b6-9ca9-d062c46b1754",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

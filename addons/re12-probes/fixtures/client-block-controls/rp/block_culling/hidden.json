@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block_culling_rules": {
+    "description": {
+      "identifier": "cbc:hidden"
+    },
+    "rules": [
+      {
+        "direction": "east",
+        "condition": "same_block",
+        "geometry_part": {
+          "bone": "main",
+          "cube": 0,
+          "face": "east"
+        }
+      },
+      {
+        "direction": "west",
+        "condition": "same_block",
+        "geometry_part": {
+          "bone": "main",
+          "cube": 0,
+          "face": "west"
+        }
+      },
+      {
+        "direction": "east",
+        "condition": "same_block",
+        "geometry_part": {
+          "bone": "extra",
+          "cube": 0,
+          "face": "east"
+        }
+      }
+    ]
+  }
+}

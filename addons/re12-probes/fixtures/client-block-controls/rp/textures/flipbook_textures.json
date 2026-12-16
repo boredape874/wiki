@@ -1,0 +1,29 @@
+[
+  {
+    "flipbook_texture": "textures/cbc/flip_even",
+    "atlas_tile": "cbc_flip_even",
+    "ticks_per_frame": 40,
+    "frames": [
+      0,
+      1
+    ],
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/cbc/flip_repeat",
+    "atlas_tile": "cbc_flip_repeat",
+    "ticks_per_frame": 40,
+    "frames": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/cbc/flip_ghost",
+    "atlas_tile": "cbc_flip_ghost",
+    "ticks_per_frame": 40
+  }
+]

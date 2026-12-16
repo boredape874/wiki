@@ -1,0 +1,24 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "dcc:legacy_east"
+    },
+    "components": {
+      "minecraft:collision_box": [
+        {
+          "origin": [
+            4,
+            0,
+            -8
+          ],
+          "size": [
+            4,
+            16,
+            16
+          ]
+        }
+      ]
+    }
+  }
+}

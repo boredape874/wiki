@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "bpcheck:clock",
+      "is_summonable": true,
+      "animations": {
+        "clock": "controller.animation.bpcheck.clock"
+      },
+      "scripts": {
+        "animate": [
+          "clock"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    }
+  }
+}

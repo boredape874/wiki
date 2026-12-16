@@ -1,0 +1,75 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-skin-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "Flat test worlds without experiments",
+  "evidence": "Visual readings of game window captures.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "dressing room, csk_keyed, csk_listed, csk_older",
+      "observed": {
+        "skins without cape": "listed",
+        "slim": "thin arms",
+        "boxy": "standard body in all three packs"
+      }
+    },
+    {
+      "scene": "world, skin with cape",
+      "observed": {
+        "skin": "shown",
+        "cape": "not visible"
+      }
+    },
+    {
+      "scene": "world, slim without cape",
+      "observed": {
+        "skin": "shown with thin arms"
+      }
+    },
+    {
+      "scene": "player file 1.26.0",
+      "observed": {
+        "skin": "kept",
+        "scale marker": "applied"
+      }
+    },
+    {
+      "scene": "player file 1.26.0, min_engine_version 1.8.0",
+      "observed": {
+        "skin": "kept",
+        "scale marker": "applied",
+        "head marker": "applied"
+      }
+    },
+    {
+      "scene": "player file 1.10.0",
+      "observed": {
+        "skin": "kept",
+        "scale marker": "not applied",
+        "head marker": "not applied"
+      }
+    },
+    {
+      "scene": "player file 1.10.0, min_engine_version 1.8.0",
+      "observed": {
+        "skin": "kept",
+        "scale marker": "not applied",
+        "head marker": "not applied"
+      }
+    },
+    {
+      "scene": "csk:keeps and csk:hides in the chest slot",
+      "observed": {
+        "belt": "shown",
+        "jacket layer": "visible with both"
+      }
+    }
+  ],
+  "unmeasured": [
+    "Which geometry.json form is read: no form showed the own model",
+    "Marketplace and character creator skins",
+    "Head marker with 1.26.0 and no min_engine_version"
+  ]
+}

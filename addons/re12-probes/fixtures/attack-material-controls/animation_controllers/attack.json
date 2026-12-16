@@ -1,0 +1,102 @@
+{
+  "format_version": "1.17.30",
+  "animation_controllers": {
+    "controller.animation.amc.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "negative": "v.attack_time < 0"
+            },
+            {
+              "zero": "v.attack_time == 0"
+            },
+            {
+              "positive": "v.attack_time > 0"
+            },
+            {
+              "unreadable": "1.0"
+            }
+          ]
+        },
+        "negative": {
+          "transitions": [
+            {
+              "negative": "v.attack_time < 0"
+            },
+            {
+              "zero": "v.attack_time == 0"
+            },
+            {
+              "positive": "v.attack_time > 0"
+            },
+            {
+              "unreadable": "1.0"
+            }
+          ],
+          "on_entry": [
+            "/scriptevent amc:attack negative"
+          ]
+        },
+        "zero": {
+          "transitions": [
+            {
+              "negative": "v.attack_time < 0"
+            },
+            {
+              "zero": "v.attack_time == 0"
+            },
+            {
+              "positive": "v.attack_time > 0"
+            },
+            {
+              "unreadable": "1.0"
+            }
+          ],
+          "on_entry": [
+            "/scriptevent amc:attack zero"
+          ]
+        },
+        "positive": {
+          "transitions": [
+            {
+              "negative": "v.attack_time < 0"
+            },
+            {
+              "zero": "v.attack_time == 0"
+            },
+            {
+              "positive": "v.attack_time > 0"
+            },
+            {
+              "unreadable": "1.0"
+            }
+          ],
+          "on_entry": [
+            "/scriptevent amc:attack positive"
+          ]
+        },
+        "unreadable": {
+          "transitions": [
+            {
+              "negative": "v.attack_time < 0"
+            },
+            {
+              "zero": "v.attack_time == 0"
+            },
+            {
+              "positive": "v.attack_time > 0"
+            },
+            {
+              "unreadable": "1.0"
+            }
+          ],
+          "on_entry": [
+            "/scriptevent amc:attack unreadable"
+          ]
+        }
+      }
+    }
+  }
+}

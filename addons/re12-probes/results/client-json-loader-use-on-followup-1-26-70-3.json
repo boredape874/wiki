@@ -1,0 +1,74 @@
+{
+  "client": "Minecraft for Windows 1.26.70.3",
+  "apiDeclaration": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ],
+  "pack": {
+    "name": "JSON Loader Controls",
+    "description": "Console probes for block material keys and item placement metadata",
+    "uuid": "7bc07cde-dfce-4d5c-93b5-935ae3545426",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "evidence": "Transcribed client tester report of screen and command readback. Original captures and command lines were not supplied.",
+  "priorResult": "client-json-loader-controls-1-26-70-3.json",
+  "controls": [
+    "Same aim and destination",
+    "One click per trial",
+    "Stack of two before each trial"
+  ],
+  "placement": [
+    {
+      "item": "jsoncheck:placer_control",
+      "surface": "minecraft:stone",
+      "beforeBlock": "air",
+      "afterBlock": "dirt",
+      "beforeCount": 2,
+      "afterCount": 1
+    },
+    {
+      "item": "jsoncheck:placer_control",
+      "surface": "minecraft:oak_planks",
+      "beforeBlock": "air",
+      "afterBlock": "dirt",
+      "beforeCount": 2,
+      "afterCount": 1
+    },
+    {
+      "item": "jsoncheck:placer_restricted",
+      "surface": "minecraft:stone",
+      "beforeBlock": "air",
+      "afterBlock": "dirt",
+      "beforeCount": 2,
+      "afterCount": 1
+    },
+    {
+      "item": "jsoncheck:placer_restricted",
+      "surface": "minecraft:oak_planks",
+      "beforeBlock": "air",
+      "afterBlock": "air",
+      "beforeCount": 2,
+      "afterCount": 2
+    }
+  ],
+  "restorationEvidence": {
+    "source": "Client tester follow-up confirmation",
+    "testCells": [
+      "air",
+      "air"
+    ],
+    "firstHotbarSlot": "empty",
+    "worldBehaviorPackBindingAfterSave": "original bytes and SHA-256 matched"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "platform": "Windows BDS",
+  "version": "1.26.65.1",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "run": 1,
+      "exitCode": 0,
+      "console": [
+        {
+          "command": "tickingarea add 0 80 0 31 80 15 fill_probe true",
+          "output": "[2026-12-15 17:19:21:553 INFO] Added ticking area from 0, 0, 0 to 31, 0, 15 marked for preload."
+        },
+        {
+          "command": "fill 0 80 0 0 80 0 gold_block",
+          "output": "[2026-12-15 17:19:25:122 INFO] 1 blocks filled"
+        },
+        {
+          "command": "testforblock 0 80 0 gold_block",
+          "output": "[2026-12-15 17:19:25:246 INFO] Successfully found the block at 0,80,0."
+        },
+        {
+          "command": "fill 0 0 0 15 127 15 stone",
+          "output": "[2026-12-15 17:19:25:411 INFO] 32768 blocks filled"
+        },
+        {
+          "command": "fill 16 -60 0 24 269 10 dirt",
+          "output": "[2026-12-15 17:19:25:472 INFO] 32670 blocks filled"
+        },
+        {
+          "command": "fill 16 270 0 24 270 10 dirt",
+          "output": "[2026-12-15 17:19:25:552 INFO] 99 blocks filled"
+        },
+        {
+          "command": "fill 16 -60 0 24 270 10 gold_block",
+          "output": "[2026-12-15 17:19:25:675 ERROR] Too many blocks in the specified area (32769 > 32768)"
+        },
+        {
+          "command": "fill 16 -60 0 24 269 10 glass replace dirt",
+          "output": "[2026-12-15 17:19:25:839 INFO] 32670 blocks filled"
+        },
+        {
+          "command": "fill 16 270 0 24 270 10 glass replace dirt",
+          "output": "[2026-12-15 17:19:25:878 INFO] 99 blocks filled"
+        },
+        {
+          "command": "stop",
+          "output": "Quit correctly"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "exitCode": 0,
+      "console": [
+        {
+          "command": "tickingarea add 0 80 0 31 80 15 fill_probe true",
+          "output": "[2026-12-15 17:19:32:394 INFO] Added ticking area from 0, 0, 0 to 31, 0, 15 marked for preload."
+        },
+        {
+          "command": "fill 0 80 0 0 80 0 gold_block",
+          "output": "[2026-12-15 17:19:36:033 INFO] 1 blocks filled"
+        },
+        {
+          "command": "testforblock 0 80 0 gold_block",
+          "output": "[2026-12-15 17:19:36:141 INFO] Successfully found the block at 0,80,0."
+        },
+        {
+          "command": "fill 0 0 0 15 127 15 stone",
+          "output": "[2026-12-15 17:19:36:309 INFO] 32768 blocks filled"
+        },
+        {
+          "command": "fill 16 -60 0 24 269 10 dirt",
+          "output": "[2026-12-15 17:19:36:433 INFO] 32670 blocks filled"
+        },
+        {
+          "command": "fill 16 270 0 24 270 10 dirt",
+          "output": "[2026-12-15 17:19:36:572 INFO] 99 blocks filled"
+        },
+        {
+          "command": "fill 16 -60 0 24 270 10 gold_block",
+          "output": "[2026-12-15 17:19:36:696 ERROR] Too many blocks in the specified area (32769 > 32768)"
+        },
+        {
+          "command": "fill 16 -60 0 24 269 10 glass replace dirt",
+          "output": "[2026-12-15 17:19:36:860 INFO] 32670 blocks filled"
+        },
+        {
+          "command": "fill 16 270 0 24 270 10 glass replace dirt",
+          "output": "[2026-12-15 17:19:36:882 INFO] 99 blocks filled"
+        },
+        {
+          "command": "stop",
+          "output": "Quit correctly"
+        }
+      ]
+    }
+  ]
+}

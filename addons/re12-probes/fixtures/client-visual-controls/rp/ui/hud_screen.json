@@ -1,0 +1,13 @@
+{
+  "namespace": "hud",
+
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [{ "cvc_rows@cvc.rows": {} }]
+      }
+    ]
+  }
+}

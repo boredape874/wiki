@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:item": {
+    "description": {
+      "identifier": "cbc:locked_item",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:block_placer": {
+        "block": "cbc:named",
+        "use_on": [
+          "minecraft:reserved6"
+        ]
+      }
+    }
+  }
+}

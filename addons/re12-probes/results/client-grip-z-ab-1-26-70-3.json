@@ -1,0 +1,113 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.70.3",
+  "fixture": "GripZAB BP/RP",
+  "packVersion": "1.0.0",
+  "archive": {
+    "bytes": 2622,
+    "sha256": "06867fe09f1af65b05b2245cf12fc4462c490131fc4a4a5f93d729bd5b4dcdd4"
+  },
+  "geometry": {
+    "formatVersion": "1.16.0",
+    "controller": "controller.render.item_default",
+    "material": "entity_alphatest",
+    "textureSize": [
+      32,
+      32
+    ],
+    "uvMapping": "box",
+    "bodyUV": [
+      0,
+      0
+    ],
+    "commonNub": {
+      "size": [
+        2,
+        3,
+        3
+      ],
+      "uv": [
+        16,
+        16
+      ]
+    },
+    "comparison": "Same binding, pivot, cube origins and UV coordinates; separate item and geometry IDs and display names."
+  },
+  "held": {
+    "slot": "main hand",
+    "countPerCapture": 1,
+    "idsVerified": true,
+    "enchantment": "unverified"
+  },
+  "warning": "Unattributed generic pack warning",
+  "observations": [
+    {
+      "id": "gripzab:a",
+      "bodySize": [
+        4,
+        4,
+        8
+      ],
+      "view": "first person",
+      "body": "visible cyan thickness",
+      "pngSha256": "cea322f0567284c8415cd6eccf78c2ef8160da62982a1202e24193f49a190d6b"
+    },
+    {
+      "id": "gripzab:a",
+      "bodySize": [
+        4,
+        4,
+        8
+      ],
+      "view": "third-person front",
+      "body": "broad cyan body",
+      "pngSha256": "1823fe0c972e50268e7c4bf6d3a7f5ab8eb9d7040f90a59ec14384fcdbf26033"
+    },
+    {
+      "id": "gripzab:b",
+      "bodySize": [
+        4,
+        4,
+        0
+      ],
+      "view": "first person",
+      "body": "thin cyan plane",
+      "pngSha256": "4356c037d8cfe56789751839261c1fa858c4f151cdea043d0bb669ad95290004"
+    },
+    {
+      "id": "gripzab:b",
+      "bodySize": [
+        4,
+        4,
+        0
+      ],
+      "view": "third-person front",
+      "body": "narrow cyan band",
+      "pngSha256": "d98fcb4c8aaac153d0f71a6ae2f4a54311ea1795b63b1f1879ea390be4394b9d"
+    }
+  ],
+  "captureDimensions": [
+    960,
+    529
+  ],
+  "commonNubObservation": "Bright nub remained visible and visibly three-dimensional where observed.",
+  "cleanup": {
+    "hudRestored": true,
+    "fixtureSlotsRestored": true,
+    "normalSaveAndExit": true
+  },
+  "scope": {
+    "status": "measured-scoped",
+    "unmeasured": [
+      "rear view",
+      "general visibility or culling",
+      "texture_meshes",
+      "enchantment",
+      "single-face triangle front/back rendering"
+    ]
+  },
+  "references": [
+    "https://learn.microsoft.com/en-us/minecraft/creator/reference/content/visualreference/geometry.v1.16.0?view=minecraft-bedrock-stable",
+    "https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable"
+  ]
+}

@@ -38,7 +38,11 @@ for (const skeleton of overworld.getEntities({ type: "minecraft:skeleton" })) {
 }
 ```
 
+엔티티를 제거하고 한 틱 뒤, 방어구 거치대에서 `isValid`는 `false`였고 `id`와 `typeId`는 여전히 읽혔다. `location`, `nameTag`, `dimension`은 각각 `InvalidEntityError`를 던졌다. 엔티티를 나중에 다시 사용할 때는 유효성을 다시 확인한다. [Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable).
+
 ## ItemStack과 컨테이너
+
+처음 4개가 든 통에서 `getItem(0)`으로 꺼낸 `ItemStack`의 수량과 이름을 바꿔도, `getItem(0)`을 다시 읽으면 원래 값이 나왔다. `setItem(0, item)`을 호출한 뒤에만 `2`와 새 이름이 반영됐다(Windows 1.26.70.3, `@minecraft/server` 2.6.0). [Container API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/container?view=minecraft-bedrock-stable).
 
 `ItemStack`은 아이템 한 묶음의 복사본이다. 생성은 `new ItemStack("minecraft:diamond", 3)`이고, 속성은 `typeId`, `amount`, `maxAmount`, `nameTag`, `lockMode`, `keepOnDeath`이며 메서드는 `getLore/setLore`, `getComponent`, `getDynamicProperty/setDynamicProperty`, `clone`, `isStackableWith` 등이다(출처: ms-learn, `ItemStack.md`). 복사본이므로 고친 뒤에는 컨테이너나 슬롯에 다시 써 넣어야 반영된다. 이름 길이 한도는 UTF-8 255바이트다(`Name tag length (256) is longer than maximum length (255).`, 한글은 85자까지). 255바이트 이름도 HUD 팝업과 `#hover_text`에 끝까지 그려진다. 내구도는 16비트 부호 있는 정수라 `max_durability` 32767까지 그대로이고, 100000은 -31072로 접혀 `damage`를 쓸 수 없다. 이름, lore, `lockMode`, `keepOnDeath`, `canPlaceOn`/`canDestroy`, 인챈트, 내구도는 모두 읽어서 `new ItemStack`으로 옮길 수 있다 `{실측}`(Windows 1.26.70.3, 2026-12-09).
 
@@ -203,7 +207,7 @@ JSON이나 등록을 바꾸면 월드를 나갔다 다시 들어와야 반영되
 
 - **플레이어 회전은 `setRotation`/`lookAt`으로 안 된다**(클라이언트가 덮어씀; x만 되고 y는 안 된다는 보고, 2026-03-30 미수정). `player.teleport(loc, { rotation: {x, y} })`(도 단위) 또는 `{ facingLocation }`. 비플레이어는 `setRotation`이 되돌아가거나 늦게 동기화되므로 매 틱 재적용하거나 클라이언트 동기 속성 + 애니메이션. 엔티티가 반쯤 돌아간 채 멈추는 미해결 보고가 있고, X 회전은 틱마다 10도씩 0으로 돌아가고(5틱 뒤 0) Y는 남는다. AI 없는 엔티티와 갑옷 거치대도 같고, 1.26.65와 27.0.20 프리뷰가 같았으므로 26.70.23에서 고쳐졌다는 보고는 틀렸다 `{실측}`(2026-12-07). 3D 회전은 애니메이션으로만 가능하다. 매 틱 텔레포트로 플레이어를 얼릴 때는 카메라 입력 권한도 끈다. 시점 고정 대안: `camera.setCamera("minecraft:free", {location, rotation})` + `inputpermission set @s camera disabled`.
 - **텔레포트**: `teleport(loc, {dimension, rotation, facingLocation, keepVelocity})`(플레이어에 `keepVelocity` 미지원 보고와 레일 엔티티용 keep-velocity `tryTeleport` 보고 공존), `tryTeleport(loc, {checkForBlocks})`는 boolean(블록과 겹치면 실패). 대상 위치는 발 위치. 스크립트 텔레포트는 클라이언트에서 부드럽게 보간된다(커맨드는 끊김). 차원 간 회전 미적용 보고. 언로드 청크로의 텔레포트(특히 다른 차원의 ticking area)는 엔티티 제거 위험(~2026-07-28 수정). BDS 1.26.31.1에서 `Player#teleport()`가 킥을 유발, 1.26.44.3에서 수정(`tryTeleport`는 무관).
-- **입력 권한**: `player.inputPermissions.setPermissionCategory(InputPermissionCategory.Jump|Movement|Camera, false)`(`/inputpermission` 대체). 매 틱 설정하면 이동 desync(끊김)가 생기므로 변경 시에만 설정.
+- **입력 권한**: `player.inputPermissions.setPermissionCategory(InputPermissionCategory.Jump|Movement|Camera, false)`(`/inputpermission` 대체). 매 틱 설정하면 이동 desync(끊김)가 생기므로 변경 시에만 설정. 자유 카메라 중에도 `getRotation`은 마우스를 따라 바뀌므로, 멈추려면 `Camera`를 끈다. `camera.clear()`는 이 권한을 되돌리지 않으니 직접 다시 켠다 `{실측}`([실측 기록](../design/content-rendering-claims.mdx#17-카메라-입력-권한-안개-누르는-아이템), 2026-12-16 Windows 1.26.71.1).
 - **시선/좌표 계산**: `getHeadLocation()`(실제 카메라보다 ~0.1 낮음), `getViewDirection()`, 앞 지점 `location + viewDir * d`. 방향에서 회전: `yaw = atan2(-x, z)*180/π`, `pitch = atan2(y, hypot(x,z))*180/π` 또는 `{x: -asin(v.y)*180/PI, y: atan2(-v.x, v.z)*180/PI}`. 회전에서 방향: `x=-sin(yaw)cos(pitch), y=-sin(pitch), z=cos(yaw)cos(pitch)`. 로컬 `^ ^ ^`: forward = viewDir, left = normalize(-z,0,x), up = cross(left, forward); Minecraft의 `^`는 +x가 *왼쪽*이라 right 벡터를 뒤집어야 한다. 비플레이어 몹의 수평 `getViewDirection`/`getRotation`은 스폰·이동·피격 시에만 갱신(수직은 실시간). 축 규약: 북쪽 -Z, 동쪽 +X, yaw 0 = 남쪽(+Z). `Block.north()`는 -Z. jaylydev 문서의 `Direction` enum 설명은 남북이 뒤바뀌어 있다(문서 오류).
 - **크기/히트박스**: `entity.getAABB()`(2.4.0, 1.21.120 무렵)로 너비 `extent.x*2`, 높이 `extent.y*2`(머리 ~0.85). 생존 모드 공격 사거리 검사 때문에 ~6블록보다 큰 커스텀 히트박스는 맞출 수 없다(크리에이티브는 됨). 블록 충돌 박스는 비공개. 슬라임과 마그마 큐브의 크기도 `getAABB()`로 판정한다.
 
@@ -213,14 +217,14 @@ JSON이나 등록을 바꾸면 월드를 나갔다 다시 들어와야 반영되
 - **제거**: `entity.remove()`는 즉시(클라이언트 위치가 늦게 따라옴), `kill()`은 지연 제거 + hurt 이벤트 발생. 플레이어에는 `remove()`가 안 되므로 `player.kill()`. `kill()`이 루트를 떨어뜨리지 않았다는 단일 보고. 방금 제거한 엔티티에서 커맨드를 실행할 수 없으니 위치를 기록하고 차원에서 실행. 바닐라 몹 디스폰 방지: `nameTag = "§r"`(빈 이름처럼 보임) 또는 바닐라 엔티티 재정의(`minecraft:persistent`).
 - **엔티티 속성**: `setProperty('ns:prop', v)`(BP 속성에 `client_sync: true`면 Molang `q.property`로 렌더 제어; 같은 틱의 `getProperty`는 옛 값이므로 1틱 대기, 스폰 직후 설정도 1틱 대기 권장), 속성 최대값은 범위 밖 값을 try/catch로 설정해 `ArgumentOutOfBoundsError.maxValue`로 알아낼 수 있다. 커스텀/시뮬레이트 플레이어에서 "does not exist on Entity"가 나면 `client_sync` 추가 제안. 엔티티 속성(비-DP)은 애드온 간 공유된다. `variant`/`mark_variant`로 부족하면 속성(`https://wiki.bedrock.dev/entities/entity-properties`). 엔티티당 속성은 32개가 한도라는 보고 `{단일 보고}` (정수 하나에 비트를 묶어 우회), DP는 개수 제한이 없다.
 - **플레이어별 시각**: `Player.setPropertyOverrideForEntity(entity, 'ns:prop', value)`(2.6.0)로 특정 플레이어에게만 다른 속성값을 주어 플레이어별 외곽선/팀 표시/부위 숨김(일시적이므로 바라보는 엔티티 Map을 유지, 디스폰 시 try/catch). 템플릿 github.com/JuanLuci/Player-Outline(`player:can_see_outline`, `player:has_outline`). `playAnimation(id, {players:[p]})`로 특정 플레이어에게만 애니메이션(예: scale 0으로 숨기기; 이름표는 안 숨겨짐).
-- **원거리 엔티티**: 64블록 밖에서 컬링된다고 알려져 있고, 측정에서는 73블록(맨해튼 거리)이 렌더 한계였다. 먼 거리에 크게 보여야 하는 엔티티는 `minecraft:ender_dragon` runtime id를 쓰거나, 복제 엔티티의 로컬 변환으로 구조물을 옮기는 방식(Invent: Aeronautics), 거리별 LOD 파티클을 쓴다. 트릭: `runtime_identifier: minecraft:tnt` 엔티티를 매 틱 플레이어에게 텔레포트하고 애니메이션으로 모델을 월드 위치로 오프셋, 히트박스는 스크립트.
+- **원거리 엔티티**: 64블록 밖에서 컬링된다고 알려져 있고, 측정에서는 73블록(맨해튼 거리)이 렌더 한계였다. 먼 거리에 크게 보여야 하는 엔티티는 `minecraft:ender_dragon` 식별자를 다시 정의하거나(`runtime_identifier`만 바꾸면 멀리 보이지 않는다, [엔티티](../content/entities.mdx)), 복제 엔티티의 로컬 변환으로 구조물을 옮기는 방식(Invent: Aeronautics), 거리별 LOD 파티클을 쓴다. 트릭: `runtime_identifier: minecraft:tnt` 엔티티를 매 틱 플레이어에게 텔레포트하고 애니메이션으로 모델을 월드 위치로 오프셋, 히트박스는 스크립트.
 
 #### 효과, 경험치, HUD, 이름표
 
 - **`addEffect(effectType, durationTicks, { amplifier, showParticles })`**: 세 번째 인자는 옵션 객체, 지속시간은 틱(1이면 "효과 없음"), `amplifer` 오타는 조용히 무시, amplifier와 `BlockRaycastOptions.maxDistance`는 비정수를 내림(정수 필요). 최대 20,000,000틱, `Infinity`/-1 설정 불가(`getEffects()`는 무한을 -1로 보고; 이후 Infinity가 동작할 수도 있다는 2026-07 보고)이므로 `effect @s x infinite` 커맨드를 쓴다. 효과 id는 `MinecraftEffectTypes`(vanilla-data). `clearEffect()` 반복보다 `effect clear` 커맨드가 빨랐다는 측정.
 - **효과 조회와 단계 올리기**: `getEffects()`는 `Effect` 객체 배열이라 `includes("poison")`은 맞지 않는다. 특정 효과는 `entity.getEffect("poison")`이 `undefined`인지로 확인한다. 엔티티 `typeId`는 네임스페이스가 붙으므로 `"bogged"`가 아니라 `"minecraft:bogged"`와 비교한다. 맞을 때마다 효과 단계를 올리려면 `world.afterEvents.entityHurt`에서 `isValid`와 공격자 `typeId`를 먼저 확인하고, 걸린 효과의 `duration`과 `amplifier`를 읽어 `removeEffect("poison")`한 뒤 `addEffect("poison", duration, { amplifier: Math.min(255, amp + 1) })`로 다시 건다. `{단일 보고}`
 - **커스텀 상태 효과**: 커스텀 상태 효과를 정의하는 API는 없다. JSON UI 표시나 텍스처를 바꾼 파티클로 흉내 낸다.
-- **경험치**: `player.addLevels`(온라인만), `player.level`. `setLevel`은 없으므로 `addExperience()`에 큰 음수를 넣어 0으로 만든 뒤 원하는 만큼 더한다. 경험치 구슬 픽업 이벤트 없음(레벨 폴링).
+- **경험치**. 안정 API는 `addExperience(amount)`에 음수를 허용하고 호출 후 경험치 값을 반환한다. 레벨 초기화에는 문서화된 `resetLevel()`이 있다. 레벨과 누적 경험치는 각각 `player.level`과 `getTotalXp()`로 읽을 수 있다. 음수 차감은 현재 레벨 안에서만 일어나고 레벨은 내려가지 않는다. Windows BDS 1.26.70.3에서 레벨 5, 추가 10(총 65)인 시뮬레이션 플레이어에게 `-3`을 주면 총 62, `-11`이나 `-1000`을 주면 레벨 5, 총 55에서 멈췄다. 레벨을 낮추며 빼려면 총량을 계산해 `resetLevel()` 뒤 `addExperience(남은 양)`을 호출한다. 레벨 `L`에 막 도달했을 때의 총량은 0~16에서 `L^2 + 6L`, 17~31에서 `2.5L^2 - 40.5L + 360`, 32 이상에서 `4.5L^2 - 162.5L + 2220`이며, 레벨 0~40의 `getTotalXp()`가 모두 이 식과 같았다(`bds-player-experience-controls-1-26-70-3.json`). [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/player?view=minecraft-bedrock-stable#addexperience)
 - **HUD/타이틀**: `onScreenDisplay.setHudVisibility(HudVisibility.Hide, [HudElement.Health, HudElement.Hunger, ...])`, `setTitle(text, {stayDuration, fadeInDuration, fadeOutDuration})`: 옵션을 주면 세 값 모두 필수("Native setter cannot be assigned null or undefined"), `setActionBar`, `updateSubtitle`. 이름표: `player.nameTag = \`$&#123;player.name&#125;\nText\``(머리 위만, 채팅 이름은 아님; rawtext/translate 불가), `nameplateRenderDistance`. 엔티티 이름표를 항상 보이게 하는 API 없음. 보스바 API는 없고(2026-11-13 기준) 엔티티로 흉내 낸다. 보스바 이름은 `spawnEntity` + `nameTag`면 "unknown"(오래된 버그)이므로 `/summon`으로 이름 지정, 동적 갱신 불가.
 - **채팅 이름/랭크**: beta `chatSend` before에서 취소 후 `world.sendMessage`로 서식 재전송(다른 팩 핸들러가 있으면 중복). 신규 beta Player 채팅 prefix/suffix 속성이 충돌을 피한다. `ChatSendBeforeEvent.targets`에 Player[]를 대입해 수신자를 제한한다. 귓속말(`/w`, `/tell`)과 슬래시 커맨드는 `chatSend`로 잡을 수 없다(`/me`는 BDS `config/commands.json`으로만 비활성화).
 - **메시지**: `player.sendMessage`(그 플레이어만), `world.sendMessage`(전체), 태그 그룹은 `world.getPlayers({tags:[...]})`/`excludeTags` 반복. RawMessage 중첩: `{rawtext:[{translate:"key", with:{rawtext:[...]}}]}`(`with`는 `string[]` 또는 RawMessage, `RawMessage[]` 아님). 번역은 클라이언트에서 일어나므로 스크립트가 번역된 문자열을 얻을 수 없다. 플레이어 언어는 읽을 수 없음(`locale` 제외). `player.name.repeat(10e3)` 같은 거대 메시지는 클라이언트 렌더 크래시.
@@ -256,7 +260,7 @@ JSON이나 등록을 바꾸면 월드를 나갔다 다시 들어와야 반영되
 
 #### 컨테이너
 
-- **`Container` 메서드**: `getItem`, `setItem`, `getSlot`, `addItem`(타입은 `addItem(itemStack: ItemStack): ItemStack | undefined`로 다 넣지 못한 나머지를 돌려준다. 가득 차면 나머지를 `spawnItem`으로 떨군다 `{코드}`(출처: npm-minecraft-server 2.11.0). 가득 찬 상자에 돌 5개를 넣으면 돌 5개, 1칸에 2개만 남은 상자에 흙 5개를 넣으면 흙 3개가 돌아왔다 `{실측}`(2026-12-07 Windows 1.26.65)), `transferItem`(지연 보고), `swapItems(i, j, container)`(갑옷/보조손 제외), `emptySlotsCount`(0이면 가득, 부분 스택은 수동 루프), `find`/`findLast`/`contains`(ItemStack을 받으며 수량·NBT까지 정확히 일치해야 함; `contains`는 수량 무시 보고; 커스텀 양조 물약에서 실패)라 보통 슬롯 루프 + typeId 비교(`while (slot--) inv.getSlot(slot)`). 여러 스택에 걸친 N개 제거도 수동 루프. 컨테이너 규칙 오류로 `setItem`이 throw할 수 있어 try/catch. 내구도를 바꾼 사본을 setItem해 지울 수 없는 아이템이 생긴 미해결 보고.
+- **`Container` 메서드**: `getItem`, `setItem`, `getSlot`, `addItem`(타입은 `addItem(itemStack: ItemStack): ItemStack | undefined`로 다 넣지 못한 나머지를 돌려준다. 가득 차면 나머지를 `spawnItem`으로 떨군다 `{코드}`(출처: npm-minecraft-server 2.11.0). 가득 찬 상자에 돌 5개를 넣으면 돌 5개, 1칸에 2개만 남은 상자에 흙 5개를 넣으면 흙 3개가 돌아왔다 `{실측}`(2026-12-07 Windows 1.26.65)), `transferItem`(아래 상자 대조 참고), `swapItems(i, j, container)`(갑옷/보조손 제외), `emptySlotsCount`(빈 슬롯 개수), `find`/`findLast`/`contains`(ItemStack을 받으며 `contains`의 수량과 이름 비교는 아래 대조 참고; 커스텀 양조 물약에서 실패 보고)라 보통 슬롯 루프 + typeId 비교(`while (slot--) inv.getSlot(slot)`). 여러 스택에 걸친 N개 제거도 수동 루프. 컨테이너 규칙 오류로 `setItem`이 throw할 수 있어 try/catch. 내구도를 바꾼 사본을 setItem해 지울 수 없는 아이템이 생긴 미해결 보고.
 - **가상 컨테이너(virtual container, 2026-11 프리뷰)**: 커스텀 통 같은 컨테이너를 만드는 프리뷰 API. 보고된 한계는 호퍼 미지원, 비교기 동작이 바닐라와 다름, 모바일에 상호작용 버튼이 뜨지 않음. stable 반영은 "Drop 4"와 묶여 있고 날짜는 미정이며, 12월 릴리스에 들어온다는 말은 `{미검증}`이다. Preview 26.70.24의 가상 컨테이너는 실시간으로 갱신되고 아이템을 끌어 넣고 뺄 수 있으며 `virtual_container_screen.json`으로 꾸민다. 아이템 잠금은 그 화면 안에서도 플레이어 인벤토리 쪽에서만 동작한다. 26.70.24 changelog는 가상 컨테이너가 메모리에만 있다고 적는다. `world.virtualContainerManager`에는 `create`밖에 없어서 월드를 다시 열면 이전 컨테이너를 다시 얻을 방법이 없다. 남길 내용은 동적 속성 등에 따로 저장한다(`{실측}`(2026-12-07, 26.70 빌드가 남아 있지 않아 Windows 프리뷰 27.0.20에서 측정)). Java식 상자 메뉴는 `world.virtualContainerManager.create({ size: 27, title })`로 만들고 `setItem`으로 버튼 아이템을 채운 뒤 `open(player)`로 연다. 버튼은 `world.afterEvents.virtualContainerItemChange`(`player`, `slot`, `itemStack`, `beforeItemStack`, `container`)에서 처리한다. 누른 칸에는 `event.container.setItem(slot, newItem)`으로 새 ItemStack을 다시 넣고 플레이어의 `EntityComponentTypes.CursorInventory` 컴포넌트를 `clear()`한다. `beforeItemStack`이 `undefined`면 플레이어가 아이템을 넣은 것이므로 `player.addItem`으로 돌려주고 칸을 비운다. `scriptEventReceive`에서 여는 동작하는 예가 공유됐다.
 - **블록 컨테이너**: `block.getComponent('minecraft:inventory').container`(상자, 통, 화로, 제련 가속 가능; 많은 블록 스캔은 틱당 제한). 큰 상자는 크기 54(단일 27)이지만 어느 이웃인지는 알 수 없으니 슬롯 0에 고유 마커(무작위 DP/lore) 후 이웃 확인(같은 마커면 오탐), 또는 `sibling` 방향 상태를 가진 커스텀 상자. 루트는 슬롯 0부터 채워지므로 분산은 직접. 블록 복사 시 상자 내용·표지판 텍스트는 별도 복사. 플레이어가 상자를 열어 둔 동안 스크립트로 그 상자 컨테이너에 아이템을 넣으면 플레이어가 아이템을 옮길 수 없게 된다는 보고가 있다 `{단일 보고}`.
 - **세계 생성 상자 루트 후킹 불가**: 플레이어가 놓은 상자는 `playerInteractWithBlock` + DP, 또는 `single_block_feature`로 `may_attach_to.bottom: [chest]`인 투명 블록을 함께 배치해 상호작용 시 읽기(새 청크에서만). 이미 생성된 콘텐츠는 새 애드온의 영향을 받지 않는다.
@@ -274,3 +278,35 @@ JSON이나 등록을 바꾸면 월드를 나갔다 다시 들어와야 반영되
 - **플레이어 크기 바꾸기(스케일 읽기 전용 우회)** `{코드}`: 슬라이더 값 1~100(기본 10, 크기 = 값/10)을 플레이어 DP에 두고, 5틱마다 그 값으로 플레이어 JSON 이벤트 `set_scale_<값>`을 부른다. 이벤트는 값이 바뀌었을 때만 부르도록 마지막 값을 `player.id` 키 Map에 기억한다. 크기에 맞춘 이동은 효과로 흉내 낸다: 작으면 slowness, 크면 speed와 jump_boost를 지속 10틱으로 5틱마다 다시 걸어(지속이 주기보다 길어 끊기지 않음) 크기가 1로 돌아오면 저절로 풀리게 한다. 이벤트 100개를 가진 player.json은 저장소에 없어 직접 만들어야 한다(출처: ssakspirit-scriptapi, `playerScale.js`).
 - **엔티티 없는 투사체(Maos)** `{코드}`: 투사체를 엔티티로 소환하지 않고 위치, 방향, 틱당 이동 거리, 남은 수명, 관통 횟수를 담은 JS 객체 목록으로 매 틱 계산한다. 이전 위치와 다음 위치 사이에서 선분이 지나는 블록 경계 교점을 구해 그 블록들을 검사하고(같은 틱 안에서는 블록 좌표 키 Map으로 `getBlock` 결과를 캐시), 블록 유형별로 남은 관통 횟수를 깎는다. 엔티티 판정은 선분 중점에서 `getEntities({location, maxDistance: 길이/2 + 반경 + 1, excludeTags})`로 후보를 줄인 뒤 선분까지 거리로 정밀 판정하고, 지난 틱에 맞은 엔티티 id를 기억해 같은 대상을 두 번 맞히지 않는다. 모습은 파티클과 `MolangVariableMap`(색·개수 변수)으로 그린다. `isAir`, `isLiquid`만으로 막힘을 판정하면 Bedrock의 고체 판정과 어긋나는 블록이 있다는 제작자 메모가 있다(출처: maos, `dev/tick/projectileTick.ts`, `dev/utils/projectileUtils.ts`).
 - **시선 기준 로컬 좌표(`^ ^ ^` 흉내)** `{코드}`: 앞 = `normalize(viewDirection)`, 오른쪽 = `normalize(앞 × (0,1,0))`, 위 = `앞 × 오른쪽`(부호 주의)으로 기저를 만들고 로컬 벡터의 성분을 곱해 더하면 시선 기준 오프셋이 된다. 이 모듈은 x를 앞, z를 오른쪽으로 쓰므로 Minecraft 축(+z가 뒤)과 다르다. 바로 위나 아래를 보면 외적이 0이 되어 기저가 무너지므로 그때는 따로 처리해야 한다(출처: lkd-space, `space.ts`).
+
+### 상자 사이의 `transferItem`과 `contains` 대조
+
+Windows BDS 1.26.70.3의 새 평지 월드 두 곳에서 안정 `@minecraft/server` 2.12.0을 선언한 팩으로 단일 상자를 확인했다. 원본 슬롯의 돌 5개를 빈 상자로 전송하면 모두 이동하고 반환값은 `undefined`였다. 대상 상자가 가득 차 있고 돌 스택에 두 개만 들어갈 수 있으면 두 개가 이동하고 원본 슬롯과 반환값에 돌 3개가 남았다. 대상에 공간이 없으면 원본과 반환값 모두 돌 5개였다. 세 경우 모두 호출 직후 같은 틱에 두 상자를 읽을 수 있었고 다음 틱의 값도 같았다.
+
+별도 상자에 이름이 같은 돌을 두 스택에 각 5개씩 넣었다. `contains`는 같은 이름의 돌 1·5·6·11개를 모두 찾았고, 이름이 없거나 다른 이름인 돌은 찾지 못했다. 따라서 이 사례에서 `contains`는 요청 수량을 보장하지 않았다. 수량이 필요하면 일치하는 슬롯의 `amount`를 합산한다. 기본 흙은 별도 양성 대조였고, 넣지 않은 막대기는 음성 대조였다. 다른 아이템 메타데이터나 `find`·`findLast`는 이 실측 범위 밖이다.
+
+### 서버 스크립트에서 선택 슬롯을 바꾼 직후의 주손 읽기
+
+Minecraft for Windows 1.26.70.3에서 안정 `@minecraft/server` 2.12.0을 선언한 시험 팩으로 빈 핫바 두 칸을 대조했다. 스크립트가 첫 칸에 막대기 한 개, 두 번째 칸에 사과 한 개를 잠시 넣었다. 캡처가 보존된 두 번의 실행에서 변경 전 0·1·2틱에는 선택 인덱스가 0이고 Script API가 주손을 막대기로 읽었다. 인덱스를 1로 바꾼 뒤에는 같은 틱부터 인덱스 1과 주손의 사과가 모두 읽혔다. 세 번의 시도 중 한 번은 캡처가 남지 않아 집계에서 제외했다. 종료 후 두 칸과 선택 인덱스를 복구했다.
+
+이 결과는 스크립트가 선택 인덱스를 쓴 직후의 API 값에 한정된다. 화면의 장비 변경 시점과 마우스 휠 입력의 방향·누락 여부는 미측정이다.
+
+### 양손 필터와 단발 타이머 그룹 재적용
+
+Windows BDS 1.26.70.3의 두 전용 월드에서 안정 `@minecraft/server` 2.12.0을 선언한 팩으로 일반 좀비를 대조했다. 처음에는 Script API의 장비 컴포넌트가 없어서 장비 읽기가 막혔다. 후속 실행에서는 주손 막대기와 보조손 방패를 `replaceitem`으로 넣고 `hasitem`으로 각 위치를 확인한 뒤, 빈손·주손만·보조손만·양손 네 조건을 만들었다. 센서 전후에 요청한 장비가 유지됐고 태그 감지 대조가 통과했다. `all_slots_empty`의 `hand`는 두 손이 비었을 때만 참이었다. 이 관측은 해당 좀비와 센서 정의에 한정된다.
+
+별도 엔티티에 1초 단발 `minecraft:timer`를 가진 그룹을 추가했을 때, 스크립트는 첫 추가를 기준으로 +21틱에 만료 신호를 받았다. +10틱에 같은 그룹을 다시 추가하면 신호는 +31틱에 왔다. +10틱에 제거만 하면 +50틱까지 신호가 없었고, 제거 후 +14틱에 다시 추가하면 +35틱에 왔다. 두 월드에서 같은 값을 읽었다. 틱은 스크립트 이벤트 수신 시점이다.
+
+### 커스텀 아이템 스택과 동적 속성
+
+Windows BDS 1.26.70.3과 안정 `@minecraft/server` 2.12.0으로 두 월드의 단일 상자에서 같은 커스텀 아이템의 3개·2개 스택을 비교했다. 두 스택의 이름이 같거나 둘 다 이름이 없으면 `isStackableWith`는 양방향에서 참이었고 상자에는 5개가 한 칸에 합쳐졌다. 이름 또는 로어가 다르면 양방향에서 거짓이었고 3개와 2개가 다른 칸에 남았다.
+
+별도 대조에서 현재 수량이 1이어도 최대 스택 크기가 64인 정의에는 `setDynamicProperty`가 `UnsupportedFunctionalityError`를 냈다. 최대 스택 크기 1인 정의에는 같은 값을 쓴 직후 읽을 수 있었다. 저장 후 재로드는 미측정이다.
+
+### 실제 NPC에서 버튼과 닫기 훅의 관측 순서
+
+Minecraft for Windows 1.26.70.3의 전용 월드에서 안정 `@minecraft/server` 2.12.0을 선언한 시험 팩을 사용했다. 시험용 NPC에 `/dialogue change`로 장면을 지정한 뒤 NPC를 우클릭해 열었다. 버튼이 대화를 자동으로 닫은 회차의 채팅은 `OPEN → BUTTON → CLOSE`였다. 스크립트 이벤트 수신 틱은 각각 271549, 271761, 271767이었다. 버튼을 건드리지 않고 ESC로 닫은 회차의 채팅은 `OPEN → CLOSE`였고 수신 틱은 271948, 272137이었다. 다섯 이벤트의 출처는 모두 `NPCDialogue`였다.
+
+틱은 스크립트 콜백이 신호를 받은 시점이다. 명령의 엔진 내부 실행 시각이나 화면이 닫힌 정확한 틱은 이 값으로 판정하지 않는다. 별도 `/dialogue open` 시도에서는 장면 패킷이 돌아왔지만 화면이 채팅에 머물렀으므로 UI 판정에 포함하지 않았다. 시험용 NPC 한 개를 제거했고 월드의 행동 팩 연결은 원래 바이트와 SHA-256 일치를 확인했다.
+
+[공식 장면 속성](https://learn.microsoft.com/en-us/minecraft/creator/documents/npcdialogue?view=minecraft-bedrock-stable#scene-properties)은 각 훅의 조건을 정의한다. [RE10 V-01 a2](https://github.com/mcbe-dev/wiki/blob/a653cb9/addons/re10-probes/README.md#v-01-npc-dialogue-with-the-player-as-npc)는 같은 빌드에서 플레이어를 NPC 인자로 사용한 버튼 자동 닫힘 대조이며, 위 관측은 실제 NPC의 우클릭과 버튼 없는 ESC 대조를 추가한다.

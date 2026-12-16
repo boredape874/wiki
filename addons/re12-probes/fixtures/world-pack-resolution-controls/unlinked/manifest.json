@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "World Pack Resolution unlinked",
+    "description": "Dedicated world pack resolution controls",
+    "uuid": "fe9c206b-c45d-4092-ab28-967f876740e9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ed7a965d-8440-447c-ac27-47c40cfa4da4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

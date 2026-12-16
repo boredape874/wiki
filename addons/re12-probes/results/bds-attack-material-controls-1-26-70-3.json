@@ -1,0 +1,114 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.6.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "attack-material-controls",
+      "rows": {
+        "material": [
+          {
+            "name": "uniform",
+            "typeId": "amc:uniform"
+          },
+          {
+            "name": "mixed",
+            "typeId": "amc:mixed"
+          }
+        ],
+        "attack": {
+          "spawnTick": 62,
+          "idleFlag": false,
+          "targetSpawnTick": 74,
+          "attackFlag": true,
+          "health": 17
+        },
+        "entries": [
+          {
+            "valueClass": "zero",
+            "tick": 63
+          },
+          {
+            "valueClass": "positive",
+            "tick": 101
+          },
+          {
+            "valueClass": "zero",
+            "tick": 105
+          }
+        ],
+        "damage": [
+          {
+            "tick": 98,
+            "target": "amc:target",
+            "damage": 3
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:19:36:196 INFO] Pack Stack - [00] Attack and Material Controls (id: afce3eb7-27ad-44e9-8b8a-65ed99f517e8, version: 1.0.0) @ behavior_packs/attackmat70-1-de7a8133"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:19:36:196 INFO] Pack Stack - [00] Attack and Material Controls (id: afce3eb7-27ad-44e9-8b8a-65ed99f517e8, version: 1.0.0) @ behavior_packs/attackmat70-1-de7a8133",
+        "[2026-12-15 20:19:36:457 WARN] [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.",
+        "[2026-12-15 20:19:44:503 WARN] [Scripting] RE12_CAPTURE {\"material\":[{\"name\":\"uniform\",\"typeId\":\"amc:uniform\"},{\"name\":\"mixed\",\"typeId\":\"amc:mixed\"}],\"attack\":{\"spawnTick\":62,\"idleFlag\":false,\"targetSpawnTick\":74,\"attackFlag\":true,\"health\":17},\"entries\":[{\"valueClass\":\"zero\",\"tick\":63},{\"valueClass\":\"positive\",\"tick\":101},{\"valueClass\":\"zero\",\"tick\":105}],\"damage\":[{\"tick\":98,\"target\":\"amc:target\",\"damage\":3}]}"
+      ]
+    },
+    {
+      "fixture": "attack-material-controls",
+      "rows": {
+        "material": [
+          {
+            "name": "uniform",
+            "typeId": "amc:uniform"
+          },
+          {
+            "name": "mixed",
+            "typeId": "amc:mixed"
+          }
+        ],
+        "attack": {
+          "spawnTick": 62,
+          "idleFlag": false,
+          "targetSpawnTick": 74,
+          "attackFlag": true,
+          "health": 17
+        },
+        "entries": [
+          {
+            "valueClass": "zero",
+            "tick": 63
+          },
+          {
+            "valueClass": "positive",
+            "tick": 101
+          },
+          {
+            "valueClass": "zero",
+            "tick": 105
+          }
+        ],
+        "damage": [
+          {
+            "tick": 98,
+            "target": "amc:target",
+            "damage": 3
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:19:45:670 INFO] Pack Stack - [00] Attack and Material Controls (id: afce3eb7-27ad-44e9-8b8a-65ed99f517e8, version: 1.0.0) @ behavior_packs/attackmat70-1-de7a8133"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:19:45:670 INFO] Pack Stack - [00] Attack and Material Controls (id: afce3eb7-27ad-44e9-8b8a-65ed99f517e8, version: 1.0.0) @ behavior_packs/attackmat70-1-de7a8133",
+        "[2026-12-15 20:19:45:905 WARN] [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.",
+        "[2026-12-15 20:19:53:946 WARN] [Scripting] RE12_CAPTURE {\"material\":[{\"name\":\"uniform\",\"typeId\":\"amc:uniform\"},{\"name\":\"mixed\",\"typeId\":\"amc:mixed\"}],\"attack\":{\"spawnTick\":62,\"idleFlag\":false,\"targetSpawnTick\":74,\"attackFlag\":true,\"health\":17},\"entries\":[{\"valueClass\":\"zero\",\"tick\":63},{\"valueClass\":\"positive\",\"tick\":101},{\"valueClass\":\"zero\",\"tick\":105}],\"damage\":[{\"tick\":98,\"target\":\"amc:target\",\"damage\":3}]}"
+      ]
+    }
+  ]
+}

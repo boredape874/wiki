@@ -19,6 +19,7 @@ Sound is made of four layers.
 - **Sound events** (short names): An in-game occurrence that groups one or more files. The same file can be in several events (`mob.drowned.sim` and `random.swim` share `sounds/random/swim1`).
 - **Category**: A classification by which the engine decides which channel to play a sound on (weather is a child of ambient), and it is tied to the volume sliders in the settings.
 - **Distance**: Attenuation is controlled with `min_distance` and `max_distance`. The defaults are a minimum of 1.0 m and a maximum of 10,000 m. `volume` also acts as a range, "playback is attempted only within this distance", not just as intensity, and by default the listener must be within 16 blocks of the sound source.
+- **Music changes**: `fade` in `player.playMusic` lowers the current track over that time, then starts the new track at full level. The two do not overlap `{measured}`(Windows 1.26.71.1, 2026-12-16).
 
 The structure of every vanilla sound can be referenced in bedrock-samples `resource_pack/sounds`.
 
@@ -58,12 +59,12 @@ If you put several entries in the `sounds` array, one is chosen at random when p
 | --- | --- |
 | `category` | Top-level key. `block`, `bottle`, `bucket`, `hostile`, `music`, `neutral`, `player`, `record`, `ui`, `weather`. `ui` ignores the range limit |
 | `min_distance` | Attenuation starts after this distance. Default 0.0. It must be a float (for example `1.0`), otherwise it is ignored |
-| `max_distance` | It is quietest after this distance. Must be a float |
+| `max_distance` | It is quietest after this distance. Must be a float. With `128.0` on a disc event the jukebox is heard up to about 128 blocks, and without it the disc is silent at 64 blocks `{measured}`(Windows 1.26.71.1, 2026-12-16) |
 | `name` | (object entry) File path. Example: `sounds/music/game/creative/creative1` |
 | `stream` | Limits the number of simultaneous plays and reads in pieces without loading everything into memory. Good for performance in worlds with many sounds |
 | `volume` | 0.0~1.0, default 1.0. It cannot be made louder than the encoded one. Another explanation says values above 1.0 work in custom resource packs |
 | `pitch` | Positive. 2.3 plays 2.3 times faster and higher. Default 1.0 |
-| `is3D` | If true, directional. Default true. Ignored for `music` and `ui`. Stereo only when false |
+| `is3D` | If true, directional. Default true. Ignored for `music` and `ui`. Stereo only when false. With false on a disc event the level is the same 300 blocks away `{measured}`(Windows 1.26.71.1, 2026-12-16) |
 | `interruptible` | Default true |
 | `weight` | Integer. Relative probability of being chosen from the list (10 and 2 give 83.3% to 16.7%). Default 1 |
 | `subtitle` | Localization key shown in the subtitles (Closed Captions) |

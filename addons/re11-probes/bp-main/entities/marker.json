@@ -1,0 +1,56 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "re11:marker",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "properties": {
+        "re11:pose": {
+          "type": "enum",
+          "values": [
+            "idle",
+            "roll"
+          ],
+          "default": "idle",
+          "client_sync": true
+        },
+        "re11:blend": {
+          "type": "int",
+          "range": [
+            0,
+            80
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "re11:mask": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "re11:use_blend": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.2,
+        "height": 0.2
+      },
+      "minecraft:physics": {},
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:persistent": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      }
+    }
+  }
+}

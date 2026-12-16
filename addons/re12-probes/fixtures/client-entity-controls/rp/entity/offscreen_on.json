@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:offscreen_on",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/blue"
+      },
+      "geometry": {
+        "default": "geometry.cec.offscreen_on"
+      },
+      "render_controllers": [
+        "controller.render.cec_offscreen_on"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      },
+      "animations": {
+        "emit": "animation.cec.offscreen_on.emit"
+      },
+      "scripts": {
+        "animate": [
+          "emit"
+        ],
+        "should_update_bones_and_effects_offscreen": true
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "cac:step",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "layer0": "textures/cac/palette"
+      },
+      "geometry": {
+        "default": "geometry.cac.step"
+      },
+      "render_controllers": [
+        "controller.render.cac_step"
+      ],
+      "animations": {
+        "pose": "animation.cac.step"
+      },
+      "scripts": {
+        "initialize": [
+          "v.property = 0;",
+          "v.property_last = 0;",
+          "v.property_max = 0;",
+          "v.clock = 0;",
+          "v.clock_last = 0;",
+          "v.clock_max = 0;"
+        ],
+        "pre_animation": [
+          "v.property = q.property('cac:smooth') == v.property_last ? v.property + 1 : 0;",
+          "v.property_last = q.property('cac:smooth');",
+          "v.property_max = math.max(v.property_max, v.property);",
+          "v.clock = q.life_time == v.clock_last ? v.clock + 1 : 0;",
+          "v.clock_last = q.life_time;",
+          "v.clock_max = math.max(v.clock_max, v.clock);"
+        ],
+        "animate": [
+          "pose"
+        ]
+      }
+    }
+  }
+}

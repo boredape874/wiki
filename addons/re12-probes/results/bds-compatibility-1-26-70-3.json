@@ -1,0 +1,729 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.6.0",
+  "world": "One fresh flat Overworld per fixture group",
+  "normalShutdown": true,
+  "runs": [
+    {
+      "fixtures": [
+        "world-state/primary",
+        "world-state/peer"
+      ],
+      "entry": "scriptevent re12:state",
+      "rows": [
+        {
+          "name": "weatherStart",
+          "result": {
+            "mode": "default",
+            "tick": 2,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "command",
+          "result": {
+            "command": "weather clear 60",
+            "successCount": 1
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "default",
+            "index": 0,
+            "requested": "clear",
+            "commandTick": 2,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weather",
+          "result": {
+            "mode": "default",
+            "requested": "clear",
+            "getter": "undefined",
+            "queryCount": 1,
+            "observedTick": 4
+          }
+        },
+        {
+          "name": "command",
+          "result": {
+            "command": "weather rain 60",
+            "successCount": 1
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "default",
+            "index": 1,
+            "requested": "rain",
+            "commandTick": 4,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 4,
+            "dimension": "overworld",
+            "previous": "Clear",
+            "current": "Rain"
+          }
+        },
+        {
+          "name": "weather",
+          "result": {
+            "mode": "default",
+            "requested": "rain",
+            "getter": "undefined",
+            "queryCount": 1,
+            "observedTick": 6
+          }
+        },
+        {
+          "name": "command",
+          "result": {
+            "command": "weather thunder 60",
+            "successCount": 1
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "default",
+            "index": 2,
+            "requested": "thunder",
+            "commandTick": 6,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 6,
+            "dimension": "overworld",
+            "previous": "Rain",
+            "current": "Thunder"
+          }
+        },
+        {
+          "name": "weather",
+          "result": {
+            "mode": "default",
+            "requested": "thunder",
+            "getter": "undefined",
+            "queryCount": 1,
+            "observedTick": 8
+          }
+        },
+        {
+          "name": "command",
+          "result": {
+            "command": "weather clear 60",
+            "successCount": 1
+          }
+        },
+        {
+          "name": "weatherCommand",
+          "result": {
+            "mode": "default",
+            "index": 3,
+            "requested": "clear",
+            "commandTick": 8,
+            "durationSeconds": 60
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 8,
+            "dimension": "overworld",
+            "previous": "Thunder",
+            "current": "Clear"
+          }
+        },
+        {
+          "name": "weather",
+          "result": {
+            "mode": "default",
+            "requested": "clear",
+            "getter": "undefined",
+            "queryCount": 1,
+            "observedTick": 10
+          }
+        },
+        {
+          "name": "command",
+          "result": {
+            "command": "execute if score probe re12_state matches 1 run scoreboard players add probe re12_state 0",
+            "successCount": 1
+          }
+        },
+        {
+          "name": "command",
+          "result": {
+            "command": "execute if score probe re12_state matches 2 run scoreboard players add probe re12_state 0",
+            "successCount": 0
+          }
+        },
+        {
+          "name": "command",
+          "result": {
+            "command": "scoreboard players",
+            "error": "CommandError",
+            "message": "Error occurred with parsing command params: Syntax error: Unexpected \"\": at \"rd players>><<\"\n"
+          }
+        },
+        {
+          "name": "weatherChange",
+          "result": {
+            "tick": 68,
+            "dimension": "Overworld",
+            "previous": "Clear",
+            "current": "Thunder"
+          }
+        },
+        {
+          "name": "view",
+          "result": {
+            "yaw": 0,
+            "pitch": 0,
+            "view": {
+              "x": 8.742277657347586e-08,
+              "y": 0,
+              "z": 1
+            },
+            "horizontal": 1.0000000000000038,
+            "normalizedX": "8.742277657347553e-8",
+            "normalizedZ": "0.9999999999999962"
+          }
+        },
+        {
+          "name": "side",
+          "result": {
+            "yaw": 0,
+            "label": "left",
+            "dx": 1,
+            "dz": 2,
+            "radians": -0.4636475215780295
+          }
+        },
+        {
+          "name": "side",
+          "result": {
+            "yaw": 0,
+            "label": "right",
+            "dx": -1,
+            "dz": 2,
+            "radians": 0.46364769642358267
+          }
+        },
+        {
+          "name": "view",
+          "result": {
+            "yaw": 90,
+            "pitch": 0,
+            "view": {
+              "x": -1,
+              "y": 0,
+              "z": 8.742277657347586e-08
+            },
+            "horizontal": 1.0000000000000038,
+            "normalizedX": "-0.9999999999999962",
+            "normalizedZ": "8.742277657347553e-8"
+          }
+        },
+        {
+          "name": "side",
+          "result": {
+            "yaw": 90,
+            "label": "left",
+            "dx": -2,
+            "dz": 1,
+            "radians": -0.4636475215780295
+          }
+        },
+        {
+          "name": "side",
+          "result": {
+            "yaw": 90,
+            "label": "right",
+            "dx": -2,
+            "dz": -1,
+            "radians": 0.46364769642358267
+          }
+        },
+        {
+          "name": "view",
+          "result": {
+            "yaw": 0,
+            "pitch": 90,
+            "view": {
+              "x": 0,
+              "y": -1,
+              "z": 0
+            },
+            "horizontal": 0,
+            "normalizedX": "NaN",
+            "normalizedZ": "NaN"
+          }
+        },
+        {
+          "name": "view",
+          "result": {
+            "yaw": 0,
+            "pitch": -90,
+            "view": {
+              "x": -7.64274186065882e-15,
+              "y": 1,
+              "z": -8.742277657347586e-08
+            },
+            "horizontal": 8.742277657347619e-08,
+            "normalizedX": "-8.742277653736298e-8",
+            "normalizedZ": "-0.9999999999999962"
+          }
+        },
+        {
+          "name": "peer",
+          "result": {
+            "phase": "seed",
+            "value": "peer"
+          }
+        },
+        {
+          "name": "primaryBefore",
+          "result": {
+            "value": "primary"
+          }
+        },
+        {
+          "name": "primaryAfter",
+          "result": {
+            "present": false
+          }
+        },
+        {
+          "name": "peer",
+          "result": {
+            "phase": "read",
+            "value": "peer"
+          }
+        },
+        {
+          "name": "done",
+          "result": {}
+        }
+      ]
+    },
+    {
+      "fixtures": [
+        "raw-page-area"
+      ],
+      "entry": "scriptevent re12:raw_area",
+      "rows": [
+        {
+          "name": "preload",
+          "result": {
+            "x": 1216,
+            "preload": false,
+            "before": "undefined",
+            "added": {
+              "success": 1
+            },
+            "samples": [
+              [
+                0,
+                "undefined"
+              ],
+              [
+                2,
+                "undefined"
+              ],
+              [
+                40,
+                "minecraft:air"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "preload",
+          "result": {
+            "x": 1728,
+            "preload": true,
+            "before": "undefined",
+            "added": {
+              "success": 1
+            },
+            "samples": [
+              [
+                0,
+                "undefined"
+              ],
+              [
+                2,
+                "minecraft:air"
+              ],
+              [
+                40,
+                "minecraft:air"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "literal",
+            "n": 1,
+            "compactJsonBytes": 12,
+            "plainBytes": 1,
+            "raw": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "raw": {
+                  "text": "a"
+                }
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "a"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "literal",
+            "n": 230,
+            "compactJsonBytes": 241,
+            "plainBytes": 230,
+            "raw": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "raw": {
+                  "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "literal",
+            "n": 231,
+            "compactJsonBytes": 242,
+            "plainBytes": 231,
+            "raw": {
+              "reason": "ExceedsMaxPageLength",
+              "memory": {
+                "count": 0
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "nested",
+            "n": 1,
+            "compactJsonBytes": 26,
+            "plainBytes": 1,
+            "raw": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "raw": {
+                  "rawtext": [
+                    {
+                      "text": "a"
+                    }
+                  ]
+                }
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "a"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "nested",
+            "n": 216,
+            "compactJsonBytes": 241,
+            "plainBytes": 216,
+            "raw": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "raw": {
+                  "rawtext": [
+                    {
+                      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    }
+                  ]
+                }
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "nested",
+            "n": 217,
+            "compactJsonBytes": 242,
+            "plainBytes": 217,
+            "raw": {
+              "reason": "ExceedsMaxPageLength",
+              "memory": {
+                "count": 0
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "translation",
+            "n": 1,
+            "compactJsonBytes": 47,
+            "plainBytes": 5,
+            "raw": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "raw": {
+                  "translate": "chat.type.text",
+                  "with": [
+                    "A",
+                    "a"
+                  ]
+                }
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "<A> a"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "translation",
+            "n": 195,
+            "compactJsonBytes": 241,
+            "plainBytes": 199,
+            "raw": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "raw": {
+                  "translate": "chat.type.text",
+                  "with": [
+                    "A",
+                    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  ]
+                }
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "<A> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "book",
+          "result": {
+            "family": "translation",
+            "n": 196,
+            "compactJsonBytes": 242,
+            "plainBytes": 200,
+            "raw": {
+              "reason": "ExceedsMaxPageLength",
+              "memory": {
+                "count": 0
+              },
+              "slotEqual": true
+            },
+            "plain": {
+              "reason": null,
+              "memory": {
+                "count": 1,
+                "text": "<A> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "slotEqual": true
+            }
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 2,
+            "added": {
+              "success": 1
+            },
+            "total": 3
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 3,
+            "added": {
+              "success": 1
+            },
+            "total": 4
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 4,
+            "added": {
+              "success": 1
+            },
+            "total": 5
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 5,
+            "added": {
+              "success": 1
+            },
+            "total": 6
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 6,
+            "added": {
+              "success": 1
+            },
+            "total": 7
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 7,
+            "added": {
+              "success": 1
+            },
+            "total": 8
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 8,
+            "added": {
+              "success": 1
+            },
+            "total": 9
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 9,
+            "added": {
+              "success": 1
+            },
+            "total": 10
+          }
+        },
+        {
+          "name": "area_limit",
+          "result": {
+            "previous": 10,
+            "added": {
+              "success": 0
+            },
+            "total": 10
+          }
+        },
+        {
+          "name": "retry",
+          "result": {
+            "removed": 1,
+            "added": {
+              "success": 1
+            },
+            "total": 10
+          }
+        }
+      ]
+    }
+  ]
+}

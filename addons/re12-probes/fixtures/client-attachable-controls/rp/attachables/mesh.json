@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "cac:mesh",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "layer0": "textures/cac/shape"
+      },
+      "geometry": {
+        "default": "geometry.cac.mesh"
+      },
+      "render_controllers": [
+        "controller.render.cac_mesh"
+      ]
+    }
+  }
+}

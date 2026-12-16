@@ -1,0 +1,116 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "etc:sensor",
+      "is_summonable": true,
+      "properties": {
+        "etc:seen": {
+          "type": "bool",
+          "default": false
+        },
+        "etc:empty": {
+          "type": "bool",
+          "default": false
+        },
+        "etc:occupied": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:entity_sensor": {
+        "subsensors": [
+          {
+            "range": [
+              3,
+              3
+            ],
+            "minimum_count": 1,
+            "event_filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "etc_probe_target"
+                }
+              ]
+            },
+            "event": "etc:seen"
+          },
+          {
+            "range": [
+              3,
+              3
+            ],
+            "minimum_count": 1,
+            "event_filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "etc_probe_target"
+                },
+                {
+                  "test": "all_slots_empty",
+                  "subject": "other",
+                  "operator": "equals",
+                  "value": "hand"
+                }
+              ]
+            },
+            "event": "etc:empty"
+          },
+          {
+            "range": [
+              3,
+              3
+            ],
+            "minimum_count": 1,
+            "event_filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "etc_probe_target"
+                },
+                {
+                  "test": "all_slots_empty",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "hand"
+                }
+              ]
+            },
+            "event": "etc:occupied"
+          }
+        ]
+      }
+    },
+    "events": {
+      "etc:seen": {
+        "set_property": {
+          "etc:seen": true
+        }
+      },
+      "etc:empty": {
+        "set_property": {
+          "etc:empty": true
+        }
+      },
+      "etc:occupied": {
+        "set_property": {
+          "etc:occupied": true
+        }
+      }
+    }
+  }
+}

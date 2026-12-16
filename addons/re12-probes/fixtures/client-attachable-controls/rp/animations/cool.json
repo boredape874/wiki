@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cac.cool": {
+      "loop": true,
+      "bones": {
+        "bar0": {
+          "scale": [
+            1,
+            "q.cooldown_time_remaining('cac_free') / 10",
+            1
+          ]
+        },
+        "bar1": {
+          "scale": [
+            1,
+            "q.cooldown_time_remaining / 10",
+            1
+          ]
+        },
+        "bar2": {
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

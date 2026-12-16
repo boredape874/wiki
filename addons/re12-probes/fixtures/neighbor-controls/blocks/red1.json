@@ -1,0 +1,14 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "re12:neighbor_red1"
+    },
+    "components": {
+      "minecraft:redstone_consumer": {
+        "min_power": 1
+      },
+      "re12:signal": {}
+    }
+  }
+}

@@ -1,0 +1,550 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "score-command-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "timing": {
+            "rows": [
+              {
+                "input": 0,
+                "method": "flat",
+                "millis": 5,
+                "before": 2,
+                "after": 2,
+                "selected": 0,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 0,
+                "method": "tree",
+                "millis": 1,
+                "before": 3,
+                "after": 3,
+                "selected": 0,
+                "visits": 11,
+                "success": 1
+              },
+              {
+                "input": 1,
+                "method": "tree",
+                "millis": 0,
+                "before": 4,
+                "after": 4,
+                "selected": 1,
+                "visits": 11,
+                "success": 1
+              },
+              {
+                "input": 1,
+                "method": "flat",
+                "millis": 4,
+                "before": 5,
+                "after": 5,
+                "selected": 1,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 499,
+                "method": "flat",
+                "millis": 4,
+                "before": 6,
+                "after": 6,
+                "selected": 499,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 499,
+                "method": "tree",
+                "millis": 0,
+                "before": 7,
+                "after": 7,
+                "selected": 499,
+                "visits": 10,
+                "success": 1
+              },
+              {
+                "input": 500,
+                "method": "tree",
+                "millis": 0,
+                "before": 8,
+                "after": 8,
+                "selected": 500,
+                "visits": 11,
+                "success": 1
+              },
+              {
+                "input": 500,
+                "method": "flat",
+                "millis": 4,
+                "before": 9,
+                "after": 9,
+                "selected": 500,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 998,
+                "method": "flat",
+                "millis": 4,
+                "before": 10,
+                "after": 10,
+                "selected": 998,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 998,
+                "method": "tree",
+                "millis": 0,
+                "before": 11,
+                "after": 11,
+                "selected": 998,
+                "visits": 11,
+                "success": 1
+              },
+              {
+                "input": 999,
+                "method": "tree",
+                "millis": 0,
+                "before": 12,
+                "after": 12,
+                "selected": 999,
+                "visits": 10,
+                "success": 1
+              },
+              {
+                "input": 999,
+                "method": "flat",
+                "millis": 5,
+                "before": 13,
+                "after": 13,
+                "selected": 999,
+                "visits": 1,
+                "success": 1
+              }
+            ],
+            "marker": "DONE"
+          },
+          "coordinates": {
+            "rows": [
+              {
+                "input": 0,
+                "actual": 0,
+                "method": "round",
+                "scaled": 0,
+                "integer": 0,
+                "read": 0,
+                "expected": 0,
+                "offset": 0
+              },
+              {
+                "input": 0,
+                "actual": 0,
+                "method": "trunc",
+                "scaled": 0,
+                "integer": 0,
+                "read": 0,
+                "expected": 0,
+                "offset": 0
+              },
+              {
+                "input": -12345.678,
+                "actual": -12345.677734375,
+                "method": "round",
+                "scaled": -12345677.734375,
+                "integer": -12345678,
+                "read": -12345678,
+                "expected": -12345678,
+                "offset": 0
+              },
+              {
+                "input": -12345.678,
+                "actual": -12345.677734375,
+                "method": "trunc",
+                "scaled": -12345677.734375,
+                "integer": -12345677,
+                "read": -12345677,
+                "expected": -12345678,
+                "offset": 1
+              },
+              {
+                "input": 12345.678,
+                "actual": 12345.677734375,
+                "method": "round",
+                "scaled": 12345677.734375,
+                "integer": 12345678,
+                "read": 12345678,
+                "expected": 12345678,
+                "offset": 0
+              },
+              {
+                "input": 12345.678,
+                "actual": 12345.677734375,
+                "method": "trunc",
+                "scaled": 12345677.734375,
+                "integer": 12345677,
+                "read": 12345677,
+                "expected": 12345678,
+                "offset": -1
+              },
+              {
+                "input": 0,
+                "actual": 0,
+                "method": "round",
+                "scaled": 0,
+                "integer": 0,
+                "read": 0,
+                "expected": 0,
+                "offset": 0
+              },
+              {
+                "input": 0,
+                "actual": 0,
+                "method": "trunc",
+                "scaled": 0,
+                "integer": 0,
+                "read": 0,
+                "expected": 0,
+                "offset": 0
+              }
+            ],
+            "marker": "DONE"
+          },
+          "subtract": {
+            "rows": [
+              {
+                "left": 8,
+                "right": 5,
+                "success": 1,
+                "result": 3,
+                "rightAfter": 5
+              },
+              {
+                "left": 8,
+                "right": 0,
+                "success": 1,
+                "result": 8,
+                "rightAfter": 0
+              },
+              {
+                "left": 8,
+                "right": -5,
+                "success": 1,
+                "result": 13,
+                "rightAfter": -5
+              },
+              {
+                "left": -8,
+                "right": 5,
+                "success": 1,
+                "result": -13,
+                "rightAfter": 5
+              },
+              {
+                "left": -8,
+                "right": 0,
+                "success": 1,
+                "result": -8,
+                "rightAfter": 0
+              },
+              {
+                "left": -8,
+                "right": -5,
+                "success": 1,
+                "result": -3,
+                "rightAfter": -5
+              }
+            ],
+            "marker": "DONE"
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:39:50:350 INFO] Pack Stack - [00] Score Command Controls (id: cc84ab74-4f4a-466a-89fe-ce9790dcc17a, version: 1.0.0) @ behavior_packs/sq70-1-b23cc573"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "score-command-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "timing": {
+            "rows": [
+              {
+                "input": 0,
+                "method": "flat",
+                "millis": 3,
+                "before": 2,
+                "after": 2,
+                "selected": 0,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 0,
+                "method": "tree",
+                "millis": 0,
+                "before": 3,
+                "after": 3,
+                "selected": 0,
+                "visits": 11,
+                "success": 1
+              },
+              {
+                "input": 1,
+                "method": "tree",
+                "millis": 0,
+                "before": 4,
+                "after": 4,
+                "selected": 1,
+                "visits": 11,
+                "success": 1
+              },
+              {
+                "input": 1,
+                "method": "flat",
+                "millis": 3,
+                "before": 5,
+                "after": 5,
+                "selected": 1,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 499,
+                "method": "flat",
+                "millis": 3,
+                "before": 6,
+                "after": 6,
+                "selected": 499,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 499,
+                "method": "tree",
+                "millis": 0,
+                "before": 7,
+                "after": 7,
+                "selected": 499,
+                "visits": 10,
+                "success": 1
+              },
+              {
+                "input": 500,
+                "method": "tree",
+                "millis": 0,
+                "before": 8,
+                "after": 8,
+                "selected": 500,
+                "visits": 11,
+                "success": 1
+              },
+              {
+                "input": 500,
+                "method": "flat",
+                "millis": 3,
+                "before": 9,
+                "after": 9,
+                "selected": 500,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 998,
+                "method": "flat",
+                "millis": 4,
+                "before": 10,
+                "after": 10,
+                "selected": 998,
+                "visits": 1,
+                "success": 1
+              },
+              {
+                "input": 998,
+                "method": "tree",
+                "millis": 0,
+                "before": 11,
+                "after": 11,
+                "selected": 998,
+                "visits": 11,
+                "success": 1
+              },
+              {
+                "input": 999,
+                "method": "tree",
+                "millis": 1,
+                "before": 12,
+                "after": 12,
+                "selected": 999,
+                "visits": 10,
+                "success": 1
+              },
+              {
+                "input": 999,
+                "method": "flat",
+                "millis": 3,
+                "before": 13,
+                "after": 13,
+                "selected": 999,
+                "visits": 1,
+                "success": 1
+              }
+            ],
+            "marker": "DONE"
+          },
+          "coordinates": {
+            "rows": [
+              {
+                "input": 0,
+                "actual": 0,
+                "method": "round",
+                "scaled": 0,
+                "integer": 0,
+                "read": 0,
+                "expected": 0,
+                "offset": 0
+              },
+              {
+                "input": 0,
+                "actual": 0,
+                "method": "trunc",
+                "scaled": 0,
+                "integer": 0,
+                "read": 0,
+                "expected": 0,
+                "offset": 0
+              },
+              {
+                "input": -12345.678,
+                "actual": -12345.677734375,
+                "method": "round",
+                "scaled": -12345677.734375,
+                "integer": -12345678,
+                "read": -12345678,
+                "expected": -12345678,
+                "offset": 0
+              },
+              {
+                "input": -12345.678,
+                "actual": -12345.677734375,
+                "method": "trunc",
+                "scaled": -12345677.734375,
+                "integer": -12345677,
+                "read": -12345677,
+                "expected": -12345678,
+                "offset": 1
+              },
+              {
+                "input": 12345.678,
+                "actual": 12345.677734375,
+                "method": "round",
+                "scaled": 12345677.734375,
+                "integer": 12345678,
+                "read": 12345678,
+                "expected": 12345678,
+                "offset": 0
+              },
+              {
+                "input": 12345.678,
+                "actual": 12345.677734375,
+                "method": "trunc",
+                "scaled": 12345677.734375,
+                "integer": 12345677,
+                "read": 12345677,
+                "expected": 12345678,
+                "offset": -1
+              },
+              {
+                "input": 0,
+                "actual": 0,
+                "method": "round",
+                "scaled": 0,
+                "integer": 0,
+                "read": 0,
+                "expected": 0,
+                "offset": 0
+              },
+              {
+                "input": 0,
+                "actual": 0,
+                "method": "trunc",
+                "scaled": 0,
+                "integer": 0,
+                "read": 0,
+                "expected": 0,
+                "offset": 0
+              }
+            ],
+            "marker": "DONE"
+          },
+          "subtract": {
+            "rows": [
+              {
+                "left": 8,
+                "right": 5,
+                "success": 1,
+                "result": 3,
+                "rightAfter": 5
+              },
+              {
+                "left": 8,
+                "right": 0,
+                "success": 1,
+                "result": 8,
+                "rightAfter": 0
+              },
+              {
+                "left": 8,
+                "right": -5,
+                "success": 1,
+                "result": 13,
+                "rightAfter": -5
+              },
+              {
+                "left": -8,
+                "right": 5,
+                "success": 1,
+                "result": -13,
+                "rightAfter": 5
+              },
+              {
+                "left": -8,
+                "right": 0,
+                "success": 1,
+                "result": -8,
+                "rightAfter": 0
+              },
+              {
+                "left": -8,
+                "right": -5,
+                "success": 1,
+                "result": -3,
+                "rightAfter": -5
+              }
+            ],
+            "marker": "DONE"
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:39:59:164 INFO] Pack Stack - [00] Score Command Controls (id: cc84ab74-4f4a-466a-89fe-ce9790dcc17a, version: 1.0.0) @ behavior_packs/sq70-1-b23cc573"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

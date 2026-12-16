@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BDS Roundtrip Controls",
+    "description": "BDS Roundtrip Controls",
+    "uuid": "7188dac6-d364-494f-8209-e6d2940b3874",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "ab4e8c3b-11af-4be4-b006-b3f6fc805f0e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "eeca315b-10c9-47c7-a764-7562229d6f65",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "bds-three-controls",
+      "rows": {
+        "source": "Server",
+        "origin": {
+          "x": 0,
+          "y": 200,
+          "z": 0
+        },
+        "cases": {
+          "damage": {
+            "rows": [
+              {
+                "attributed": true,
+                "applied": true,
+                "sensor": {
+                  "self": 11,
+                  "other": 0
+                },
+                "attacker": {
+                  "self": 0,
+                  "other": 37
+                }
+              },
+              {
+                "attributed": false,
+                "applied": true,
+                "sensor": {
+                  "self": 11,
+                  "other": 0
+                },
+                "attacker": {
+                  "self": 0,
+                  "other": 0
+                }
+              }
+            ],
+            "marker": "DONE"
+          },
+          "branch": {
+            "rows": [
+              {
+                "input": 0,
+                "method": "flat",
+                "selected": 0,
+                "visits": 1,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 0,
+                "method": "tree",
+                "selected": 0,
+                "visits": 11,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 32
+              },
+              {
+                "input": 1,
+                "method": "flat",
+                "selected": 1,
+                "visits": 1,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 1,
+                "method": "tree",
+                "selected": 1,
+                "visits": 11,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 32
+              },
+              {
+                "input": 499,
+                "method": "flat",
+                "selected": 499,
+                "visits": 1,
+                "depth": 9,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 499,
+                "method": "tree",
+                "selected": 499,
+                "visits": 10,
+                "depth": 9,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 29
+              },
+              {
+                "input": 500,
+                "method": "flat",
+                "selected": 500,
+                "visits": 1,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 500,
+                "method": "tree",
+                "selected": 500,
+                "visits": 11,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 32
+              },
+              {
+                "input": 998,
+                "method": "flat",
+                "selected": 998,
+                "visits": 1,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 998,
+                "method": "tree",
+                "selected": 998,
+                "visits": 11,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 32
+              },
+              {
+                "input": 999,
+                "method": "flat",
+                "selected": 999,
+                "visits": 1,
+                "depth": 9,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 999,
+                "method": "tree",
+                "selected": 999,
+                "visits": 10,
+                "depth": 9,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 29
+              }
+            ],
+            "marker": "DONE"
+          },
+          "yaw": {
+            "rows": [
+              {
+                "requested": 0,
+                "location": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": 0,
+                "normal": true,
+                "wrap": false,
+                "split": false
+              },
+              {
+                "requested": -178,
+                "location": {
+                  "x": 4.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": -178,
+                "normal": true,
+                "wrap": false,
+                "split": false
+              },
+              {
+                "requested": 178,
+                "location": {
+                  "x": 6.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": 178,
+                "normal": true,
+                "wrap": false,
+                "split": false
+              },
+              {
+                "requested": -179,
+                "location": {
+                  "x": 8.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": -179,
+                "normal": false,
+                "wrap": true,
+                "split": true
+              },
+              {
+                "requested": 179,
+                "location": {
+                  "x": 10.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": 179,
+                "normal": false,
+                "wrap": true,
+                "split": true
+              },
+              {
+                "requested": -180,
+                "location": {
+                  "x": 12.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": -180,
+                "normal": false,
+                "wrap": true,
+                "split": true
+              },
+              {
+                "requested": 180,
+                "location": {
+                  "x": 14.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": -180,
+                "normal": false,
+                "wrap": true,
+                "split": true
+              },
+              {
+                "errors": []
+              }
+            ],
+            "marker": "DONE"
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:14:56:772 INFO] Pack Stack - [00] BDS Three Controls (id: 816c4341-318b-4bcf-9554-096833295e81, version: 1.0.0) @ behavior_packs/btc70-1-437f0fe7"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "bds-three-controls",
+      "rows": {
+        "source": "Server",
+        "origin": {
+          "x": 0,
+          "y": 200,
+          "z": 0
+        },
+        "cases": {
+          "damage": {
+            "rows": [
+              {
+                "attributed": true,
+                "applied": true,
+                "sensor": {
+                  "self": 11,
+                  "other": 0
+                },
+                "attacker": {
+                  "self": 0,
+                  "other": 37
+                }
+              },
+              {
+                "attributed": false,
+                "applied": true,
+                "sensor": {
+                  "self": 11,
+                  "other": 0
+                },
+                "attacker": {
+                  "self": 0,
+                  "other": 0
+                }
+              }
+            ],
+            "marker": "DONE"
+          },
+          "branch": {
+            "rows": [
+              {
+                "input": 0,
+                "method": "flat",
+                "selected": 0,
+                "visits": 1,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 0,
+                "method": "tree",
+                "selected": 0,
+                "visits": 11,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 32
+              },
+              {
+                "input": 1,
+                "method": "flat",
+                "selected": 1,
+                "visits": 1,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 1,
+                "method": "tree",
+                "selected": 1,
+                "visits": 11,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 32
+              },
+              {
+                "input": 499,
+                "method": "flat",
+                "selected": 499,
+                "visits": 1,
+                "depth": 9,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 499,
+                "method": "tree",
+                "selected": 499,
+                "visits": 10,
+                "depth": 9,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 29
+              },
+              {
+                "input": 500,
+                "method": "flat",
+                "selected": 500,
+                "visits": 1,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 500,
+                "method": "tree",
+                "selected": 500,
+                "visits": 11,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 32
+              },
+              {
+                "input": 998,
+                "method": "flat",
+                "selected": 998,
+                "visits": 1,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 998,
+                "method": "tree",
+                "selected": 998,
+                "visits": 11,
+                "depth": 10,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 32
+              },
+              {
+                "input": 999,
+                "method": "flat",
+                "selected": 999,
+                "visits": 1,
+                "depth": 9,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 1001
+              },
+              {
+                "input": 999,
+                "method": "tree",
+                "selected": 999,
+                "visits": 10,
+                "depth": 9,
+                "limit": 10000,
+                "valid": true,
+                "sourceLines": 29
+              }
+            ],
+            "marker": "DONE"
+          },
+          "yaw": {
+            "rows": [
+              {
+                "requested": 0,
+                "location": {
+                  "x": 2.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": 0,
+                "normal": true,
+                "wrap": false,
+                "split": false
+              },
+              {
+                "requested": -178,
+                "location": {
+                  "x": 4.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": -178,
+                "normal": true,
+                "wrap": false,
+                "split": false
+              },
+              {
+                "requested": 178,
+                "location": {
+                  "x": 6.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": 178,
+                "normal": true,
+                "wrap": false,
+                "split": false
+              },
+              {
+                "requested": -179,
+                "location": {
+                  "x": 8.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": -179,
+                "normal": false,
+                "wrap": true,
+                "split": true
+              },
+              {
+                "requested": 179,
+                "location": {
+                  "x": 10.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": 179,
+                "normal": false,
+                "wrap": true,
+                "split": true
+              },
+              {
+                "requested": -180,
+                "location": {
+                  "x": 12.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": -180,
+                "normal": false,
+                "wrap": true,
+                "split": true
+              },
+              {
+                "requested": 180,
+                "location": {
+                  "x": 14.5,
+                  "y": 200,
+                  "z": 9.5
+                },
+                "actual": -180,
+                "normal": false,
+                "wrap": true,
+                "split": true
+              },
+              {
+                "errors": []
+              }
+            ],
+            "marker": "DONE"
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:15:04:638 INFO] Pack Stack - [00] BDS Three Controls (id: 816c4341-318b-4bcf-9554-096833295e81, version: 1.0.0) @ behavior_packs/btc70-1-437f0fe7"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "csk:keeps",
+      "materials": {
+        "default": "armor"
+      },
+      "textures": {
+        "default": "textures/csk/belt"
+      },
+      "geometry": {
+        "default": "geometry.csk.belt"
+      },
+      "render_controllers": [
+        "controller.render.armor"
+      ]
+    }
+  }
+}

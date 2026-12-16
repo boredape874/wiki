@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cvc:hangul",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cvc/orange"
+      },
+      "geometry": {
+        "default": "geometry.cvc.hangul"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "pose": "animation.cvc.hangul"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      }
+    }
+  }
+}

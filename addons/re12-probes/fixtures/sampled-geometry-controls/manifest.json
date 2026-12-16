@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sampled Geometry Controls",
+    "description": "Controls for MoLang clamping and triangle voxel coverage",
+    "uuid": "936e7320-157f-4da4-a8e8-9625dd3f71a8",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "9bb6221e-9c50-41f6-b952-5c7509a707ce",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "2384e4d4-94cc-46d4-b354-014cbe3885e0",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

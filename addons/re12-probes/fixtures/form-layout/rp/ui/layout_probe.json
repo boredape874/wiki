@@ -1,0 +1,1518 @@
+{
+  "namespace": "re12_layout",
+  "router": {
+    "type": "collection_panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "factory": {
+      "name": "re12_layout_factory",
+      "control_ids": {
+        "layout": "@re12_layout.panel"
+      }
+    },
+    "property_bag": {
+      "#RE12 Layout Probe": [
+        "layout"
+      ]
+    },
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('#' + #title_text)",
+        "target_property_name": "#collection_length"
+      }
+    ]
+  },
+  "panel": {
+    "type": "panel",
+    "size": [
+      272,
+      188
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 20,
+    "controls": [
+      {
+        "backdrop": {
+          "type": "image",
+          "texture": "textures/ui/Black",
+          "size": [
+            272,
+            188
+          ],
+          "layer": 2,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "ready": {
+          "type": "label",
+          "text": "LAYOUT READY / ESC",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            5
+          ]
+        }
+      },
+      {
+        "clip_label": {
+          "type": "label",
+          "text": "CLIP / down above, up below",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            18
+          ]
+        }
+      },
+      {
+        "width_label": {
+          "type": "label",
+          "text": "WIDTH / x=.5 / false above, true below",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            84
+          ]
+        }
+      },
+      {
+        "offset_label": {
+          "type": "label",
+          "text": "OFFSET / false left, true right",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            126
+          ]
+        }
+      },
+      {
+        "ratio_down_0": {
+          "type": "label",
+          "text": "0",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            31,
+            36
+          ]
+        }
+      },
+      {
+        "frame_down_0": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            17,
+            20
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            32
+          ],
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      {
+        "fill_down_0": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            13,
+            16
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            14,
+            34
+          ],
+          "clip_direction": "down",
+          "clip_ratio": 0
+        }
+      },
+      {
+        "ratio_down_1": {
+          "type": "label",
+          "text": "0.25",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            95,
+            36
+          ]
+        }
+      },
+      {
+        "frame_down_1": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            17,
+            20
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            76,
+            32
+          ],
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      {
+        "fill_down_1": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            13,
+            16
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            78,
+            34
+          ],
+          "clip_direction": "down",
+          "clip_ratio": 0.25
+        }
+      },
+      {
+        "ratio_down_2": {
+          "type": "label",
+          "text": "0.75",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            159,
+            36
+          ]
+        }
+      },
+      {
+        "frame_down_2": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            17,
+            20
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            140,
+            32
+          ],
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      {
+        "fill_down_2": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            13,
+            16
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            142,
+            34
+          ],
+          "clip_direction": "down",
+          "clip_ratio": 0.75
+        }
+      },
+      {
+        "ratio_down_3": {
+          "type": "label",
+          "text": "1",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            223,
+            36
+          ]
+        }
+      },
+      {
+        "frame_down_3": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            17,
+            20
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            204,
+            32
+          ],
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      {
+        "fill_down_3": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            13,
+            16
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            206,
+            34
+          ],
+          "clip_direction": "down",
+          "clip_ratio": 1
+        }
+      },
+      {
+        "ratio_up_0": {
+          "type": "label",
+          "text": "0",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            31,
+            60
+          ]
+        }
+      },
+      {
+        "frame_up_0": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            17,
+            20
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            56
+          ],
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      {
+        "fill_up_0": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            13,
+            16
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            14,
+            58
+          ],
+          "clip_direction": "up",
+          "clip_ratio": 0
+        }
+      },
+      {
+        "ratio_up_1": {
+          "type": "label",
+          "text": "0.25",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            95,
+            60
+          ]
+        }
+      },
+      {
+        "frame_up_1": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            17,
+            20
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            76,
+            56
+          ],
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      {
+        "fill_up_1": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            13,
+            16
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            78,
+            58
+          ],
+          "clip_direction": "up",
+          "clip_ratio": 0.25
+        }
+      },
+      {
+        "ratio_up_2": {
+          "type": "label",
+          "text": "0.75",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            159,
+            60
+          ]
+        }
+      },
+      {
+        "frame_up_2": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            17,
+            20
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            140,
+            56
+          ],
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      {
+        "fill_up_2": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            13,
+            16
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            142,
+            58
+          ],
+          "clip_direction": "up",
+          "clip_ratio": 0.75
+        }
+      },
+      {
+        "ratio_up_3": {
+          "type": "label",
+          "text": "1",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            223,
+            60
+          ]
+        }
+      },
+      {
+        "frame_up_3": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            17,
+            20
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            204,
+            56
+          ],
+          "color": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      {
+        "fill_up_3": {
+          "type": "image",
+          "texture": "textures/blocks/emerald_block",
+          "size": [
+            13,
+            16
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            206,
+            58
+          ],
+          "clip_direction": "up",
+          "clip_ratio": 1
+        }
+      },
+      {
+        "width_0": {
+          "type": "panel",
+          "size": [
+            100,
+            9
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            98
+          ],
+          "controls": [
+            {
+              "background": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  9
+                ],
+                "layer": 3,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "color": [
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            },
+            {
+              "input_slot": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "collection_name": "form_buttons",
+                "size": [
+                  100,
+                  9
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "re12_layout_data_width_0": {
+                      "type": "panel",
+                      "size": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 2,
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#v",
+                          "binding_condition": "always"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "sample": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  5
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  2
+                ],
+                "use_anchored_offset": false,
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#v - '0.') * .1)",
+                    "target_property_name": "#size_binding_x",
+                    "binding_condition": "always",
+                    "source_control_name": "re12_layout_data_width_0",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "midpoint": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  1,
+                  9
+                ],
+                "layer": 5,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  50,
+                  0
+                ],
+                "color": [
+                  1,
+                  0.35,
+                  0.15
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "offset_input_0_0": {
+          "type": "label",
+          "text": "0",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            114,
+            146
+          ]
+        }
+      },
+      {
+        "offset_0_0": {
+          "type": "panel",
+          "size": [
+            100,
+            9
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            146
+          ],
+          "controls": [
+            {
+              "background": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  9
+                ],
+                "layer": 3,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "color": [
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            },
+            {
+              "input_slot": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "collection_name": "form_buttons",
+                "size": [
+                  100,
+                  9
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "re12_layout_data_offset_0_0": {
+                      "type": "panel",
+                      "size": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#v",
+                          "binding_condition": "always"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "sample": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  5,
+                  5
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  2
+                ],
+                "use_anchored_offset": false,
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#v - '0.') * .1)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always",
+                    "source_control_name": "re12_layout_data_offset_0_0",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "midpoint": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  1,
+                  9
+                ],
+                "layer": 5,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  50,
+                  0
+                ],
+                "color": [
+                  1,
+                  0.35,
+                  0.15
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "offset_input_0_1": {
+          "type": "label",
+          "text": ".1",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            114,
+            161
+          ]
+        }
+      },
+      {
+        "offset_0_1": {
+          "type": "panel",
+          "size": [
+            100,
+            9
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            161
+          ],
+          "controls": [
+            {
+              "background": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  9
+                ],
+                "layer": 3,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "color": [
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            },
+            {
+              "input_slot": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "collection_name": "form_buttons",
+                "size": [
+                  100,
+                  9
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "re12_layout_data_offset_0_1": {
+                      "type": "panel",
+                      "size": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 1,
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#v",
+                          "binding_condition": "always"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "sample": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  5,
+                  5
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  2
+                ],
+                "use_anchored_offset": false,
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#v - '0.') * .1)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always",
+                    "source_control_name": "re12_layout_data_offset_0_1",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "midpoint": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  1,
+                  9
+                ],
+                "layer": 5,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  50,
+                  0
+                ],
+                "color": [
+                  1,
+                  0.35,
+                  0.15
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "width_1": {
+          "type": "panel",
+          "size": [
+            100,
+            9
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            110
+          ],
+          "controls": [
+            {
+              "background": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  9
+                ],
+                "layer": 3,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "color": [
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            },
+            {
+              "input_slot": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "collection_name": "form_buttons",
+                "size": [
+                  100,
+                  9
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "re12_layout_data_width_1": {
+                      "type": "panel",
+                      "size": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 2,
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#v",
+                          "binding_condition": "always"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "sample": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  10,
+                  5
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  2
+                ],
+                "use_anchored_offset": true,
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#v - '0.') * .1)",
+                    "target_property_name": "#size_binding_x",
+                    "binding_condition": "always",
+                    "source_control_name": "re12_layout_data_width_1",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "midpoint": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  1,
+                  9
+                ],
+                "layer": 5,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  50,
+                  0
+                ],
+                "color": [
+                  1,
+                  0.35,
+                  0.15
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "offset_input_1_0": {
+          "type": "label",
+          "text": "0",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            244,
+            146
+          ]
+        }
+      },
+      {
+        "offset_1_0": {
+          "type": "panel",
+          "size": [
+            100,
+            9
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            142,
+            146
+          ],
+          "controls": [
+            {
+              "background": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  9
+                ],
+                "layer": 3,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "color": [
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            },
+            {
+              "input_slot": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "collection_name": "form_buttons",
+                "size": [
+                  100,
+                  9
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "re12_layout_data_offset_1_0": {
+                      "type": "panel",
+                      "size": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#v",
+                          "binding_condition": "always"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "sample": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  5,
+                  5
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  2
+                ],
+                "use_anchored_offset": true,
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#v - '0.') * .1)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always",
+                    "source_control_name": "re12_layout_data_offset_1_0",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "midpoint": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  1,
+                  9
+                ],
+                "layer": 5,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  50,
+                  0
+                ],
+                "color": [
+                  1,
+                  0.35,
+                  0.15
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "offset_input_1_1": {
+          "type": "label",
+          "text": ".1",
+          "localize": false,
+          "size": [
+            "default",
+            10
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            244,
+            161
+          ]
+        }
+      },
+      {
+        "offset_1_1": {
+          "type": "panel",
+          "size": [
+            100,
+            9
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            142,
+            161
+          ],
+          "controls": [
+            {
+              "background": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  100,
+                  9
+                ],
+                "layer": 3,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "color": [
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            },
+            {
+              "input_slot": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "collection_name": "form_buttons",
+                "size": [
+                  100,
+                  9
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "re12_layout_data_offset_1_1": {
+                      "type": "panel",
+                      "size": [
+                        0,
+                        0
+                      ],
+                      "collection_index": 1,
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#v",
+                          "binding_condition": "always"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "sample": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  5,
+                  5
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  2
+                ],
+                "use_anchored_offset": true,
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#v - '0.') * .1)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always",
+                    "source_control_name": "re12_layout_data_offset_1_1",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "midpoint": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "size": [
+                  1,
+                  9
+                ],
+                "layer": 5,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  50,
+                  0
+                ],
+                "color": [
+                  1,
+                  0.35,
+                  0.15
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

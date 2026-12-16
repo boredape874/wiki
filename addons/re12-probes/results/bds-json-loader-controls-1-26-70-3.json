@@ -1,0 +1,116 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "json-loader-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "material": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "id": "jsoncheck:material_control",
+                "resolved": "jsoncheck:material_control",
+                "actual": "jsoncheck:material_control",
+                "restored": "minecraft:air"
+              },
+              {
+                "id": "jsoncheck:material_oak",
+                "resolved": "jsoncheck:material_oak",
+                "actual": "jsoncheck:material_oak",
+                "restored": "minecraft:air"
+              }
+            ]
+          },
+          "placer": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "id": "jsoncheck:placer_control",
+                "registered": true,
+                "actual": "jsoncheck:placer_control",
+                "amount": 1,
+                "componentIds": [
+                  "minecraft:block_dynamic_properties"
+                ]
+              },
+              {
+                "id": "jsoncheck:placer_restricted",
+                "registered": true,
+                "actual": "jsoncheck:placer_restricted",
+                "amount": 1,
+                "componentIds": [
+                  "minecraft:block_dynamic_properties"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:46:26:039 INFO] Pack Stack - [00] JSON Loader Controls (id: 7bc07cde-dfce-4d5c-93b5-935ae3545426, version: 1.0.0) @ behavior_packs/jlc70-1-82d8f70d"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "json-loader-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "material": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "id": "jsoncheck:material_control",
+                "resolved": "jsoncheck:material_control",
+                "actual": "jsoncheck:material_control",
+                "restored": "minecraft:air"
+              },
+              {
+                "id": "jsoncheck:material_oak",
+                "resolved": "jsoncheck:material_oak",
+                "actual": "jsoncheck:material_oak",
+                "restored": "minecraft:air"
+              }
+            ]
+          },
+          "placer": {
+            "marker": "DONE",
+            "rows": [
+              {
+                "id": "jsoncheck:placer_control",
+                "registered": true,
+                "actual": "jsoncheck:placer_control",
+                "amount": 1,
+                "componentIds": [
+                  "minecraft:block_dynamic_properties"
+                ]
+              },
+              {
+                "id": "jsoncheck:placer_restricted",
+                "registered": true,
+                "actual": "jsoncheck:placer_restricted",
+                "amount": 1,
+                "componentIds": [
+                  "minecraft:block_dynamic_properties"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:46:32:296 INFO] Pack Stack - [00] JSON Loader Controls (id: 7bc07cde-dfce-4d5c-93b5-935ae3545426, version: 1.0.0) @ behavior_packs/jlc70-1-82d8f70d"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

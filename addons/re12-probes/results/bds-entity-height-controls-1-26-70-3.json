@@ -1,0 +1,790 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.6.0",
+  "initialAbortedRuns": [
+    {
+      "fixture": "entity-height-controls",
+      "modern": false,
+      "rows": null,
+      "proof": [
+        "[2026-12-15 20:22:51:059 INFO] Pack Stack - [00] Entity Height Controls (id: bbcc661a-1a4c-4186-befd-4ba79be2f24c, version: 1.0.0) @ behavior_packs/entityheight70-1-50353e11"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:22:59:037 WARN] [Scripting] RE12_ERROR InvalidEntityError: Failed to call function 'remove' due to Entity being invalid (has the Entity been removed?)."
+      ]
+    },
+    {
+      "fixture": "entity-height-controls",
+      "modern": false,
+      "rows": null,
+      "proof": [
+        "[2026-12-15 20:23:00:265 INFO] Pack Stack - [00] Entity Height Controls (id: bbcc661a-1a4c-4186-befd-4ba79be2f24c, version: 1.0.0) @ behavior_packs/entityheight70-1-50353e11"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:23:08:251 WARN] [Scripting] RE12_ERROR InvalidEntityError: Failed to call function 'remove' due to Entity being invalid (has the Entity been removed?)."
+      ]
+    }
+  ],
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "entity-height-controls",
+      "rows": {
+        "rows": [
+          {
+            "name": "empty",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": []
+              },
+              {
+                "offset": 1.5,
+                "types": []
+              },
+              {
+                "offset": 8.5,
+                "types": []
+              },
+              {
+                "offset": 9.5,
+                "types": []
+              },
+              {
+                "offset": 23.5,
+                "types": []
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 202.6536407470703,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 185.72071838378906,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 180,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 180,
+                  "z": 8.5
+                }
+              }
+            ]
+          },
+          {
+            "name": "base",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": [
+                  "ehc:base"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "types": []
+              },
+              {
+                "offset": 8.5,
+                "types": []
+              },
+              {
+                "offset": 9.5,
+                "types": []
+              },
+              {
+                "offset": 23.5,
+                "types": []
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 202.6536407470703,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 185.72071838378906,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 181,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 181,
+                  "z": 8.5
+                }
+              }
+            ]
+          },
+          {
+            "name": "scaled",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": [
+                  "ehc:scaled"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "types": [
+                  "ehc:scaled"
+                ]
+              },
+              {
+                "offset": 8.5,
+                "types": [
+                  "ehc:scaled"
+                ]
+              },
+              {
+                "offset": 9.5,
+                "types": []
+              },
+              {
+                "offset": 23.5,
+                "types": []
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 202.6536407470703,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 189,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 189,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 189,
+                  "z": 8.5
+                }
+              }
+            ]
+          },
+          {
+            "name": "scaled_without_flag",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": [
+                  "ehc:scaled_without_flag"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "types": [
+                  "ehc:scaled_without_flag"
+                ]
+              },
+              {
+                "offset": 8.5,
+                "types": [
+                  "ehc:scaled_without_flag"
+                ]
+              },
+              {
+                "offset": 9.5,
+                "types": []
+              },
+              {
+                "offset": 23.5,
+                "types": []
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 202.6536407470703,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 185.72071838378906,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 180,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 180,
+                  "z": 8.5
+                }
+              }
+            ]
+          },
+          {
+            "name": "tall",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 8.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 9.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 23.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 204,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 204,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 204,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 204,
+                  "z": 8.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:23:25:475 INFO] Pack Stack - [00] Entity Height Controls (id: bbcc661a-1a4c-4186-befd-4ba79be2f24c, version: 1.0.1) @ behavior_packs/entityheight70-1-a6b44be9"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "entity-height-controls",
+      "rows": {
+        "rows": [
+          {
+            "name": "empty",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": []
+              },
+              {
+                "offset": 1.5,
+                "types": []
+              },
+              {
+                "offset": 8.5,
+                "types": []
+              },
+              {
+                "offset": 9.5,
+                "types": []
+              },
+              {
+                "offset": 23.5,
+                "types": []
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 202.6536407470703,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 185.72071838378906,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 180,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 180,
+                  "z": 8.5
+                }
+              }
+            ]
+          },
+          {
+            "name": "base",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": [
+                  "ehc:base"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "types": []
+              },
+              {
+                "offset": 8.5,
+                "types": []
+              },
+              {
+                "offset": 9.5,
+                "types": []
+              },
+              {
+                "offset": 23.5,
+                "types": []
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 202.6536407470703,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 185.72071838378906,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 181,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 181,
+                  "z": 8.5
+                }
+              }
+            ]
+          },
+          {
+            "name": "scaled",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": [
+                  "ehc:scaled"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "types": [
+                  "ehc:scaled"
+                ]
+              },
+              {
+                "offset": 8.5,
+                "types": [
+                  "ehc:scaled"
+                ]
+              },
+              {
+                "offset": 9.5,
+                "types": []
+              },
+              {
+                "offset": 23.5,
+                "types": []
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 202.6536407470703,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 189,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 189,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 189,
+                  "z": 8.5
+                }
+              }
+            ]
+          },
+          {
+            "name": "scaled_without_flag",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": [
+                  "ehc:scaled_without_flag"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "types": [
+                  "ehc:scaled_without_flag"
+                ]
+              },
+              {
+                "offset": 8.5,
+                "types": [
+                  "ehc:scaled_without_flag"
+                ]
+              },
+              {
+                "offset": 9.5,
+                "types": []
+              },
+              {
+                "offset": 23.5,
+                "types": []
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 202.6536407470703,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 185.72071838378906,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 180,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 180,
+                  "z": 8.5
+                }
+              }
+            ]
+          },
+          {
+            "name": "tall",
+            "rays": [
+              {
+                "offset": 0.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 8.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 9.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 23.5,
+                "types": [
+                  "ehc:tall"
+                ]
+              },
+              {
+                "offset": 24.5,
+                "types": []
+              }
+            ],
+            "start": {
+              "x": 8.5,
+              "y": 206,
+              "z": 8.5
+            },
+            "samples": [
+              {
+                "tick": 10,
+                "location": {
+                  "x": 8.5,
+                  "y": 204,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 25,
+                "location": {
+                  "x": 8.5,
+                  "y": 204,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 45,
+                "location": {
+                  "x": 8.5,
+                  "y": 204,
+                  "z": 8.5
+                }
+              },
+              {
+                "tick": 65,
+                "location": {
+                  "x": 8.5,
+                  "y": 204,
+                  "z": 8.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:23:47:669 INFO] Pack Stack - [00] Entity Height Controls (id: bbcc661a-1a4c-4186-befd-4ba79be2f24c, version: 1.0.1) @ behavior_packs/entityheight70-1-a6b44be9"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:block": {
+    "description": {
+      "identifier": "cbc:parts",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "cbc:low": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "cbc:high": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.cbc.parts",
+        "bone_visibility": {
+          "part0": "math.mod(math.floor(q.block_state('cbc:low') / 1), 2) == 1",
+          "part1": "math.mod(math.floor(q.block_state('cbc:low') / 2), 2) == 1",
+          "part2": "math.mod(math.floor(q.block_state('cbc:low') / 4), 2) == 1",
+          "part3": "math.mod(math.floor(q.block_state('cbc:low') / 8), 2) == 1",
+          "part4": "math.mod(math.floor(q.block_state('cbc:high') / 1), 2) == 1",
+          "part5": "math.mod(math.floor(q.block_state('cbc:high') / 2), 2) == 1",
+          "part6": "math.mod(math.floor(q.block_state('cbc:high') / 4), 2) == 1",
+          "part7": "math.mod(math.floor(q.block_state('cbc:high') / 8), 2) == 1"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "cbc_arrow",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

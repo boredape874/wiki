@@ -1,0 +1,309 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "rtc:props_32",
+      "is_summonable": true,
+      "properties": {
+        "rtc:p0": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 0,
+          "client_sync": false
+        },
+        "rtc:p1": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 1,
+          "client_sync": false
+        },
+        "rtc:p2": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 2,
+          "client_sync": false
+        },
+        "rtc:p3": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 3,
+          "client_sync": false
+        },
+        "rtc:p4": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 4,
+          "client_sync": false
+        },
+        "rtc:p5": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 5,
+          "client_sync": false
+        },
+        "rtc:p6": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 6,
+          "client_sync": false
+        },
+        "rtc:p7": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 7,
+          "client_sync": false
+        },
+        "rtc:p8": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 8,
+          "client_sync": false
+        },
+        "rtc:p9": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 9,
+          "client_sync": false
+        },
+        "rtc:p10": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 10,
+          "client_sync": false
+        },
+        "rtc:p11": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 11,
+          "client_sync": false
+        },
+        "rtc:p12": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 12,
+          "client_sync": false
+        },
+        "rtc:p13": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 13,
+          "client_sync": false
+        },
+        "rtc:p14": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 14,
+          "client_sync": false
+        },
+        "rtc:p15": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 15,
+          "client_sync": false
+        },
+        "rtc:p16": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 16,
+          "client_sync": false
+        },
+        "rtc:p17": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 17,
+          "client_sync": false
+        },
+        "rtc:p18": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 18,
+          "client_sync": false
+        },
+        "rtc:p19": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 19,
+          "client_sync": false
+        },
+        "rtc:p20": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 20,
+          "client_sync": false
+        },
+        "rtc:p21": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 21,
+          "client_sync": false
+        },
+        "rtc:p22": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 22,
+          "client_sync": false
+        },
+        "rtc:p23": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 23,
+          "client_sync": false
+        },
+        "rtc:p24": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 24,
+          "client_sync": false
+        },
+        "rtc:p25": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 25,
+          "client_sync": false
+        },
+        "rtc:p26": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 26,
+          "client_sync": false
+        },
+        "rtc:p27": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 27,
+          "client_sync": false
+        },
+        "rtc:p28": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 28,
+          "client_sync": false
+        },
+        "rtc:p29": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 29,
+          "client_sync": false
+        },
+        "rtc:p30": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 30,
+          "client_sync": false
+        },
+        "rtc:p31": {
+          "type": "int",
+          "range": [
+            0,
+            262143
+          ],
+          "default": 31,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    }
+  }
+}

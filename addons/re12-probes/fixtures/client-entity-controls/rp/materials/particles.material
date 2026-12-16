@@ -1,0 +1,103 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "cec_alpha:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "cec_add:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "One",
+      "blendDst": "One"
+    },
+    "cec_multiply:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "Zero"
+    },
+    "cec_opaque:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "One",
+      "blendDst": "Zero"
+    },
+    "cec_exclude:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "OneMinusDestColor",
+      "blendDst": "OneMinusSrcColor"
+    },
+    "cec_multiply_twice:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "SourceColor"
+    },
+    "cec_add_alpha:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "SourceAlpha",
+      "blendDst": "One"
+    },
+    "cec_premultiplied:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "One",
+      "blendDst": "OneMinusSrcAlpha"
+    },
+    "cec_zero_source_color:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "SourceColor"
+    },
+    "cec_dest_color_one:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "One"
+    },
+    "cec_zero_one:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "Zero",
+      "blendDst": "One"
+    },
+    "cec_dest_alpha_zero:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "OneMinusDestAlpha",
+      "blendDst": "Zero"
+    },
+    "cec_unknown_one:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "NoSuchFactor",
+      "blendDst": "One"
+    },
+    "cec_unknown_zero:particles_blend": {
+      "+states": [
+        "Blending"
+      ],
+      "blendSrc": "NoSuchFactor",
+      "blendDst": "Zero"
+    }
+  }
+}

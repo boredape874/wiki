@@ -1,0 +1,406 @@
+{
+  "server": "Windows BDS 1.26.65.1",
+  "api": "2.6.0",
+  "rows": [
+    {
+      "name": "preload",
+      "result": {
+        "x": 1216,
+        "preload": false,
+        "before": "undefined",
+        "added": {
+          "success": 1
+        },
+        "samples": [
+          [
+            0,
+            "undefined"
+          ],
+          [
+            2,
+            "undefined"
+          ],
+          [
+            40,
+            "minecraft:air"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "preload",
+      "result": {
+        "x": 1728,
+        "preload": true,
+        "before": "undefined",
+        "added": {
+          "success": 1
+        },
+        "samples": [
+          [
+            0,
+            "undefined"
+          ],
+          [
+            2,
+            "undefined"
+          ],
+          [
+            40,
+            "minecraft:air"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "literal",
+        "n": 1,
+        "compactJsonBytes": 12,
+        "plainBytes": 1,
+        "raw": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "raw": {
+              "text": "a"
+            }
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "a"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "literal",
+        "n": 230,
+        "compactJsonBytes": 241,
+        "plainBytes": 230,
+        "raw": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "raw": {
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "literal",
+        "n": 231,
+        "compactJsonBytes": 242,
+        "plainBytes": 231,
+        "raw": {
+          "reason": "ExceedsMaxPageLength",
+          "memory": {
+            "count": 0
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "nested",
+        "n": 1,
+        "compactJsonBytes": 26,
+        "plainBytes": 1,
+        "raw": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "raw": {
+              "rawtext": [
+                {
+                  "text": "a"
+                }
+              ]
+            }
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "a"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "nested",
+        "n": 216,
+        "compactJsonBytes": 241,
+        "plainBytes": 216,
+        "raw": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "raw": {
+              "rawtext": [
+                {
+                  "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            }
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "nested",
+        "n": 217,
+        "compactJsonBytes": 242,
+        "plainBytes": 217,
+        "raw": {
+          "reason": "ExceedsMaxPageLength",
+          "memory": {
+            "count": 0
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "translation",
+        "n": 1,
+        "compactJsonBytes": 47,
+        "plainBytes": 5,
+        "raw": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "raw": {
+              "translate": "chat.type.text",
+              "with": [
+                "A",
+                "a"
+              ]
+            }
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "<A> a"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "translation",
+        "n": 195,
+        "compactJsonBytes": 241,
+        "plainBytes": 199,
+        "raw": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "raw": {
+              "translate": "chat.type.text",
+              "with": [
+                "A",
+                "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "<A> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "book",
+      "result": {
+        "family": "translation",
+        "n": 196,
+        "compactJsonBytes": 242,
+        "plainBytes": 200,
+        "raw": {
+          "reason": "ExceedsMaxPageLength",
+          "memory": {
+            "count": 0
+          },
+          "slotEqual": true
+        },
+        "plain": {
+          "reason": null,
+          "memory": {
+            "count": 1,
+            "text": "<A> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "slotEqual": true
+        }
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 2,
+        "added": {
+          "success": 1
+        },
+        "total": 3
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 3,
+        "added": {
+          "success": 1
+        },
+        "total": 4
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 4,
+        "added": {
+          "success": 1
+        },
+        "total": 5
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 5,
+        "added": {
+          "success": 1
+        },
+        "total": 6
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 6,
+        "added": {
+          "success": 1
+        },
+        "total": 7
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 7,
+        "added": {
+          "success": 1
+        },
+        "total": 8
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 8,
+        "added": {
+          "success": 1
+        },
+        "total": 9
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 9,
+        "added": {
+          "success": 1
+        },
+        "total": 10
+      }
+    },
+    {
+      "name": "area_limit",
+      "result": {
+        "previous": 10,
+        "added": {
+          "success": 0
+        },
+        "total": 10
+      }
+    },
+    {
+      "name": "retry",
+      "result": {
+        "removed": 1,
+        "added": {
+          "success": 1
+        },
+        "total": 10
+      }
+    }
+  ]
+}

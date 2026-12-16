@@ -1,0 +1,206 @@
+{
+  "server": "Windows BDS 1.26.65.1",
+  "serverAPI": "2.6.0",
+  "gameTest": "1.0.0-beta",
+  "clients": 0,
+  "diagnostics": [
+    "WARN] [Scripting] Component 're12:unregistered' was not registered in script but used on a block",
+    "ERROR] [Blocks] Block custom component subscribed to 'onRedstoneUpdate' but the block 're12:no_consumer' is missing the 'minecraft:redstone_consumer' component. Add the 'minecraft:redstone_consumer' component to the block to use the event"
+  ],
+  "events": [
+    {
+      "phase": "base",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 0
+    },
+    {
+      "phase": "base",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 15
+    },
+    {
+      "phase": "base",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 0
+    },
+    {
+      "phase": "base",
+      "kind": "request",
+      "alternate": false,
+      "accepted": true
+    },
+    {
+      "phase": "base",
+      "kind": "break",
+      "name": "root",
+      "previous": false,
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "base",
+      "kind": "settled",
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 0
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "variant",
+      "powerLevel": 0
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 15
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "variant",
+      "powerLevel": 15
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 0
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "variant",
+      "powerLevel": 0
+    },
+    {
+      "phase": "variant",
+      "kind": "request",
+      "alternate": true,
+      "accepted": true
+    },
+    {
+      "phase": "variant",
+      "kind": "break",
+      "name": "root",
+      "previous": true,
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "variant",
+      "kind": "break",
+      "name": "variant",
+      "previous": true,
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "variant",
+      "kind": "settled",
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 0
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "variant",
+      "powerLevel": 0
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 15
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "variant",
+      "powerLevel": 15
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 0
+    },
+    {
+      "phase": "variant",
+      "kind": "power",
+      "name": "variant",
+      "powerLevel": 0
+    },
+    {
+      "phase": "variant",
+      "kind": "request",
+      "alternate": true,
+      "accepted": true
+    },
+    {
+      "phase": "variant",
+      "kind": "break",
+      "name": "root",
+      "previous": true,
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "variant",
+      "kind": "break",
+      "name": "variant",
+      "previous": true,
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "variant",
+      "kind": "settled",
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "base",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 0
+    },
+    {
+      "phase": "base",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 15
+    },
+    {
+      "phase": "base",
+      "kind": "power",
+      "name": "root",
+      "powerLevel": 0
+    },
+    {
+      "phase": "base",
+      "kind": "request",
+      "alternate": false,
+      "accepted": true
+    },
+    {
+      "phase": "base",
+      "kind": "break",
+      "name": "root",
+      "previous": false,
+      "current": "minecraft:air"
+    },
+    {
+      "phase": "base",
+      "kind": "settled",
+      "current": "minecraft:air"
+    }
+  ]
+}

@@ -198,9 +198,9 @@ Basis: COL-14, COL-16, HOST-29, MOD-07, ANI-13, BND-15
     "type": "panel", "size": [ "100%", "100%c" ],
     "controls": [ { "line": { "type": "panel", "size": [ "100%", 14 ],
       "controls": [ { "msg": { "type": "label", "size": [ "100%", 12 ], "text": "#msg", "localize": false,
-        "bindings": [ { "binding_type": "view", "source_property_name": "(#text - 'myhud:c:')", "target_property_name": "#msg" } ] } } ],
+        "bindings": [ { "binding_type": "view", "source_property_name": "(('@' + #text) - '@myhud:c:')", "target_property_name": "#msg" } ] } } ],
       "bindings": [
-        { "binding_type": "view", "source_property_name": "(not ((#text - 'myhud:c:') = #text))", "target_property_name": "#visible" } ] } } ]
+        { "binding_type": "view", "source_property_name": "(not ((('@' + #text) - '@myhud:c:') = ('@' + #text)))", "target_property_name": "#visible" } ] } } ]
   }
 }
 ```
@@ -211,7 +211,7 @@ world.sendMessage("myhud:c:Achievement unlocked");     // Sending to chat stacks
 
 Step explanation
 1. My `chat_item_factory` creates lines from the same data as vanilla chat, and `max_children_size` is the count limit. Hidden ordinary messages also use this limit (COL-16).
-2. One line (`chat_toast`) shows only when it has the prefix `myhud:c:`, and otherwise takes no place in the stack.
+2. One line (`chat_toast`) shows only when it has the prefix `myhud:c:`, and otherwise takes no place in the stack. The `'@'` in front of `#text` is there because player chat starts with `<name>`. Subtracting directly from a text that starts with `<` gives 0, so all player chat would match. Comparing with `'@myhud:c:'` matches only the start of the line, so a player who types the prefix does not match `{measured}`(Windows 1.26.71.1, 2026-12-16)([record](../design/json-ui-claims.mdx#613-chat-lines-tooltips-scroll-bars-form-transitions-delimiter-splits-brarchive)).
 3. To hide my messages in the original chat, put the same hiding binding in two places: `messages_text` of `chat_screen.json` and the HUD `chat_grid_item` (HOST-29).
 4. When disappearing, shrinking the height to 0 with a `size` animation pulls the stack up. Giving the last animation `"destroy_at_end": "chat_grid_item"` removes the line (ANI-14). This file omits the animation.
 

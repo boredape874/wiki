@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client sound controls BP",
+    "uuid": "e2c70b5d-8f13-4b96-a4d7-19c3f05e6b71",
+    "description": "Music fades, swing sounds, and jukebox distance",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e2c70b5d-8f13-4b96-a4d7-19c3f05e6b72",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "e2c70b5d-8f13-4b96-a4d7-19c3f05e6b73",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    },
+    {
+      "uuid": "e2c70b5d-8f13-4b96-a4d7-19c3f05e6b74",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

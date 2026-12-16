@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cyan Grip Control RP",
+    "description": "Creative Lab solid hand control",
+    "uuid": "a29c4cf7-bd69-44ea-905a-1cb5357be4b7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "61bc9eca-aacf-4e2e-9aa9-9a261a756392",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

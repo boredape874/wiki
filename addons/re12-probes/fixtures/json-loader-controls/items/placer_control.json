@@ -1,0 +1,14 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "jsoncheck:placer_control"
+    },
+    "components": {
+      "minecraft:icon": "dirt",
+      "minecraft:block_placer": {
+        "block": "minecraft:dirt"
+      }
+    }
+  }
+}

@@ -1,0 +1,716 @@
+{
+  "version": "1.26.65.1",
+  "api": "2.6.0",
+  "runs": [
+    {
+      "run": 1,
+      "rows": {
+        "minecraft:air": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          }
+        ],
+        "minecraft:stone": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "minecraft:stone",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.125,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "minecraft:stone",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.5,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "minecraft:stone",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.875,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          }
+        ],
+        "re12:ray_full": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_full",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.125,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_full",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.5,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_full",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.875,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          }
+        ],
+        "re12:ray_split": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_split",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.125,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_split",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.5,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_split",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.875,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          }
+        ],
+        "re12:ray_select": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_select",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.875,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "rows": {
+        "minecraft:air": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          }
+        ],
+        "minecraft:stone": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "minecraft:stone",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.125,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "minecraft:stone",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.5,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "minecraft:stone",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.875,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          }
+        ],
+        "re12:ray_full": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_full",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.125,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_full",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.5,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_full",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.875,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          }
+        ],
+        "re12:ray_split": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_split",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.125,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_split",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.5,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_split",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.875,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          }
+        ],
+        "re12:ray_select": [
+          {
+            "origin": {
+              "x": 3.125,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          },
+          {
+            "origin": {
+              "x": 3.5,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": null
+          },
+          {
+            "origin": {
+              "x": 3.875,
+              "y": 200.5,
+              "z": 1.5
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "maxDistance": 4,
+            "hit": {
+              "type": "re12:ray_select",
+              "block": {
+                "x": 3,
+                "y": 200,
+                "z": 4
+              },
+              "face": "North",
+              "faceLocation": {
+                "x": 0.875,
+                "y": 0.5,
+                "z": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

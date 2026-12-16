@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "bscheck:part_facing",
+      "states": {
+        "bscheck:bank": [
+          0,
+          1,
+          2
+        ],
+        "bscheck:index": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bscheck:facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:light_emission": 0
+    }
+  }
+}

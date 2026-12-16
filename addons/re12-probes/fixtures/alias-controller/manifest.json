@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BP Controller Alias Probe",
+    "description": "Console probe for MoLang variable aliases",
+    "uuid": "3869a4c8-8c63-4298-8276-13f133138aa5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "959639e0-0245-4cd0-a80a-f8eb61c5c789",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "09238fa4-18f5-4373-a05b-2778ccf69dd0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "gametestApi": "1.0.0-beta",
+  "experiments": [
+    "gametest"
+  ],
+  "entry": "scriptevent xp:run",
+  "world": "Fresh flat Overworld per run",
+  "player": "Simulated player, Survival",
+  "fixture": "player-experience-controls",
+  "runs": [
+    {
+      "rows": [
+        {
+          "kind": "levels",
+          "rows": [
+            {
+              "level": 0,
+              "total": 0,
+              "formula": 0,
+              "needed": 7
+            },
+            {
+              "level": 1,
+              "total": 7,
+              "formula": 7,
+              "needed": 9
+            },
+            {
+              "level": 2,
+              "total": 16,
+              "formula": 16,
+              "needed": 11
+            },
+            {
+              "level": 3,
+              "total": 27,
+              "formula": 27,
+              "needed": 13
+            },
+            {
+              "level": 4,
+              "total": 40,
+              "formula": 40,
+              "needed": 15
+            },
+            {
+              "level": 5,
+              "total": 55,
+              "formula": 55,
+              "needed": 17
+            },
+            {
+              "level": 6,
+              "total": 72,
+              "formula": 72,
+              "needed": 19
+            },
+            {
+              "level": 7,
+              "total": 91,
+              "formula": 91,
+              "needed": 21
+            },
+            {
+              "level": 8,
+              "total": 112,
+              "formula": 112,
+              "needed": 23
+            },
+            {
+              "level": 9,
+              "total": 135,
+              "formula": 135,
+              "needed": 25
+            },
+            {
+              "level": 10,
+              "total": 160,
+              "formula": 160,
+              "needed": 27
+            },
+            {
+              "level": 11,
+              "total": 187,
+              "formula": 187,
+              "needed": 29
+            },
+            {
+              "level": 12,
+              "total": 216,
+              "formula": 216,
+              "needed": 31
+            },
+            {
+              "level": 13,
+              "total": 247,
+              "formula": 247,
+              "needed": 33
+            },
+            {
+              "level": 14,
+              "total": 280,
+              "formula": 280,
+              "needed": 35
+            },
+            {
+              "level": 15,
+              "total": 315,
+              "formula": 315,
+              "needed": 37
+            },
+            {
+              "level": 16,
+              "total": 352,
+              "formula": 352,
+              "needed": 42
+            },
+            {
+              "level": 17,
+              "total": 394,
+              "formula": 394,
+              "needed": 47
+            },
+            {
+              "level": 18,
+              "total": 441,
+              "formula": 441,
+              "needed": 52
+            },
+            {
+              "level": 19,
+              "total": 493,
+              "formula": 493,
+              "needed": 57
+            },
+            {
+              "level": 20,
+              "total": 550,
+              "formula": 550,
+              "needed": 62
+            },
+            {
+              "level": 21,
+              "total": 612,
+              "formula": 612,
+              "needed": 67
+            },
+            {
+              "level": 22,
+              "total": 679,
+              "formula": 679,
+              "needed": 72
+            },
+            {
+              "level": 23,
+              "total": 751,
+              "formula": 751,
+              "needed": 77
+            },
+            {
+              "level": 24,
+              "total": 828,
+              "formula": 828,
+              "needed": 82
+            },
+            {
+              "level": 25,
+              "total": 910,
+              "formula": 910,
+              "needed": 87
+            },
+            {
+              "level": 26,
+              "total": 997,
+              "formula": 997,
+              "needed": 92
+            },
+            {
+              "level": 27,
+              "total": 1089,
+              "formula": 1089,
+              "needed": 97
+            },
+            {
+              "level": 28,
+              "total": 1186,
+              "formula": 1186,
+              "needed": 102
+            },
+            {
+              "level": 29,
+              "total": 1288,
+              "formula": 1288,
+              "needed": 107
+            },
+            {
+              "level": 30,
+              "total": 1395,
+              "formula": 1395,
+              "needed": 112
+            },
+            {
+              "level": 31,
+              "total": 1507,
+              "formula": 1507,
+              "needed": 121
+            },
+            {
+              "level": 32,
+              "total": 1628,
+              "formula": 1628,
+              "needed": 130
+            },
+            {
+              "level": 33,
+              "total": 1758,
+              "formula": 1758,
+              "needed": 139
+            },
+            {
+              "level": 34,
+              "total": 1897,
+              "formula": 1897,
+              "needed": 148
+            },
+            {
+              "level": 35,
+              "total": 2045,
+              "formula": 2045,
+              "needed": 157
+            },
+            {
+              "level": 36,
+              "total": 2202,
+              "formula": 2202,
+              "needed": 166
+            },
+            {
+              "level": 37,
+              "total": 2368,
+              "formula": 2368,
+              "needed": 175
+            },
+            {
+              "level": 38,
+              "total": 2543,
+              "formula": 2543,
+              "needed": 184
+            },
+            {
+              "level": 39,
+              "total": 2727,
+              "formula": 2727,
+              "needed": 193
+            },
+            {
+              "level": 40,
+              "total": 2920,
+              "formula": 2920,
+              "needed": 202
+            }
+          ]
+        },
+        {
+          "kind": "points",
+          "rows": [
+            {
+              "amount": 1,
+              "level": 0,
+              "earned": 1,
+              "needed": 7,
+              "total": 1
+            },
+            {
+              "amount": 6,
+              "level": 0,
+              "earned": 6,
+              "needed": 7,
+              "total": 6
+            },
+            {
+              "amount": 7,
+              "level": 1,
+              "earned": 0,
+              "needed": 9,
+              "total": 7
+            },
+            {
+              "amount": 8,
+              "level": 1,
+              "earned": 1,
+              "needed": 9,
+              "total": 8
+            },
+            {
+              "amount": 100,
+              "level": 7,
+              "earned": 9,
+              "needed": 21,
+              "total": 100
+            },
+            {
+              "amount": 352,
+              "level": 16,
+              "earned": 0,
+              "needed": 42,
+              "total": 352
+            },
+            {
+              "amount": 353,
+              "level": 16,
+              "earned": 1,
+              "needed": 42,
+              "total": 353
+            },
+            {
+              "amount": 1507,
+              "level": 31,
+              "earned": 0,
+              "needed": 121,
+              "total": 1507
+            },
+            {
+              "amount": 1508,
+              "level": 31,
+              "earned": 1,
+              "needed": 121,
+              "total": 1508
+            },
+            {
+              "amount": 2000,
+              "level": 34,
+              "earned": 103,
+              "needed": 148,
+              "total": 2000
+            }
+          ]
+        },
+        {
+          "kind": "change",
+          "amount": 3,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 68,
+          "after": {
+            "level": 5,
+            "earned": 13,
+            "needed": 17,
+            "total": 68
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -3,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 62,
+          "after": {
+            "level": 5,
+            "earned": 7,
+            "needed": 17,
+            "total": 62
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -10,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 55,
+          "after": {
+            "level": 5,
+            "earned": 0,
+            "needed": 17,
+            "total": 55
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -11,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 55,
+          "after": {
+            "level": 5,
+            "earned": 0,
+            "needed": 17,
+            "total": 55
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -1000,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 55,
+          "after": {
+            "level": 5,
+            "earned": 0,
+            "needed": 17,
+            "total": 55
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -5,
+          "before": {
+            "level": 0,
+            "earned": 3,
+            "needed": 7,
+            "total": 3
+          },
+          "returned": 0,
+          "after": {
+            "level": 0,
+            "earned": 0,
+            "needed": 7,
+            "total": 0
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -1,
+          "before": {
+            "level": 20,
+            "earned": 0,
+            "needed": 62,
+            "total": 550
+          },
+          "returned": 550,
+          "after": {
+            "level": 20,
+            "earned": 0,
+            "needed": 62,
+            "total": 550
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "kind": "levels",
+          "rows": [
+            {
+              "level": 0,
+              "total": 0,
+              "formula": 0,
+              "needed": 7
+            },
+            {
+              "level": 1,
+              "total": 7,
+              "formula": 7,
+              "needed": 9
+            },
+            {
+              "level": 2,
+              "total": 16,
+              "formula": 16,
+              "needed": 11
+            },
+            {
+              "level": 3,
+              "total": 27,
+              "formula": 27,
+              "needed": 13
+            },
+            {
+              "level": 4,
+              "total": 40,
+              "formula": 40,
+              "needed": 15
+            },
+            {
+              "level": 5,
+              "total": 55,
+              "formula": 55,
+              "needed": 17
+            },
+            {
+              "level": 6,
+              "total": 72,
+              "formula": 72,
+              "needed": 19
+            },
+            {
+              "level": 7,
+              "total": 91,
+              "formula": 91,
+              "needed": 21
+            },
+            {
+              "level": 8,
+              "total": 112,
+              "formula": 112,
+              "needed": 23
+            },
+            {
+              "level": 9,
+              "total": 135,
+              "formula": 135,
+              "needed": 25
+            },
+            {
+              "level": 10,
+              "total": 160,
+              "formula": 160,
+              "needed": 27
+            },
+            {
+              "level": 11,
+              "total": 187,
+              "formula": 187,
+              "needed": 29
+            },
+            {
+              "level": 12,
+              "total": 216,
+              "formula": 216,
+              "needed": 31
+            },
+            {
+              "level": 13,
+              "total": 247,
+              "formula": 247,
+              "needed": 33
+            },
+            {
+              "level": 14,
+              "total": 280,
+              "formula": 280,
+              "needed": 35
+            },
+            {
+              "level": 15,
+              "total": 315,
+              "formula": 315,
+              "needed": 37
+            },
+            {
+              "level": 16,
+              "total": 352,
+              "formula": 352,
+              "needed": 42
+            },
+            {
+              "level": 17,
+              "total": 394,
+              "formula": 394,
+              "needed": 47
+            },
+            {
+              "level": 18,
+              "total": 441,
+              "formula": 441,
+              "needed": 52
+            },
+            {
+              "level": 19,
+              "total": 493,
+              "formula": 493,
+              "needed": 57
+            },
+            {
+              "level": 20,
+              "total": 550,
+              "formula": 550,
+              "needed": 62
+            },
+            {
+              "level": 21,
+              "total": 612,
+              "formula": 612,
+              "needed": 67
+            },
+            {
+              "level": 22,
+              "total": 679,
+              "formula": 679,
+              "needed": 72
+            },
+            {
+              "level": 23,
+              "total": 751,
+              "formula": 751,
+              "needed": 77
+            },
+            {
+              "level": 24,
+              "total": 828,
+              "formula": 828,
+              "needed": 82
+            },
+            {
+              "level": 25,
+              "total": 910,
+              "formula": 910,
+              "needed": 87
+            },
+            {
+              "level": 26,
+              "total": 997,
+              "formula": 997,
+              "needed": 92
+            },
+            {
+              "level": 27,
+              "total": 1089,
+              "formula": 1089,
+              "needed": 97
+            },
+            {
+              "level": 28,
+              "total": 1186,
+              "formula": 1186,
+              "needed": 102
+            },
+            {
+              "level": 29,
+              "total": 1288,
+              "formula": 1288,
+              "needed": 107
+            },
+            {
+              "level": 30,
+              "total": 1395,
+              "formula": 1395,
+              "needed": 112
+            },
+            {
+              "level": 31,
+              "total": 1507,
+              "formula": 1507,
+              "needed": 121
+            },
+            {
+              "level": 32,
+              "total": 1628,
+              "formula": 1628,
+              "needed": 130
+            },
+            {
+              "level": 33,
+              "total": 1758,
+              "formula": 1758,
+              "needed": 139
+            },
+            {
+              "level": 34,
+              "total": 1897,
+              "formula": 1897,
+              "needed": 148
+            },
+            {
+              "level": 35,
+              "total": 2045,
+              "formula": 2045,
+              "needed": 157
+            },
+            {
+              "level": 36,
+              "total": 2202,
+              "formula": 2202,
+              "needed": 166
+            },
+            {
+              "level": 37,
+              "total": 2368,
+              "formula": 2368,
+              "needed": 175
+            },
+            {
+              "level": 38,
+              "total": 2543,
+              "formula": 2543,
+              "needed": 184
+            },
+            {
+              "level": 39,
+              "total": 2727,
+              "formula": 2727,
+              "needed": 193
+            },
+            {
+              "level": 40,
+              "total": 2920,
+              "formula": 2920,
+              "needed": 202
+            }
+          ]
+        },
+        {
+          "kind": "points",
+          "rows": [
+            {
+              "amount": 1,
+              "level": 0,
+              "earned": 1,
+              "needed": 7,
+              "total": 1
+            },
+            {
+              "amount": 6,
+              "level": 0,
+              "earned": 6,
+              "needed": 7,
+              "total": 6
+            },
+            {
+              "amount": 7,
+              "level": 1,
+              "earned": 0,
+              "needed": 9,
+              "total": 7
+            },
+            {
+              "amount": 8,
+              "level": 1,
+              "earned": 1,
+              "needed": 9,
+              "total": 8
+            },
+            {
+              "amount": 100,
+              "level": 7,
+              "earned": 9,
+              "needed": 21,
+              "total": 100
+            },
+            {
+              "amount": 352,
+              "level": 16,
+              "earned": 0,
+              "needed": 42,
+              "total": 352
+            },
+            {
+              "amount": 353,
+              "level": 16,
+              "earned": 1,
+              "needed": 42,
+              "total": 353
+            },
+            {
+              "amount": 1507,
+              "level": 31,
+              "earned": 0,
+              "needed": 121,
+              "total": 1507
+            },
+            {
+              "amount": 1508,
+              "level": 31,
+              "earned": 1,
+              "needed": 121,
+              "total": 1508
+            },
+            {
+              "amount": 2000,
+              "level": 34,
+              "earned": 103,
+              "needed": 148,
+              "total": 2000
+            }
+          ]
+        },
+        {
+          "kind": "change",
+          "amount": 3,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 68,
+          "after": {
+            "level": 5,
+            "earned": 13,
+            "needed": 17,
+            "total": 68
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -3,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 62,
+          "after": {
+            "level": 5,
+            "earned": 7,
+            "needed": 17,
+            "total": 62
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -10,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 55,
+          "after": {
+            "level": 5,
+            "earned": 0,
+            "needed": 17,
+            "total": 55
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -11,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 55,
+          "after": {
+            "level": 5,
+            "earned": 0,
+            "needed": 17,
+            "total": 55
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -1000,
+          "before": {
+            "level": 5,
+            "earned": 10,
+            "needed": 17,
+            "total": 65
+          },
+          "returned": 55,
+          "after": {
+            "level": 5,
+            "earned": 0,
+            "needed": 17,
+            "total": 55
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -5,
+          "before": {
+            "level": 0,
+            "earned": 3,
+            "needed": 7,
+            "total": 3
+          },
+          "returned": 0,
+          "after": {
+            "level": 0,
+            "earned": 0,
+            "needed": 7,
+            "total": 0
+          }
+        },
+        {
+          "kind": "change",
+          "amount": -1,
+          "before": {
+            "level": 20,
+            "earned": 0,
+            "needed": 62,
+            "total": 550
+          },
+          "returned": 550,
+          "after": {
+            "level": 20,
+            "earned": 0,
+            "needed": 62,
+            "total": 550
+          }
+        }
+      ]
+    }
+  ]
+}

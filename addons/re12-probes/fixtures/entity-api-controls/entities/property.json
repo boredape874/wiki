@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "re12:property_defaults",
+      "is_summonable": true,
+      "is_spawnable": true,
+      "properties": {
+        "re12:random": {
+          "type": "float",
+          "range": [0.0, 1.0],
+          "default": "math.random(0, 1)"
+        },
+        "re12:fixed": {
+          "type": "float",
+          "range": [0.0, 1.0],
+          "default": 0.5
+        }
+      }
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    }
+  }
+}

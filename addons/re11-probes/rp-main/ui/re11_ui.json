@@ -1,0 +1,1023 @@
+{
+  "namespace": "re11_ui",
+  "board": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      320,
+      260
+    ],
+    "layer": 110,
+    "controls": [
+      {
+        "ui_heading": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            4
+          ],
+          "text": "RE11 UI controls"
+        }
+      },
+      {
+        "layout_space": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            10,
+            80
+          ],
+          "size": [
+            160,
+            100
+          ],
+          "controls": [
+            {
+              "base_top_left": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "size": [
+                  8,
+                  8
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "offset_top_left": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#px": 0.25,
+                  "#py": 0.2
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#px)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#py)",
+                    "target_property_name": "#anchored_offset_value_y",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "base_top_right": {
+                "type": "image",
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "size": [
+                  8,
+                  8
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "offset_top_right": {
+                "type": "image",
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#px": 0.25,
+                  "#py": 0.2
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#px)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#py)",
+                    "target_property_name": "#anchored_offset_value_y",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "base_bottom_left": {
+                "type": "image",
+                "anchor_from": "bottom_left",
+                "anchor_to": "bottom_left",
+                "size": [
+                  8,
+                  8
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "offset_bottom_left": {
+                "type": "image",
+                "anchor_from": "bottom_left",
+                "anchor_to": "bottom_left",
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#px": 0.25,
+                  "#py": 0.2
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#px)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#py)",
+                    "target_property_name": "#anchored_offset_value_y",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "base_bottom_right": {
+                "type": "image",
+                "anchor_from": "bottom_right",
+                "anchor_to": "bottom_right",
+                "size": [
+                  8,
+                  8
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "offset_bottom_right": {
+                "type": "image",
+                "anchor_from": "bottom_right",
+                "anchor_to": "bottom_right",
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#px": 0.25,
+                  "#py": 0.2
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#px)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#py)",
+                    "target_property_name": "#anchored_offset_value_y",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "base_left_middle": {
+                "type": "image",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "size": [
+                  8,
+                  8
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "offset_left_middle": {
+                "type": "image",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#px": 0.25,
+                  "#py": 0.2
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#px)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#py)",
+                    "target_property_name": "#anchored_offset_value_y",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "base_top_middle": {
+                "type": "image",
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "size": [
+                  8,
+                  8
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "offset_top_middle": {
+                "type": "image",
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#px": 0.25,
+                  "#py": 0.2
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#px)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#py)",
+                    "target_property_name": "#anchored_offset_value_y",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "base_center": {
+                "type": "image",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  8,
+                  8
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "offset_center": {
+                "type": "image",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#px": 0.25,
+                  "#py": 0.2
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#px)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#py)",
+                    "target_property_name": "#anchored_offset_value_y",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "one_x": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  6,
+                  8
+                ],
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#val": 0.25
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#val)",
+                    "target_property_name": "#anchored_offset_value_x",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "one_y": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  6,
+                  8
+                ],
+                "size": [
+                  8,
+                  8
+                ],
+                "use_anchored_offset": true,
+                "property_bag": {
+                  "#val": 0.25
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#val)",
+                    "target_property_name": "#anchored_offset_value_y",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "size_control": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "size": [
+                  "100% - 4px",
+                  20
+                ],
+                "texture": "textures/re11/marker"
+              }
+            },
+            {
+              "size_bound": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "size": [
+                  "100% - 4px",
+                  20
+                ],
+                "property_bag": {
+                  "#height": 10
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#height)",
+                    "target_property_name": "#size_binding_y_absolute",
+                    "binding_condition": "always"
+                  }
+                ],
+                "texture": "textures/re11/marker"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "boolean_control": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            18
+          ],
+          "text": "Boolean control"
+        }
+      },
+      {
+        "bool_true": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            30
+          ],
+          "text": "and/or -> TRUE",
+          "property_bag": {
+            "#a": true,
+            "#b": false,
+            "#c": false
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#a or #b and #c)",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_ko_1": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            185,
+            17
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q가R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.1s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_ko_2": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            185,
+            30
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q가R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.2s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_ko_3": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            185,
+            43
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q가R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.3s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_ko_4": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            185,
+            56
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q가R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.4s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_ko_5": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            185,
+            69
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q가R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.5s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_accent_1": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            225,
+            17
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "QéR"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.1s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_accent_2": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            225,
+            30
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "QéR"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.2s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_accent_3": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            225,
+            43
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "QéR"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.3s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_accent_4": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            225,
+            56
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "QéR"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.4s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_emoji_1": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            265,
+            17
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q🙂R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.1s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_emoji_2": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            265,
+            30
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q🙂R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.2s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_emoji_3": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            265,
+            43
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q🙂R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.3s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_emoji_4": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            265,
+            56
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q🙂R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.4s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_emoji_5": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            265,
+            69
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q🙂R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.5s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bytes_emoji_6": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            265,
+            82
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "Q🙂R"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.6s' * #raw)",
+              "target_property_name": "#text",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "prefix_raw": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            46
+          ],
+          "text": "#text",
+          "property_bag": {
+            "#raw": "12wing"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "('a' + #raw)",
+              "target_property_name": "#prefixed"
+            },
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(#prefixed)",
+              "target_property_name": "#text"
+            }
+          ]
+        },
+        "prefix_numeric": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            45,
+            46
+          ],
+          "text": "numeric",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(#stripped = 12)",
+              "target_property_name": "#visible",
+              "source_control_name": "prefix_result"
+            }
+          ]
+        }
+      },
+      {
+        "runtime_witness": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            195
+          ],
+          "text": "dynamic active",
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string = 're11:on')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        },
+        "creation_requires": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            207
+          ],
+          "text": "$marker",
+          "$marker": "default",
+          "variables": [
+            {
+              "requires": "(#hud_title_text_string = 're11:on')",
+              "$marker": "matched"
+            }
+          ]
+        },
+        "creation_ignored": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            220
+          ],
+          "text": "not ignored",
+          "ignored": "(#hud_title_text_string = 're11:on')"
+        }
+      },
+      {
+        "saved_latch": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "property_bag": {
+            "#preserved_text": "unset"
+          },
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "global",
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#preserved_text",
+              "binding_condition": "visibility_changed"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.4s' * #hud_title_text_string) = 'r11:') and (not (#hud_title_text_string = #preserved_text)))",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "saved_output": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            235
+          ],
+          "text": "#text",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#preserved_text)",
+              "target_property_name": "#text",
+              "source_control_name": "saved_latch",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "bool_positive": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            36
+          ],
+          "text": "Boolean live",
+          "property_bag": {
+            "#a": true,
+            "#b": false,
+            "#c": true
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(#a or #b and #c)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "prefix_result": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            59
+          ],
+          "text": "#text",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(#prefixed - 'a')",
+              "target_property_name": "#stripped",
+              "source_control_name": "prefix_raw"
+            },
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(#stripped)",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

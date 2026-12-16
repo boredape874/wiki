@@ -1,0 +1,336 @@
+{
+  "version": "1.26.65.1",
+  "api": "2.6.0",
+  "runs": [
+    {
+      "run": 1,
+      "rows": {
+        "ray": [
+          {
+            "ray": {
+              "ms": 4,
+              "matches": 128
+            },
+            "scan": {
+              "ms": 204,
+              "matches": 128
+            }
+          },
+          {
+            "scan": {
+              "ms": 194,
+              "matches": 128
+            },
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            }
+          },
+          {
+            "ray": {
+              "ms": 4,
+              "matches": 128
+            },
+            "scan": {
+              "ms": 197,
+              "matches": 128
+            }
+          },
+          {
+            "scan": {
+              "ms": 194,
+              "matches": 128
+            },
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            }
+          },
+          {
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            },
+            "scan": {
+              "ms": 192,
+              "matches": 128
+            }
+          },
+          {
+            "scan": {
+              "ms": 227,
+              "matches": 128
+            },
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            }
+          },
+          {
+            "ray": {
+              "ms": 4,
+              "matches": 128
+            },
+            "scan": {
+              "ms": 232,
+              "matches": 128
+            }
+          },
+          {
+            "scan": {
+              "ms": 213,
+              "matches": 128
+            },
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            }
+          }
+        ],
+        "loot": [
+          {
+            "block": "re12:loot_probe",
+            "mode": "destroy",
+            "before": [],
+            "changed": 0,
+            "after": [
+              [
+                "minecraft:stick",
+                1
+              ],
+              [
+                "minecraft:stick",
+                1
+              ]
+            ]
+          },
+          {
+            "block": "re12:loot_probe",
+            "mode": "replace",
+            "before": [],
+            "changed": 1,
+            "after": []
+          },
+          {
+            "block": "minecraft:stone",
+            "mode": "destroy",
+            "before": [],
+            "changed": 0,
+            "after": [
+              [
+                "minecraft:cobblestone",
+                1
+              ],
+              [
+                "minecraft:cobblestone",
+                1
+              ]
+            ]
+          }
+        ],
+        "boat": [
+          {
+            "tick": 0,
+            "controlY": 199.56304931640625,
+            "treatmentY": 199.55520629882812
+          },
+          {
+            "tick": 10,
+            "controlY": 199.55271911621094,
+            "treatmentY": 199.29544067382812
+          },
+          {
+            "tick": 20,
+            "controlY": 199.55502319335938,
+            "treatmentY": 199.0579833984375
+          },
+          {
+            "tick": 30,
+            "controlY": 199.56710815429688,
+            "treatmentY": 198.82101440429688
+          },
+          {
+            "tick": 40,
+            "controlY": 199.5843505859375,
+            "treatmentY": 198.58404541015625
+          },
+          {
+            "tick": 50,
+            "controlY": 199.60214233398438,
+            "treatmentY": 198.34707641601562
+          },
+          {
+            "tick": 60,
+            "controlY": 199.6160430908203,
+            "treatmentY": 198.110107421875
+          }
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "rows": {
+        "ray": [
+          {
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            },
+            "scan": {
+              "ms": 216,
+              "matches": 128
+            }
+          },
+          {
+            "scan": {
+              "ms": 217,
+              "matches": 128
+            },
+            "ray": {
+              "ms": 6,
+              "matches": 128
+            }
+          },
+          {
+            "ray": {
+              "ms": 7,
+              "matches": 128
+            },
+            "scan": {
+              "ms": 263,
+              "matches": 128
+            }
+          },
+          {
+            "scan": {
+              "ms": 240,
+              "matches": 128
+            },
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            }
+          },
+          {
+            "ray": {
+              "ms": 4,
+              "matches": 128
+            },
+            "scan": {
+              "ms": 198,
+              "matches": 128
+            }
+          },
+          {
+            "scan": {
+              "ms": 204,
+              "matches": 128
+            },
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            }
+          },
+          {
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            },
+            "scan": {
+              "ms": 198,
+              "matches": 128
+            }
+          },
+          {
+            "scan": {
+              "ms": 201,
+              "matches": 128
+            },
+            "ray": {
+              "ms": 5,
+              "matches": 128
+            }
+          }
+        ],
+        "loot": [
+          {
+            "block": "re12:loot_probe",
+            "mode": "destroy",
+            "before": [],
+            "changed": 0,
+            "after": [
+              [
+                "minecraft:stick",
+                1
+              ],
+              [
+                "minecraft:stick",
+                1
+              ]
+            ]
+          },
+          {
+            "block": "re12:loot_probe",
+            "mode": "replace",
+            "before": [],
+            "changed": 1,
+            "after": []
+          },
+          {
+            "block": "minecraft:stone",
+            "mode": "destroy",
+            "before": [],
+            "changed": 0,
+            "after": [
+              [
+                "minecraft:cobblestone",
+                1
+              ],
+              [
+                "minecraft:cobblestone",
+                1
+              ]
+            ]
+          }
+        ],
+        "boat": [
+          {
+            "tick": 0,
+            "controlY": 199.55348205566406,
+            "treatmentY": 199.56304931640625
+          },
+          {
+            "tick": 10,
+            "controlY": 199.5543212890625,
+            "treatmentY": 199.3024139404297
+          },
+          {
+            "tick": 20,
+            "controlY": 199.5655975341797,
+            "treatmentY": 199.06492614746094
+          },
+          {
+            "tick": 30,
+            "controlY": 199.59523010253906,
+            "treatmentY": 198.8279571533203
+          },
+          {
+            "tick": 40,
+            "controlY": 199.61293029785156,
+            "treatmentY": 198.5909881591797
+          },
+          {
+            "tick": 50,
+            "controlY": 199.6217803955078,
+            "treatmentY": 198.35401916503906
+          },
+          {
+            "tick": 60,
+            "controlY": 199.6213836669922,
+            "treatmentY": 198.11705017089844
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-form-controls",
+  "scriptModule": "@minecraft/server 2.12.0, @minecraft/server-ui 2.4.0",
+  "worlds": "One flat test world without experiments, entered several times",
+  "evidence": "Script log values and visual readings of game window captures. Input came from an automation tool.",
+  "scenes": [
+    {
+      "scene": "action cfc:enabled",
+      "observed": {
+        "disabledClick": "no response, form stays open",
+        "enabledClick": {
+          "selection": 3
+        }
+      }
+    },
+    {
+      "scene": "action cfc:exit",
+      "observed": {
+        "canceled": true,
+        "cancelationReason": "UserClosed"
+      }
+    },
+    {
+      "scene": "action cfc:slot",
+      "observed": {
+        "key": "1",
+        "selection": 2
+      }
+    },
+    {
+      "scene": "action cfc:pick",
+      "observed": {
+        "direct": "two",
+        "throughProperty": "no text"
+      }
+    },
+    {
+      "scene": "action cfc:both",
+      "observed": {
+        "right": [
+          "one X",
+          "three X"
+        ],
+        "secondOnTheRight": {
+          "selection": 3
+        }
+      }
+    },
+    {
+      "scene": "action cfc:equal",
+      "observed": {
+        "cell2": "visible",
+        "cell3": "hidden"
+      }
+    },
+    {
+      "scene": "action cfc:subtract",
+      "observed": {
+        "cellWithText": "visible",
+        "cellWithoutText": "game froze, closed by force after more than a minute"
+      }
+    },
+    {
+      "scene": "action cfc:filter",
+      "observed": {
+        "typed": "X",
+        "visible": [
+          "one X",
+          "three X"
+        ],
+        "firstClicked": {
+          "selection": 1
+        }
+      }
+    },
+    {
+      "scene": "action plain",
+      "observed": {
+        "look": "vanilla"
+      }
+    },
+    {
+      "scene": "custom",
+      "observed": {
+        "formValues": [
+          false,
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "scene": "text",
+      "observed": {
+        "typed300": 300,
+        "default5000": 5000,
+        "default60000": 60000,
+        "look": "custom definition"
+      }
+    },
+    {
+      "scene": "icons",
+      "observed": {
+        "real": "picture",
+        "missing": "missing texture",
+        "none": "no picture"
+      }
+    },
+    {
+      "scene": "interact",
+      "observed": {
+        "form": "opened without system.run"
+      }
+    },
+    {
+      "scene": "busy",
+      "observed": {
+        "action": "UserBusy",
+        "custom": "UserBusy"
+      }
+    },
+    {
+      "scene": "observable",
+      "observed": {
+        "text": "changed while open",
+        "visible": "hidden label takes no space",
+        "slider": [
+          {
+            "value": 30,
+            "tick": 52738
+          },
+          {
+            "value": 57,
+            "tick": 52760
+          }
+        ]
+      }
+    },
+    {
+      "scene": "ticker",
+      "observed": {
+        "fadeIn0": "solid in 3 captures",
+        "fadeIn10": "almost transparent in 2 captures"
+      }
+    }
+  ],
+  "unmeasured": [
+    "Response length limits on a remote server",
+    "Gamepad and touch input"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "re12:tick_state",
+      "states": {
+        "re12:flag": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:tick": {
+        "interval_range": [
+          1,
+          1
+        ],
+        "looping": true
+      },
+      "re12:count": {}
+    }
+  }
+}

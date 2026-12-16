@@ -1,0 +1,104 @@
+{
+  "version": "1.26.65.1",
+  "api": "2.6.0",
+  "runs": [
+    {
+      "run": 1,
+      "rows": {
+        "gates": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "damage": [
+          {
+            "id": "damage_forward",
+            "before": {
+              "score": 0,
+              "health": 20
+            },
+            "accepted": false,
+            "after": {
+              "score": 1,
+              "health": 20
+            }
+          },
+          {
+            "id": "damage_reverse",
+            "before": {
+              "score": 0,
+              "health": 20
+            },
+            "accepted": false,
+            "after": {
+              "score": 10,
+              "health": 20
+            }
+          }
+        ],
+        "groups": {
+          "before": {
+            "score": 0,
+            "rideable": true,
+            "inventory": null
+          },
+          "after": {
+            "score": 100,
+            "rideable": false,
+            "inventory": 5
+          }
+        }
+      }
+    },
+    {
+      "run": 2,
+      "rows": {
+        "gates": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "damage": [
+          {
+            "id": "damage_forward",
+            "before": {
+              "score": 0,
+              "health": 20
+            },
+            "accepted": false,
+            "after": {
+              "score": 1,
+              "health": 20
+            }
+          },
+          {
+            "id": "damage_reverse",
+            "before": {
+              "score": 0,
+              "health": 20
+            },
+            "accepted": false,
+            "after": {
+              "score": 10,
+              "health": 20
+            }
+          }
+        ],
+        "groups": {
+          "before": {
+            "score": 0,
+            "rideable": true,
+            "inventory": null
+          },
+          "after": {
+            "score": 100,
+            "rideable": false,
+            "inventory": 5
+          }
+        }
+      }
+    }
+  ]
+}

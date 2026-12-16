@@ -1,0 +1,382 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "trial": 1,
+      "row": {
+        "source": "Server",
+        "rows": [
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 18000,
+            "before": 18000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 18000,
+            "absolute": 18000
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 0,
+            "before": 0,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 0,
+            "absolute": 24000
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 6000,
+            "before": 6000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 6000,
+            "absolute": 30000
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 12000,
+            "before": 12000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 12000,
+            "absolute": 36000
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Midnight",
+            "requested": 18000,
+            "before": 18000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 18000,
+            "absolute": 42000
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Sunrise",
+            "requested": 23000,
+            "before": 23000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 23000,
+            "absolute": 47000
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Noon",
+            "requested": 6000,
+            "before": 6000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 6000,
+            "absolute": 54000
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Sunset",
+            "requested": 12000,
+            "before": 12000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 12000,
+            "absolute": 60000
+          }
+        ],
+        "original": {
+          "time": 128,
+          "absolute": 128,
+          "cycle": true
+        },
+        "initial": -1,
+        "marker": "FAIL",
+        "restored": {
+          "time": 128,
+          "absolute": 128,
+          "cycle": true
+        }
+      },
+      "stack": [
+        "[2026-12-15 19:53:02:378 INFO] Pack Stack - [00] Server Clock Controls (id: a9eadba5-26ba-4d46-b95a-e705c1b9be12, version: 1.0.1) @ behavior_packs/sdc70-cycle-1ced1064"
+      ],
+      "stop": true,
+      "diagnostics": [
+        "[2026-12-15 19:53:02:861 ERROR] [Molang] sdc70-1-c1a946f9 | actor_definitions | behavior_packs/sdc70-cycle-1ced1064 | sdcheck:clock | minecraft:entity | events | sdcheck:read | set_property | sdcheck:value | math.round(query.time_of_day * 10000) | Failed to resolve query query.time_of_day.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 19:53:02:861 ERROR] [Molang] sdc70-1-c1a946f9 | actor_definitions | behavior_packs/sdc70-cycle-1ced1064 | sdcheck:clock | minecraft:entity | events | sdcheck:read | set_property | sdcheck:value | math.round(query.time_of_day * 10000) | unrecognized token: query.time_of_day * 10000)"
+      ],
+      "initialAttempt": {
+        "source": "Server",
+        "rows": [
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 18000,
+            "before": 18001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 0,
+            "before": 1,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 6000,
+            "before": 6001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 12000,
+            "before": 12001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Midnight",
+            "requested": 18000,
+            "before": 18001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Sunrise",
+            "requested": 23000,
+            "before": 23001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Noon",
+            "requested": 6000,
+            "before": 6001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Sunset",
+            "requested": 12000,
+            "before": 12001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          }
+        ],
+        "original": {
+          "time": 63,
+          "absolute": 63
+        },
+        "initial": -1,
+        "marker": "FAIL",
+        "restored": {
+          "time": 63,
+          "absolute": 63
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "row": {
+        "source": "Server",
+        "rows": [
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 18000,
+            "before": 18000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 18000,
+            "absolute": 18000
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 0,
+            "before": 0,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 0,
+            "absolute": 24000
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 6000,
+            "before": 6000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 6000,
+            "absolute": 30000
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 12000,
+            "before": 12000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 12000,
+            "absolute": 36000
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Midnight",
+            "requested": 18000,
+            "before": 18000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 18000,
+            "absolute": 42000
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Sunrise",
+            "requested": 23000,
+            "before": 23000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 23000,
+            "absolute": 47000
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Noon",
+            "requested": 6000,
+            "before": 6000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 6000,
+            "absolute": 54000
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Sunset",
+            "requested": 12000,
+            "before": 12000,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock",
+            "after": 12000,
+            "absolute": 60000
+          }
+        ],
+        "original": {
+          "time": 128,
+          "absolute": 128,
+          "cycle": true
+        },
+        "initial": -1,
+        "marker": "FAIL",
+        "restored": {
+          "time": 128,
+          "absolute": 128,
+          "cycle": true
+        }
+      },
+      "stack": [
+        "[2026-12-15 19:53:09:216 INFO] Pack Stack - [00] Server Clock Controls (id: a9eadba5-26ba-4d46-b95a-e705c1b9be12, version: 1.0.1) @ behavior_packs/sdc70-cycle-1ced1064"
+      ],
+      "stop": true,
+      "diagnostics": [
+        "[2026-12-15 19:53:09:702 ERROR] [Molang] sdc70-2-c1a946f9 | actor_definitions | behavior_packs/sdc70-cycle-1ced1064 | sdcheck:clock | minecraft:entity | events | sdcheck:read | set_property | sdcheck:value | math.round(query.time_of_day * 10000) | Failed to resolve query query.time_of_day.  Either the query does not exist or it is not supported in this context.",
+        "[2026-12-15 19:53:09:702 ERROR] [Molang] sdc70-2-c1a946f9 | actor_definitions | behavior_packs/sdc70-cycle-1ced1064 | sdcheck:clock | minecraft:entity | events | sdcheck:read | set_property | sdcheck:value | math.round(query.time_of_day * 10000) | unrecognized token: query.time_of_day * 10000)"
+      ],
+      "initialAttempt": {
+        "source": "Server",
+        "rows": [
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 18000,
+            "before": 18001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 0,
+            "before": 1,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 6000,
+            "before": 6001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "numeric",
+            "name": null,
+            "requested": 12000,
+            "before": 12001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Midnight",
+            "requested": 18000,
+            "before": 18001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Sunrise",
+            "requested": 23000,
+            "before": 23001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Noon",
+            "requested": 6000,
+            "before": 6001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          },
+          {
+            "kind": "TimeOfDay",
+            "name": "Sunset",
+            "requested": 12000,
+            "before": 12001,
+            "reset": -1,
+            "error": "InvalidArgumentError: Invalid value passed to argument [0]. The event sdcheck:read does not exist on sdcheck:clock"
+          }
+        ],
+        "original": {
+          "time": 63,
+          "absolute": 63
+        },
+        "initial": -1,
+        "marker": "FAIL",
+        "restored": {
+          "time": 63,
+          "absolute": 63
+        }
+      }
+    }
+  ]
+}

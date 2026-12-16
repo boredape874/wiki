@@ -1,0 +1,1257 @@
+{
+  "engine": "Windows BDS 1.26.70.3",
+  "scriptApi": "2.12.0",
+  "experiments": false,
+  "worlds": 1,
+  "worldType": "flat",
+  "y": 80,
+  "targetState": {
+    "direction": "north",
+    "half": "bottom"
+  },
+  "neighborOffset": "+Z for 1; -Z for -1",
+  "rows": [
+    {
+      "kind": "air",
+      "side": -1,
+      "direction": 0,
+      "x": 8,
+      "z": 8,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:air",
+        "states": {},
+        "tags": []
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "air",
+      "side": -1,
+      "direction": 1,
+      "x": 12,
+      "z": 8,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:air",
+        "states": {},
+        "tags": []
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "air",
+      "side": -1,
+      "direction": 2,
+      "x": 16,
+      "z": 8,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:air",
+        "states": {},
+        "tags": []
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "air",
+      "side": -1,
+      "direction": 3,
+      "x": 20,
+      "z": 8,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:air",
+        "states": {},
+        "tags": []
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "air",
+      "side": 1,
+      "direction": 0,
+      "x": 24,
+      "z": 8,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:air",
+        "states": {},
+        "tags": []
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "air",
+      "side": 1,
+      "direction": 1,
+      "x": 28,
+      "z": 8,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:air",
+        "states": {},
+        "tags": []
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "air",
+      "side": 1,
+      "direction": 2,
+      "x": 32,
+      "z": 8,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:air",
+        "states": {},
+        "tags": []
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "air",
+      "side": 1,
+      "direction": 3,
+      "x": 36,
+      "z": 8,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:air",
+        "states": {},
+        "tags": []
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "untagged",
+      "side": -1,
+      "direction": 0,
+      "x": 8,
+      "z": 12,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:stone",
+        "states": {
+          "stone_type": "stone"
+        },
+        "tags": [
+          "minecraft:is_pickaxe_item_destructible",
+          "stone"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "untagged",
+      "side": -1,
+      "direction": 1,
+      "x": 12,
+      "z": 12,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:stone",
+        "states": {
+          "stone_type": "stone"
+        },
+        "tags": [
+          "minecraft:is_pickaxe_item_destructible",
+          "stone"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "untagged",
+      "side": -1,
+      "direction": 2,
+      "x": 16,
+      "z": 12,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:stone",
+        "states": {
+          "stone_type": "stone"
+        },
+        "tags": [
+          "minecraft:is_pickaxe_item_destructible",
+          "stone"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "untagged",
+      "side": -1,
+      "direction": 3,
+      "x": 20,
+      "z": 12,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:stone",
+        "states": {
+          "stone_type": "stone"
+        },
+        "tags": [
+          "minecraft:is_pickaxe_item_destructible",
+          "stone"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "untagged",
+      "side": 1,
+      "direction": 0,
+      "x": 24,
+      "z": 12,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:stone",
+        "states": {
+          "stone_type": "stone"
+        },
+        "tags": [
+          "minecraft:is_pickaxe_item_destructible",
+          "stone"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "untagged",
+      "side": 1,
+      "direction": 1,
+      "x": 28,
+      "z": 12,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:stone",
+        "states": {
+          "stone_type": "stone"
+        },
+        "tags": [
+          "minecraft:is_pickaxe_item_destructible",
+          "stone"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "untagged",
+      "side": 1,
+      "direction": 2,
+      "x": 32,
+      "z": 12,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:stone",
+        "states": {
+          "stone_type": "stone"
+        },
+        "tags": [
+          "minecraft:is_pickaxe_item_destructible",
+          "stone"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "untagged",
+      "side": 1,
+      "direction": 3,
+      "x": 36,
+      "z": 12,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:stone",
+        "states": {
+          "stone_type": "stone"
+        },
+        "tags": [
+          "minecraft:is_pickaxe_item_destructible",
+          "stone"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "custom",
+      "side": -1,
+      "direction": 0,
+      "x": 8,
+      "z": 16,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "east",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "outer_right"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "custom",
+      "side": -1,
+      "direction": 1,
+      "x": 12,
+      "z": 16,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "west",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "outer_left"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "custom",
+      "side": -1,
+      "direction": 2,
+      "x": 16,
+      "z": 16,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "south",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "custom",
+      "side": -1,
+      "direction": 3,
+      "x": 20,
+      "z": 16,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "custom",
+      "side": 1,
+      "direction": 0,
+      "x": 24,
+      "z": 16,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "east",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "inner_right"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "custom",
+      "side": 1,
+      "direction": 1,
+      "x": 28,
+      "z": 16,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "west",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "inner_left"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "custom",
+      "side": 1,
+      "direction": 2,
+      "x": 32,
+      "z": 16,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "south",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "custom",
+      "side": 1,
+      "direction": 3,
+      "x": 36,
+      "z": 16,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "vanilla",
+      "side": -1,
+      "direction": 0,
+      "x": 8,
+      "z": 20,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:oak_stairs",
+        "states": {
+          "upside_down_bit": false,
+          "weirdo_direction": 0,
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs",
+          "minecraft:is_axe_item_destructible",
+          "wood"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "outer_right"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "vanilla",
+      "side": -1,
+      "direction": 1,
+      "x": 12,
+      "z": 20,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:oak_stairs",
+        "states": {
+          "upside_down_bit": false,
+          "weirdo_direction": 1,
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs",
+          "minecraft:is_axe_item_destructible",
+          "wood"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "outer_left"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "vanilla",
+      "side": -1,
+      "direction": 2,
+      "x": 16,
+      "z": 20,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:oak_stairs",
+        "states": {
+          "upside_down_bit": false,
+          "weirdo_direction": 2,
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs",
+          "minecraft:is_axe_item_destructible",
+          "wood"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "vanilla",
+      "side": -1,
+      "direction": 3,
+      "x": 20,
+      "z": 20,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:oak_stairs",
+        "states": {
+          "upside_down_bit": false,
+          "weirdo_direction": 3,
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs",
+          "minecraft:is_axe_item_destructible",
+          "wood"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "vanilla",
+      "side": 1,
+      "direction": 0,
+      "x": 24,
+      "z": 20,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:oak_stairs",
+        "states": {
+          "upside_down_bit": false,
+          "weirdo_direction": 0,
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs",
+          "minecraft:is_axe_item_destructible",
+          "wood"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "inner_right"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "vanilla",
+      "side": 1,
+      "direction": 1,
+      "x": 28,
+      "z": 20,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:oak_stairs",
+        "states": {
+          "upside_down_bit": false,
+          "weirdo_direction": 1,
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs",
+          "minecraft:is_axe_item_destructible",
+          "wood"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "inner_left"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "vanilla",
+      "side": 1,
+      "direction": 2,
+      "x": 32,
+      "z": 20,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:oak_stairs",
+        "states": {
+          "upside_down_bit": false,
+          "weirdo_direction": 2,
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs",
+          "minecraft:is_axe_item_destructible",
+          "wood"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    },
+    {
+      "kind": "vanilla",
+      "side": 1,
+      "direction": 3,
+      "x": 36,
+      "z": 20,
+      "before": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      },
+      "neighbor": {
+        "id": "minecraft:oak_stairs",
+        "states": {
+          "upside_down_bit": false,
+          "weirdo_direction": 3,
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs",
+          "minecraft:is_axe_item_destructible",
+          "wood"
+        ]
+      },
+      "after": {
+        "id": "cornerprobe:stair",
+        "states": {
+          "minecraft:cardinal_direction": "north",
+          "minecraft:vertical_half": "bottom",
+          "minecraft:corner": "none"
+        },
+        "tags": [
+          "minecraft:cornerable_stairs"
+        ]
+      }
+    }
+  ],
+  "normalStop": true,
+  "serverPropertiesRestored": true
+}

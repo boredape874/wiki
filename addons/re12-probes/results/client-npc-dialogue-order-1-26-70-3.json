@@ -1,0 +1,87 @@
+{
+  "client": "Minecraft for Windows 1.26.70.3",
+  "apiDeclaration": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ],
+  "pack": {
+    "name": "NPC Dialogue Order Probe",
+    "description": "Local NPC button and close controls",
+    "uuid": "831e2167-db33-4009-a645-2e19f0624182",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "packSha256": "f8b93993dec7cfc0aecb0fe21df864a36495237046b9aa7b96db3928a8d19cce",
+  "evidence": "Normalized client tester transcription of chat markers, content-log receipt ticks and visible close behavior.",
+  "sceneAssignment": "/dialogue change",
+  "activation": "Right-click actual NPC",
+  "runs": [
+    {
+      "trial": "button",
+      "chat": [
+        "OPEN",
+        "BUTTON",
+        "CLOSE"
+      ],
+      "scriptEvents": [
+        {
+          "marker": "OPEN",
+          "receiptTick": 271549,
+          "sourceType": "NPCDialogue"
+        },
+        {
+          "marker": "BUTTON",
+          "receiptTick": 271761,
+          "sourceType": "NPCDialogue"
+        },
+        {
+          "marker": "CLOSE",
+          "receiptTick": 271767,
+          "sourceType": "NPCDialogue"
+        }
+      ],
+      "screenClose": "automatic after button"
+    },
+    {
+      "trial": "escape",
+      "chat": [
+        "OPEN",
+        "CLOSE"
+      ],
+      "scriptEvents": [
+        {
+          "marker": "OPEN",
+          "receiptTick": 271948,
+          "sourceType": "NPCDialogue"
+        },
+        {
+          "marker": "CLOSE",
+          "receiptTick": 272137,
+          "sourceType": "NPCDialogue"
+        }
+      ],
+      "screenClose": "manual ESC without button"
+    }
+  ],
+  "excludedAttempt": {
+    "activation": "/dialogue open",
+    "transport": "scene packet returned",
+    "screen": "remained in chat"
+  },
+  "restored": {
+    "removedOnlyProbeNpc": true,
+    "worldBehaviorPackBindingOriginalBytesMatched": true,
+    "worldBehaviorPackBindingSha256Matched": true
+  },
+  "prior": "https://github.com/mcbe-dev/wiki/blob/a653cb9/addons/re10-probes/README.md#v-01-npc-dialogue-with-the-player-as-npc"
+}

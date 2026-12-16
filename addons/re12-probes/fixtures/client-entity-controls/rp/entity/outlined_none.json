@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:outlined_none",
+      "materials": {
+        "default": "entity_alphatest",
+        "shell": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/red",
+        "shell": "textures/cec/green"
+      },
+      "geometry": {
+        "default": "geometry.cec.outlined_none"
+      },
+      "render_controllers": [
+        "controller.render.cec_outlined_none",
+        "controller.render.cec_outlined_none_shell"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

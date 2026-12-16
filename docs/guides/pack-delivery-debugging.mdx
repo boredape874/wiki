@@ -201,3 +201,9 @@ say Hello from my add-on
 - [리소스팩 전달](../server/resource-pack-delivery.mdx): [서버 쪽 팩 가공](../server/resource-pack-delivery.mdx#서버-쪽-팩-가공), [팩 암호화와 CDN](../server/resource-pack-delivery.mdx#팩-암호화와-cdn-커뮤니티)
 - [버전 체계와 릴리스](../basics/versions.mdx): [Windows GDK 경로](../basics/versions.mdx#windows-gdk-전환-121120), [안정 조합](../basics/versions.mdx#안정-조합-권장-시기별)
 - [디버깅, 검증, 버전 관리](../json-ui/debugging-and-versions.mdx#로그-읽기): DBG-18, DBG-33
+
+### 월드 내부 행동 팩 폴더와 의존성 대조
+
+Windows BDS 1.26.70.3의 새 전용 월드 두 곳에 행동 팩을 월드 내부에만 배치했다. `world_behavior_packs.json`에 등록한 두 팩 중 `behavior_packs/` 아래의 기준 팩은 시작 로그의 팩 스택에 나타났고 스크립트도 기동했다. 같은 방식으로 목록에 등록했지만 `behavior_pack/` 아래에 둔 팩은 찾을 수 없어서 무시됐다는 경고가 나왔다. 기준 팩의 manifest는 안정 `@minecraft/server` 2.12.0을 선언했다.
+
+기준 팩이 UUID와 버전으로 의존성을 선언한 데이터 팩을 `behavior_packs/`에 두었을 때, 그 팩을 월드 목록에 따로 넣지 않아도 팩 스택에 나타나고 블록 ID를 해석할 수 있었다. 같은 폴더의 미등록·미참조 팩에 정의한 블록은 해석되지 않았다. Windows 1.26.71.1 클라이언트의 로컬 월드에서도 `behavior_packs/`의 팩은 스크립트가 돌았고 `behavior_pack/`의 팩은 돌지 않았다. 이 관측 범위는 월드 폴더 로드이며, `.mcworld`를 클라이언트로 가져오는 경로는 미측정이다.

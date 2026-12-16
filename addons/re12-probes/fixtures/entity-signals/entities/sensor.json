@@ -1,0 +1,66 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "re12:sensor",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "re12:mode": {
+          "type": "enum",
+          "values": [
+            "idle",
+            "active"
+          ],
+          "default": "idle"
+        },
+        "re12:entered": {
+          "type": "bool",
+          "default": false
+        },
+        "re12:inside": {
+          "type": "bool",
+          "default": false
+        }
+      },
+      "animations": {
+        "probe": "controller.animation.re12.enum"
+      },
+      "scripts": {
+        "animate": [
+          "probe"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "filters": {
+              "test": "in_block",
+              "subject": "self",
+              "value": "re12:sensor_block"
+            },
+            "event": "re12:inside"
+          }
+        ]
+      }
+    },
+    "events": {
+      "re12:entered": {
+        "set_property": {
+          "re12:entered": true
+        }
+      },
+      "re12:inside": {
+        "set_property": {
+          "re12:inside": true
+        }
+      }
+    }
+  }
+}

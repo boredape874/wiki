@@ -1,0 +1,201 @@
+{
+  "namespace": "re12_ui",
+  "board": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      240,
+      145
+    ],
+    "layer": 115,
+    "controls": [
+      {
+        "numeric_positive": {
+          "type": "label",
+          "text": "numeric_positive",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            6
+          ],
+          "property_bag": {
+            "#x": 37
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(#x = 37)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "digit_leading_name": {
+          "type": "label",
+          "text": "digit_leading_name",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            21
+          ],
+          "property_bag": {
+            "#7meter": 37,
+            "#meter": 19
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(#7meter = 37)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "digit_wrong_value": {
+          "type": "label",
+          "text": "digit_wrong_value",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            36
+          ],
+          "property_bag": {
+            "#7meter": 37,
+            "#meter": 19
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(#7meter = 19)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sum_tail_left": {
+          "type": "label",
+          "text": "sum_tail_left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            51
+          ],
+          "property_bag": {
+            "#s": "tail"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((#s + 0) = 'tail0')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sum_tail_right": {
+          "type": "label",
+          "text": "sum_tail_right",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            66
+          ],
+          "property_bag": {
+            "#s": "tail"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((0 + #s) = 0)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "truncate_left": {
+          "type": "label",
+          "text": "truncate_left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            81
+          ],
+          "property_bag": {
+            "#word": "Quartz"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(('%.3s' * #word) = 'Qua')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "truncate_right": {
+          "type": "label",
+          "text": "truncate_right",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            96
+          ],
+          "property_bag": {
+            "#word": "Quartz"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((#word * '%.3s') = '%.3s')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "truncate_reverse_not_prefix": {
+          "type": "label",
+          "text": "truncate_reverse_not_prefix",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            111
+          ],
+          "property_bag": {
+            "#word": "Quartz"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "((#word * '%.3s') = 'Qua')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "jsoncheck:material_control"
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "chiseled_packed_ice",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

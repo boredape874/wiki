@@ -1,0 +1,225 @@
+{
+  "server": "Windows BDS 1.26.65.1",
+  "api": "2.6.0",
+  "rows": [
+    {
+      "name": "property_bytes",
+      "result": [
+        {
+          "label": "ascii_32767",
+          "error": null,
+          "exact": true,
+          "keptControl": false
+        },
+        {
+          "label": "ascii_32768",
+          "error": "ArgumentOutOfBoundsError",
+          "exact": false,
+          "keptControl": true
+        },
+        {
+          "label": "utf8_32767",
+          "error": null,
+          "exact": true,
+          "keptControl": false
+        },
+        {
+          "label": "utf8_32768",
+          "error": "ArgumentOutOfBoundsError",
+          "exact": false,
+          "keptControl": true
+        }
+      ]
+    },
+    {
+      "name": "slot_0",
+      "result": {
+        "success": 1,
+        "before": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 0,
+          "lore": [],
+          "enchantments": []
+        },
+        "destination": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 0,
+          "lore": [
+            "copy"
+          ],
+          "enchantments": []
+        },
+        "source": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 0,
+          "lore": [],
+          "enchantments": []
+        }
+      }
+    },
+    {
+      "name": "shulker_0",
+      "result": {
+        "prior": 0,
+        "success": 1,
+        "placed": {
+          "block": "minecraft:undyed_shulker_box",
+          "slot": null
+        },
+        "drops": [
+          {
+            "id": "minecraft:undyed_shulker_box",
+            "amount": 1,
+            "components": [
+              "minecraft:block_actor_dynamic_properties"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "cart_0",
+      "result": {
+        "nested": {
+          "block": "minecraft:undyed_shulker_box",
+          "slot": null
+        },
+        "saved": 1,
+        "loaded": 1,
+        "prior": 0,
+        "count": 1,
+        "before": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 0,
+          "lore": [
+            "cart 0"
+          ],
+          "enchantments": [
+            [
+              "unbreaking",
+              1
+            ]
+          ]
+        },
+        "restored": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 0,
+          "lore": [
+            "cart 0"
+          ],
+          "enchantments": [
+            [
+              "unbreaking",
+              1
+            ]
+          ]
+        },
+        "destinationFloor": "minecraft:air"
+      }
+    },
+    {
+      "name": "slot_17",
+      "result": {
+        "success": 1,
+        "before": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 17,
+          "lore": [],
+          "enchantments": []
+        },
+        "destination": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 17,
+          "lore": [
+            "copy"
+          ],
+          "enchantments": []
+        },
+        "source": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 17,
+          "lore": [],
+          "enchantments": []
+        }
+      }
+    },
+    {
+      "name": "shulker_17",
+      "result": {
+        "prior": 0,
+        "success": 1,
+        "placed": {
+          "block": "minecraft:undyed_shulker_box",
+          "slot": {
+            "id": "minecraft:stick",
+            "amount": 3,
+            "lore": []
+          }
+        },
+        "drops": [
+          {
+            "id": "minecraft:undyed_shulker_box",
+            "amount": 1,
+            "components": [
+              "minecraft:block_actor_dynamic_properties"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "cart_17",
+      "result": {
+        "nested": {
+          "block": "minecraft:undyed_shulker_box",
+          "slot": {
+            "id": "minecraft:stick",
+            "amount": 3,
+            "lore": []
+          }
+        },
+        "saved": 1,
+        "loaded": 1,
+        "prior": 0,
+        "count": 1,
+        "before": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 17,
+          "lore": [
+            "cart 17"
+          ],
+          "enchantments": [
+            [
+              "unbreaking",
+              1
+            ]
+          ]
+        },
+        "restored": {
+          "id": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "damage": 17,
+          "lore": [
+            "cart 17"
+          ],
+          "enchantments": [
+            [
+              "unbreaking",
+              1
+            ]
+          ]
+        },
+        "destinationFloor": "minecraft:air"
+      }
+    }
+  ]
+}

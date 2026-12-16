@@ -1,0 +1,69 @@
+{
+  "packVersion": "1.0.4",
+  "testerCommit": "5615b8d761d491e5f0d3602d8e1443b122c14f20",
+  "vanillaCommit": "46ba6ea985fb5a92d79a9419198f10dda14c199d",
+  "root": "hud.hud_screen",
+  "viewport": [
+    480,
+    270
+  ],
+  "markers": [
+    {
+      "id": "hudlab_swatch",
+      "visible": true,
+      "rect": [
+        433,
+        30,
+        24,
+        12
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "hudlab_true",
+      "visible": true,
+      "rect": [
+        445,
+        47,
+        12,
+        10
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "hudlab_false",
+      "visible": false,
+      "rect": [
+        445,
+        58,
+        12,
+        10
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "hudlab_sin90",
+      "visible": false,
+      "rect": [
+        445,
+        69,
+        12,
+        10
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "hudlab_sin0",
+      "visible": false,
+      "rect": [
+        445,
+        80,
+        12,
+        10
+      ],
+      "diagnostics": []
+    }
+  ],
+  "inGameMeasured": false,
+  "titleFadeRegistered": false
+}

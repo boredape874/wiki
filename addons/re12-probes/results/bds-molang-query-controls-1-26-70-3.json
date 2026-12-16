@@ -1,0 +1,100 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "molang-query-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "lookup": {
+            "marker": "DONE",
+            "row": {
+              "initial": -1,
+              "known": 7,
+              "reset": -1,
+              "resetRan": false,
+              "ran": true,
+              "result": 0
+            }
+          },
+          "cos": {
+            "marker": "DONE",
+            "row": {
+              "a": 1000,
+              "b": 998,
+              "c": -1000,
+              "d": -1
+            }
+          },
+          "not": {
+            "marker": "DONE",
+            "row": {
+              "a": 0,
+              "b": 0,
+              "c": 1,
+              "d": 0
+            }
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:36:31:009 INFO] Pack Stack - [00] MoLang Query Controls (id: 9f7dac41-cab9-45f7-8d6f-febf9df17f52, version: 1.0.0) @ behavior_packs/mq70-1-c320a002"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 19:36:36:190 WARN] [Scripting] MQ_LOOKUP_MISSING_BEGIN",
+        "[2026-12-15 19:36:36:190 ERROR] [Molang] mq70-1-c320a002 | actor_definitions | behavior_packs/mq70-1-c320a002 | mqcheck:lookup_probe | minecraft:entity | events | mqcheck:missing | set_property | mqcheck:result | query.property('mqcheck:missing') | Error: query.property: property does not exist, consider using query.has_property."
+      ]
+    },
+    {
+      "fixture": "molang-query-controls",
+      "rows": {
+        "source": "Server",
+        "cases": {
+          "lookup": {
+            "marker": "DONE",
+            "row": {
+              "initial": -1,
+              "known": 7,
+              "reset": -1,
+              "resetRan": false,
+              "ran": true,
+              "result": 0
+            }
+          },
+          "cos": {
+            "marker": "DONE",
+            "row": {
+              "a": 1000,
+              "b": 998,
+              "c": -1000,
+              "d": -1
+            }
+          },
+          "not": {
+            "marker": "DONE",
+            "row": {
+              "a": 0,
+              "b": 0,
+              "c": 1,
+              "d": 0
+            }
+          }
+        }
+      },
+      "proof": [
+        "[2026-12-15 19:36:37:866 INFO] Pack Stack - [00] MoLang Query Controls (id: 9f7dac41-cab9-45f7-8d6f-febf9df17f52, version: 1.0.0) @ behavior_packs/mq70-1-c320a002"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 19:36:42:943 WARN] [Scripting] MQ_LOOKUP_MISSING_BEGIN",
+        "[2026-12-15 19:36:42:944 ERROR] [Molang] mq70-2-c320a002 | actor_definitions | behavior_packs/mq70-1-c320a002 | mqcheck:lookup_probe | minecraft:entity | events | mqcheck:missing | set_property | mqcheck:result | query.property('mqcheck:missing') | Error: query.property: property does not exist, consider using query.has_property."
+      ]
+    }
+  ]
+}

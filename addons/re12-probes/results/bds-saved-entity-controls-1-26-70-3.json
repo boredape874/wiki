@@ -1,0 +1,254 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "gametestApi": "1.0.0-beta",
+  "experiments": [
+    "gametest"
+  ],
+  "entry": "scriptevent saved:run",
+  "world": "Fresh flat Overworld per run",
+  "player": "Simulated player, Survival",
+  "fixture": "saved-entity-controls",
+  "runs": [
+    {
+      "rows": [
+        {
+          "kind": "slime",
+          "name": "slime_1",
+          "count": 1,
+          "entities": [
+            {
+              "box": {
+                "center": {
+                  "x": 12.5,
+                  "y": 200.260009765625,
+                  "z": 4.5
+                },
+                "extent": {
+                  "x": 0.26000022888183594,
+                  "y": 0.26000213623046875,
+                  "z": 0.26000022888183594
+                }
+              },
+              "health": 1,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "kind": "slime",
+          "name": "slime_4",
+          "count": 1,
+          "entities": [
+            {
+              "box": {
+                "center": {
+                  "x": 12.5,
+                  "y": 201.04000854492188,
+                  "z": 4.5
+                },
+                "extent": {
+                  "x": 1.0399999618530273,
+                  "y": 1.0400009155273438,
+                  "z": 1.0399999618530273
+                }
+              },
+              "health": 16,
+              "max": 16
+            }
+          ]
+        },
+        {
+          "kind": "attack",
+          "name": "pig_open",
+          "returned": true,
+          "before": 10,
+          "after": 9,
+          "signals": [
+            "hit",
+            "hurt"
+          ],
+          "mode": "Survival"
+        },
+        {
+          "kind": "attack",
+          "name": "pig_saved",
+          "returned": true,
+          "before": 10,
+          "after": 10,
+          "signals": [
+            "hit"
+          ],
+          "mode": "Survival"
+        },
+        {
+          "kind": "cloud",
+          "waited": 20,
+          "shortSeen": true,
+          "short": true,
+          "longSeen": true,
+          "long": true
+        },
+        {
+          "kind": "cloud",
+          "waited": 80,
+          "shortSeen": true,
+          "short": false,
+          "longSeen": true,
+          "long": true
+        },
+        {
+          "kind": "cloud",
+          "waited": 1200,
+          "shortSeen": true,
+          "short": false,
+          "longSeen": true,
+          "long": true
+        },
+        {
+          "kind": "slime",
+          "name": "slime_80",
+          "count": 1,
+          "entities": [
+            {
+              "box": {
+                "center": {
+                  "x": 12.5,
+                  "y": 201.04000854492188,
+                  "z": 4.5
+                },
+                "extent": {
+                  "x": 1.0399999618530273,
+                  "y": 1.0400009155273438,
+                  "z": 1.0399999618530273
+                }
+              },
+              "health": 1,
+              "max": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "kind": "slime",
+          "name": "slime_1",
+          "count": 1,
+          "entities": [
+            {
+              "box": {
+                "center": {
+                  "x": 12.5,
+                  "y": 200.260009765625,
+                  "z": 4.5
+                },
+                "extent": {
+                  "x": 0.26000022888183594,
+                  "y": 0.26000213623046875,
+                  "z": 0.26000022888183594
+                }
+              },
+              "health": 1,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "kind": "slime",
+          "name": "slime_4",
+          "count": 1,
+          "entities": [
+            {
+              "box": {
+                "center": {
+                  "x": 12.5,
+                  "y": 201.04000854492188,
+                  "z": 4.5
+                },
+                "extent": {
+                  "x": 1.0399999618530273,
+                  "y": 1.0400009155273438,
+                  "z": 1.0399999618530273
+                }
+              },
+              "health": 16,
+              "max": 16
+            }
+          ]
+        },
+        {
+          "kind": "attack",
+          "name": "pig_open",
+          "returned": true,
+          "before": 10,
+          "after": 9,
+          "signals": [
+            "hit",
+            "hurt"
+          ],
+          "mode": "Survival"
+        },
+        {
+          "kind": "attack",
+          "name": "pig_saved",
+          "returned": true,
+          "before": 10,
+          "after": 10,
+          "signals": [
+            "hit"
+          ],
+          "mode": "Survival"
+        },
+        {
+          "kind": "cloud",
+          "waited": 20,
+          "shortSeen": true,
+          "short": true,
+          "longSeen": true,
+          "long": true
+        },
+        {
+          "kind": "cloud",
+          "waited": 80,
+          "shortSeen": true,
+          "short": false,
+          "longSeen": true,
+          "long": true
+        },
+        {
+          "kind": "cloud",
+          "waited": 1200,
+          "shortSeen": true,
+          "short": false,
+          "longSeen": true,
+          "long": true
+        },
+        {
+          "kind": "slime",
+          "name": "slime_80",
+          "count": 1,
+          "entities": [
+            {
+              "box": {
+                "center": {
+                  "x": 12.5,
+                  "y": 201.04000854492188,
+                  "z": 4.5
+                },
+                "extent": {
+                  "x": 1.0399999618530273,
+                  "y": 1.0400009155273438,
+                  "z": 1.0399999618530273
+                }
+              },
+              "health": 1,
+              "max": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

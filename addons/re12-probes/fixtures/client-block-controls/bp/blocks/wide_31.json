@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:block": {
+    "description": {
+      "identifier": "cbc:wide_31",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.cbc.wide_31"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "cbc_red",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

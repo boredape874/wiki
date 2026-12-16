@@ -1,0 +1,76 @@
+{
+  "durationVariables": [
+    "$title_fade_in_time",
+    "$title_stay_time",
+    "$title_fade_out_time"
+  ],
+  "runs": [
+    {
+      "title": "",
+      "actionbar": "",
+      "controls": 735,
+      "labels": []
+    },
+    {
+      "title": "",
+      "actionbar": "RE12_BAR",
+      "controls": 737,
+      "labels": [
+        {
+          "text": "RE12_BAR",
+          "rect": [
+            216,
+            197,
+            48,
+            10
+          ],
+          "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/hud_actionbar_text_area/hud_actionbar_text/actionbar_message"
+        }
+      ]
+    },
+    {
+      "title": "RE12_TITLE",
+      "actionbar": "",
+      "controls": 742,
+      "labels": [
+        {
+          "text": "RE12_TITLE",
+          "rect": [
+            124,
+            87,
+            232,
+            40
+          ],
+          "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/hud_title_text_area/hud_title_text/title_frame/title"
+        }
+      ]
+    },
+    {
+      "title": "RE12_TITLE",
+      "actionbar": "RE12_BAR",
+      "controls": 744,
+      "labels": [
+        {
+          "text": "RE12_BAR",
+          "rect": [
+            216,
+            197,
+            48,
+            10
+          ],
+          "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/hud_actionbar_text_area/hud_actionbar_text/actionbar_message"
+        },
+        {
+          "text": "RE12_TITLE",
+          "rect": [
+            124,
+            87,
+            232,
+            40
+          ],
+          "where": "hud_screen/variables_button_mappings_and_controls/safezone_screen_matrix/inner_matrix/safezone_screen_panel/root_screen_panel/root_panel/hud_title_text_area/hud_title_text/title_frame/title"
+        }
+      ]
+    }
+  ]
+}

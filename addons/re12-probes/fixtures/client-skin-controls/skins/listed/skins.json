@@ -1,0 +1,31 @@
+{
+  "serialize_name": "csk_listed",
+  "localization_name": "csk_listed",
+  "skins": [
+    {
+      "localization_name": "plain",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "skin.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "cape",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "skin.png",
+      "type": "free",
+      "cape": "cape.png"
+    },
+    {
+      "localization_name": "slim",
+      "geometry": "geometry.humanoid.customSlim",
+      "texture": "skin.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "boxy",
+      "geometry": "geometry.csk.listed",
+      "texture": "skin.png",
+      "type": "free"
+    }
+  ]
+}

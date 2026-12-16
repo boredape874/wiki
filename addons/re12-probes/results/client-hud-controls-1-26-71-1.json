@@ -1,0 +1,105 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-hud-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "One flat test world without experiments, entered several times",
+  "evidence": "Visual readings of game window captures",
+  "scenes": [
+    {
+      "scene": "board",
+      "observed": {
+        "expressions": {
+          "P1": "false",
+          "P2": "true",
+          "P3": "false",
+          "P4": "false",
+          "P5": "true",
+          "P6": "14",
+          "P7": "5",
+          "P8": "25",
+          "L20": "21",
+          "L60": "61",
+          "L200": "201"
+        },
+        "globalColor": "variable and section sign code both magenta",
+        "anchoredOffset": {
+          "right": "10% left",
+          "left": "10% right",
+          "mixed": "same place as right",
+          "mixed plain": "outside the right edge",
+          "property bag only": "not moved"
+        },
+        "clipRatio": {
+          "-0.5": "same as 0",
+          "0": "fitted square",
+          "0.5": "left half",
+          "1": "not drawn",
+          "1.5": "not drawn",
+          "0 corrected": "16 of 16 texture columns",
+          "1 corrected": "5 of 16 texture columns"
+        },
+        "sizeBinding": {
+          "plain": "height minus 4 px",
+          "bound x 0.5": "half width, full height"
+        },
+        "nineslice": {
+          "order": "left 2, top 4, right 6, bottom 8",
+          "clipped 0.5 left": "right side missing"
+        },
+        "items": {
+          "from text": "stone",
+          "integer": "stone"
+        },
+        "texture": {
+          "direct expression": "missing texture",
+          "bound": "gold block"
+        },
+        "animations": {
+          "bounce": "keeps moving both ways",
+          "sibling label and image reading animated values": "not shown"
+        }
+      }
+    },
+    {
+      "scene": "title",
+      "observed": {
+        "ignoredAndRequires": "unchanged when the title is on",
+        "keepers": {
+          "always_when_visible": "K:one kept after another title and after the title is gone",
+          "visibility_changed": "takes the new title when hidden"
+        },
+        "madeItem": "recreated and animation restarted after length 0"
+      }
+    },
+    {
+      "scene": "fields",
+      "observed": {
+        "first": "alpha  one",
+        "second": "beta"
+      }
+    },
+    {
+      "scene": "bar",
+      "observed": {
+        "propertyBag": "actionbar text shown",
+        "requires": "changes only for the matching text",
+        "resend": "moving box back near its start",
+        "vanillaText": "hidden for the prefix, shown otherwise, background stays"
+      }
+    },
+    {
+      "scene": "scores",
+      "observed": {
+        "sent": 20,
+        "customList": 15,
+        "size": 15,
+        "vanillaSidebar": 15
+      }
+    }
+  ],
+  "unmeasured": [
+    "Touch input",
+    "Whether the fitted square at clip ratio 0 appears with other textures"
+  ]
+}

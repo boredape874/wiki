@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cac.prop": {
+      "loop": true,
+      "bones": {
+        "bar0": {
+          "scale": [
+            1,
+            "q.property('cac:synced') / 10",
+            1
+          ]
+        },
+        "bar1": {
+          "scale": [
+            1,
+            "q.property('cac:local') / 10",
+            1
+          ]
+        },
+        "bar2": {
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

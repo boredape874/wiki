@@ -73,7 +73,7 @@ RP/
 - **GDK 마이그레이션 함정**: 팩이 Shared가 아니라 사용자별(랜덤 ID) 폴더로 옮겨진 경우가 있었다. Shared com.mojang으로 옮기면 해결된다. 1.21.120 이후 업데이트 뒤 일부 사용자에게서 팩이 사라지거나 숨겨진 사례도 같은 방법으로 해결.
 - **개발 폴더**: 반드시 `development_behavior_packs` / `development_resource_packs`에서 작업한다. 월드 사본 폴더에서 작업하면 수정이 안정적으로 반영되지 않고, 월드의 커스텀 아이템/블록이 업데이트 시 지워질 수 있다. "cached data" 폴더는 필요 없다. 실험 기능도 개발 폴더가 필요하다.
 - **서버 다운로드 RP 캐시**: 1.26.0부터 `%localappdata%\Temp\Minecraft Bedrock\minecraftpe\packcache`에 있다. 항목은 압축 파일이며 게임 안(설정 > 저장소)에서 지울 수 있다. 2025-11에는 `...\Temp\minecraftpe\packcache\resource`였다.
-- **기타 Windows 경로**: 에임 어시스트 기본 파일 `C:\XboxGames\Minecraft for Windows\Content\data\behavior_packs\vanilla\aim_assist\`, 바닐라 UI `...\Content\data\resource_packs\vanilla\ui`, 임포트한 스킨팩 `AppData\Roaming\Minecraft Bedrock\Users\<id>\games\com.mojang\skin_packs`. GDK 이전 UWP 경로와 Preview 폴더는 [versions.mdx](versions.mdx)에 있다.
+- **기타 Windows 경로**: 에임 어시스트 기본 파일 `C:\XboxGames\Minecraft for Windows\Content\data\behavior_packs\vanilla\aim_assist\`, 바닐라 UI `...\Content\data\resource_packs\vanilla\ui`, 임포트한 스킨팩 `AppData\Roaming\Minecraft Bedrock\Users\Shared\games\com.mojang\skin_packs` `{실측}`(Windows 1.26.71.1, 2026-12-16). GDK 이전 UWP 경로와 Preview 폴더는 [versions.mdx](versions.mdx)에 있다.
 - **iOS**: `development_resource_packs`는 팩이 유효할 때만 목록에 나타난다. manifest의 쉼표 하나 누락으로도 조용히 숨겨진다.
 - **Android 11~16**: `Android/data/com.mojang.minecraftpe` 접근이 막혀 기기 내 직접 편집이 어렵다. Shizuku, `adb shell`(무선 디버깅), MT Manager, ZArchiver가 거론된다. "use this folder" 권한 방식 파일 관리자는 Minecraft 저장소 설정이 "external"일 때만 동작하며, 설정을 바꿔도 기존 월드는 옮겨지지 않는다. CX File Explorer로 .mcaddon 압축은 가능.
 - **모바일 업데이트 함정**: 팩 버전을 올려도 옛 버전이 보일 때가 있어 팩을 지우고 다시 임포트했고, iOS에서는 재설치가 필요했다. 오래된 월드는 캐시된 팩 사본을 계속 쓴다.

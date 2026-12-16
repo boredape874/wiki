@@ -198,7 +198,7 @@ form.show(player).then((r) => {
 });
 ```
 
-`label`, `header` and `divider` also take up a position, with the value `null`. On Windows 1.26.70.3 a form built in the order toggle, header, label, divider, dropdown gave the `formValues` `[false,null,null,null,0]` (measured, jui70-kn-6). This can differ by version, so check it once with `console.warn(JSON.stringify(r.formValues))` when you build the form.
+On Windows 1.26.70.3, a form with a toggle, header, label, divider, and dropdown in that order was actually submitted. The response’s `formValues` serialized to `[false,null,null,null,0]`. In that submission, the label and divider occupied array indices 2 and 3, respectively. Check your version and form layout with `console.warn(JSON.stringify(r.formValues))`.
 
 Version compatibility note. Old documentation examples use positional arguments such as `slider(label, min, max, step, default)` and pass a boolean directly as in `toggle(label, true)`. In the current 2.x signature, the last argument is an options object as in the table above (Source: the two examples in ms-learn and bedrock-wiki differ).
 

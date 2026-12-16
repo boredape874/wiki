@@ -1,0 +1,34 @@
+# Windows client 1.26.71.1 static findings
+
+SHA-256 `8D9BE19A58716CE402234CB84FEAFCC87FF34BA4264506EF08E80F699DF8CDAD`. Addresses below are PE VAs unless identified as file offsets.
+
+## Particle lifetime and collision
+
+The `particle_lifetime_events` and `particle_motion_collision` names are referenced at `0x143893654` and `0x143893876` within the same .pdata range `0x1438923B0`–`0x143893920`, using helper `0x143868030`. Separate field lookups reference `expiration_event` at `0x143EBCACD` and `expire_on_contact` at `0x143EBEBAB`. Collision-to-expiration dispatch and event order remain unverified.
+
+## Block random offset
+
+The `minecraft:random_offset` name is at file offset `0x1083C1DF` and VA `0x15083D7DF`, with lookup references at `0x14A2B42C2` and `0x14A2B4378`. The range `0x14A938200`–`0x14A938B41` contains floating-point comparisons and six distinct diagnostics for X, Y and Z collision-box minima and maxima. Multiblock restriction diagnostics appear at `0x14A2F9D1C` and `0x14A2FB678`. The seed formula and placement behavior remain unverified. Microsoft documents coordinate-based seeding separately. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_random_offset?view=minecraft-bedrock-stable)
+
+## Legacy expression string precision
+
+The ordinary `%.Ns` format branch is at `0x140DCAEC0`. It calls an unsigned base-10 parser at `0x140DCAF10`, then uses the lesser of parsed N and the existing byte length, or all bytes on parser failure, at `0x140DCAF1B`–`0x140DCAF33`. The branch forwards the pointer and length at `0x140DCAF6A`–`0x140DCAF78` without a Unicode boundary walk. Live form binding and display remain unmeasured. The corresponding 1.26.70.3 branch at `0x140DA5F80` is recorded under NB-735 / EXP-24. [1.26.70.3 expression notes](../native-binary/json-ui-1.26.70.3/17-expressions.md)
+
+The string precision branches at `0x140DA5F80` in 1.26.70.3 and `0x140DCAEC0` in 1.26.71.1 match for 89 contiguous bytes in the hash-verified binaries.
+
+## Legacy expression logical precedence
+
+The classifier matches the three-byte `and` at `0x140DC6CDB` through `0x140DC6D01` and produces token 1 at `0x140DC6FE7`. The `or` comparison at `0x140DC6E56` produces token 2 at `0x140DC6FF3`. Both tokens have rank 1 in the range `0x140DC92CF` through `0x140DC934D`. The unsigned comparison at `0x140DC9336` and `ja` at `0x140DC9339` defer only a strictly higher next rank. Equal ranks reach the reducer at `0x140DC9347`. The old `0x140DA438F` and new `0x140DC92CF` sequences match for 131 contiguous bytes. Live binding and display remain unmeasured.
+
+## Entity.getAABB
+
+The name is at file offset `0x10B48DEC`. Registration at `0x14BF976EC` through `0x14BF977AD` links callback `0x14BFC9F60`. The callback reads bounds at `0x14BFC9F80` through `0x14BFC9F97`, computes the center and half-extents at `0x14BFC9FD2` through `0x14BFC9FEE`, and stores six floats at `0x14BFC9FFF` through `0x14BFCA00C`. The documented preview `getHitboxes` API is separate and its native registration was outside this trace.
+
+## Stock JSON UI screen name and child traversal
+
+The comparison uses Windows client 1.26.70.3 SHA-256 `5c4e95001e6c63124f01c3dd0c45e2c740ea06c8303efe7a86cd2dc3a573efe2` and the Windows client 1.26.71.1 build identified above.
+
+- The stock screen-name consumer uses the accessor at `0x147966E25` in 1.26.70.3 and `0x14798C855` in 1.26.71.1. The following checks compare the length with 10 and the name bytes with `hud_screen`. The stack selection and the producer of menu names remain unverified.
+- The stock child-list traversal at `0x14641A69D` in 1.26.70.3 and `0x14643FA4D` in 1.26.71.1 matches for 75 contiguous bytes. The traversal reads begin and end at control offsets `+0x98` and `+0xA0`, then walks 16-byte records with the child pointer first. The scene-to-root relationship and live layout metrics were outside this static comparison.
+
+In the stock legacy scene rendering path, slot `+0x98` of the 1.26.70.3 table at `0x150522330` points to render at `0x1464436D0`. Its 1.26.71.1 counterpart at `0x15054A560` points to `0x146468A80`. The first 24 slots, including the no-op pattern, and the distinctive view call corroborate the match. In 1.26.71.1, render loads the view from receiver offset `+0x40` at `0x146468B8F` through `0x146468B97` and calls stock view traversal. The view consumer at `0x14644E888` through `0x14644E917` reads the tree from view offset `+0x50`, the reference-count owner from tree offset `+0x10` and the root from tree offset `+0x8`. It passes that root into the child traversal described above. The consumer entry at `0x1464294D8` in 1.26.70.3 and `0x14644E888` in 1.26.71.1 matches for 55 contiguous bytes. Active scene selection, live UI and MCP output, and patch compatibility remain outside this static trace.

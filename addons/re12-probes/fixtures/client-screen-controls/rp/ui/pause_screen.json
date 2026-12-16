@@ -1,0 +1,6 @@
+{
+  "namespace": "pause",
+  "settings_button": {
+    "$pressed_button_name": "button.menu_continue"
+  }
+}

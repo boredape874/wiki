@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client pack overlay",
+    "description": "Same keys and paths as the base pack",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ],
+    "uuid": "7a2f61d4-0c1b-4e07-9d55-61b2c8e4f3a6"
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7a2f61d4-0c1b-4e07-9d55-61b2c8e4f3a7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

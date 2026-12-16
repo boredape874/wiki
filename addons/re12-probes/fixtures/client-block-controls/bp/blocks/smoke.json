@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:block": {
+    "description": {
+      "identifier": "cbc:smoke",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.cbc.smoke"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "cbc_smoke",
+          "render_method": "blend"
+        }
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

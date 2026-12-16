@@ -147,3 +147,5 @@ Rows marked "code" come from reading the 1.26.70.3 Windows client, which contain
 - V-01: dialogue fields beyond those listed, and the NPC editor limit claim.
 - V-05: stretching of a non-square face image (replace one PNG with a 2:1 image by hand to test it).
 - V-06: one image for all biomes and transparent clouds under VV are only observed, not isolated.
+
+The [independent retained-stack probe](../re12-probes/fixtures/palette-book/scripts/main.js) reproduces the title and page boundaries on Windows BDS 1.26.65.1 and compares the stack with a barrel-slot readback. The original Windows 1.26.70.3 client observations above retain their original provenance. [BDS results](../re12-probes/results/bds-palette-book-1-26-65-1.json).

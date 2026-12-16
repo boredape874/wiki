@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:local_light_settings": {
+    "re11:lamp_point": {
+      "light_color": "#FFFFFF",
+      "light_type": "point_light"
+    },
+    "re11:lamp_static": {
+      "light_color": "#FFFFFF",
+      "light_type": "static_light"
+    }
+  }
+}

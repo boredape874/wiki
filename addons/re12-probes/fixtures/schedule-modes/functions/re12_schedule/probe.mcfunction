@@ -1,0 +1,1 @@
+scriptevent re12:schedule_hit

@@ -1,0 +1,63 @@
+{
+  "client": "Minecraft for Windows 1.26.70.3",
+  "environment": "Single-player local world",
+  "api": "@minecraft/server 2.12.0 stable",
+  "methods": [
+    "Player.startItemCooldown",
+    "Player.getItemCooldown"
+  ],
+  "source": "Transcription of a single client test report. Original probe archive and full log are not included.",
+  "pack": {
+    "uuid": "5b641ab1-797d-4bce-9233-76e6e384a3e1",
+    "reportedSha256": "cbffd1801119f76a22e4a50d87d80374cedfa0e3e7d8c88359700dfcdf6ddf72",
+    "archiveIndependentlyVerified": false
+  },
+  "boots": [
+    {
+      "id": 1797337597036,
+      "readings": [
+        {
+          "marker": "ARM_AFTER",
+          "tick": 274149,
+          "remaining": 2400
+        },
+        {
+          "description": "same-boot read",
+          "tick": 274168,
+          "remaining": 2381
+        },
+        {
+          "description": "last read before saving and quitting",
+          "tick": 274445,
+          "remaining": 2104
+        }
+      ]
+    },
+    {
+      "id": 1797337662669,
+      "readings": [
+        {
+          "marker": "READ",
+          "tick": 274751,
+          "remaining": 0
+        },
+        {
+          "marker": "CLEAR",
+          "tick": 275025,
+          "remaining": 0
+        }
+      ]
+    }
+  ],
+  "sameBootControl": {
+    "elapsedTicks": 19,
+    "cooldownDecrease": 19
+  },
+  "wallSecondsLastReadToFirstReopenRead": 53.228,
+  "subtractedTicksAcrossBoots": false,
+  "networkedBdsReconnectTested": false,
+  "restoration": {
+    "originalWorldBehaviorPackBindingBytesMatched": true,
+    "originalWorldBehaviorPackBindingSha256Matched": true
+  }
+}

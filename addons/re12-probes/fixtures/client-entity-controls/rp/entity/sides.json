@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:sides",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/red"
+      },
+      "geometry": {
+        "default": "geometry.cec.sides"
+      },
+      "render_controllers": [
+        "controller.render.cec_sides"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      },
+      "animations": {
+        "left": "animation.cec.sides.left",
+        "right": "animation.cec.sides.right",
+        "timeless": "animation.cec.sides.timeless",
+        "once": "animation.cec.sides.once",
+        "hold": "animation.cec.sides.hold"
+      }
+    }
+  }
+}

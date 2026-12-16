@@ -1,0 +1,133 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-pack-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "Flat test worlds without experiments",
+  "evidence": "Visual readings of game window captures, chat lines, content log lines, and captured packets.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "manifest",
+      "observed": {
+        "world settings, Korean": "Korean name and description for BP and RP"
+      }
+    },
+    {
+      "scene": "beta manifests",
+      "observed": {
+        "2.13.0-beta.1.26.70-stable": "requested invalid version",
+        "2.13.0-beta": "Beta APIs experiment not enabled"
+      }
+    },
+    {
+      "scene": "show",
+      "observed": {
+        "advance px for 90, 50, 25 filled px": [
+          243,
+          136,
+          69.5
+        ]
+      }
+    },
+    {
+      "scene": "cubemap",
+      "observed": {
+        "1024": "drawn",
+        "417": "drawn"
+      }
+    },
+    {
+      "scene": "layer",
+      "observed": {
+        "controls on top": "base",
+        "overlay on top": "overlay"
+      }
+    },
+    {
+      "scene": "spawn cpk:statements",
+      "observed": {
+        "KB that work": [
+          40,
+          54,
+          57,
+          70
+        ]
+      }
+    },
+    {
+      "scene": "cpk:player structure",
+      "observed": {
+        "visible": "name tag and shadow",
+        "@a": false,
+        "@e[type=player]": false,
+        "@e[name]": true,
+        "@e[r=10]": true,
+        "after reopening": "present"
+      }
+    },
+    {
+      "scene": "facing",
+      "observed": {
+        "states seen": [
+          "south",
+          "up",
+          "down"
+        ]
+      }
+    },
+    {
+      "scene": "corners",
+      "observed": {
+        "custom next to oak, bottom and top": [
+          "outer_left",
+          "outer_right",
+          "inner_left",
+          "inner_right"
+        ],
+        "oak next to oak": [
+          "outer_left",
+          "outer_right",
+          "inner_left",
+          "inner_right"
+        ],
+        "top half bones": "match oak only when left and right are swapped"
+      }
+    },
+    {
+      "scene": "sync",
+      "observed": {
+        "same value, 200 ticks": "200 SetActorData of 7 bytes",
+        "changing value": "one SetActorData per tick"
+      }
+    },
+    {
+      "scene": "track",
+      "observed": {
+        "walker extent": [
+          0.3,
+          0.9,
+          0.3
+        ],
+        "walker_box extent": [
+          0.4,
+          0.5,
+          0.4
+        ],
+        "model against server location": "no visible offset"
+      }
+    },
+    {
+      "scene": "Play screen pixels",
+      "observed": {
+        "main button": "#3c8527",
+        "panel": "#48494a"
+      }
+    }
+  ],
+  "unmeasured": [
+    "Deeply nested Molang sums: the client crashed once while entering a world with them, and the cause was not isolated",
+    "Languages other than Korean",
+    "glyph_E0.png"
+  ]
+}

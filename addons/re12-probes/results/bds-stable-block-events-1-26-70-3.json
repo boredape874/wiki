@@ -1,0 +1,193 @@
+{
+  "api": "2.12.0",
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "stable-block-events",
+      "rows": {
+        "block": "re12:stable_events",
+        "named": {
+          "before": {
+            "count": 0,
+            "pending": []
+          },
+          "start": 62,
+          "scheduled": {
+            "count": 2,
+            "pending": [
+              {
+                "name": "keep",
+                "delay": 12
+              },
+              {
+                "name": "remove",
+                "delay": 12
+              }
+            ]
+          },
+          "removed": {
+            "count": 1,
+            "pending": [
+              {
+                "name": "keep",
+                "delay": 12
+              }
+            ]
+          },
+          "end": {
+            "count": 0,
+            "pending": []
+          },
+          "callbacks": [
+            {
+              "name": "keep",
+              "mine": true,
+              "tick": 74
+            }
+          ]
+        },
+        "neighbor": [
+          {
+            "label": "idle",
+            "from": "minecraft:air",
+            "to": "minecraft:air",
+            "callbacks": []
+          },
+          {
+            "label": "place",
+            "from": "minecraft:air",
+            "to": "minecraft:stone",
+            "callbacks": [
+              {
+                "tick": 95,
+                "changes": [
+                  "East"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "same",
+            "from": "minecraft:stone",
+            "to": "minecraft:stone",
+            "callbacks": []
+          },
+          {
+            "label": "remove",
+            "from": "minecraft:stone",
+            "to": "minecraft:air",
+            "callbacks": [
+              {
+                "tick": 103,
+                "changes": [
+                  "East"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 19:00:12:663 INFO] Pack Stack - [00] RE12 Stable Block Events (id: 5041f4b5-56fb-4051-ace3-2db2cb6e4dd8, version: 1.0.0) @ behavior_packs/stable212-1-9e16d29e",
+        "[2026-12-15 19:00:12:745 WARN] [Scripting] RE12_API212_STARTUP"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    },
+    {
+      "fixture": "stable-block-events",
+      "rows": {
+        "block": "re12:stable_events",
+        "named": {
+          "before": {
+            "count": 0,
+            "pending": []
+          },
+          "start": 62,
+          "scheduled": {
+            "count": 2,
+            "pending": [
+              {
+                "name": "keep",
+                "delay": 12
+              },
+              {
+                "name": "remove",
+                "delay": 12
+              }
+            ]
+          },
+          "removed": {
+            "count": 1,
+            "pending": [
+              {
+                "name": "keep",
+                "delay": 12
+              }
+            ]
+          },
+          "end": {
+            "count": 0,
+            "pending": []
+          },
+          "callbacks": [
+            {
+              "name": "keep",
+              "mine": true,
+              "tick": 74
+            }
+          ]
+        },
+        "neighbor": [
+          {
+            "label": "idle",
+            "from": "minecraft:air",
+            "to": "minecraft:air",
+            "callbacks": []
+          },
+          {
+            "label": "place",
+            "from": "minecraft:air",
+            "to": "minecraft:stone",
+            "callbacks": [
+              {
+                "tick": 95,
+                "changes": [
+                  "East"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "same",
+            "from": "minecraft:stone",
+            "to": "minecraft:stone",
+            "callbacks": []
+          },
+          {
+            "label": "remove",
+            "from": "minecraft:stone",
+            "to": "minecraft:air",
+            "callbacks": [
+              {
+                "tick": 103,
+                "changes": [
+                  "East"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 19:00:20:868 INFO] Pack Stack - [00] RE12 Stable Block Events (id: 5041f4b5-56fb-4051-ace3-2db2cb6e4dd8, version: 1.0.0) @ behavior_packs/stable212-1-9e16d29e",
+        "[2026-12-15 19:00:20:940 WARN] [Scripting] RE12_API212_STARTUP"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": []
+    }
+  ]
+}

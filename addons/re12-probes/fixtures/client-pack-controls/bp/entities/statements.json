@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "cpk:statements",
+      "is_summonable": true,
+      "is_spawnable": false
+    },
+    "components": {
+      "minecraft:physics": {},
+      "minecraft:health": {
+        "value": 1000,
+        "max": 1000
+      }
+    }
+  }
+}

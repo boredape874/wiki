@@ -1,0 +1,11 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "wpr:dependency"
+    },
+    "components": {
+      "minecraft:light_emission": 0
+    }
+  }
+}

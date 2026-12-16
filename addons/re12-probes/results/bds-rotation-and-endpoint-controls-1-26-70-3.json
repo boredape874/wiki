@@ -1,0 +1,479 @@
+{
+  "server": "Windows BDS 1.26.70.3",
+  "api": "2.12.0",
+  "pack": {
+    "header": {
+      "name": "Rotation and Endpoint Controls",
+      "description": "Console controls for structure rotation and MoLang random endpoints",
+      "uuid": "e2981df7-17db-40c4-b453-642ee05f8fa5",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "min_engine_version": [
+        1,
+        26,
+        70
+      ]
+    },
+    "modules": [
+      {
+        "type": "script",
+        "language": "javascript",
+        "entry": "scripts/main.js",
+        "uuid": "ec2a54a2-7cda-47dd-afa2-c1598c3a837c",
+        "version": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "data",
+        "uuid": "0d655b37-a5ec-4c74-89a6-8f9de202dbf5",
+        "version": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "module_name": "@minecraft/server",
+        "version": "2.12.0"
+      }
+    ],
+    "manifestSha256": "ada66928f6fcf56a26dc4923dd1709cae0195679e27f1c70ef1f8a6034736568",
+    "engineResolvedModuleVersion": null
+  },
+  "entry": "scriptevent re12:batch",
+  "world": "Fresh flat Overworld per run",
+  "runs": [
+    {
+      "fixture": "rotation-and-endpoint-controls",
+      "rows": {
+        "rotation": [
+          {
+            "label": "none",
+            "rotation": "None",
+            "origin": {
+              "x": 6,
+              "y": 200,
+              "z": 6
+            },
+            "blocks": [
+              {
+                "type": "minecraft:oak_stairs",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 6
+                },
+                "states": {
+                  "upside_down_bit": false,
+                  "weirdo_direction": 0,
+                  "minecraft:corner": "none"
+                }
+              },
+              {
+                "type": "minecraft:gold_block",
+                "position": {
+                  "x": 7,
+                  "y": 200,
+                  "z": 6
+                },
+                "states": {}
+              }
+            ]
+          },
+          {
+            "label": "90",
+            "rotation": "Rotate90",
+            "origin": {
+              "x": 6,
+              "y": 200,
+              "z": 10
+            },
+            "blocks": [
+              {
+                "type": "minecraft:oak_stairs",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 10
+                },
+                "states": {
+                  "upside_down_bit": false,
+                  "weirdo_direction": 2,
+                  "minecraft:corner": "none"
+                }
+              },
+              {
+                "type": "minecraft:gold_block",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 11
+                },
+                "states": {}
+              }
+            ]
+          },
+          {
+            "label": "180",
+            "rotation": "Rotate180",
+            "origin": {
+              "x": 6,
+              "y": 200,
+              "z": 14
+            },
+            "blocks": [
+              {
+                "type": "minecraft:gold_block",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 14
+                },
+                "states": {}
+              },
+              {
+                "type": "minecraft:oak_stairs",
+                "position": {
+                  "x": 7,
+                  "y": 200,
+                  "z": 14
+                },
+                "states": {
+                  "upside_down_bit": false,
+                  "weirdo_direction": 1,
+                  "minecraft:corner": "none"
+                }
+              }
+            ]
+          },
+          {
+            "label": "270",
+            "rotation": "Rotate270",
+            "origin": {
+              "x": 6,
+              "y": 200,
+              "z": 18
+            },
+            "blocks": [
+              {
+                "type": "minecraft:gold_block",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 18
+                },
+                "states": {}
+              },
+              {
+                "type": "minecraft:oak_stairs",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 19
+                },
+                "states": {
+                  "upside_down_bit": false,
+                  "weirdo_direction": 3,
+                  "minecraft:corner": "none"
+                }
+              }
+            ]
+          }
+        ],
+        "endpoints": [
+          {
+            "name": "constant",
+            "values": [
+              32,
+              32
+            ]
+          },
+          {
+            "name": "lower",
+            "values": [
+              30,
+              30
+            ]
+          },
+          {
+            "name": "upper",
+            "values": [
+              34,
+              34
+            ]
+          },
+          {
+            "name": "full",
+            "values": [
+              30.961854934692383,
+              30.428009033203125,
+              30.842782974243164,
+              31.33594512939453,
+              30.25679588317871,
+              30.73637580871582,
+              32.423851013183594,
+              33.21923065185547,
+              32.591285705566406,
+              32.21147155761719,
+              30.315288543701172,
+              33.56597900390625,
+              33.966346740722656,
+              30.835376739501953,
+              31.198577880859375,
+              31.740468978881836
+            ]
+          },
+          {
+            "name": "inset",
+            "values": [
+              31.380338668823242,
+              33.2592658996582,
+              30.895326614379883,
+              31.12782096862793,
+              30.514415740966797,
+              31.569995880126953,
+              33.745033264160156,
+              31.06288719177246,
+              30.136995315551758,
+              31.50810432434082,
+              33.2056770324707,
+              31.535694122314453,
+              32.282352447509766,
+              30.721261978149414,
+              30.844947814941406,
+              32.24287414550781
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:43:39:680 INFO] Pack Stack - [00] Rotation and Endpoint Controls (id: e2981df7-17db-40c4-b453-642ee05f8fa5, version: 1.0.0) @ behavior_packs/rotendpoint70-1-14b602f7"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:43:39:787 WARN] [Scripting] REC_BOOT Rotation and Endpoint Controls 1.0.0"
+      ]
+    },
+    {
+      "fixture": "rotation-and-endpoint-controls",
+      "rows": {
+        "rotation": [
+          {
+            "label": "none",
+            "rotation": "None",
+            "origin": {
+              "x": 6,
+              "y": 200,
+              "z": 6
+            },
+            "blocks": [
+              {
+                "type": "minecraft:oak_stairs",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 6
+                },
+                "states": {
+                  "upside_down_bit": false,
+                  "weirdo_direction": 0,
+                  "minecraft:corner": "none"
+                }
+              },
+              {
+                "type": "minecraft:gold_block",
+                "position": {
+                  "x": 7,
+                  "y": 200,
+                  "z": 6
+                },
+                "states": {}
+              }
+            ]
+          },
+          {
+            "label": "90",
+            "rotation": "Rotate90",
+            "origin": {
+              "x": 6,
+              "y": 200,
+              "z": 10
+            },
+            "blocks": [
+              {
+                "type": "minecraft:oak_stairs",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 10
+                },
+                "states": {
+                  "upside_down_bit": false,
+                  "weirdo_direction": 2,
+                  "minecraft:corner": "none"
+                }
+              },
+              {
+                "type": "minecraft:gold_block",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 11
+                },
+                "states": {}
+              }
+            ]
+          },
+          {
+            "label": "180",
+            "rotation": "Rotate180",
+            "origin": {
+              "x": 6,
+              "y": 200,
+              "z": 14
+            },
+            "blocks": [
+              {
+                "type": "minecraft:gold_block",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 14
+                },
+                "states": {}
+              },
+              {
+                "type": "minecraft:oak_stairs",
+                "position": {
+                  "x": 7,
+                  "y": 200,
+                  "z": 14
+                },
+                "states": {
+                  "upside_down_bit": false,
+                  "weirdo_direction": 1,
+                  "minecraft:corner": "none"
+                }
+              }
+            ]
+          },
+          {
+            "label": "270",
+            "rotation": "Rotate270",
+            "origin": {
+              "x": 6,
+              "y": 200,
+              "z": 18
+            },
+            "blocks": [
+              {
+                "type": "minecraft:gold_block",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 18
+                },
+                "states": {}
+              },
+              {
+                "type": "minecraft:oak_stairs",
+                "position": {
+                  "x": 6,
+                  "y": 200,
+                  "z": 19
+                },
+                "states": {
+                  "upside_down_bit": false,
+                  "weirdo_direction": 3,
+                  "minecraft:corner": "none"
+                }
+              }
+            ]
+          }
+        ],
+        "endpoints": [
+          {
+            "name": "constant",
+            "values": [
+              32,
+              32
+            ]
+          },
+          {
+            "name": "lower",
+            "values": [
+              30,
+              30
+            ]
+          },
+          {
+            "name": "upper",
+            "values": [
+              34,
+              34
+            ]
+          },
+          {
+            "name": "full",
+            "values": [
+              30.961854934692383,
+              30.428009033203125,
+              30.842782974243164,
+              31.33594512939453,
+              30.25679588317871,
+              30.73637580871582,
+              32.423851013183594,
+              33.21923065185547,
+              32.591285705566406,
+              32.21147155761719,
+              30.315288543701172,
+              33.56597900390625,
+              33.966346740722656,
+              30.835376739501953,
+              31.198577880859375,
+              31.740468978881836
+            ]
+          },
+          {
+            "name": "inset",
+            "values": [
+              31.380338668823242,
+              33.2592658996582,
+              30.895326614379883,
+              31.12782096862793,
+              30.514415740966797,
+              31.569995880126953,
+              33.745033264160156,
+              31.06288719177246,
+              30.136995315551758,
+              31.50810432434082,
+              33.2056770324707,
+              31.535694122314453,
+              32.282352447509766,
+              30.721261978149414,
+              30.844947814941406,
+              32.24287414550781
+            ]
+          }
+        ]
+      },
+      "proof": [
+        "[2026-12-15 20:43:46:985 INFO] Pack Stack - [00] Rotation and Endpoint Controls (id: e2981df7-17db-40c4-b453-642ee05f8fa5, version: 1.0.0) @ behavior_packs/rotendpoint70-1-14b602f7"
+      ],
+      "stop": true,
+      "version": "1.26.70.3",
+      "diagnostics": [
+        "[2026-12-15 20:43:47:079 WARN] [Scripting] REC_BOOT Rotation and Endpoint Controls 1.0.0"
+      ]
+    }
+  ]
+}

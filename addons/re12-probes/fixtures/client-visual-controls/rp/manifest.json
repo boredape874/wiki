@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client Visual Controls RP",
+    "description": "Original client render and expression controls",
+    "uuid": "3d9f5a10-7c42-4e0b-9a67-51c0f2b8d4e1",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a1c7e2b4-06d3-4f58-8b9e-2d4f6a8c0e13",
+      "version": [1, 0, 0]
+    }
+  ]
+}

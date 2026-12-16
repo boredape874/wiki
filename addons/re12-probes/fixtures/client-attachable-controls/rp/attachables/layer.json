@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "cac:layer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "layer0": "textures/cac/red",
+        "layer1": "textures/cac/green",
+        "layer2": "textures/cac/blue"
+      },
+      "geometry": {
+        "default": "geometry.cac.layer"
+      },
+      "render_controllers": [
+        "controller.render.cac_layer"
+      ]
+    }
+  }
+}

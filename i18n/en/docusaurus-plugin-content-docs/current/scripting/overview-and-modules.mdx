@@ -347,3 +347,13 @@ Verification level marks follow the [legend on the wiki home page](../index.mdx#
 
 - The watchdog defaults in the Windows 1.26.65.1 Creator settings are slow 10 ms, spike 100 ms and hang 10 seconds `{code}`. If a tick exceeds about 10,000 ms or there is a long synchronous task (for example a large IPC serialization ~11 KB+), the watchdog ends the script/world with `InternalError: interrupted`. In `system.beforeEvents.watchdogTerminate`, `event.cancel = true` ends only the script engine instead of the world (beta, `event.terminateReason`). `disableWatchdogTimingWarnings` in `@minecraft/debug-utilities` beta (there is no function named just `disableWatchdog` `{code}`). The watchdog option in the Creator settings also has an effect. The BDS memory watchdog is turned off with `script-watchdog-memory-limit=0` in `server.properties` (not possible on Realms).
 - Telling crash causes apart: a crash with a watchdog message has a script-side cause, and if the game shuts down without a watchdog, the cause is on the engine side. A case of a crash after placing about 3024 blocks with a script was caused by one specific block, and finding it required IDA/Ghidra analysis.
+
+### Server packs without `script_eval`
+
+In two fresh dedicated worlds on Windows BDS 1.26.70.3, a pack declared `@minecraft/server` 2.12.0 and omitted `script_eval`. Direct evaluation of `2 + 3` returned `5`. Passing the same constant expression to `eval` produced a `ReferenceError`, and `new Function` produced a `TypeError`. The startup log confirmed the engine, pack version and UUID, and script startup. The module version comes from the manifest declaration. The startup log did not report it separately.
+
+### Splitting Hangul final clusters in a server input composer
+
+A pure function for a world keyboard can split a Hangul final consonant cluster when the next vowel arrives. Keep the first consonant as the previous syllable's final and use the second as the new syllable's initial. For example, entering `값 + ㅣ` produces `갑시`. This is input composition, with no spelling or pronunciation conversion.
+
+An independent composition function ran in two worlds on Windows BDS 1.26.70.3 using a script declaring stable `@minecraft/server` 2.12.0. All 14 cluster examples covering the 11 cluster types matched their expected output, as did the single-final and no-final controls. World keyboard UI and existing pack implementations remain unmeasured.

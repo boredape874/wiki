@@ -1,0 +1,105 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-block-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "One flat test world without experiments, entered several times",
+  "evidence": "Visual readings of game window captures, chat lines, and content log lines. No bulk pixel comparison was made.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "flip",
+      "observed": {
+        "flip_repeat": "frame 0 lasts three times as long",
+        "flip_ghost": "drawn and animated, log Missing referenced asset"
+      }
+    },
+    {
+      "scene": "wide",
+      "observed": {
+        "wide_30, reach_13, reach_14": "drawn"
+      }
+    },
+    {
+      "scene": "over",
+      "observed": {
+        "wide_31, wide_32, reach_15": "not drawn, and the other custom block in the same subchunk disappears until the block is removed or replaced",
+        "next subchunk": "custom block stays visible",
+        "log": [
+          "greater than 1 + 14/16ths",
+          "outside the error bounds"
+        ]
+      }
+    },
+    {
+      "scene": "glass",
+      "observed": {
+        "glass_plain": "touching faces visible",
+        "glass_culled, glass_hidden": "touching faces hidden, no log line"
+      }
+    },
+    {
+      "scene": "bones",
+      "observed": {
+        "flag": "follows the state",
+        "parts": "four sampled state pairs show the expected parts"
+      }
+    },
+    {
+      "scene": "faces",
+      "observed": {
+        "named": "one cube uses the named instance",
+        "turned_free": "front arrow turns",
+        "turned_locked": "front arrow points up, one side arrow points down"
+      }
+    },
+    {
+      "scene": "smoke",
+      "observed": {
+        "behind": [
+          163,
+          168,
+          168
+        ],
+        "through 40 planes": [
+          15,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "scene": "far",
+      "observed": {
+        "render distance 6, 55 blocks": "alpha_test and alpha_test_single_sided gone, alpha_test_single_sided_to_opaque opaque",
+        "render distance 80": "alpha_test visible at 115 blocks, gone at about 195"
+      }
+    },
+    {
+      "scene": "gap",
+      "observed": {
+        "7 blocks": "gap 0 flickers, gap 0.025 clean",
+        "66 and 137 blocks": "gap 0.025 flickers in part"
+      }
+    },
+    {
+      "scene": "items",
+      "observed": {
+        "shown": "flat in the slot, small in the hand",
+        "flip_item": "block model, animates in the slot and the hand",
+        "locked_item": "block model, right click places nothing"
+      }
+    },
+    {
+      "scene": "signs",
+      "observed": {
+        "full blocks, 9 by 4": "thin gaps and sign borders visible"
+      }
+    }
+  ],
+  "unmeasured": [
+    "All 40 stair shapes",
+    "Permutation counts of a full corner set",
+    "Vibrant Visuals"
+  ]
+}

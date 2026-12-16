@@ -1,0 +1,62 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "etc:delta",
+      "is_summonable": true,
+      "properties": {
+        "etc:x": {
+          "type": "float",
+          "range": [
+            -10.0,
+            10.0
+          ],
+          "default": -9.5
+        },
+        "etc:y": {
+          "type": "float",
+          "range": [
+            -10.0,
+            10.0
+          ],
+          "default": -9.5
+        },
+        "etc:z": {
+          "type": "float",
+          "range": [
+            -10.0,
+            10.0
+          ],
+          "default": -9.5
+        },
+        "etc:control": {
+          "type": "int",
+          "range": [
+            0,
+            9
+          ],
+          "default": 0
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    },
+    "events": {
+      "etc:query": {
+        "set_property": {
+          "etc:x": "query.position_delta(0)",
+          "etc:y": "query.position_delta(1)",
+          "etc:z": "query.position_delta(2)",
+          "etc:control": "2 + 3"
+        }
+      }
+    }
+  }
+}

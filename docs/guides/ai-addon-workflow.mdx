@@ -1,0 +1,114 @@
+---
+title: AI와 함께 만드는 애드온 검증 루프
+description: MCP 도구, 작업 프롬프트, 재사용 스킬을 나눠 애드온을 만들고 실측하는 절차
+sidebar_position: 17
+sources:
+  - ms-learn
+  - bedrock-samples
+---
+
+애드온의 품질은 프롬프트 길이보다 **예상과 실측을 얼마나 빨리 대조할 수 있는지**에 달려 있다. 한 번에 관찰할 동작 하나, 대조군 하나, 게임 빌드 하나를 정한다.
+
+## MCP는 검증 경로별로 나눈다
+
+| 경로 | 첫 선택 | 기록할 증거 |
+| --- | --- | --- |
+| 공개 문서·스키마 | [Microsoft Learn MCP](https://learn.microsoft.com/en-us/training/support/mcp-developer-reference), [Mojang 스키마](https://github.com/Mojang/bedrock-schemas) | 안정판과 Preview를 구분한 API 버전, 바닐라 샘플 커밋 |
+| 빌드·정적 분석 | 저장소 CLI를 우선한다. 필요할 때만 검토·고정한 로컬 바이너리 읽기 도구를 붙인다. | 빌드 로그, 대상 빌드/해시, 함수 위치, 추론의 한계 |
+| JSON UI 사전 비교 | [JSON UI Tester](https://github.com/mcbe-dev/json-ui-tester)와 로컬 브라우저 도구 | 같은 팩 순서·입력·해상도·GUI 배율의 예상 좌표와 상태 |
+| 인게임 실측 | 승인된 로컬 게임 어댑터 또는 직접 테스트 | 팩 로드 신호, Content Log, 실제 좌표·선택값·프레임 |
+| 변경 검토 | 로컬 Git. 협업 정보가 필요할 때만 [공식 GitHub MCP](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md)의 읽기 전용 범위 | diff, 테스트, 담당자가 승인한 공개 범위 |
+
+[Codex MCP 설정](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)에서는 STDIO 서버에 `command`와 `args`, Streamable HTTP 서버에 `url`을 쓴다. 서버 목록과 도구 이름을 확인한 다음 허용 목록을 좁힌다. 아래는 공개 문서만 찾는 예다. 실제 게임 어댑터는 이름과 도구 목록이 설치마다 다르므로 여기에 복사해 넣지 않는다.
+
+```toml
+[mcp_servers.microsoft_learn]
+url = "https://learn.microsoft.com/api/mcp"
+enabled_tools = ["microsoft_docs_search", "microsoft_docs_fetch"]
+default_tools_approval_mode = "prompt"
+```
+
+공개 문서 서버에는 개인 파일명·토큰·비공개 입력을 보내지 않는다. 게임 어댑터는 가능하면 게임과 같은 PC의 루프백에 두고, 실측용 월드만 조작하도록 제한한다. 클라우드의 `localhost`는 데스크톱 PC가 아니다. MCP 도구 허용 목록은 OS 권한·작업 폴더 제한과 별개다. 설치 원본과 버전을 확인하고, 화면·로그 읽기와 월드 쓰기·원격 푸시에 같은 권한을 주지 않는다. 브라우저 자동화가 꼭 필요하면 [Playwright MCP](https://github.com/microsoft/playwright-mcp)의 격리 프로필로 로컬 테스터만 연다.
+
+## 바로 쓸 프롬프트
+
+```text
+이 작업 폴더의 addons/probe-offset/에만 파일을 만든다.
+공식 스키마와 새로 만든 단색 에셋을 사용한다. X축 오프셋 블록과 오프셋 0인 대조군을 비교한다.
+빌드하고, 별도 싱글플레이 월드에서 팩 두 개의 로드를 확인한다. 고정 카메라로 세 좌표를 잰 뒤 재입장해서 반복한다.
+게임 빌드·그래픽 모드·결과·제한을 README에 표로 적는다. 렌더링 외곽선과 물리 충돌 판정은 따로 기록한다.
+테스트하지 못한 동작은 미실측으로 적는다. 다른 월드·전역 설정은 바꾸지 말고, 설치·삭제·원격 푸시는 승인 전에 하지 않는다.
+```
+
+반복 실행과 단순 파일 수정은 가벼운 모델에 맡기고, 결과가 어긋난 원인 분석과 근거 검토는 더 강한 모델에 맡긴다. 둘에 같은 원시 결과와 범위 제한을 제공한다.
+
+반복하는 절차는 저장소의 `skills/bedrock-addon-probe/SKILL.md` 예제처럼 묶는다. `AGENTS.md`에는 여러 작업에 공통인 저장소 규칙, 프롬프트에는 이번 목표와 허용 범위, 스킬에는 반복 검증 절차를 둔다. MCP는 모델 지침이 아니라 데이터를 읽거나 동작하는 연결이다.
+
+## 폼 테스트를 인게임에 넘기기 전
+
+이 레이아웃 예제는 [Mojang 바닐라 RP v1.26.70.3](https://github.com/Mojang/bedrock-samples/tree/v1.26.70.3/resource_pack)과 [JSON UI Tester `5615b8d`](https://github.com/mcbe-dev/json-ui-tester/tree/5615b8d761d491e5f0d3602d8e1443b122c14f20)를 고정한다. Tester 폴더에서 실행하고 경로를 실제 체크아웃으로 바꾼다. `--w`와 `--h`는 캡처 픽셀 수가 아닌 GUI 단위다. 폼을 바꿔 시험할 때는 실제 호스트에 전달하는 제목·본문·버튼과 플랫폼·언어를 맞춘다.
+
+```bash
+node cli.mjs --vanilla /path/to/bedrock-samples/resource_pack \
+  --pack /path/to/wiki/addons/re12-probes/fixtures/form-layout/rp \
+  --root server_form.third_party_server_screen --host server_form \
+  --title "RE12 Layout Probe" \
+  --body "Fallback: if you see this text, the layout panel did not route." \
+  --buttons "0;0.1;0.5" --platform desktop --w 480 --h 265 \
+  --language en_US --json > form-model.json
+```
+
+| 판단 | 확인할 증거 |
+| --- | --- |
+| 인게임 대조로 넘김 | 모델의 의도한 분기에서 `READY`, 호스트 입력이 연결된 `RAW` 값 하나 이상, 호스트 입력에 의존하지 않는 정적 표지를 각각 읽는다. 인게임에서도 세 표지를 별도로 확인한다. |
+| REVIEW | 폴백 본문이 남거나 표지가 가려지면 분기와 가림을 확인한다. 팩 경고는 위치와 원문을 보존하고 귀속 여부를 따로 적는다. |
+| 미판정 | `READY`와 정적 표지만 보이고 실제 호스트 값이 묶이지 않으면 포맷 결과를 보류한다. |
+
+CLI 종료 코드 0은 팩 오류가 없는 모델 실행을 뜻한다. 팩 경고, 잘못된 분기, 시각적 불일치는 남을 수 있다. 실제 시험 팩의 SHA-256, Tester와 RP 버전, 호스트 입력, GUI 크기·언어와 함께 원본 모델 JSON, 클라이언트 캡처와 로그를 보존한다. 파일·바인딩을 읽은 정적 확인, 합성 호스트의 모델 결과, Windows 관측을 각각 표시한다.
+
+별도 서식 시험 팩 v1.0.1에서는 모델의 `RAW`와 A/B 대조가 통과했다. Windows에서는 `READY`, `STATIC_OK`, 경계가 보였지만 `JOIN_UNBOUND`와 `RAW_UNBOUND`가 남아 포맷 결과는 모두 미판정으로 기록했다. `#` 경고가 어느 파일에서 났는지도 확인되지 않았다.
+
+## 합격 기준
+
+1. 동작 팩과 리소스 팩을 각각 실제로 로드했음을 확인한다. 설치 파일만 생긴 것은 로드가 아니다.
+2. 기대값, 정적 코드 근거, 테스터 예측, 게임 관측을 구분한다. 성공 신호는 게임 화면·Content Log·스크립트 반환값 중 해당 동작을 직접 보여주는 것으로 잡는다.
+3. 실측이 예상과 다르면 처음 갈라지는 층을 찾는다. 팩 로드 → 호스트 데이터 → 바인딩 → 배치/렌더 → 입력 응답 순서로 좁힌다.
+4. 새로 작성한 코드·에셋과 재현 가능한 수치만 문서화한다. 공개 자료의 인용·라이선스 표기는 유지한다. 전용 월드와 임시 팩을 지우기 전에 범위를 확인한다.
+
+[기존 디버깅 가이드](../scripting/debugging-and-tooling.mdx)와 [팩 전달·디버깅 가이드](./pack-delivery-debugging.mdx)도 참고한다.
+
+## 실전 예제: Verdigris Greenhouse 1.0.1
+
+Windows Bedrock 1.26.70.3의 기준은 정확한 v1.0.1 BP/RP다. 시험 패키지는 36,776바이트이며 SHA-256은 `2111050fe9d10e5ad5865c994500c1c231ab3f2c9425bef7213472e452ae8fe0`이다. 아카이브의 파일 목록과 CRC, 매니페스트 의존성을 확인했다. 이 체크아웃에는 팩 소스와 제작 당시의 정확한 생성기가 없다. 아래 프롬프트는 검토 가능한 설계 조건을 정의하며, 원래 에셋의 바이트 재현은 포함하지 않는다.
+
+**설계 프롬프트**
+
+```text
+Bedrock 1.26.70.3용 온실 환기구와 기계식 수분 매개체를 설계한다.
+환기구의 지오메트리는 고정하고 patina, brass, gasket, slat, pulse 재질을 분리한다.
+16×16 타일 네 장과 16×16 프레임 8개가 들어가는 16×128 pulse 스트립을 만든다.
+수분 매개체에는 64×32 텍스처를 쓰고 몸체, 날개, 더듬이 본을 분리한다.
+클라이언트에 동기화하는 bool 속성 vg:active로 idle/work를 나누고 wake와 rest 이벤트를 명시한다.
+생성 텍스처는 도구·버전, 입력과 시드, 팔레트, 캔버스 크기, PNG 해시를 기록한다.
+```
+
+**검토 프롬프트**
+
+```text
+가져오기 전에 두 매니페스트의 버전과 의존성을 확인한다.
+면별 UV 재질 키를 블록의 재질 인스턴스와 지형 아틀라스를 거쳐 실제 PNG까지 추적한다.
+단색 면을 UV 대조로 두고, 16×128 스트립의 8개 프레임 인덱스와 프레임당 4틱을 확인한다.
+vg:wake와 vg:rest가 vg:active, 클라이언트 엔티티 별칭, 컨트롤러를 거쳐 애니메이션의 본에 연결되는지 확인한다.
+정적 검사, 명령 응답, 단일 프레임의 외형, 시간에 따른 움직임을 각각 기록한다.
+```
+
+파일 형식은 공개 문서와 스키마를 참조하고, 사용할 수 있는 팩 소스는 저장소 CLI로 패키징한다. [모델링과 텍스처 도구](../tools/modeling.mdx)의 Blockbench MCP 경로는 이 예제에서 검증하지 않았다. 명령 응답과 실제 프레임은 로컬 게임에서 확인한다.
+
+| 근거 | Windows 1.26.70.3의 새 월드에서 확인한 결과 |
+| --- | --- |
+| 배치와 소환 | `/setblock 8 80 11 vg:vent`와 `/summon vg:pollinator 10.5 80 11.5`가 성공했고 두 ID를 확인했다. |
+| 외형 | 게임 프레임에서 환기구와 수분 매개체가 함께 보였다. |
+| 이벤트 명령 | `vg:wake`와 `vg:rest` 명령이 각각 성공 수 1로 수락됐다. |
+| 움직임 | 고정 카메라로 8.21초 동안 PNG 18장을 기록했다. 캡처 간격은 343–1155ms였다. 첫 프레임에 비해 환기구 패널의 207–672픽셀이 달라졌고 고정 테두리와 바닥 대조는 각각 0픽셀이 달라졌다. 수분 매개체 한 개를 깨우기 전·작동 중·휴식 후 각 6프레임씩 비교한 결과, 작동 중 날개 각도가 변했고 휴식 후 수평에 가까워졌다. 정확한 플립북 주기, 시각적으로 구분되는 8개 상태, 정밀한 애니메이션 타이밍, 더듬이 움직임은 확인하지 못했다. |
+
+환기구의 전체 주기와 수분 매개체의 idle/work를 비교하려면 카메라를 고정하고 시각이 기록된 연속 프레임을 사용한다. 팩 해시와 명령 응답을 프레임과 함께 보존한다.

@@ -1,0 +1,49 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "etc:timer",
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    },
+    "component_groups": {
+      "etc:armed": {
+        "minecraft:timer": {
+          "time": 1.0,
+          "looping": false,
+          "time_down_event": {
+            "event": "etc:elapsed",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "events": {
+      "etc:arm": {
+        "add": {
+          "component_groups": [
+            "etc:armed"
+          ]
+        }
+      },
+      "etc:disarm": {
+        "remove": {
+          "component_groups": [
+            "etc:armed"
+          ]
+        }
+      },
+      "etc:elapsed": {
+        "queue_command": {
+          "command": [
+            "scriptevent etc:elapsed reached"
+          ]
+        }
+      }
+    }
+  }
+}

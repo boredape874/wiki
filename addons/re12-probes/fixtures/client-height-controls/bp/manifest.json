@@ -1,0 +1,30 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client height controls",
+    "description": "Overworld bounds from -512 to 512 with the void generator",
+    "uuid": "3c9d5b71-64f0-4c1b-9a0e-2f8b7d6e5a01",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3c9d5b71-64f0-4c1b-9a0e-2f8b7d6e5a02",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "3c9d5b71-64f0-4c1b-9a0e-2f8b7d6e5a03",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}

@@ -32,6 +32,12 @@ world.setDynamicProperty("samplelibrary:longerjson", JSON.stringify(paint));
 
 The key limits are 32,767 bytes per string and a sandbox per pack UUID (if you change the UUID, the previous data is no longer visible). So when updating, keep the pack UUID and raise only `version`.
 
+This limit counts UTF-8 bytes rather than JavaScript's `string.length`. On Windows 1.26.70.3, test strings made from ASCII, Korean characters, and emoji all round-tripped at 32,767 bytes and were rejected at 32,768. [Measurements](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+
+[`world.clearDynamicProperties()`](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world#cleardynamicproperties) clears world dynamic properties belonging to the calling behavior pack. To remove just one key, use `setDynamicProperty(id, undefined)`.
+
+On Windows 1.26.70.3 with API 2.6.0, the `minecraft:item` entity returned by `Dimension.spawnItem()` accepted a string dynamic property and returned it immediately. This measures the dropped entity, not whether the `ItemStack` preserves the value through pickup or merging.
+
 ## Storage on entities and players
 
 ```javascript
@@ -159,3 +165,23 @@ Verification level marks follow the [legend on the wiki home page](../index.mdx#
 - **JSON in scoreboard participant names (CRAB-ENGINE, older method)** `{code}`: One table is one objective; the JSON string is cut into 32,000-character pieces, each stored as a fake participant name with the piece number as its score. Reading joins the names in score order, and saving removes and recreates the objective and writes everything again (at most 100 pieces). It shifts character codes by a fixed amount as "encryption", which is no protection. Another store in the same engine puts a whole JSON object into one world DP and rewrites all of it on every key change. As the selection criteria above say, scoreboards are easily cleared and edited by commands, so DP is better for new code (source: crab-engine, `scripts/db/Database.ts`, `scripts/db/chickenDB.ts`).
 - **Settings in entity properties (Traffic Kor)** `{code}`: The signal controller entity holds green, yellow, all-red and walk times, the group number, the cycle second and the enabled flag all as int/bool properties in BP `description.properties` (for example green 5 to 120, group 1 to 99, cycle 0 to 511), and the settings form clamps input to the same ranges before `setProperty`. The values are saved, moved and removed with the entity, the engine checks the ranges, and properties with `client_sync` are read directly by RP Molang (`q.property`) to switch models and textures. Signals get `setProperty` only when the value changes (source: traffic-kor, `Traffic_Kor_BP/entities/controller.json`, `scripts/index.js`).
 - **A system entity for storage (Maos)** `{code}`: One entity named `system` lives in the world and global state is saved as JSON in that entity's DP. The tick function is registered only after world initialization, retrying every tick until the entity is found. This pattern predates world DP; in new code `world.setDynamicProperty` is enough (source: maos, `dev/system.ts`).
+
+## Container and structure controls on BDS 1.26.65.1
+
+Two test worlds produced identical results using server API 2.6.0. Iron pickaxes inserted into a barrel with `replaceitem` kept damage 0 and 17 when copied to another slot with `getItem` and `setItem`. Lore added to the copy appeared only in the destination slot. The earlier Windows 1.26.70.3 client test used stick count and name. Pickaxe damage on that client remains unmeasured.
+
+Breaking an empty undyed shulker box and one holding three sticks with `setblock … air destroy` yielded one box each. An upward-facing dispenser placed the drops. Slot zero was empty in the control and contained three sticks in the filled case. A chest minecart carrying each box and an Unbreaking I pickaxe was saved with `structure save … true disk false` and loaded at an empty destination. One cart appeared and the original stone floor was omitted. Pickaxe damage, lore and enchantment matched the source. Dispensing the restored box preserved the same slot contents. The [official structure reference](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/structure?view=minecraft-bedrock-stable) documents the argument order.
+
+World dynamic properties round-tripped 32767 UTF-8 bytes for both ASCII and mixed Korean text. At 32768 bytes both writes raised `ArgumentOutOfBoundsError` and preserved the previous control value. Entity and item properties and persistence across restarts were outside this measurement.
+
+## Empty structure palettes and book slot readback
+
+On Windows BDS 1.26.65.1, four one-cell structures were loaded over gold blocks. The serialized block palette lengths were 0 or 1 and the entity lists held zero or one armor stand. The empty palette with block index -1 preserved the gold block. The stone palette with index 0 replaced it with stone. Both spawned one stand only when the entity list contained one.
+
+With server API 2.6.0, the fixture retains each `written_book` stack, edits its component, writes it to barrel slot zero and reads it back. ASCII and mixed Korean inputs round-tripped at 16 UTF-8 bytes per title and 256 per page. At 17 and 257 bytes the respective errors were `ExceedsTitleLength` and `ExceedsMaxPageLength`. All 50 pages matched their input; 51 raised `ExceedsMaxPages`. Rejected titles left an empty title and the existing page. Rejected page writes left zero pages. In-memory and slot readbacks matched in all 14 cases. [Official book component API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/itembookcomponent?view=minecraft-bedrock-stable)
+
+## RawMessage page storage
+
+On Windows BDS 1.26.65.1 with server API 2.6.0, the same literal text was submitted as a plain string, `{text: …}` and `{rawtext:[{text: …}]}`. For ASCII text, 230 characters passed and 231 failed in the direct object. The nested form passed at 216 and failed at 217. The tested translation argument passed at 195 and failed at 196. Translation output and line wrapping were unmeasured.
+
+In two additional worlds, both literal forms accepted ASCII, Korean and quote-containing inputs at 241 UTF-8 bytes of compact JS JSON and raised `ExceedsMaxPageLength` at 242. Every plain-string control containing the same text passed. A rejected `setContents` left even a previously populated book with zero pages. In-memory and barrel-slot readbacks matched across 48 conditions. The official API specifies a limit of 256 for strings and the JSON representation of a RawMessage. Internal serialization length was unmeasured. [Book API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/itembookcomponent?view=minecraft-bedrock-stable)

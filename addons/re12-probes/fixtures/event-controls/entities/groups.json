@@ -1,0 +1,63 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "re12:group_commands",
+      "is_summonable": true,
+      "is_spawnable": true
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": false
+      }
+    },
+    "events": {
+      "re12:initial": {
+        "add": {
+          "component_groups": [
+            "re12:prior"
+          ]
+        }
+      },
+      "re12:swap": {
+        "add": {
+          "component_groups": [
+            "re12:next"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "re12:prior"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "scoreboard players add @s re12evt 100"
+          ]
+        }
+      }
+    },
+    "component_groups": {
+      "re12:prior": {
+        "minecraft:rideable": {
+          "seat_count": 1,
+          "seats": [
+            {
+              "position": [
+                0,
+                0.5,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "re12:next": {
+        "minecraft:inventory": {
+          "inventory_size": 5,
+          "container_type": "inventory"
+        }
+      }
+    }
+  }
+}

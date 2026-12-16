@@ -71,6 +71,12 @@ The debug shapes of `@minecraft/debug-utilities` draw spatial information in the
 
 Custom dimensions are registered with `dimensionRegistry` in `system.beforeEvents.startup`, and were stabilized around 26.30 (there is also a report that it was 1.26.20). The notes below summarize the registration method and limits.
 
+## Querying entities immediately after structure placement
+
+On Windows 1.26.70.3, a memory structure with one armor stand was placed in a loaded chunk with `includeEntities: true` and `includeBlocks: false`. A location-filtered `dimension.getEntities()` query returned 0 before placement, 1 immediately afterward in the same tick, and 1 on the next tick. This case did not need a delay. In other setups, filter by location and entity type and retry with a bounded wait only if the entity is missing. [Measurements](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
+
+On Windows 1.26.70.3 with stable server 2.6.0 declared, `typeof dimension.getWeather` did not report a function. For an API described in Preview docs, first confirm it is available under the version pinned by the manifest.
+
 ## Community notes
 
 Below are details and workarounds on blocks, chunks, structures and effects gathered from the community research.
@@ -90,6 +96,7 @@ Verification level marks follow the [legend on the wiki home page](../index.mdx#
 - **Beds**: No color state (stored in the block entity, `localizationKey` is always white; `getItemStack().localizationKey.split('.')[2]` worked in some versions), so colored beds only via structures. Placement needs both halves: `BlockPermutation.resolve("minecraft:bed", {head_piece_bit, direction})`, direction 0..3 = south, west, north, east (head offsets z+1, x-1, z-1, x+1). A sleeping pose teleport feature for custom beds was added.
 - **State-related facts**: Water is always `minecraft:water` (source/flowing is the liquid depth state), `block.isWaterlogged`, `setWaterlogged(bool)`, `canContainLiquid("Water")`/`BlockPermutation.canContainLiquid`, `isLiquid`. The slab `minecraft:vertical_half` is the same for bottom and double (use the double slab id). `direction` and `cardinal_direction` are two forms of the same direction. Lever `open_bit`, dispenser `triggered_bit`, leaves `persistent_bit`. Crop age `getState('growth')`. Natural generation versus placed cannot be told apart (record on placement). Odd ids: `minecraft:darkoak_standing_sign`, `golden_rail` (powered rail), `reeds`, `tropicalfish`, `zombie_villager_v2`, `closed_eyeblossom`/`open_eyeblossom`, `small_dripleaf_block`. `BlockTypes.getAll()` also includes unreleased blocks.
 - **Other Block APIs**: `block.hasTag/getTags`, `getLightLevel()`/`dimension.getLightLevel(pos)` (stable), `getSkyLightLevel` (a downward raycast, not the sun position), `getRedstonePower`, `getMapColor()` (once beta, 0~1 RGB floats, undefined for many vanilla blocks; the `minecraft:map_color` component only for some blocks; a case of generating a static table of map colors for 1084 blocks), `getItemStack()` (pick-block), `localizationKey`, `SignComponent.setText(text, SignSide.Front)`/`setWaxed` (no glow setter), `isAir`, `isSolid` (still beta in 2026-11 so undefined in stable 2.11, and a single report that `isAir`/`isLiquid` are the same; no plan to stabilize - alternatives are `getBlockFromRay` with `includePassableBlocks:false` or an 8-corner raycast full-block check), `isValid`. The block collision box cannot be changed (use states/permutations), block dynamic tint is impossible (entity render controller), and explosion resistance is not exposed (table). `minecraft:replaceable` cannot be turned off by permutation. For connecting tables/chairs, `minecraft:connection_rule`.
+- **`setText()` round trip:** On Windows 1.26.70.3 (API 2.6.0), a standing sign accepted four lines of nine individually color-coded characters. `getText()` returned the original 111-character string, including formatting codes and line breaks. This does not measure display or the maximum length.
 
 #### Block lookup, fill, raycast
 
@@ -190,3 +197,429 @@ function fix(hit){ const f = hit.faceLocation;
 - **Fog**: Stable has only `/fog` push/pop (removal pops by the user string given at push, not the fog ID; the transition time cannot be set), and beta has FogSettings (`https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/fogsettings?view=minecraft-bedrock-experimental`). Per-region fog is script + `/fog`.
 - **Aim assist (beta)**: `BP/aim_assist/presets/*.json` (`minecraft:aim_assist_preset`: `identifier`, `item_settings`, `default_item_settings`, `hand_settings`, `exclusion_list`, `liquid_targeting_list`; format 1.21.50~1.21.110) and `BP/aim_assist/categories/categories.json` (`minecraft:aim_assist_categories`), and the camera preset `aim_assist.preset`. You cannot create new categories with JSON (only `minecraft:bucket`, `empty_hand` and `default` can be overridden), so declare an empty category and in script `new AimAssistCategorySettings("ns:name")`, `setBlockPriorities`, `world.getAimAssist().addCategory(...)`, then `new AimAssistPresetSettings(id)`, `setItemSettings`, `addPreset` (category first, inside `system.run`; tested on 2.7.0-beta). The default preset is `minecraft:aim_assist_default`.
 - **Locator bar**: `player.locatorBar.addWaypoint(...)`, `getAllWaypoints()`, `LocationWaypoint`, `WaypointTexture.Circle`, `CustomTexture` (0.0~1.0 units, small textures). The most performant way to point at coordinates (action bar; a custom compass is an alternative). Vanilla player waypoints are only via game rules. A problem where a waypoint added in `playerSpawn` disappears after rejoining (suspected bug; store in a DP and re-add). Documentation: `https://stirante.com/script/server/2.8.0-beta.1.26.20-preview.23/classes/LocatorBar.html`
+
+Windows BDS 1.26.65.1 returned undefined immediately and two ticks after adding a ticking area at each of two different remote positions, one preload false and one true. At tick 40 both read as air. First availability and world startup were unmeasured. Script-issued commands added ten areas. The eleventh returned zero successes. Removing one allowed another addition. [Ticking area documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/tickingareacommand?view=minecraft-bedrock-stable)
+
+In two further runs, all loaded structure destinations initially contained zero tagged armor stands. With blocks excluded, excluding or including entities yielded zero or one stand respectively at placement tick, +1 and +5, while the destination gold block remained. Including only blocks replaced gold with stone in the placement tick and yielded zero stands.
+
+## Reading saved ticking areas after a restart
+
+On Windows BDS 1.26.65.1 with Script API 2.6.0, two isolated worlds saved remote ticking areas with opposite preload assignments. After each restart, the script queried both markers every tick starting in the worldLoad callback at tick 122. All four initial reads returned undefined. The table gives the first server tick when each saved marker could be read.
+
+| World | x = −1728 (iron) | x = 1728 (gold) |
+| --- | --- | --- |
+| A | preload false · tick 150 | preload true · tick 150 |
+| B | preload true · tick 148 | preload false · tick 153 |
+
+The official guide describes preload as a startup chunk-loading option. These observations measure script-visible block availability. One restart per world leaves the underlying load order and any consistent timing advantage unresolved. [Official ticking area guide](https://learn.microsoft.com/en-us/minecraft/creator/documents/tickingareacommand?view=minecraft-bedrock-stable)
+
+Both worlds independently produced these results during preparation.
+
+- Two custom commands registered a mandatory parameter using `CustomCommandParamType.Float` and the string `"Float"`, respectively. Both callbacks received the number 1.25.
+- A one-block `execute if blocks … all` comparison against stone succeeded at offsets 1.51 and 1.99 from x=1728 and failed at 2.01 and 2.49 across the stone/dirt boundary. View direction and negative coordinates were untested.
+- Calling `world.getDynamicProperty` as a method of a different object raised `ReferenceError` in each world. Direct calls and `.call(world, …)` returned each world's stored boolean (false or true).
+
+## Negative coordinates and command rotation
+
+Two isolated worlds on Windows BDS 1.26.65.1 with Script API 2.6.0 gave the same results. At each x boundary (−4 and 4), the block immediately to the left was stone and the boundary block was dirt. A one-block `execute if blocks … all` comparison against stone succeeded at offset −0.01 and failed at offsets 0 and +0.01. In particular, −4.01 selected the stone at −5, consistent with flooring the x coordinate.
+
+At (0.5, 200.5, 0.5), yaw/pitch pairs (0,0), (90,0) and (0,90) all matched stone at `~ ~ ~2`. Only the first pair matched stone at `^ ^ ^2`, providing a positive control for rotation.
+
+In each world, `for...in` enumerated 65 keys on `world.afterEvents` and direct access to `entitySpawn.subscribe` returned a function. Completeness across API versions remains untested. Without the script_eval capability, a constant-expression `new Function` raised TypeError and an ordinary function returned 5. Twenty consecutive once-per-tick calls to `applyDamage(1)` on a cow all returned true. Health fell by one only at elapsed ticks 0 and 10.
+
+## Observing weather changes and command failures on a server
+
+The current Dimension reference describes `getWeather()` as returning the current weather. On Windows BDS 1.26.65.1 with a pack declaring Script API 2.6.0, the overworld getter was undefined. In two isolated worlds the weatherChange event reported Clear → Rain → Thunder → Clear during the command sequence. Each weather query had successCount 1 regardless of state. The raw records also include events received after the command controls. [Official Dimension API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable)
+
+With a score of 1, an execute-if-score condition matching 1 returned successCount 1 and a condition matching 2 returned 0. The incomplete command `scoreboard players` synchronously threw CommandError.
+
+Two packs with distinct header UUIDs stored primary and peer under the same world dynamic property key. After the first pack called `world.clearDynamicProperties()`, its value was absent and the peer still read its own value. The World reference scopes this operation to properties declared for the calling pack. [Official World API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world?view=minecraft-bedrock-stable)
+
+For an armor stand at yaw 0° and 90°, targets placed with local coordinates ahead and to either side gave approximately −0.464 radians on the left and +0.464 on the right using `atan2(view.x * dz - view.z * dx, view.x * dx + view.z * dz)`. At pitch +90° the horizontal length was zero and dividing the horizontal components by it produced NaN. At −90° a residual of about 8.74×10⁻⁸ produced finite quotients. Player view vectors remain unmeasured.
+
+**BDS observations, one run each** — In separate isolated worlds on Windows BDS 1.26.65.1 with Script API 2.6.0, the starting gamerule was true in both worlds. The same Clear/Rain/Thunder/Clear commands ran with 60-second durations, followed by a 1200-tick observation. The true condition produced one additional Clear→Thunder change at tick 68. The false condition produced no additional change. Both worlds had true restored after observation. This is one run per world and does not establish a cause. Raw data is saved at `addons/re12-probes/results/bds-weather-cycle-1-26-65-1.json`.
+
+### Entity inclusion when saving structures
+
+In two independent worlds on Windows BDS 1.26.65.1 with Script API 2.6.0, the probe varied `includeEntities` on `createFromWorld`. Differently tagged armor stands were placed inside and outside the selection. Both placements excluded blocks, and both tag counts at each destination started at zero. Five ticks after placement, the structure saved with `true` yielded one inside tag and zero outside tags. The structure saved with `false` yielded zero of either tag. [Recorded results](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-structure-capture-1-26-65-1.json)
+
+### BDS raycast, loot, and boat controls
+
+The probes ran in two fresh worlds on Windows BDS 1.26.65.1 with Script API 2.6.0. A downward raycast and a block scan both found the same stone 200 blocks below on all 128 calls per batch. Across 16 pairs of batches with alternating order, `Date.now()` recorded 4–7 ms for raycasting and 192–263 ms for scanning. These timings describe one cleared vertical column and the server used for the probes.
+
+With two custom blocks configured to drop one stick each, `fill … air destroy` dropped two sticks in each world. The `replace` control dropped nothing and the stone destruction control dropped two cobblestone. The command returned `successCount: 0` in both destruction conditions.
+
+After 60 ticks of applying a Y impulse of −0.03 per tick to an empty boat in a tank, its Y fell about 1.45 blocks in both worlds. The boat without the impulse rose about 0.05–0.07 blocks. The probe recorded server positions.
+
+[Raw data](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-ordinary-bds-1-26-65-1.json)
+
+### Moving an entity toward a target plane
+
+Two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0 tracked armor stands that started at x=2.5, with a target plane at x=6.5, for 10 ticks. The script used `Entity.teleport` to change only x each tick on a clear floor. Coordinates matched across both worlds.
+
+- Moving half the remaining distance gives a predicted error of 4/2ⁿ blocks after n moves. The measured error first reached 0.01 blocks or less at tick 9 and was 0.00390625 blocks at tick 10.
+- The fixed two-block step reached the plane at tick 2. Continued movement brought the error to 16 blocks by tick 10.
+- The stationary control stayed 4 blocks away.
+
+The measurements cover scripted teleports and position reads under these conditions. In the eight-tick pilot, the final error of the half-distance case was 0.015625 blocks. The pack is in `addons/re12-probes/fixtures/plane-convergence`, with raw data in `addons/re12-probes/results/bds-plane-convergence-1-26-65-1.json`. Run `scriptevent re12:batch` from the server console in an isolated world.
+
+### Collision box format, redstone callbacks, and item dynamic properties
+
+The same behavior pack ran these three controls in two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0.
+
+- With block format 1.26.60, the loader logged `expected an array` for a single collision box object, and its block failed to resolve. An array containing a box with identical dimensions and origin resolved, as did vanilla stone. This test did not measure the physical collision shape.
+- Two blocks registered the same `onRedstoneUpdate` callback. An adjacent redstone block produced a callback with power 15 only on the block with `minecraft:redstone_consumer` and `min_power: 1`. No callbacks appeared in the five ticks before applying power or the five ticks after removing it. The loader flagged the control without the consumer component.
+- A stack containing one stick (maximum 64) threw `UnsupportedFunctionalityError` on `ItemStack.setDynamicProperty` and the property stayed unset. A wooden sword (maximum 1) returned the written value 17. Reads used the in-memory stacks. Inventory and restart persistence were outside the test.
+
+Run `scriptevent re12:batch` in an isolated world with the pack under `addons/re12-probes/fixtures/component-controls`. Raw data is in `addons/re12-probes/results/bds-component-controls-1-26-65-1.json`.
+
+### Neighbor updates and waterlogging
+
+The same fixture ran in two independent worlds on Windows BDS 1.26.65.1, stable Script API 2.6.0, and block format 1.26.60. The fixture and raw measurements are under `addons/re12-probes/fixtures/neighbor-controls` and `addons/re12-probes/results/bds-neighbor-controls-1-26-65-1.json`. Run `scriptevent re12:batch` from the console of a dedicated world.
+
+- With `minecraft:cardinal_connections` enabled under `minecraft:connection`, the east state read false → true → false after placing and removing stone to the east. Each command was followed by a five-tick wait. The other three states stayed false, and the control without the trait had no connection states. This measured the state at the sample time; rendering and the earliest update tick were outside the test.
+- Changing only `can_contain_liquid` in the water detection rule gave true and false from `canContainLiquid(Water)`. Both blocks started dry. After `setWaterlogged(true)`, the allowed block became waterlogged and the disallowed block threw an error. Natural water flow was outside the test.
+- The earlier redstone trials used different block formats and methods to change the power source. This pair used the same callback and five-tick observation windows, with `min_power` set to 0 and 1. Both worlds logged 0 → 15 → 0 and 15, respectively. The order of the two power-15 callbacks differed between worlds. The threshold change reproduced the earlier observations under these controlled conditions.
+
+### Collision and selection boxes in block raycasts
+
+The official API documents block raycasting from an origin along a direction. [Microsoft Learn: Dimension.getBlockFromRay](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable#getblockfromray)
+
+In two independent worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0, horizontal rays traveled along +Z toward block (3, 200, 4). Origins used X=3.125, 3.5, and 3.875 with Y=200.5, Z=1.5, and a maximum range of four blocks.
+
+- All three rays missed air. All struck the north face of stone and of the custom block with full collision and selection boxes.
+- Splitting only the collision box into two boxes with a gap still produced three hits. The center ray hit at block-relative (0.5, 0.5, 0).
+- Narrowing only the selection box to four units produced a hit only at X=3.875. The raycast responded to the selection box in this test. Movement collision was outside the test.
+
+Enable `addons/re12-probes/fixtures/shape-rays` in an isolated world and run `scriptevent re12:batch`. Coordinates and faces are in `addons/re12-probes/results/bds-shape-rays-1-26-65-1.json`.
+
+### Landing on split collision boxes and onStepOn
+
+In two independent worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0, armor stands dropped from Y=203. Both worlds returned the same positions and callbacks after 50 ticks.
+
+- The stands aligned with the two parts of the split collision box at block Y=200 stopped at Y=201. The stand over the central gap and the control with collision disabled fell to the floor at Y=200.
+- The full and quarter-height boxes stopped stands at Y=201 and Y=200.25. Both triggered `onStepOn`. No callback occurred for the center gap or the disabled collision control. Player walk-up behavior was outside this test.
+
+Load `addons/re12-probes/fixtures/step-controls` in a dedicated world and run `scriptevent re12:batch`. The raw results are in `addons/re12-probes/results/bds-step-controls-1-26-65-1.json`.
+
+### Block ticks across adjacent chunks and structure state round trips
+
+The probe ran in two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0.
+
+- At X=7, 15, 16, and 24 in one ticking area, the nearby gold controls and the custom blocks were readable at both ends of a 40-tick window. Each test block logged one `onTick` callback per tick, for 40 callbacks. This compares callbacks in two already readable chunks.
+- The structure held two custom blocks with `re12:flag` set to false and true. Placing it with blocks enabled restored both types and states in cells previously occupied by air. With `includeBlocks: false`, the two gold blocks at a separate destination remained in place. The script read the states immediately after placement. Persistence across a server restart was outside the test.
+
+Load `addons/re12-probes/fixtures/tick-structure` in a dedicated world and run `scriptevent re12:batch` from the server console. Raw measurements are in `addons/re12-probes/results/bds-tick-structure-1-26-65-1.json`.
+
+### Projectile motion, enum transitions, and block filters
+
+The probe ran in two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0.
+
+- Custom projectiles traveled through clear air. With X=1 passed to `shoot`, definition powers of 1 and 3 both gave roughly 1.91 blocks of first-tick displacement and matching positions over the next three ticks. Halving the supplied X at power 3 gave roughly 0.955 blocks on the first tick. A unit input therefore did not give one block per tick in this setup.
+- The behavior pack animation controller transitioned only after its enum was set to `active`. The Boolean set by `on_entry` was read 15 ticks later, and both `idle` controls stayed false.
+- The `in_block` condition in `minecraft:environment_sensor` triggered only for the entity positioned inside the named custom block. Stone and air were negative controls. This sampled detection at fixed starting positions.
+
+Load `addons/re12-probes/fixtures/entity-signals` in a dedicated world and run `scriptevent re12:batch` from the console. Raw positions, velocities, and properties are in `addons/re12-probes/results/bds-entity-signals-1-26-65-1.json`.
+
+### Ground pursuit after changing a movement component group
+
+The component reference describes the `minecraft:movement` value as the entity's movement speed. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/entitycomponents/minecraftcomponent_movement)
+
+In two independent worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0, a custom entity pursued an armor stand on flat ground. The group installed by `re12:speed_up` changed only `minecraft:movement` from 0.1 to 0.2. The API read about 0.1 at tick 0 and 0.2 at tick 5 for the treated entity.
+
+After 40 ticks in both worlds, X displacement was about 0.553 blocks for the baseline and 2.300 for the treatment. The entity in the lane without a target stayed still. From tick 35 to tick 40 the two X displacements were about 0.108 and 0.432 blocks, so the measured displacement in this pursuit setup did not scale by the component's factor of two. Player sprinting was outside the test.
+
+Load `addons/re12-probes/fixtures/movement-groups` in a dedicated world and run `scriptevent re12:batch`. Raw coordinates and component reads are in `addons/re12-probes/results/bds-movement-groups-1-26-65-1.json`.
+
+### Entity property defaults, gravity, and knockback inputs
+
+These observations came from two isolated worlds on Windows BDS 1.26.65.1 with stable Script API 2.6.0.
+
+- With the float range written as `[0.0, 1.0]` in JSON, eight newly spawned entities per world returned differing defaults from `math.random(0, 1)`. The fixed control was always 0.5. In the pilot the loader rejected integer literals in the float range.
+- After 20 ticks the gravity-enabled custom entity had fallen from Y=206 to Y=200. The gravity-disabled custom control and vanilla end crystal stayed at Y=206. A change to the end crystal definition was outside the test.
+- A pig given `applyKnockback({x: 0.4, z: 0}, 0.3)` moved about +0.16 on X and +0.30 on Y by the next tick. A zero vector and zero vertical value left the control in place. Both immediate velocity reads were zero. This verifies the input form on the stable API. [Microsoft Learn Entity API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable#applyknockback)
+
+Load `addons/re12-probes/fixtures/entity-api-controls` in a dedicated world and run `scriptevent re12:batch`. Raw results are in `addons/re12-probes/results/bds-entity-api-controls-1-26-65-1.json`.
+
+### Behavior pack sensors and combined event actions
+
+The results matched in two isolated worlds on Windows BDS 1.26.65.1, stable Script API 2.6.0, and entity format 1.21.80.
+
+- An `environment_sensor` used `has_tag`. The script held the tag for ten ticks and then removed it. The queued score increment yielded cumulative scores of 0 initially, 0 after ten ticks without the tag, 10 after ten ticks with it, and 10 after ten ticks following removal.
+- Only the order of two `damage_sensor` triggers matching the same damage was reversed. Their events added 1 and 10 to a score. After five ticks the forward order produced 1 and the reverse order produced 10. Both blocked damage and left health at 20.
+- A single event contained `add`, `remove`, and `queue_command`. After five ticks the rideable component was absent, a five-slot inventory was present, and the score changed from 0 to 100. The samples did not determine the order of these actions.
+
+Load `addons/re12-probes/fixtures/event-controls` in an isolated world and run `scriptevent re12:batch` from the console. The raw captures are in `addons/re12-probes/results/bds-event-controls-1-26-65-1.json`.
+
+### Collision box values and damage sensor modes
+
+Two isolated worlds on Windows BDS 1.26.65.1 and stable Script API 2.6.0 returned matching results.
+
+- With block format 1.26.60 and array collision boxes, armor stands landed at Y=200.375 for box height 6 and Y=200.40625 for height 6.5. Positions were sampled after 45 ticks.
+- With block format 1.26.0, a box defined with only `min: [0,0,0]` and `max: [16,6,16]` placed successfully, but the stand stopped at Y=201. The equivalent `origin/size` control stopped at Y=200.375. The sampled `min/max` input failed to reproduce that height, and its coordinate convention remains unresolved.
+- With entity format 1.21.80, three points of incoming damage changed health from 20 to 17 with `deals_damage: "yes"`. The `"no"` control stayed at 20. Boolean `true` also left health at 17 after the hit, although the loader reported that the allowed type was a string. Equal health outcomes do not establish that the Boolean is valid.
+
+Load `addons/re12-probes/fixtures/mixed-controls` in an isolated world and run `scriptevent re12:batch`. Raw results and loader diagnostics are in `addons/re12-probes/results/bds-mixed-controls-1-26-65-1.json`.
+
+### Direction of fence connection rules
+
+The official reference describes `components.minecraft:connection_rule.accepts_connections_from` as controlling incoming connections from neighboring blocks. [Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_connection_rule?view=minecraft-bedrock-stable)
+
+Four custom variants shared the same connection trait and placed successfully in two isolated worlds on Windows BDS 1.26.65.1, stable Script API 2.6.0, and block format 1.26.60. Both blocks were sampled five ticks after changing the east neighbor.
+
+- The custom block's east state was false for all four variants with air or oak fence to the east. It was true for all four variants with stone.
+- The east oak fence's west state was true when the custom block specified `only_fences`, `all`, or omitted the rule. It was false with `none`.
+- With a custom block that omitted the rule as the east neighbor, its west state was true only when the west block also omitted the rule. These results cover the state reads for this pair. Collision and rendering were outside the test.
+
+Load `addons/re12-probes/fixtures/fence-rules` in a dedicated world and run `scriptevent re12:batch` in the console. Positions and states are in `addons/re12-probes/results/bds-fence-rules-1-26-65-1.json`.
+
+### Collision box smoke test on Windows BDS 1.26.70.3
+
+The two existing fixtures ran once each in fresh flat worlds with stable Script API 2.6.0. Armor stands at the left, center, and right landed at Y 201, 200, and 201. Box heights of 6 and 6.5 produced landing heights of 200.375 and 200.40625. These coordinates match the 1.26.65.1 records.
+
+The separate `step-controls-minmax` pack changes only the split block to the format 1.26.70 `min`/`max` array and uses its own pack UUID. The server Pack Stack log identified that pack path and reported no collision box diagnostics. The left, center, and right landings were again Y 201, 200, and 201. This trial covers two boxes and armor stand landings. See `bds-collision-smoke-1-26-70-3.json` for the raw results.
+
+### Named ticks and neighbor changes on Windows BDS 1.26.70.3
+
+The [26.70 changelog](https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog) lists the stable callback APIs. The `stable-block-events` fixture declares `@minecraft/server` 2.12.0. Both fresh flat worlds had experiments disabled and logged the pack stack and script startup marker. Run `scriptevent re12:batch` to reproduce. See `bds-stable-block-events-1-26-70-3.json` for raw results.
+
+- **Named ticks.** Scheduling `keep` and `remove` with 12-tick delays raised the count from 0 to 2. After `removeScheduledNamedTicks('remove')`, only `keep` remained. During the 24-tick window, only `keep` fired, once at +12 ticks with `isMine()` returning `true`. The final count was 0.
+- **Neighbor changes.** The block declares `minecraft:neighbor_change` with `neighbor_directions: ['east']`. Changing the east block from air to stone and back produced one `East` callback per change. The idle window and setting stone over the existing stone each produced zero callbacks over four ticks.
+
+### Windows BDS 1.26.70.3 compatibility check
+
+The existing two-pack `world-state` and `raw-page-area` fixtures ran unchanged with stable API 2.6.0, once each in fresh flat worlds. After `clearDynamicProperties()`, the caller's key was absent and the peer pack still read `peer` from its key of the same name. All four property observations matched 1.26.65.1.
+
+All nine book rows also matched 1.26.65.1. The plain string controls passed. RawMessage literal 230/231, nested 216/217, and translation argument 195/196 passed at the lower value and returned `ExceedsMaxPageLength` at the higher value. Each pair measured 241/242 bytes when serialized as compact JSON in JS. In-memory and barrel slot observations matched. The measured byte counts describe the JS inputs. Engine serialization and client rendering were outside this trial. See `bds-compatibility-1-26-70-3.json`.
+
+### Block rotation and support on Windows BDS 1.26.70.3
+
+Run `scriptevent re12:batch` with `block-trait-controls` and stable API 2.6.0. In both fresh flat worlds, west, north, and center armor stands landed at Y `201 / 200 / 200` on the unrotated format 1.26.70 two-box block and `200 / 201 / 200` after a 90° Y rotation. Stone yielded 201 throughout and air yielded 200.
+
+A torch set immediately above the default south-facing bottom block with `minecraft:support` set to `shape: stair` was present immediately and gone at +5 ticks. It stayed on stone and on the matching custom block without the component, and vanished over air. This trial used `/setblock` at one location per block. Entities with and without `description.run_identifier` both spawned and returned health 8. Neither run showed a console diagnostic for that key. See `bds-block-trait-controls-1-26-70-3.json` for raw observations.
+
+### Block direction controls on Windows BDS 1.26.70.3
+
+The `direction-controls` fixture ran in two fresh flat worlds under stable API 2.6.0. All six `minecraft:facing_direction` values assigned by `/setblock` read back as assigned. Player placement and rendered `down` rotation remain unmeasured.
+
+With only east enabled, the eastern oak fence alone reported `connection_west: true` at both 0° and 90° Y rotation. Keeping 90° and enabling north instead made only the northern fence report `connection_south: true`. Air and the custom neighbor control showed no true connection state. The stable world could not resolve the custom stair permutation, so no corner behavior was measured. Coordinates and states are in `bds-direction-controls-1-26-70-3.json`.
+
+**Corner-state follow-up.** A fresh flat Windows BDS 1.26.70.3 world ran stable Script API 2.12.0 with experiments off. A north-facing bottom custom stair declared `minecraft:cornerable_stairs` in the `minecraft:tags` array. Air and stone each left `minecraft:corner` at `none` in all eight arrangements. An identical custom stair and a vanilla oak stair gave matching results across eight arrangements each. Four perpendicular arrangements changed the state to `outer_right`, `outer_left`, `inner_right`, or `inner_left`. The other four stayed `none`. This test read server states. Client appearance and player placement remain unmeasured. See the `stair-corner-controls` fixture and `bds-stair-corner-controls-1-26-70-3.json`.
+
+### Damage context and command controls on Windows BDS 1.26.70.3
+
+The `bds-three-controls` fixture ran in two fresh flat worlds with stable API 2.12.0. Generate functions with `python generate-functions.py <pack path>` before installation, then issue `scriptevent re12:batch` from the server console.
+
+- In the `damage_sensor` event triggered by attributed `applyDamage`, the `queue_command` target `self` added 11 to the sensor and `other` added 37 to the attacker. Omitting the attacker produced only the sensor's 11 points.
+- Flat and tree dispatch selected the same result for six inputs across a 1,000-score domain. Source lines counted from instrumented node visits were 1,001 for flat, including 1,000 comparisons, and 29–32 for tree, including 18–20 comparisons. Engine counters and timing were outside the trial.
+- For the tested angles, `rym=179,ry=-179` matched the union of `179..180` and `-180..-179`. The API read a requested yaw of `180` back as `-180`. See `bds-three-controls-1-26-70-3.json`.
+
+### Coordinate, property, and event controls on Windows BDS 1.26.70.3
+
+Both packs, `roundtrip-controls` and `console-event-and-hands`, declared stable API 2.12.0. Run `scriptevent re12:batch` from the server console of an isolated world. Both fresh flat worlds produced matching observations.
+
+- **Coordinates.** After confirming the destination chunks were readable, teleporting to X `±12345.678` yielded `±12345.677734375` immediately and two ticks later. Origin and return both read X 0. Scoreboard conversion was outside this trial.
+- **Properties.** The one- and 32-property definitions returned the declared defaults. The tested properties returned the previous value immediately after a write and the requested `0`, `262142`, `262143`, or `1` two ticks later. This covers server reads with both settings of `client_sync`. Client reconstruction and the definition limit remain unmeasured.
+- **Event call.** Direct `subscribe` returned its callback and fired once for the console event. Calling the same method through a transparent Proxy raised `ReferenceError` and produced no callback.
+- **Hand filter.** The custom entity did not expose a Script API equipment component in any of the three conditions. Slot contents and filter results remain unmeasured.
+
+See `bds-roundtrip-event-hands-1-26-70-3.json` for raw results.
+
+### Overworld height on Windows BDS 1.26.70.3
+
+Three fresh worlds with seed `743519` ran stable API 2.12.0 with experiments off. Install one `overworld-height-smoke` variant and run `scriptevent height:read <variant>` from the server console. Both the baseline and the matching-height void control reported `heightRange` of `-64..320`. The `documented` variant used the same void generator with bounds `-16..256` from the [official format 1.18.0 example](https://learn.microsoft.com/en-us/minecraft/creator/documents/datadrivenoverworldheight?view=minecraft-bedrock-stable) and reported `-16..256`. Format 1.19.0 with `-512..512` also works without experiments, existing chunks stay as they are, and only new chunks are empty `{measured}`(Windows 1.26.71.1, 2026-12-16).
+
+The common column `(8, 8)` was readable at Y=64 in all three worlds. In the documented variant, Y=-16, 255, and 256 returned air, while Y=-17 and 257 threw `LocationOutOfWorldBoundariesError`. The baseline and void control also returned air at Y=320. These are `getBlock` observations. Placement and storage remain unmeasured. Existing and previously ungenerated chunks were outside this trial.
+
+A separate integer control multiplied `0` and `±12345.678` by 1000. For these inputs both `Math.round` and `Math.trunc` produced `0` and `±12345678`, and the scoreboard returned the explicitly assigned integers. See `bds-overworld-height-smoke-1-26-70-3.json`.
+
+### Equipment, property, and melee controls on Windows BDS 1.26.70.3
+
+The `stand-sensor-controls` fixture declared stable API 2.12.0. Run `scriptevent re12:batch` from the server console. Raw observations from two isolated worlds are in `bds-stand-sensor-controls-1-26-70-3.json`.
+
+- **Hand filter.** `/replaceitem` reported success for a mainhand stick and an offhand shield on an armor stand. The stand exposed no Script API equipment component in the empty, main-only, or off-only conditions. Equipment readback, the tag sensor control, and `all_slots_empty` remained unmeasured.
+- **Property bounds.** The loader rejected the integer-form default `32` in the initial float declaration. With a decimal-form default `32.0`, the default and explicit endpoints 30 and 34 read back successfully. Each world ran 16 calls per interval for `math.random(30, 34)` and `math.random(30.1, 33.9)`. The observed ranges were about 30.257–33.566 and 30.137–33.868 respectively. The sequences matched between worlds. These finite samples do not settle endpoint inclusion.
+- **Melee attack.** Over 40 ticks without a target, there was no damage or `on_attack` flag. With a target one block away, the flag written by `on_attack` was first read on the tick that recorded 3 damage in both worlds, and target health fell from 20 to 17. Ordering within the tick was outside the trial.
+
+### Controller entry and target selection on Windows BDS 1.26.70.3
+
+The `bp-check` fixture ran under stable API 2.12.0 in two fresh flat worlds with `scriptevent re12:batch` from the console. Run `bpcheck:controller` or `bpcheck:targets` for an individual case.
+
+- **Controller entry.** The fixture declares `default` as the initial state. After spawn at tick 62, Script API received `first`, `second`, and `third` at ticks 63, 64, and 65. It received neither `default` nor the false branch `forbidden` during the 15-tick window. The [official controller documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/animationsreference/examples/animationcontroller?view=minecraft-bedrock-stable) describes starting in an initial state. These observations are callback receipt ticks. Whether the initial state was skipped and whether the controller has a general internal transition limit remain unverified.
+- **Target selection.** From `(8.5, 200.5, 8.5)`, one +X ray was compared with 18 radius-1 selectors spaced one block apart, using `/tag` for instrumentation. Both methods selected both on-axis targets. Only the radius selectors selected the target 0.75 blocks off axis. Neither selected the control 3 blocks off axis. Damage, immunity frames, and death were outside the trial.
+
+See `bds-controller-and-target-controls-1-26-70-3.json` for raw observations from both worlds.
+
+### Timers and movement queries on Windows BDS 1.26.70.3
+
+Run `scriptevent re12:batch` with the `entity-timer-delta-controls` fixture. Two fresh flat worlds used stable API 2.12.0.
+
+- **Attack and timer.** With `minecraft:attack` present from spawn, the entity dealt 3 damage at +26 ticks, before the timer flag was first read at +101. The control without the attack component dealt no damage. When the timer added the attack component, the entity dealt 3 damage at +120. Both worlds agreed. These times are relative to the start of the trial.
+- **Movement delta.** The loader could not resolve `query.position_delta(0..2)` in a server entity `set_property` event, and the event could not be triggered. Stationary and moving query values and their units remain unmeasured. The [official query reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_position_delta?view=minecraft-bedrock-stable) describes its use in player animation.
+
+See `bds-entity-timer-delta-controls-1-26-70-3.json` for the raw results.
+
+### MoLang lookup and expressions on Windows BDS 1.26.70.3
+
+Two fresh flat worlds used stable API 2.12.0 and `molang-query-controls`. Run `scriptevent re12:batch` from the console, or use `mqcheck:lookup`, `mqcheck:cos`, and `mqcheck:not` separately.
+
+- **Property lookup.** The known key returned 7. After resetting the result to -1, querying the missing key set the event marker and returned 0. Both worlds also logged a content error for the missing key. [Official entity property documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/introductiontoentityproperties?view=minecraft-bedrock-stable)
+- **Cosine.** Scaling `cos(0)`, `cos(math.pi * 1)`, and `cos(180)` by 1000 and rounding produced `1000`, `998`, and `-1000` respectively. [Official cosine documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/mathfunctions/math_cos?view=minecraft-bedrock-stable)
+- **Negation and comparison.** With input 0, `!v == 2` and `(!v) == 2` returned 0, while `!(v == 2)` returned 1. `!v == 0` returned 0 as well, but that expression alone does not distinguish the two groupings. Here `v` abbreviates the property lookup expression.
+
+See `bds-molang-query-controls-1-26-70-3.json` for raw observations and the missing-key diagnostics.
+
+### Score and command controls on Windows BDS 1.26.70.3
+
+Two fresh flat worlds ran `score-command-controls` with stable API 2.12.0. Use `bds-three-controls/generate-functions.py` to generate functions into this pack directory, then run `scriptevent re12:batch` from the server console.
+
+- **Dispatch call.** Flat and tree dispatch used the same 1,000-value domain and six representative inputs, alternating call order. Selected values and visit counters matched the controls. `Date.now()` around the synchronous call measured 3–5 ms for flat and 0–1 ms for tree. `system.currentTick` was unchanged within each call. A 0 ms reading is below the clock resolution. This is call elapsed time; whole-server tick time remains unmeasured.
+- **Actual coordinate to score.** Two ticks after requesting X `±12345.678`, the server read back `±12345.677734375`. Scaling the observed position by 1000 and using `Math.round` produced `±12345678`; `Math.trunc` produced `±12345677`. The scoreboard returned those exact integers. Origin and return controls read zero.
+- **Negative subtraction.** With vanilla `/scoreboard players operation` and `-=`, `8 - (-5)` yielded 13 and `-8 - (-5)` yielded -3. Positive and zero operand controls passed. The result is scoped to this command.
+
+See `bds-score-command-controls-1-26-70-3.json` for results from both worlds.
+
+### Part and direction states on Windows BDS 1.26.70.3
+
+The format 1.21.50 `block-state-controls` fixture ran under stable API 2.12.0 in two fresh flat worlds with experiments off. Run `scriptevent re12:batch` from the console, or use `bscheck:parts` and `bscheck:facing` separately.
+
+- **Parts:** `bscheck:part` resolved all 18 combinations of three `bank` values and six `index` values. All 18 combinations of the same block ID were placed and read back unchanged after two ticks.
+- **Parts and directions:** `bscheck:part_facing` resolved all 72 combinations after adding four direction values. Eight samples were placed and read back: all four directions of the first `(0, 0)` and last `(2, 5)` part. The other 64 were resolved without placement.
+
+The air control had no part state and all touched cells returned to air. This trial covers resolution and scripted placement. Automatic multiblock placement, player actions, rendering, collision, and the maximum state limit remain unmeasured. See `bds-block-state-controls-1-26-70-3.json` for raw results.
+
+### Entity position, velocity, hurt, and range on Windows BDS 1.26.70.3
+
+Two fresh flat worlds ran `entity-observation-controls` with stable API 2.12.0. From the server console, run `scriptevent re12:batch`. Raw observations are in `bds-entity-observation-controls-1-26-70-3.json`.
+
+- **Position and identity.** Both the teleported entity and the replacement spawned after removal read X 5.5 immediately and at +2 ticks. The stationary control stayed at 2.5. The replacement ID differed from the removed entity's ID. Client interpolation remains unmeasured.
+- **Impulse.** With X impulse 0.15 and a test entity without gravity or equipment, the X velocity reading at the start of step four was 0 for no impulse, about 0.0244 for one impulse, and about 0.3010 for repeated impulses. These are server `getVelocity()` readings for the probe. Player gliding was outside the trial.
+- **Hurt cancellation.** Uncancelled `applyDamage(3, { cause: magic })` emitted both before and after `entityHurt` signals and lowered health from 20 to 17. Cancellation in the before callback preserved health 20 and no after signal was observed. `applyDamage` returned `true` in both conditions. This trial did not measure invulnerability fields in structures.
+- **Distance bounds.** For same-height X offsets of 0, 1.5, 2, 2.5, 4, and 4.5, `getEntities` at 0..2 selected 0, 1.5, and 2. The range 2..4 selected 2, 2.5, and 4. The tested endpoints were included.
+
+### Material and placement item loading on Windows BDS 1.26.70.3
+
+Two fresh flat worlds ran `json-loader-controls` with stable API 2.12.0. Run `scriptevent re12:batch` from the server console, or run `jsoncheck:material` and `jsoncheck:placer` separately.
+
+- **Block materials:** BP blocks referencing `chiseled_packed_ice` and `dark_oak_planks` both resolved, placed, and returned their expected IDs without an attached resource pack. The probe restored the cell to air after each read. Client texture display remains unmeasured. [Material instances documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_material_instances)
+- **Placement items:** Both the omitted `use_on` definition and the `use_on: ["minecraft:stone"]` definition registered and produced a stack of amount 1 with the expected ID. Script API enumerated `minecraft:block_dynamic_properties` for both stacks. Player placement outcomes and item appearance remain unmeasured. [Block placer documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents/minecraft_block_placer)
+
+See `bds-json-loader-controls-1-26-70-3.json` for raw registration and readbacks from both worlds.
+
+### Structure entity and chest data on Windows BDS 1.26.70.3
+
+Both fresh flat worlds used stable API 2.12.0. Before installing `structure-data-controls`, run `python generate-structures.py <pack path>` to build the original small structures. Run `scriptevent re12:batch` from the server console.
+
+- **Pig `Invulnerable`:** The structure pair differs only in the byte value, 0 or 1. At 0, `applyDamage` returned `true` and `/damage` reported success count 1. Both paths reduced health from 10 to 8 and emitted one before and one after hurt signal. At 1, the return values were `false` and 0 respectively, health stayed at 10, and no hurt signal was observed. Both paths used 2 magic damage.
+- **Slime `Size`:** The server AABB half-width was about 0.26 for byte 0 and 1.04 for byte 3. A horizontal ray at 0.2 blocks above the entity base hit both. Rays at 0.7 and 1.2 hit only size 3. Rendering remains unmeasured.
+- **Chest slot:** The empty chest had an empty slot 0. Both a regular stone item with `Name` alone and the same stone with a `Block` tag read back as one `minecraft:stone` in slot 0. Unobtainable items were outside the trial.
+
+See `bds-structure-data-controls-1-26-70-3.json` for the raw observations.
+
+`saved-entity-controls` compares structures whose saved entities differ in one field. It uses a simulated player, so it needs a fresh flat world with the Beta APIs experiment enabled. Rebuild the structures with `python generate.py` and run `scriptevent saved:run` from the console. Both worlds gave the same results.
+
+- **Survival attack and `Invulnerable`:** `attackEntity` from a Survival simulated player reduced the pig's health from 10 to 9 at value 0 and fired `entityHitEntity` and `entityHurt`. At value 1, only `entityHitEntity` fired and health stayed at 10. Use `entityHitEntity` to detect the hit. Real client input remains unmeasured.
+- **`area_effect_cloud` `Duration`:** A cloud with value 60 was present 24 ticks after placement and gone after 104 ticks. A cloud with value 2147483647 was still present after 1,300 ticks. Longer periods and persistence across a world restart remain unmeasured.
+- **Large slime `Size`:** The server AABB half-widths for bytes 1, 4, and 80 were about 0.26, 1.04, and 1.04. Byte 80 did not enlarge the server box beyond byte 4, and its health was 1 (16 at byte 4). On screen in Windows 1.26.71.1, 80 and 4 were also the same size.
+
+See `bds-saved-entity-controls-1-26-70-3.json` for the raw observations.
+
+`CustomDisplayTile` 1 with a `DisplayBlock` on a saved minecart draws the block inside the cart. On screen in Windows 1.26.71.1, `DisplayOffset` 32 raised that block by 1.5 blocks. `ParticleColor` of an `area_effect_cloud` is a signed 32-bit ARGB value, and `-16711936` (`0xFF00FF00`) gave green particles. The comparison setups are in the [on-screen control record](../design/content-rendering-claims.mdx#14-on-screen-controls-for-script-shapes-particles-bones-and-structure-entities).
+
+### Server clock controls on Windows BDS 1.26.70.3
+
+Two dedicated worlds ran `server-clock-controls` under stable API 2.12.0 using `scriptevent sdcheck:clock`. Numeric requests `18000`, `0`, `6000`, and `12000` read back unchanged from `getTimeOfDay()`. The official `TimeOfDay` enum exposed `Midnight=18000`, `Sunrise=23000`, `Noon=6000`, and `Sunset=12000`, each of which read back at its requested value. [TimeOfDay API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/timeofday?view=minecraft-bedrock-stable)
+
+The first run used the wrong capitalization for the daylight cycle property and advanced one tick after setting the clock. The corrected run used `doDayLightCycle`, held the requested time steady, and verified restoration of the initial absolute time, time of day, and cycle setting.
+
+The loader failed to resolve `query.time_of_day` in the entity `set_property` event in both worlds, and `sdcheck:read` was unavailable. The MoLang return value and the subchunk disk format remain unmeasured. See `bds-server-clock-controls-1-26-70-3.json` for raw values and errors.
+
+### Imports, Hermite curve, and collision coordinates on Windows BDS 1.26.70.3
+
+Install both `control` and `extensionless` variants of `direct-claim-controls` in a fresh flat world and run `scriptevent re12:batch` from the server console. Both trials used stable API 2.12.0.
+
+- **Relative import:** Both packs contained the same `helper.js`. The startup markers for `./helper.js` and `./helper` both printed its exported value of `7`. The extensionless sibling import loaded on this build.
+- **Hermite:** `math.hermite_blend(t)` scaled by one million and rounded matched the documented `3t²−2t³` at all nine inputs, including 0 and 1. Secant slopes were 0.0298 over 0–0.01 and 0.99–1, versus 1.4998 over 0.49–0.51. The zero endpoint derivatives follow from differentiating the documented formula. The runtime comparison sampled that formula at finite points. [Official Hermite function reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/mathfunctions/math_hermite_blend?view=minecraft-bedrock-stable)
+- **Collision box X reference:** In format 1.26.70, `min`/`max` X values `0..4` supported the west sample and `12..16` supported the east sample. In the format 1.26.60 `origin`/`size` array with width 4, `origin.x=-2` supported the center, `-8` the east, and `4` the west. The tested X axis showed an edge-based modern reference, a center-based legacy reference, and opposite X orientation for these legacy inputs. Other axes and player collision remain outside this trial.
+
+The initial alias case was inconclusive because server `set_property` rejected assignment. Raw observations from both passes are in `bds-direct-claim-controls-1-26-70-3.json`.
+
+### Height alignment, preset loading, and vertical speed on Windows BDS 1.26.70.3
+
+The `loader-boundary-controls` fixture uses stable API 2.12.0. Attach either `aligned` or `offset` together with `upper` to a fresh dedicated world and run `scriptevent re12:batch`. Both worlds used the same seed and declared the same void generator.
+
+- **Height alignment:** The `-16..256` bounds applied and Y=64 returned air. The `-15..255` declaration yielded the default `heightRange` of `-64..320`, and Y=64 returned stone. The second world also showed no void generation at that column. This observation covers that specific unaligned pair. [Official Overworld height documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/datadrivenoverworldheight)
+- **Preset directory:** In both worlds, the loader reported that it skipped the file declared under `Cameras/Presets/upper.json`. It reported no equivalent error for `cameras/presets/lower.json`. Without players, every `/camera` call returned success count 0, including the built-in and missing presets. Camera application remains unmeasured.
+- **Vertical speed:** The query could not be resolved in `set_property`. A separate `vertical-query-transitions` fixture used predicates without assignment in the same two dedicated worlds. A stationary entity only emitted `zero`; falling and rising entities emitted `falling` and `rising` after the initial `zero`. The branches agreed with the separately sampled API velocity signs. This trial did not read the query's numerical magnitude. [Official vertical speed query reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions/query_vertical_speed)
+
+See `bds-loader-boundary-controls-1-26-70-3.json` for raw observations.
+
+### BP clock transitions and animation timing on Windows BDS 1.26.70.3
+
+Run `scriptevent re12:batch` with `time-transition-controls` under stable API 2.12.0. Both fresh flat worlds held the requested times and restored initial absolute time, time of day, and daylight cycle after each clock case.
+
+- **Clock query:** The BP transition conditions placed numeric times `18000`, `0`, `6000`, and `12000` in MoLang intervals `[0, 0.0005)`, `[0.2495, 0.2505)`, `[0.4995, 0.5005)`, and `[0.7495, 0.7505)` respectively. `17976` and `18024` fell near `0.999` and `0.001`, while API `Sunrise=23000` fell near `0.2083`. Each reading followed the entry marker, and the false branch did not fire. These are interval observations. The earlier `set_property` context rejected the same query at load time.
+- **Animation time:** A default BP timeline with markers at `0.125` and `0.375` signaled at +3 and +8 ticks after spawn while the world clock held midnight. With `anim_time_update: query.time_of_day`, the same timeline emitted neither marker in that 12-tick window. Setting the world clock to `0` and `6000` yielded the first and second markers on the next receipt tick respectively. This trial compares fixed times and manual changes.
+- **Cosine interpolation:** Evaluating `0.5 × (1 − cos(180 × progress))` in 20 steps from 0 to 1 yielded scaled integer values of `0`, `5000`, and `10000` at the first, middle, and last samples. The first increment was `62` and the increment into the midpoint was `782`. First and last reads were separated by 20 server ticks. Client interpolation and wall-clock duration remain unmeasured.
+
+See `bds-time-transition-controls-1-26-70-3.json` for raw intervals, receipt ticks, and restoration checks.
+
+### BP controller variable aliases on Windows BDS 1.26.70.3
+
+Run `scriptevent acalias:run` with the `alias-controller` fixture under stable API 2.12.0. The initial state transitions to `seed`, which assigns `v.x = 3` and independent `variable.control = 11`. After reading both seeds, the controller executes `variable.x = 7`. It emits `alias_match` only if both names read 7 and the independent variable still reads 11. Both fresh flat worlds received `entered → seed_read → alias_match` at Script API ticks 63, 64, and 65.
+
+This result covers BP controller `on_entry` and transition predicates. The separate server entity `set_property` assignment rejection remains in its own record. [Official MoLang alias documentation](https://learn.microsoft.com/en-us/minecraft/creator/documents/molang/syntax-guide#aliases) · raw result `bds-alias-controller-1-26-70-3.json`.
+
+### Structure connections and fences beside stair-shaped blocks
+
+In two fresh flat worlds on Windows BDS 1.26.70.3 with stable Script API 2.6.0, each authored `.mcstructure` placed two adjacent oak fences, glass panes, or cobblestone walls. With empty palette states, fences and panes had facing connection flags set to `true`, and the walls had east and west connections set to `short` on the respective blocks. The wall control with its east state explicitly set to `short` produced the same readback. All four structures had the same states immediately after the command and five ticks later.
+
+Two stair-shaped block variants used `shape: "stair"` in `minecraft:support` and a single permitted direction in `minecraft:connection_rule`. With north enabled, only the oak fence on the north side connected toward the stair. With south enabled, only the oak fence on the south side connected toward the stair. The stair-shaped blocks themselves kept all connection flags off. The probe read server block states. Client appearance and player placement remain unmeasured.
+
+### Mixed material warnings and the melee attack variable
+
+Two fresh flat worlds on Windows BDS 1.26.70.3 with stable Script API 2.6.0 compared a block with `alpha_test` on its default and east faces against a block that used `blend` on its east face. Both blocks registered and returned their IDs after placement through the Script API. Each startup log reported one warning advising a common `render_method` across the block's faces. Client rendering remains unmeasured.
+
+In the same environment, a custom mob's BP animation controller branched on the sign of `v.attack_time`. The mob spawned at tick 62, and the script received the `zero` branch signal at tick 63 while no target was present. The target spawned at tick 74. The script received an `entityHurt` event reporting 3 damage at tick 98, followed by `positive` at 101 and `zero` at 105. In both worlds the attack flag became true and the target's health was 17. The branch observed before target spawn provides a counterexample to a negative idle value in this context. Signal receipt ticks do not identify the engine's attack start tick.
+
+### Entity collision height and scale
+
+In two fresh flat worlds on Windows BDS 1.26.70.3 with stable Script API 2.6.0, horizontal entity raycasts and a falling custom entity independently probed platforms starting at Y=180. The height-1 platform was hit at offset 0.5 and supported the falling entity at Y=181. A height-1 platform scaled by 9 was hit at offset 8.5 and missed at 9.5. With `minecraft:is_collidable` it supported the falling entity at Y=189. Removing that component gave the same raycast results, while the falling entity reached the floor at Y=180.
+
+A scale-1 platform with a declared height of 24 was hit at offset 23.5 and missed at 24.5. The falling entity settled at Y=204. These observations cover custom entities on the tested server version. Behavior on 1.21.130 and player standing or jumping remain unmeasured. The first two runs ended when the falling control became invalid. The reported measurements come from two subsequent runs with increased health.
+
+### Default explosion drops and scripted drops
+
+Two fresh flat worlds on Windows BDS 1.26.70.3 compared radius-1 explosions using a pack declaring `@minecraft/server` 2.12.0. The air control had no impacted blocks or drops. With default processing, one dirt block dropped one dirt item. When the `beforeEvents.explosion` callback called `generateLootFromBlock(block)` and spawned the returned dirt in `system.run`, two dirt items were present after the explosion. The callback left the default explosion and its impacted block list intact. The observation covers this single-block comparison.
+
+### Sampling a triangle plane at block centers
+
+The probe used barycentric coordinates to select interior XZ columns of a small triangle, then placed and read back stone wherever a block center was within the perpendicular distance threshold. Two Windows BDS 1.26.70.3 worlds gave the same results. Total thickness 0.75 means a distance of 0.375 blocks on each side of the plane.
+
+At Y=200.5, all 13 sampled interior columns filled. At Y=201, the nearest block centers were 0.5 blocks away, so all 13 columns were empty with total thicknesses 0.5 and 0.75. At slope 0.2, those thicknesses left 11 and 4 empty columns, respectively. Total thickness 1 and a distance allowance of 0.75 on each side filled the sampled columns in these layouts. The measurements cover interior columns in this sampling method. Edges and arbitrary slopes remain outside that result.
+
+### Structure rotation and stair direction states
+
+Two dedicated worlds on Windows BDS 1.26.70.3 saved an oak stair and its east-adjacent gold block as a two-cell in-memory structure. `StructureManager.place` placed it at empty destinations with no rotation and with 90, 180, and 270 degree rotations. The stair's `weirdo_direction` read back as 0, 2, 1, and 3, respectively. `upside_down_bit` remained `false`. With no rotation and with 90 degrees, the stair occupied the placement origin and gold was at +X and +Z, respectively. With 180 and 270 degrees, gold occupied the origin and the stair was at +X and +Z, respectively. This result covers state and coordinate readback for the tested 2-wide, 1-deep structure.
+
+### A legacy block item in a structure chest
+
+Two dedicated worlds on Windows BDS 1.26.70.3 used a pack declaring stable `@minecraft/server` 2.12.0 to compare independently authored chest structures. `minecraft:stone` and `minecraft:farmland` passed item lookup and the `replaceitem block` control. `minecraft:lit_furnace` was absent from item lookup, and argument parsing in both `give` and `replaceitem block` rejected that identifier.
+
+The structure chest slot read back as one `minecraft:lit_furnace` with `Name` alone and with both `Name` and `Block` supplied. The dedicated server had no players connected. The comparison covers argument parsing and chest readback. Display, equipping, and use remain unmeasured.
+
+### Vanilla texture references in the Windows client
+
+In a dedicated Windows Bedrock 1.26.70.3 world, the loader log showed the UUID for `JSON Loader Controls` 1.0.0, and the tester confirmed the IDs of two custom blocks and two vanilla controls. On the same screen and corresponding side, the custom block referencing `chiseled_packed_ice` showed the same pattern as the vanilla ice control. The one referencing `dark_oak_planks` showed the same pattern as the vanilla plank control. The test pack provides no definitions for those textures. This was a visual comparison of the sampled sides. Pixel hashes and equivalence on every face remain unverified. The earlier BDS record covers registration and ID readback.
+
+In one placement attempt with the control item that omits `use_on`, use on the top face of stone changed air to dirt and reduced the stack from two to one. The expected block was not confirmed in two subsequent positive controls, and a fourth attempt was not run. Those initial controls were insufficient to determine placement enforcement.
+
+### Surface controls for `block_placer.use_on`
+
+A separate follow-up on Windows Bedrock 1.26.70.3 ran all four conditions after the earlier incomplete controls. Each attempt used the top of stone or oak planks, the same aim and destination, one click, and a stack of two. The unrestricted item changed air to dirt and consumed one item on both surfaces. The item declaring `use_on: ["minecraft:stone"]` also placed dirt and consumed one on stone. On oak planks, the destination stayed air and the stack stayed at two.
+
+This follow-up covers the two surfaces and item definitions tested. Other block lists and a list containing only unavailable blocks remain unverified.
+
+### Matching partial states and copying a permutation
+
+Two dedicated worlds on Windows BDS 1.26.70.3 used a pack declaring stable `@minecraft/server` 2.12.0 to check custom block permutations. After changing one of two states with `withState`, the original permutation retained the old value. The returned permutation and the block read back from the world carried the new value. `matches` returned true for the same block ID with an empty state object or one matching state. It returned false for a conflicting state or a different block ID.

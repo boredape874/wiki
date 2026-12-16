@@ -1,0 +1,26 @@
+[
+  {
+    "file": "ja_JP.brarchive",
+    "bytes": 16,
+    "entries": 0,
+    "pngSignatures": 0
+  },
+  {
+    "file": "ja_JP/font.brarchive",
+    "bytes": 645300,
+    "entries": 120,
+    "pngSignatures": 120
+  },
+  {
+    "file": "zh_TW.brarchive",
+    "bytes": 16,
+    "entries": 0,
+    "pngSignatures": 0
+  },
+  {
+    "file": "zh_TW/font.brarchive",
+    "bytes": 2714459,
+    "entries": 118,
+    "pngSignatures": 118
+  }
+]

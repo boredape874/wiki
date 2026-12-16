@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "cac:cool",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "layer0": "textures/cac/palette"
+      },
+      "geometry": {
+        "default": "geometry.cac.cool"
+      },
+      "render_controllers": [
+        "controller.render.cac_cool"
+      ],
+      "animations": {
+        "pose": "animation.cac.cool"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      }
+    }
+  }
+}

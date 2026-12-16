@@ -292,3 +292,9 @@ In the BP block `components`, change the geometry and match the boxes to the sha
 - [Models and geometry](../rendering/models-and-geometry.mdx#folders-and-identifiers): geometry folders and identifiers
 - [Entities, items, custom components](../scripting/entities-and-components.mdx#custom-components): handler list, parameters
 - [Content and rendering claims measured](../design/content-rendering-claims.mdx#11-wiki-example-measurements): measurement record of the minimal example
+
+## Reading state during a break and a redstone update
+
+On Windows BDS 1.26.65.1 with server API 2.6.0 and GameTest 1.0.0-beta, a simulated player broke the probe block. In `onBreak`, `event.block` was already air while `event.brokenBlockPermutation` retained the previous Boolean state. Two isolated runs each tested base, variant, variant, then base. With block format 1.26.0, the base invoked only the root callback. The variant invoked both the root callback and the one added by its permutation.
+
+With `min_power: 0`, placing and removing an adjacent redstone block gave each active callback the sequence 0 → 15 → 0 in `powerLevel`. A separate control subscribing to `onRedstoneUpdate` without a consumer produced a Blocks ERROR. In the format 1.21.50 `minecraft:custom_components` list, an unregistered name produced a Scripting WARN. The registered empty component produced no such warning. Client rendering was unmeasured. [Microsoft redstone_consumer reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_redstone_consumer)

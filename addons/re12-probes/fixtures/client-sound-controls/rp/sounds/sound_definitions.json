@@ -1,0 +1,88 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "csc.first": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/csc/first",
+          "stream": true
+        }
+      ]
+    },
+    "csc.second": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/csc/second",
+          "stream": true
+        }
+      ]
+    },
+    "csc.short": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/csc/short",
+          "stream": true
+        }
+      ]
+    },
+    "csc.miss": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/csc/miss",
+          "is3D": false
+        }
+      ]
+    },
+    "csc.hit": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/csc/hit",
+          "is3D": false
+        }
+      ]
+    },
+    "csc.critical": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/csc/critical",
+          "is3D": false
+        }
+      ]
+    },
+    "record.cat": {
+      "category": "record",
+      "max_distance": 128.0,
+      "sounds": [
+        {
+          "name": "sounds/csc/steady",
+          "stream": true
+        }
+      ]
+    },
+    "record.13": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/csc/steady",
+          "stream": true
+        }
+      ]
+    },
+    "record.blocks": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/csc/steady",
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    }
+  }
+}
