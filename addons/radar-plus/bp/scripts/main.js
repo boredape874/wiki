@@ -6,7 +6,7 @@ const modes=['demo','smooth','rotate','terrain','near','wide','fog','slice','pri
 const users=new Map(),rooms=new Map(),shared=new Map();
 let serial=0;
 function stop(p){
-  if(users.delete(p.id)) p.onScreenDisplay.clearTitle();
+  if(users.delete(p.id)) p.onScreenDisplay.setTitle(' ',{fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
 }
 function set(p,mode){
   const d=p.dimension.id,old=users.get(p.id);
