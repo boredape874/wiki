@@ -57,8 +57,40 @@ The body is a zigzag varint left tab, varint right tab, byte filter, varint layo
 | 9000 | `d0 8c 01 04 00 02 00` |
 
 - Use it on custom servers that handle packets themselves.
-- We found no stable Script API event that exposes the value. `packetReceive` in the `@minecraft/server-net` beta gives only the packet type and size, and the size grew with the number: 5, 6 and 7 bytes. Receiving it on BDS was not tested. `{unverified}`
+- We found no stable Script API event that exposes the value. On BDS, tell the buttons apart by packet size as shown below.
 - A modified client can send any number. Treat it as a request, like a form response, and check balance, permission, distance and cooldown on the server.
+
+### Telling buttons apart by size in a BDS script
+
+`packetReceive` in the `@minecraft/server-net` beta gives the packet type, size and sender, but not the body. Larger numbers need a longer varint, so one number of each length per button separates up to four buttons. `{measured}` (BDS 1.26.70.3, Windows client 1.26.71.1)
+
+| Number | `packetSize` | Presses | Size matched |
+|---|---|---|---|
+| 3, 5 (vanilla tabs) | 7 | 36 | all 31 that sent a packet |
+| 101 | 8 | 9 | 9 |
+| 9000 | 9 | 14 | 14 |
+| 2000000 | 10 | 12 | 12 |
+| 200000000 | 11 | 19 | 19 |
+
+```js
+import { system } from '@minecraft/server';
+import { PacketId, beforeEvents } from '@minecraft/server-net';
+
+const BUTTONS = new Map([[8, 'shop'], [9, 'warp'], [10, 'quest'], [11, 'mail']]);
+
+beforeEvents.packetReceive.subscribe(
+  ({ packetSize, sender }) => {
+    const button = BUTTONS.get(packetSize);
+    if (button && sender) system.run(() => sender.sendMessage(button));
+  },
+  { monitoredPacketIds: [PacketId.SetPlayerInventoryOptionsPacket] },
+);
+```
+
+- The world needs the Beta APIs experiment, and `config/default/permissions.json` must allow `@minecraft/server-net`.
+- The repeat-press handling can put one 7-byte packet in front. Ignore size 7.
+- A longer right tab or layout value also changes the size. Another pack that uses those values can break the mapping. `{inferred}`
+- The raw rows are in `addons/inventory-buttons/results/bds-sizes-1-26-70-3.csv`. The numbers 101 to 106 in the published pack all have the same size, so change the numbers in `tools/build.mjs` for BDS.
 
 ## Measurements
 

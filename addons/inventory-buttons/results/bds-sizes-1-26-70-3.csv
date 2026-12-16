@@ -1,0 +1,91 @@
+trial,target,pointer_on_target,client_tabs,client_body_lengths,server_sizes
+1,vanilla tab 3,,3,5,7
+2,vanilla tab 5,,5,5,7
+3,vanilla tab 3,,3,5,7
+4,code 101,true,101,6,8
+5,code 9000,true,5 9000,5 7,7 9
+6,vanilla tab 5,,5,5,7
+7,code 200000000,true,200000000,9,11
+8,code 9000,true,5 9000,5 7,7 9
+9,code 9000,true,5 9000,5 7,7 9
+10,code 2000000,true,5 2000000,5 8,7 10
+11,vanilla tab 5,,5,5,7
+12,vanilla tab 5,,,,
+13,code 200000000,true,200000000,9,11
+14,code 200000000,true,5 200000000,5 9,7 11
+15,code 200000000,true,5 200000000,5 9,7 11
+16,code 200000000,true,5 200000000,5 9,7 11
+17,code 9000,true,5 9000,5 7,7 9
+18,vanilla tab 5,,5,5,7
+19,code 9000,true,9000,7,9
+20,code 200000000,true,5 200000000,5 9,7 11
+21,vanilla tab 5,,5,5,7
+22,code 200000000,true,200000000,9,11
+23,code 200000000,true,5 200000000,5 9,7 11
+24,code 101,true,5 101,5 6,7 8
+25,vanilla tab 3,,5 3,5 5,7 7
+26,code 200000000,true,200000000,9,11
+27,code 9000,true,5 9000,5 7,7 9
+28,vanilla tab 5,,5,5,7
+29,vanilla tab 3,,3,5,7
+30,vanilla tab 5,,5,5,7
+31,code 200000000,true,200000000,9,11
+32,vanilla tab 5,,5,5,7
+33,code 101,true,101,6,8
+34,code 200000000,true,5 200000000,5 9,7 11
+35,vanilla tab 5,,5,5,7
+36,vanilla tab 5,,,,
+37,code 2000000,true,2000000,8,10
+38,vanilla tab 5,,5,5,7
+39,code 200000000,true,200000000,9,11
+40,vanilla tab 5,,5,5,7
+41,vanilla tab 5,,,,
+42,vanilla tab 3,,3,5,7
+43,vanilla tab 3,,,,
+44,code 9000,true,9000,7,9
+45,code 2000000,true,5 2000000,5 8,7 10
+46,code 200000000,true,5 200000000,5 9,7 11
+47,vanilla tab 3,,5 3,5 5,7 7
+48,code 101,true,101,6,8
+49,code 101,true,5 101,5 6,7 8
+50,vanilla tab 3,,5 3,5 5,7 7
+51,code 2000000,true,2000000,8,10
+52,vanilla tab 3,,5 3,5 5,7 7
+53,code 2000000,true,2000000,8,10
+54,vanilla tab 5,,5,5,7
+55,vanilla tab 3,,3,5,7
+56,vanilla tab 5,,5,5,7
+57,vanilla tab 3,,3,5,7
+58,code 200000000,true,200000000,9,11
+59,code 2000000,true,5 2000000,5 8,7 10
+60,vanilla tab 3,,5 3,5 5,7 7
+61,vanilla tab 3,,,,
+62,code 9000,true,9000,7,9
+63,code 101,true,5 101,5 6,7 8
+64,code 200000000,true,5 200000000,5 9,7 11
+65,code 9000,true,5 9000,5 7,7 9
+66,code 2000000,true,5 2000000,5 8,7 10
+67,code 9000,true,5 9000,5 7,7 9
+68,vanilla tab 5,,5,5,7
+69,vanilla tab 3,,3,5,7
+70,code 9000,true,9000,7,9
+71,code 2000000,true,5 2000000,5 8,7 10
+72,vanilla tab 3,,5 3,5 5,7 7
+73,code 2000000,true,2000000,8,10
+74,code 101,true,5 101,5 6,7 8
+75,code 9000,true,5 9000,5 7,7 9
+76,code 9000,true,5 9000,5 7,7 9
+77,code 200000000,true,5 200000000,5 9,7 11
+78,code 2000000,true,5 2000000,5 8,7 10
+79,code 2000000,true,5 2000000,5 8,7 10
+80,vanilla tab 5,,5,5,7
+81,code 2000000,true,2000000,8,10
+82,code 200000000,true,5 200000000,5 9,7 11
+83,code 200000000,true,5 200000000,5 9,7 11
+84,code 200000000,true,5 200000000,5 9,7 11
+85,code 9000,true,5 9000,5 7,7 9
+86,vanilla tab 5,,5,5,7
+87,code 101,true,101,6,8
+88,vanilla tab 5,,5,5,7
+89,code 101,true,101,6,8
+90,vanilla tab 3,,5 3,5 5,7 7

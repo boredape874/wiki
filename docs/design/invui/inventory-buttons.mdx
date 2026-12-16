@@ -57,8 +57,40 @@ sources: [bedrock-samples]
 | 9000 | `d0 8c 01 04 00 02 00` |
 
 - 패킷을 직접 다루는 커스텀 서버에서 쓴다.
-- 안정판 Script API에는 이 패킷의 값을 읽는 이벤트를 찾지 못했다. `@minecraft/server-net` 베타의 `packetReceive`는 패킷 종류와 크기만 주고, 크기는 번호가 커질수록 5, 6, 7바이트로 달라졌다. BDS에서 받는 시험은 하지 않았다. `{미검증}`
+- 안정판 Script API에는 이 패킷의 값을 읽는 이벤트를 찾지 못했다. BDS에서는 아래처럼 패킷 크기로 구분한다.
 - 변조한 클라이언트는 아무 번호나 보낼 수 있다. 폼 응답과 똑같이 요청으로만 다루고 잔액, 권한, 거리와 쿨다운은 서버가 검사한다.
+
+### BDS 스크립트에서 크기로 구분하기
+
+`@minecraft/server-net` 베타의 `packetReceive`는 패킷 종류, 크기와 보낸 플레이어를 주고 본문은 주지 않는다. 번호가 클수록 varint가 길어지므로, 길이가 다른 번호를 버튼마다 하나씩 쓰면 최대 네 개를 구분할 수 있다. `{실측}` (BDS 1.26.70.3, Windows 클라이언트 1.26.71.1)
+
+| 번호 | `packetSize` | 누름 | 크기 일치 |
+|---|---|---|---|
+| 3, 5 (바닐라 탭) | 7 | 36 | 패킷이 나간 31회 모두 |
+| 101 | 8 | 9 | 9 |
+| 9000 | 9 | 14 | 14 |
+| 2000000 | 10 | 12 | 12 |
+| 200000000 | 11 | 19 | 19 |
+
+```js
+import { system } from '@minecraft/server';
+import { PacketId, beforeEvents } from '@minecraft/server-net';
+
+const BUTTONS = new Map([[8, 'shop'], [9, 'warp'], [10, 'quest'], [11, 'mail']]);
+
+beforeEvents.packetReceive.subscribe(
+  ({ packetSize, sender }) => {
+    const button = BUTTONS.get(packetSize);
+    if (button && sender) system.run(() => sender.sendMessage(button));
+  },
+  { monitoredPacketIds: [PacketId.SetPlayerInventoryOptionsPacket] },
+);
+```
+
+- 월드의 베타 API 실험과 `config/default/permissions.json`의 `@minecraft/server-net` 허용이 필요하다.
+- 다시 누르기 처리 때문에 7바이트 패킷이 앞에 하나 더 올 수 있다. 7은 무시한다.
+- 오른쪽 탭이나 레이아웃 값이 길어져도 크기가 변한다. 다른 팩이 이 값을 함께 쓰면 구분이 깨질 수 있다. `{추론}`
+- 원본은 `addons/inventory-buttons/results/bds-sizes-1-26-70-3.csv`다. 배포하는 팩의 번호 101~106은 모두 크기가 같으므로 BDS에서 쓰려면 `tools/build.mjs`의 번호를 바꾼다.
 
 ## 실측
 
