@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]inventory-buttons-bp_v1.0.0",
+    "description": "v1.0.0 - Logs inventory open and close while the custom inventory buttons are tested.",
+    "uuid": "a35a2969-a128-4814-8cb4-8e14799ce503",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    { "type": "data", "uuid": "9f14c499-47d9-4e92-b284-d76c0ca6b23a", "version": [1, 0, 0] },
+    { "type": "script", "language": "javascript", "uuid": "e809bd24-f548-4924-aafd-f4b9851dcd72", "entry": "scripts/main.js", "version": [1, 0, 0] }
+  ],
+  "dependencies": [
+    { "uuid": "365e4d26-a84e-42e6-8e0d-2fd25fca70cf", "version": [1, 0, 0] },
+    { "module_name": "@minecraft/server", "version": "2.12.0" }
+  ]
+}

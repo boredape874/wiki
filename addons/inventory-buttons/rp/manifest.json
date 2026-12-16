@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]inventory-buttons-rp_v1.0.0",
+    "description": "v1.0.0 - Adds custom buttons to the player inventory that send their own number to the server without moving items.",
+    "uuid": "365e4d26-a84e-42e6-8e0d-2fd25fca70cf",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    { "type": "resources", "uuid": "a8fd8618-e61a-45ba-a58b-b60be005ceed", "version": [1, 0, 0] }
+  ]
+}

@@ -144,7 +144,7 @@ sources:
 - **버튼 아이콘**: `.button(text, iconPath)`는 `textures/items/...` 같은 경로를 받는다. 동적 목록은 배열(예: `world.getPlayers()`)에서 버튼을 만들고 `response.selection`을 배열 index로 되돌린다. 본문 최대 줄 수는 JSON UI가 정한다. 계단식 ActionForm(메뉴가 메뉴를 부름)이 흔하다.
 - **텍스트**: 제목, header, label에서 `§` 색 코드가 된다. ActionForm 가운데 정렬은 공백이나 JSON UI로 한다(한 사람은 `§\` prefix를 키로 씀). 커스텀 버튼 모양이나 배경은 JSON UI가 필요하다.
 - **기타 스크립트 사항**: 스크립트는 번역된 아이템 이름을 읽지 못한다(키만). 인벤토리 검색창 문자열도 읽지 못한다. 엔티티 인벤토리 아이템 "선택"은 클라이언트 전용이다. HUD 채팅을 숨기는 네이티브 API는 없다. 스크립트에 체력 컴포넌트 `minecraft:hunger`는 없다(`player.hunger`도 미확인).
-- **인벤토리 화면 감지 불가**: 스크립트는 플레이어가 일반 인벤토리 화면을 연 것을 알 수 없다. `containerOpened`/`containerClosed` 이벤트는 컨테이너 UI만 다룬다. `q.is_in_ui`로 서버에 데이터를 보낼 수도 없다.
+- **인벤토리 화면 열고 닫기**: 안정판 `@minecraft/server` 2.12.0의 `entityContainerOpened`와 `entityContainerClosed`는 생존 모드에서 플레이어가 자기 인벤토리를 열고 닫을 때 `entity`가 `minecraft:player`인 이벤트를 낸다. `{실측}` (Windows 1.26.71.1) 열어 둔 화면 안의 조작은 이 이벤트로 알 수 없다. `q.is_in_ui`로 서버에 데이터를 보낼 수도 없다.
 
 ## Data-Driven UI (DDUI, CustomForm)
 

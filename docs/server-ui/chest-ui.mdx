@@ -194,7 +194,7 @@ tedo0627/InventoryUIResourcePack(MIT, 서버 문서가 이렇게 밝힘. 저장�
   - 27.0.20 프리뷰에서도 가상 컨테이너 화면은 DDUI가 아니라 JSON UI다. DDUI 컨테이너는 나중에 나올 것으로 보며 바닐라 화면이 먼저일 수 있다는 관측이 있다 (출처: 비공개 조사).
 - **가상 창고의 패킷** `{문서}`: 스크립트의 가상 창고는 26.70에 생긴 `VirtualContainerOpenPacket`(366)과 `VirtualContainerClosePacket`(367)로 오간다. 여는 패킷이 칸 수(1~54)와 모든 초기 칸을 싣기 때문에 `InventoryContentPacket`을 따로 보내지 않고, 이후 조작은 기존 인벤토리 패킷을 쓴다. 닫기 종류는 `Request` 0, `Closed` 1, `Confirmed` 2다. 자세한 내용은 [프로토콜 기초](../server/protocol-basics.mdx)에 있다 (출처: bedrock-protocol-docs).
 - **인벤토리 화면은 서버가 고른다** `{코드}`: E를 누르면 클라이언트는 인벤토리를 열어 달라는 요청만 보내고, 무엇을 열지는 서버가 정한다. 그래서 탈것에 타 있으면 탈것의 컨테이너(상자 보트, 당나귀)가 열릴 수 있다. 바닐라 서버는 플레이어가 탈것에 타 있지 않고 이미 열린 컨테이너가 없을 때만 컨테이너 화면을 연다. 이 조건은 `VirtualContainerOpenError`의 `ContainerScreenOpen`, `PreviousScreenClosing`과 같다 `{추론}`. (Windows 1.26.63, Android 1.26.52.3 분석)
-- **일반 인벤토리 화면은 감지할 수 없다**: 스크립트는 플레이어가 일반 인벤토리 화면을 연 것을 알 수 없다. `containerOpened`·`containerClosed` 이벤트는 컨테이너 UI만 다룬다. `q.is_in_ui`로 서버에 데이터를 보낼 수도 없다 (출처: 비공개 조사).
+- **인벤토리 화면 열고 닫기**: 안정판 `@minecraft/server` 2.12.0의 `entityContainerOpened`와 `entityContainerClosed`는 생존 모드에서 플레이어가 자기 인벤토리를 열고 닫을 때 `entity`가 `minecraft:player`인 이벤트를 낸다. `{실측}` (Windows 1.26.71.1) 열어 둔 화면 안의 조작은 이 이벤트로 알 수 없다. `q.is_in_ui`로 서버에 데이터를 보낼 수도 없다.
 
 ## 6. 규칙 요약
 

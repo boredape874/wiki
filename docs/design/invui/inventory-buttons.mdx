@@ -1,0 +1,86 @@
+---
+title: 인벤토리 안에서 서버로 누름을 보내는 독립 버튼
+description: 개인 인벤토리에 붙인 버튼이 아이템을 옮기지 않고 자기 번호를 SetPlayerInventoryOptions 패킷에 실어 보내게 만드는 방법과 실측
+sidebar_position: 7
+sources: [bedrock-samples]
+---
+
+개인 인벤토리 화면에 붙인 토글의 `toggle_name`을 `navigation_tab`으로, `toggle_group_forced_index`를 원하는 번호로 두면 누를 때 그 번호가 서버로 간다. 아이템 이동, 화면 닫기, 핫바 교환이 없다. `{실측}` (Windows 1.26.71.1)
+
+<AddonDownload id="inventory-buttons" />
+
+## 원리
+
+바닐라의 제작법 탭은 `navigation_tab` 그룹의 토글이고, 탭을 바꾸면 클라이언트가 `SetPlayerInventoryOptions`(307)를 보낸다. 엔진은 토글의 강제 인덱스를 범위 검사 없이 `LeftInventoryTab`에 싣는다. 바닐라 탭은 1~5이므로 101부터 쓰면 실제 탭 조작과 겹치지 않는다. 시험한 값은 1, 2, 4, 10, 100~106, 200, 9000이고, 나간 패킷에는 그 값이 그대로 실렸다. `{실측}`
+
+```json
+{
+  "type": "toggle",
+  "toggle_name": "navigation_tab",
+  "radio_toggle_group": true,
+  "toggle_group_forced_index": 101,
+  "toggle_on_button": "toggle.toggle_on",
+  "toggle_off_button": "toggle.toggle_off",
+  "button_mappings": [
+    { "from_button_id": "button.menu_select", "to_button_id": "button.menu_select", "mapping_type": "pressed" },
+    { "from_button_id": "button.menu_ok", "to_button_id": "button.menu_ok", "mapping_type": "focused" }
+  ],
+  "bindings": [
+    { "binding_type": "global", "binding_name": "#is_creative_layout" },
+    { "binding_type": "global", "binding_name": "#is_survival_layout" },
+    {
+      "binding_type": "view",
+      "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+      "target_property_name": "#toggle_state"
+    }
+  ]
+}
+```
+
+마지막 바인딩은 항상 거짓이라 버튼이 눌린 상태로 남지 않는다. `(1 = 0)`처럼 속성이 없는 식은 `Must define a source property name in the binding!` 오류가 나서 쓸 수 없다. `{실측}`
+
+## 같은 버튼을 다시 누르기
+
+클라이언트는 탭 값이 바뀔 때만 패킷을 보낸다. 같은 버튼을 두 번 누르려면 그 사이에 값을 되돌려야 한다. 애드온은 유효한 탭이 하나도 선택되지 않았을 때만 보이는 1x1 패널에 검색 탭(5) 토글을 두고 `global` 매핑으로 누름을 듣게 했다. 다음 누름 때 5가 먼저 나가고 이어서 버튼 번호가 나간다.
+
+- 이 패널은 버튼보다 위 레이어에 있어야 한다. 아래에 두면 누름을 받지 못했다.
+- 화면 전체 크기로 위에 덮으면 포인터를 옮긴 뒤의 첫 누름에서 버튼 번호가 빠졌다. 1x1로 줄인 뒤의 결과는 아래 실측 표에 있다.
+- 버튼을 누른 뒤 다음 클릭 전까지 제작법 패널이 비어 보인다. 빈 곳이나 바닐라 탭을 누르면 돌아온다.
+
+## 서버에서 받기
+
+본문은 zigzag varint 왼쪽 탭, varint 오른쪽 탭, 바이트 필터, varint 레이아웃, varint 제작 레이아웃 순서다. `addons/inventory-buttons/server/inventory-options.mjs`가 이 본문을 풀고 번호를 버튼 순서로 바꾼다.
+
+| 왼쪽 탭 | 본문 |
+|---|---|
+| 102 | `cc 01 04 00 02 00` |
+| 9000 | `d0 8c 01 04 00 02 00` |
+
+- 패킷을 직접 다루는 커스텀 서버에서 쓴다.
+- 안정판 Script API에는 이 패킷의 값을 읽는 이벤트를 찾지 못했다. `@minecraft/server-net` 베타의 `packetReceive`는 패킷 종류와 크기만 주고, 크기는 번호가 커질수록 5, 6, 7바이트로 달라졌다. BDS에서 받는 시험은 하지 않았다. `{미검증}`
+- 변조한 클라이언트는 아무 번호나 보낼 수 있다. 폼 응답과 똑같이 요청으로만 다루고 잔액, 권한, 거리와 쿨다운은 서버가 검사한다.
+
+## 실측
+
+Windows 1.26.71.1, Desktop 프로필, 로컬 월드, GUI 480x270, 주입한 마우스 입력이다. 누르기 전에 컨트롤 트리에서 포인터가 목표 버튼 위인지 확인했다.
+
+| 조건 | 누름 | 번호 일치 | 포인터가 목표 밖 | 패킷 없음 | 다른 번호 | 아이템 패킷 |
+|---|---|---|---|---|---|---|
+| 크리에이티브 | 60 | 57 | 3 | 0 | 0 | 0 |
+| 생존, 제작법 책 열림 | 60 | 59 | 0 | 1 | 0 | 0 |
+
+같은 도구로 바닐라 레이아웃 버튼을 60번 눌러도 2번은 패킷이 없었다. 포인터를 올린 채 Enter를 누르면 같은 번호가 나갔다(1회). 원본은 `addons/inventory-buttons/results/presses-1-26-71-1.csv`다. 터치, 게임패드, Pocket 프로필은 재지 않았다. `{미검증}`
+
+## 쓰지 않은 방식
+
+| 방식 | 결과 |
+|---|---|
+| 버튼 ID 54개를 하나씩 연결 | 생존 인벤토리에서 `layout_increment`, `layout_decrement`, `left_panel_tab_increment`, `left_panel_tab_decrement`, `shift_pane_focus`가 패킷 307을 보냈다. `shift_pane_focus`는 레이아웃 1에서만 보냈다. 점프, 웅크리기, 핫바, 감정 표현에서는 패킷 307과 스크립트 이벤트를 보지 못했다. `try_menu_exit`, `player_profile_card`, `interactwithtoast`는 따로 확인하지 않았다 |
+| 버튼마다 `layout_increment`를 2~20번 보내 개수로 구분 | 개수는 정확했지만 전역 매핑이 hover에 기대므로, 포인터를 옮기자마자 누르면 직전 버튼의 개수가 나갔다 |
+| 작은 상자 화면 | 버튼 ID와 탭·레이아웃 토글을 한 번씩 눌러 패킷을 보지 못했다(1회). 큰 상자와 엔티티 인벤토리는 재지 않았다. 상자 안 버튼은 [칸 누름](./menu-press-probes.mdx)을 쓴다 |
+| 상자 칸에 전역 매핑 여러 개 | `container_take_all_place_all` 두 개는 요청 하나, `slot_1` 두세 개는 요청이 없었다. 커서에 아이템을 든 채 창 밖 패널을 누르면 아이템이 버려졌다 |
+| 컨트롤 하나에 매핑 여러 개 | 첫 매핑만 실행됐다 |
+
+버튼 ID를 하나씩 눌러 보는 시험 팩은 따로 받는다.
+
+<AddonDownload id="screen-signal" />

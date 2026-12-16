@@ -144,7 +144,7 @@ Verification level marks follow the [legend on the wiki home page](../index.mdx#
 - **Button icons**: `.button(text, iconPath)` accepts a path like `textures/items/...`. For a dynamic list, make buttons from an array (for example `world.getPlayers()`) and map `response.selection` back to the array index. The maximum number of body lines is decided by JSON UI. Cascading ActionForms (a menu calling a menu) are common.
 - **Text**: `§` color codes work in the title, header and label. Center alignment in an ActionForm is done with spaces or JSON UI (one person used a `§\` prefix as a key). Custom button shapes and backgrounds need JSON UI.
 - **Other script matters**: scripts cannot read translated item names (only keys). They cannot read the inventory search box string either. "Selecting" an entity inventory item is client-only. There is no native API to hide HUD chat. There is no health component `minecraft:hunger` in scripts (`player.hunger` is also unconfirmed).
-- **Opening the inventory screen cannot be detected**: scripts cannot know that a player opened the plain inventory screen. The `containerOpened`/`containerClosed` events cover only container UI. `q.is_in_ui` cannot send data to the server either.
+- **Opening and closing the inventory screen**: in survival mode, `entityContainerOpened` and `entityContainerClosed` in stable `@minecraft/server` 2.12.0 fire with a `minecraft:player` `entity` when a player opens and closes their own inventory. `{measured}` (Windows 1.26.71.1) They do not report what happens inside the open screen. `q.is_in_ui` cannot send data to the server either.
 
 ## Data-Driven UI (DDUI, CustomForm)
 
