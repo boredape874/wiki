@@ -352,7 +352,7 @@ Measured on 2026-12-16 under the same conditions as section 18. The packs are in
 | `v.tcos0` | head height `v.tcos0 * 0.5` in an animation started with `playAnimation` | the head moves up and down while walking | animations-and-controllers |
 | Turning `waist` | `waist` rotated around x up to 360 degrees | head, body, arms, legs, and held items roll together | animations-and-controllers |
 | Size of a held block | `rightitem` rotation `[-20, 44, 0]`, position `[10.8, 9.84, 10.8]`, scale 2.67, TNT | about one block in size and almost aligned to the axes. It tilts slightly with the arm sway | animations-and-controllers |
-| `q.get_default_bone_pivot('rightarm', 1)` | default skin | 22. A slim skin was not measured | models-and-geometry |
+| `q.get_default_bone_pivot('rightarm', 1)` | default skin | 22. The pivot of a slim skin was not measured | models-and-geometry |
 | `q.position_delta` | 100 times the value, read from the head height | y is about -0.08 even when standing still. While walking the horizontal length is about 0.118, less than the distance per tick of about 0.216. The length over three axes is the same with the frame rate limited to 30 | molang |
 | Replacing `animation.elytra.gliding` | the same name with `leftwing` and `rightwing` at 60 and -60 degrees around z | the wings are level while gliding. Without it they have the vanilla upward angle | animations-and-controllers |
 | Stop expression of `/playanimation` | `animation.creeper.swelling`, with 1.6 assigned to `v.swelling_scale1` and `v.swelling_scale2` in the stop expression | head, body, and arms grow. The legs do not. The first frame logs unknown variable errors. The extent from `getAABB` stays 0.3 and 0.9 | animations-and-controllers |
@@ -431,3 +431,19 @@ Measured on 2026-12-16 under the same conditions as section 18. The packs are in
 | Stencil outline | `stencilRef` 1, 2, and 32 of section 16 | all three show only the rim and are not broken. In the control without stencil the shell covers the body | materials-and-shaders |
 
 - A world with only `client-entity-controls` and another pack without the `pbr` capability looked like normal rendering even with `graphics_mode` 2. The cause was not isolated. The option value alone does not show that Vibrant Visuals is on.
+
+## 23. Skin packs and classic skins
+
+2026-12-16, Windows 1.26.71.1, a flat world without experiments. The fixture is `addons/re12-probes/fixtures/client-skin-controls`. Skins from packs imported as `.mcpack` were read in the dressing room preview and in world captures. The player file is the 1.26.0-format file of the official samples with two markers added, `scripts.scale` 0.7 and an animation that scales the head by 1.6. The game was restarted for each condition.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| Import location | opening a `.mcpack` | the pack goes to `Users\Shared\games\com.mojang\skin_packs`. A pack copied by hand into the account folder is not listed | pack-structure |
+| `cape` entry | skins with and without `cape` in the same pack | both are listed. The skin without `cape` also looks normal in a world. The cape of the skin with `cape` was not visible in a world | models-and-geometry |
+| Built-in model name | `geometry.humanoid.customSlim` | thin arms in the dressing room and in a world | models-and-geometry |
+| Own model | `geometry.csk.*` with a large head. `geometry.json` in the name-keyed form of 1.10.0 and 1.8.0 and in the `minecraft:geometry` list form of 1.12.0 | all three show the standard body in the dressing room. No condition showed the own model, so which form is read cannot be told | models-and-geometry |
+| Player file, 1.26.0 | no `min_engine_version`, and 1.8.0 | the skin is kept in both. The size shrinks. The head animation was measured only with 1.8.0 and applies | models-and-geometry |
+| Player file, 1.10.0 | the same content with only `format_version` changed. No `min_engine_version`, and 1.8.0 | the skin is kept in both. Neither the size nor the head marker applies. The cause was not isolated | models-and-geometry |
+| `variable.chest_layer_visible` | 0.0 in `parent_setup` of a chest attachable, control without `parent_setup` | the jacket layer of the skin stays visible in both. The vanilla third-person render controller uses this variable to hide only `bodyArmor`, `leftArmArmor`, `rightArmArmor`, and `belt` | items |
+
+- Marketplace skins and character creator skins were not measured.

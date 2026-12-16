@@ -352,7 +352,7 @@ sources:
 | `v.tcos0` | `playAnimation`으로 건 애니메이션에서 머리 높이 `v.tcos0 * 0.5` | 걷는 동안 머리가 오르내림 | animations-and-controllers |
 | `waist` 회전 | `waist` x축 회전을 360도까지 | 머리, 몸, 팔, 다리와 든 아이템이 함께 구름 | animations-and-controllers |
 | 손의 블록 크기 | `rightitem` 회전 `[-20, 44, 0]`, 위치 `[10.8, 9.84, 10.8]`, 크기 2.67, TNT | 거의 축에 맞은 한 칸 크기. 팔의 흔들림만큼 조금 기움 | animations-and-controllers |
-| `q.get_default_bone_pivot('rightarm', 1)` | 기본 스킨 | 22. 슬림 스킨은 재지 않음 | models-and-geometry |
+| `q.get_default_bone_pivot('rightarm', 1)` | 기본 스킨 | 22. 슬림 스킨의 피벗은 재지 않음 | models-and-geometry |
 | `q.position_delta` | 머리 높이로 100배 값을 읽음 | 가만히 서 있어도 y는 약 -0.08. 걷는 동안 수평 크기는 약 0.118로, 한 틱 이동 거리 약 0.216보다 작음. 프레임 제한을 30으로 바꿔도 세 축 크기가 같음 | molang |
 | `animation.elytra.gliding` 덮기 | 같은 이름으로 `leftwing`, `rightwing` z축 60, -60도 | 활공 중 날개가 수평으로 펴짐. 빼면 위로 비스듬한 바닐라 각도 | animations-and-controllers |
 | `/playanimation`의 중지 식 | `animation.creeper.swelling`, 중지 식에서 `v.swelling_scale1`, `v.swelling_scale2`에 1.6 대입 | 머리, 몸, 팔이 커짐. 다리는 그대로. 첫 프레임에 변수를 모른다는 오류. `getAABB`의 반지름은 0.3, 0.9로 그대로 | animations-and-controllers |
@@ -431,3 +431,19 @@ sources:
 | 스텐실 외곽선 | 16절의 `stencilRef` 1, 2, 32 | 셋 다 테두리만 보이고 깨지지 않음. 스텐실 없는 대조는 껍질이 본체를 덮음 | materials-and-shaders |
 
 - `client-entity-controls`와 `pbr` capability가 없는 다른 팩만 켠 월드는 `graphics_mode` 2에서도 일반 렌더링으로 보였다. 원인은 가려내지 않았다. 옵션 값만으로 Vibrant Visuals가 켜졌다고 판단할 수 없다.
+
+## 23. 스킨팩과 클래식 스킨
+
+2026-12-16, Windows 1.26.71.1, 실험 토글 없는 평지 월드다. 픽스처는 `addons/re12-probes/fixtures/client-skin-controls`다. `.mcpack`으로 가져온 스킨팩의 스킨을 탈의실 미리보기와 월드 캡처로 읽었다. 플레이어 파일은 공식 샘플의 1.26.0 형식 파일에 `scripts.scale` 0.7과 머리를 1.6배로 키우는 애니메이션을 표식으로 더했고, 조건마다 게임을 다시 시작했다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 가져온 위치 | `.mcpack` 열기 | `Users\Shared\games\com.mojang\skin_packs`에 들어감. 계정 폴더에 직접 복사한 팩은 목록에 나오지 않음 | pack-structure |
+| `cape` 항목 | 같은 팩에 `cape`가 있는 스킨과 없는 스킨 | 둘 다 목록에 나옴. 월드에서도 `cape`가 없는 스킨이 정상으로 보임. `cape`가 있는 스킨의 망토는 월드에서 보이지 않음 | models-and-geometry |
+| 내장 모델 이름 | `geometry.humanoid.customSlim` | 탈의실과 월드에서 얇은 팔로 보임 | models-and-geometry |
+| 자체 모델 | 머리가 큰 `geometry.csk.*`. `geometry.json`은 1.10.0과 1.8.0의 이름 열쇠 형식, 1.12.0의 `minecraft:geometry` 목록 형식 | 세 형식 모두 탈의실에서 표준 몸으로 보임. 자체 모델이 보인 조건이 없어 어느 형식이 읽히는지 가릴 수 없음 | models-and-geometry |
+| 플레이어 파일 1.26.0 | `min_engine_version` 없음, 1.8.0 | 둘 다 스킨 유지. 크기가 줄어듦. 머리 애니메이션은 1.8.0에서만 재었고 적용됨 | models-and-geometry |
+| 플레이어 파일 1.10.0 | 같은 내용에서 `format_version`만 바꿈. `min_engine_version` 없음, 1.8.0 | 둘 다 스킨 유지. 크기와 머리 표식이 모두 적용되지 않음. 원인은 가려내지 않음 | models-and-geometry |
+| `variable.chest_layer_visible` | 가슴 어태처블의 `parent_setup`에 0.0, 대조는 `parent_setup` 없음 | 둘 다 스킨의 재킷 층이 그대로 보임. 바닐라 3인칭 렌더 컨트롤러는 이 변수로 `bodyArmor`, `leftArmArmor`, `rightArmArmor`, `belt`만 숨김 | items |
+
+- Marketplace 스킨과 캐릭터 생성기 스킨은 재지 않았다.

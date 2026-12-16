@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client skin controls RP",
+    "uuid": "2e9a7c41-58d3-4b06-a1f7-c3d80e5b9620",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "description": "Wearables that keep or hide the jacket layer",
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2e9a7c41-58d3-4b06-a1f7-c3d80e5b9621",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

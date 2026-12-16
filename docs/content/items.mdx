@@ -411,7 +411,7 @@ geometry 루트 뼈에는 `"binding": "q.item_slot_to_bone_name(c.item_slot)"`�
 
 ### 방어구 어태처블
 
-- 바닐라 방식은 파일 두 개(손에 든 표시와 착용 레이어, 예 `netherite_helmet.json`, `netherite_helmet.player.json`)다. 착용 레이어는 `parent_setup`(예: `v.chest_layer_visible = 0.0;`), geometry `geometry.player.armor.chestplate`, materials `armor`/`armor_enchanted`, 텍스처 `textures/models/armor/...`, 렌더 컨트롤러 `controller.render.armor`를 쓴다. 한 모델로 세트 전체를 쓸 때는 part visibility로 관계없는 뼈를 숨긴다. 어태처블은 식별자당 하나뿐이라 큰 방어구 아이콘을 원하면 아이템 어태처블과 방어구 어태처블을 합쳐 렌더 컨트롤러로 geometry/텍스처를 고른다.
+- 바닐라 방식은 파일 두 개(손에 든 표시와 착용 레이어, 예 `netherite_helmet.json`, `netherite_helmet.player.json`)다. 착용 레이어는 `parent_setup`(예: `v.chest_layer_visible = 0.0;`), geometry `geometry.player.armor.chestplate`, materials `armor`/`armor_enchanted`, 텍스처 `textures/models/armor/...`, 렌더 컨트롤러 `controller.render.armor`를 쓴다. 한 모델로 세트 전체를 쓸 때는 part visibility로 관계없는 뼈를 숨긴다. `variable.chest_layer_visible`을 0으로 해도 스킨의 재킷 층은 숨겨지지 않는다 `{실측}`(Windows 1.26.71.1, 2026-12-16). 어태처블은 식별자당 하나뿐이라 큰 방어구 아이콘을 원하면 아이템 어태처블과 방어구 어태처블을 합쳐 렌더 컨트롤러로 geometry/텍스처를 고른다.
 - 방어구 어태처블의 `parent_setup`에 `variable.helmet_layer_visible = 0.0;`을 두면 플레이어의 `helmet` 본이 숨는다. 플레이어에 머리 위 상자 둘을 더하고 오른쪽 상자(본 이름 `helmet`)에 바닐라 `controller.render.player.third_person`과 같은 `part_visibility` 식을 준 도우미 본으로 확인했다. 투구 없음, `parent_setup` 없음, 1.0에서는 상자가 둘 다 보였고 0.0에서만 `helmet` 상자가 사라졌으며 투구 모델은 정상으로 나왔다. 겉 레이어가 있는 실제 스킨으로는 보지 않았다 `{실측}`(Windows 1.26.70.3, 2026-12-13). 어태처블에 렌더 컨트롤러를 둘 때의 1인칭 동작은 [어태처블과 아이템](../rendering/attachables-and-items.mdx)에 있다.
 - 머리 등에 붙이려면 방어구식 어태처블은 뼈 폴더 경로로 붙으니 플레이어 머리 geometry와 같은 실제 경로(예: `body/head/head/pumpkin_cubes`)에 뼈를 중첩한다. 스케일된 몹에서 `head` 뼈에 붙인 어태처블은 머리와 함께 스케일된다.
 - 착용 방어구 어태처블은 1인칭에서 보이지 않는다. 유일한 우회법은 클라이언트 플레이어 엔티티 렌더 컨트롤러를 수정하는 것이다(호환성 저하).
