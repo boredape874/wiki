@@ -189,9 +189,30 @@ The add-on uses the computed ID to show a map minimap with a position dot in the
 
 - The script reads no blocks. The engine draws the picture on the held map.
 - Leaving the area creates a new map, so the old picture is not used again on return. Data of the created maps may stay in the world (whether it is removed was not checked).
-- The picture does not update unless the map is held. A behavior pack cannot write map pixels, so a custom picture such as a race course has to be a resource pack image as in [Radar Lab](../design/json-ui-performance/radar-lab.mdx).
+- The picture does not update unless the map is held. A behavior pack cannot write map pixels directly. For a race course, lay it out with blocks and draw it on a map once ([showing it with an item frame](#showing-a-map-on-the-hud-without-holding-it)), or use a resource pack image as in [Radar Lab](../design/json-ui-performance/radar-lab.mdx).
 
 Values per run are in `addons/map-hud/results/map-id-1-26-71-1.csv`.
+
+### Showing a map on the HUD without holding it
+
+`map/<map ID>_0` works on the HUD from the moment the client has drawn that map once. Receiving the map packet alone is not enough. `{measured}` (Windows 1.26.71.1, local world, one player, 1 try per case)
+
+| Where the map is | Map packets from the server | Picture on the HUD | Changed terrain |
+| --- | --- | --- | --- |
+| In the hand | Pixels and position markers keep coming | Shown | Drawn |
+| Only in the inventory | Pixels only at first when the client asks, position markers (42 bytes) about 4 times a second | Magenta | Not drawn |
+| In a visible item frame | Only when it is put in the frame | Shown | Not drawn |
+| In a frame underground, in the view direction | Only when it is put in the frame | Shown | Not drawn |
+| In a frame behind the player | Only when it is put in the frame | Magenta | Not measured |
+
+So a map drawn beforehand can be shown without the player holding it.
+
+1. Hold the map, draw the place to show, and put the map in an item frame.
+2. Save that one frame block with `world.structureManager.createFromWorld` (`saveMode: 'World'`).
+3. When a player joins, load it with `structureManager.place` underground in the view direction, and put the original block back 1 tick later.
+4. Then send the map ID in a title.
+
+Repeating steps 3 and 4 after leaving and joining the world showed the picture 3 out of 3 times. The frame was in place for 2 to 3 ticks. Putting the map in a frame for 1 tick with the beta `BlockItemFrameComponent.setFramedItem` also worked 3 out of 3 times. The pixels are about 64KB and come again each time the frame is filled. If the player turns away during that time the map may not be drawn, so use several directions or try again. Several players and other platforms are `{unverified}`.
 
 ## Glint
 
