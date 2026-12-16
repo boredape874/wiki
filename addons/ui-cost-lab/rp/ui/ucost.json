@@ -1,0 +1,936 @@
+{
+  "namespace": "ucost",
+  "fade_out": {
+    "anim_type": "alpha",
+    "from": 1,
+    "to": 0.3,
+    "duration": 1,
+    "next": "@ucost.fade_in"
+  },
+  "fade_in": {
+    "anim_type": "alpha",
+    "from": 0.3,
+    "to": 1,
+    "duration": 1,
+    "next": "@ucost.fade_out"
+  },
+  "cell_images": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "fill": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            12,
+            6
+          ],
+          "color": [
+            0.2,
+            0.5,
+            0.6
+          ]
+        }
+      }
+    ]
+  },
+  "cell_anims": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "fill": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            12,
+            6
+          ],
+          "color": [
+            0.2,
+            0.5,
+            0.6
+          ],
+          "alpha": "@ucost.fade_out"
+        }
+      }
+    ]
+  },
+  "cell_labels": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "Row ",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "cell_far": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "Row ",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "cell_once": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_condition": "once"
+            },
+            {
+              "binding_type": "view",
+              "binding_condition": "once",
+              "source_property_name": "(('%.12s' * #title_text) - ('%.8s' * #title_text))",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cell_visible": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_condition": "visible"
+            },
+            {
+              "binding_type": "view",
+              "binding_condition": "visible",
+              "source_property_name": "(('%.12s' * #title_text) - ('%.8s' * #title_text))",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cell_always": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(('%.12s' * #title_text) - ('%.8s' * #title_text))",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cell_hidden": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(('%.12s' * #title_text) - ('%.8s' * #title_text))",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cell_parent": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "#near",
+              "target_property_name": "#text",
+              "source_control_name": "ucost_router"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cell_slice": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "(('%.4004s' * #title_text) - ('%.4000s' * #title_text))",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cell_slice_parent": {
+    "type": "panel",
+    "size": [
+      14,
+      8
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "size": [
+            14,
+            8
+          ],
+          "font_scale_factor": 0.5,
+          "color": [
+            0.9,
+            0.95,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_property_name": "#deep",
+              "target_property_name": "#text",
+              "source_control_name": "ucost_router"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "screen_empty": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      }
+    ]
+  },
+  "screen_images": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_images"
+        }
+      }
+    ]
+  },
+  "screen_anims": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_anims"
+        }
+      }
+    ]
+  },
+  "screen_labels": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_labels"
+        }
+      }
+    ]
+  },
+  "screen_far": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_far",
+          "offset": [
+            0,
+            2000
+          ]
+        }
+      }
+    ]
+  },
+  "screen_once": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_once"
+        }
+      }
+    ]
+  },
+  "screen_visible": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_visible"
+        }
+      }
+    ]
+  },
+  "screen_always": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_always"
+        }
+      }
+    ]
+  },
+  "screen_hidden": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_hidden",
+          "visible": false
+        }
+      }
+    ]
+  },
+  "screen_parent": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_parent"
+        }
+      }
+    ]
+  },
+  "screen_slice": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_slice"
+        }
+      }
+    ]
+  },
+  "screen_slice_parent": {
+    "type": "panel",
+    "size": [
+      448,
+      256
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            448,
+            256
+          ],
+          "color": [
+            0.04,
+            0.08,
+            0.14
+          ]
+        }
+      },
+      {
+        "cells": {
+          "type": "grid",
+          "size": [
+            448,
+            256
+          ],
+          "layer": 2,
+          "grid_dimensions": [
+            32,
+            32
+          ],
+          "grid_item_template": "ucost.cell_slice_parent"
+        }
+      }
+    ]
+  },
+  "router": {
+    "type": "collection_panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "factory": {
+      "name": "ucost_screen",
+      "control_ids": {
+        "empty": "@ucost.screen_empty",
+        "images": "@ucost.screen_images",
+        "anims": "@ucost.screen_anims",
+        "labels": "@ucost.screen_labels",
+        "far": "@ucost.screen_far",
+        "once": "@ucost.screen_once",
+        "visible": "@ucost.screen_visible",
+        "always": "@ucost.screen_always",
+        "hidden": "@ucost.screen_hidden",
+        "parent": "@ucost.screen_parent",
+        "slice": "@ucost.screen_slice",
+        "slice_parent": "@ucost.screen_slice_parent"
+      }
+    },
+    "property_bag": {
+      "#near": "",
+      "#deep": "",
+      "#k§b§wue": [
+        "empty"
+      ],
+      "#k§b§wui": [
+        "images"
+      ],
+      "#k§b§wum": [
+        "anims"
+      ],
+      "#k§b§wul": [
+        "labels"
+      ],
+      "#k§b§wuf": [
+        "far"
+      ],
+      "#k§b§wuo": [
+        "once"
+      ],
+      "#k§b§wuv": [
+        "visible"
+      ],
+      "#k§b§wua": [
+        "always"
+      ],
+      "#k§b§wuh": [
+        "hidden"
+      ],
+      "#k§b§wup": [
+        "parent"
+      ],
+      "#k§b§wus": [
+        "slice"
+      ],
+      "#k§b§wuq": [
+        "slice_parent"
+      ]
+    },
+    "bindings": [
+      {
+        "binding_name": "#title_text",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "('#k' + ('%.8s' * #title_text))",
+        "target_property_name": "#collection_length"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(('%.12s' * #title_text) - ('%.8s' * #title_text))",
+        "target_property_name": "#near"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(('%.4004s' * #title_text) - ('%.4000s' * #title_text))",
+        "target_property_name": "#deep"
+      }
+    ]
+  }
+}
