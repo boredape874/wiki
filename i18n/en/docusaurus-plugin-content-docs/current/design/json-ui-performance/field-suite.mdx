@@ -63,6 +63,8 @@ Observe existing sidebar and boss rows in a prepared world. Try `bwiki:mapref co
 
 Compute eight visible records and two on each side from 10,000 IDs. Plain views use arithmetic indexing. Search scans all candidates. The form reopens after selections and persists logical position, selected ID, query, tab, order and revision. `live` switches to eight read-only HUD rows. After `/scriptevent bwiki:window reset`, use `auto` to advance 40 times at five tick intervals. Expect 41–48. The tester retained the first row control ID. Physical scroll position and native focus restoration remain open.
 
+In the game `auto` stopped at rows 41 to 48. In the form, jumping to the end, picking a row, reversing the order, the even tab, moving by one row, refreshing the values and searching `777` (5 matches on the even tab) were done in sequence, and the IDs, the selection mark and the revision number were all right. The query, order and selection stayed after closing the form and after leaving and re-entering the world. `{measured}` (Windows 1.26.71.1, local world, 1 run)
+
 This browser reference supports wheel scrolling, drag and drop and bounded tooltips. Compare its behavior with the game.
 
 <iframe title="Virtual rows and drag reference" src={useBaseUrl('/labs/interaction.html')} loading="lazy" style={{width:'100%',height:720,border:0}} />

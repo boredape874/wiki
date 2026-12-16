@@ -1,0 +1,58 @@
+---
+title: UI framework parts and what is verified
+description: An index of the reusable modules from the trial add-ons, sorted into state, transport, components, rendering, motion, input and tools, with the range checked in the game
+sidebar_position: 1
+sources: [private-research]
+---
+
+This page lists what can be reused as it is when the code spread over the trial add-ons is joined into one UI system. `Checked` was measured in the game and is recorded on the linked page, `Partly` is missing some conditions, and `Model` was seen only in a code model or the tester. Most checks ran on Windows 1.26.71.1 in a local world with one player.
+
+## Modules to take as they are
+
+| Module | What it does | Status |
+|---|---|---|
+| `addons/hud-bus/bp/scripts/bus.js` | Packs the whole state into one fixed-width line and drops old messages by sequence and generation | Checked ([HUD Bus](./json-ui-performance/field-suite.mdx)) |
+| `addons/virtual-list/bp/scripts/data.js` | Turns 10,000 rows into a fixed-width title and the response back into row numbers | Checked ([virtual list](./json-ui-performance/field-suite.mdx)) |
+| `addons/window-lab/bp/scripts/list.js` | Current range of 10,000 IDs, search, order, tabs and restoring the saved state | Checked ([virtual list](./json-ui-performance/field-suite.mdx)) |
+| `addons/map-hud/bp/scripts/map-id.js` | Computes the ID and center of a new map to show the real map picture on the HUD | Checked ([map picture](../rendering/attachables-and-items.mdx)) |
+| `addons/radar-plus/bp/scripts/plus.js` | Course coordinates, ranking and shared terrain queries | Partly. Measured with one player only ([Radar Plus](./json-ui-performance/field-suite.mdx)) |
+| `addons/inventory-buttons/server/inventory-options.mjs` | Reads the number of an inventory button from packet 307 | Checked. Integration with a custom server was not tested ([inventory buttons](./invui/inventory-buttons.mdx)) |
+| `addons/hud-queue/bp/scripts/model.js` | Replaces the latest value per channel and sends in rotation | Model ([send order](./json-ui-performance/hud-queue.mdx)) |
+
+## What to choose for each part
+
+| Part | Choose | Avoid, and why |
+|---|---|---|
+| Picking a screen | A router factory that looks up the start of the title in `property_bag`. Put a letter after `#` in the length expression, as in `'#k' + ('%.8s' * #title_text)` | A lone `#` logs an error while the title is empty ([EXP-58](../json-ui/expressions.mdx)) |
+| HUD transport | The whole state in one title line, sent on change and every 20 ticks. Check generation and sequence together | With the sequence alone, the screen freezes after the server sets the sequence back |
+| Long lists | Ten row controls that slice the title string | The cells of a grid taller than 32767 overlap ([COL-49](../json-ui/collections-and-factory.mdx)) |
+| Staggered entrance | Wait with an `offset` animation whose start and end are the same, then move | With `wait` the control is visible at rest and then jumps |
+| Press spring | Put `play_event` on the `hover` image | The `default` image is covered while pressed, and the neighbouring button springs |
+| Free drag | `draggable: "both"` and `button_up_right_of_first_refusal: true` | Without the second value the button keeps following after the release ([INP-23](../json-ui/input-buttons-toggles.mdx)) |
+| Inventory buttons | The forced index of a `navigation_tab` toggle | Chest screens do not send this signal |
+| 3D preview | `live_player_renderer` in a form, the actor portrait on the HUD | The portrait needs a player ID that is in the candidate list ([actor portrait](./hidden-elements/actor-portrait-renderer.mdx)) |
+
+When several resource packs are joined, give the files in `ui/` and their namespaces a different name in each pack. Only one of the new files with the same path is read.
+
+## Input
+
+| Input | What was checked |
+|---|---|
+| Mouse | Every checked item in the tables above |
+| Keyboard | Arrow keys and Enter in a form list, Enter on an inventory button (1 try). The wheel and the down arrow did not move the slider of the virtual list |
+| Touch | Not measured |
+| Gamepad | Not measured |
+
+## Signals that may start server work
+
+Purchases, rewards and item grants start only from a signal that names what was pressed, such as a form response or a packet the server read itself, and the server checks balance and permission again. Dragging inside a screen, physical input events such as jump and sneak, and what the HUD shows do not say which button was pressed, so do not use them.
+
+## Tools for checking
+
+| Tool | What it catches |
+|---|---|
+| `npm run check` | Document links, front matter and common JSON UI mistakes |
+| `node --test scripts/*.test.mjs` | Module arithmetic and packet decoding |
+| `node scripts/check-field-suite.mjs <tester> <resource_pack>` | The control tree and the text on screen. Some parts differ from the game, such as multiplying a string of digits |
+| `node scripts/verify-field-kit.mjs` | The contents of the release ZIP files and their result forms |
+| The `ServerBoundDiagnostics` packet of the game | FPS and render time ([server performance](../server/performance.mdx)) |

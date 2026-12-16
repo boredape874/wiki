@@ -81,3 +81,5 @@ Join time after shrinking the resource packs (one join each on a real device, 20
 ## The client gets heavy first
 
 In a world ticking about 5,000 block entities, the server tick had headroom at under 20% of the 50ms budget, but a client drawing 1,000 display entities and several thousand custom block models caused lag. At this scale, client rendering reaches its limit before the server does (Source: private research).
+
+A server that handles packets itself can read a player's FPS without asking. The client sends `ServerBoundDiagnostics` (315) about 1 to 2 times a second, with `AverageFramesPerSecond` and, in milliseconds, `AverageRenderTime`, `AverageInputTime` and `AverageClientSimTickTime`. `{measured}` (Windows 1.26.71.1, local world; whether other platforms and default settings send it is `{unverified}`) The client reports these values, so they can be forged. Use them only to reduce visual effects, never for judging a player.

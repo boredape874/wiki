@@ -1,0 +1,58 @@
+---
+title: UI 프레임워크 구성과 검증 상태
+description: 시험 애드온에서 나온 재사용 모듈을 상태, 전송, 컴포넌트, 렌더링, 모션, 입력, 도구로 나누고 게임에서 확인한 범위를 적은 색인
+sidebar_position: 1
+sources: [private-research]
+---
+
+시험 애드온마다 흩어진 코드를 한 화면 체계로 묶을 때 무엇을 그대로 쓸 수 있는지 정리한다. `확인`은 게임에서 쟀고 기록이 연결된 문서에 있는 것, `일부`는 조건이 빠진 것, `모형`은 코드 모형이나 테스터로만 본 것이다. 환경은 대부분 Windows 1.26.71.1, 로컬 월드, 한 명이다.
+
+## 그대로 가져다 쓸 모듈
+
+| 모듈 | 하는 일 | 상태 |
+|---|---|---|
+| `addons/hud-bus/bp/scripts/bus.js` | 전체 상태를 고정 폭 한 줄로 묶고, 순번과 세대로 지난 메시지를 거른다 | 확인 ([HUD Bus](./json-ui-performance/field-suite.mdx)) |
+| `addons/virtual-list/bp/scripts/data.js` | 1만 줄을 고정 폭 제목으로 만들고 응답을 줄 번호로 되돌린다 | 확인 ([가상 목록](./json-ui-performance/field-suite.mdx)) |
+| `addons/window-lab/bp/scripts/list.js` | 1만 ID의 현재 구간, 검색, 정렬, 탭, 저장 상태 복원 | 확인 ([가상 목록](./json-ui-performance/field-suite.mdx)) |
+| `addons/map-hud/bp/scripts/map-id.js` | 새 지도의 ID와 중심을 계산해 실제 지도 그림을 HUD에 띄운다 | 확인 ([지도 그림](../rendering/attachables-and-items.mdx)) |
+| `addons/radar-plus/bp/scripts/plus.js` | 코스 좌표 변환, 순위, 공유 지형 조회 | 일부. 한 명으로만 쟀다 ([Radar Plus](./json-ui-performance/field-suite.mdx)) |
+| `addons/inventory-buttons/server/inventory-options.mjs` | 인벤토리 버튼 번호를 패킷 307에서 읽는다 | 확인. 커스텀 서버 연동은 시험하지 않았다 ([인벤토리 버튼](./invui/inventory-buttons.mdx)) |
+| `addons/hud-queue/bp/scripts/model.js` | 채널별 최신값 교체와 순환 전송 | 모형 ([전송 순서](./json-ui-performance/hud-queue.mdx)) |
+
+## 구성별로 고를 방법
+
+| 구성 | 고를 방법 | 쓰지 않는 방법과 이유 |
+|---|---|---|
+| 화면 선택 | 제목 앞부분을 `property_bag`에서 찾는 라우터 팩토리. 길이 식은 `'#k' + ('%.8s' * #title_text)`처럼 `#` 뒤에 글자를 붙인다 | `#`만 붙이면 제목이 빈 동안 오류가 기록된다 ([EXP-58](../json-ui/expressions.mdx)) |
+| HUD 전송 | 타이틀 한 줄에 전체 상태를 넣고 바뀔 때와 20틱마다 보낸다. 세대와 순번을 함께 검사한다 | 순번만 검사하면 서버가 순번을 되돌린 뒤 화면이 멈춘다 |
+| 긴 목록 | 제목 문자열을 잘라 쓰는 줄 컨트롤 10개 | 높이가 32767을 넘는 grid는 칸이 겹친다 ([COL-49](../json-ui/collections-and-factory.mdx)) |
+| 순차 등장 | 시작과 끝이 같은 `offset` 애니메이션으로 기다린 뒤 이동 | `wait`로 기다리면 제자리에 보이다가 튄다 |
+| 누름 반동 | `hover` 그림에 `play_event`를 둔다 | `default` 그림은 누른 동안 가려지고 옆 버튼이 튄다 |
+| 자유 끌기 | `draggable: "both"`와 `button_up_right_of_first_refusal: true` | 뒤의 값이 없으면 놓은 뒤에도 따라온다 ([INP-23](../json-ui/input-buttons-toggles.mdx)) |
+| 인벤토리 버튼 | `navigation_tab` 토글의 강제 인덱스 | 상자 화면에서는 이 신호가 나가지 않는다 |
+| 3D 미리보기 | 폼은 `live_player_renderer`, HUD는 액터 초상화 | 초상화는 플레이어 ID가 후보 목록에 있어야 한다 ([액터 초상화](./hidden-elements/actor-portrait-renderer.mdx)) |
+
+여러 리소스 팩을 합칠 때는 `ui/` 파일 이름과 이름공간을 팩마다 다르게 둔다. 같은 경로의 새 파일은 하나만 읽힌다.
+
+## 입력
+
+| 입력 | 확인한 것 |
+|---|---|
+| 마우스 | 위 표의 확인 항목 전부 |
+| 키보드 | 폼 목록의 방향키와 Enter, 인벤토리 버튼의 Enter(1회). 가상 목록의 슬라이더는 휠과 아래 방향키로 움직이지 않았다 |
+| 터치 | 재지 않았다 |
+| 게임패드 | 재지 않았다 |
+
+## 서버 작업을 맡길 수 있는 신호
+
+구매, 보상, 아이템 지급은 폼 응답이나 서버가 직접 읽은 패킷처럼 누른 대상이 분명한 신호로만 시작하고, 잔액과 권한은 서버가 다시 검사한다. 화면 안 끌기, 점프와 웅크리기 같은 물리 입력 이벤트, HUD 표시 상태는 어느 버튼을 눌렀는지 알려 주지 않으므로 쓰지 않는다.
+
+## 검증 도구
+
+| 도구 | 잡는 것 |
+|---|---|
+| `npm run check` | 문서 링크, 머리말, JSON UI 흔한 실수 |
+| `node --test scripts/*.test.mjs` | 모듈의 계산과 패킷 해석 |
+| `node scripts/check-field-suite.mjs <tester> <resource_pack>` | 화면 트리와 표시 글자. 숫자 문자열 곱셈처럼 게임과 다른 부분이 있다 |
+| `node scripts/verify-field-kit.mjs` | 배포 ZIP의 구성과 기록 양식 |
+| 게임의 `ServerBoundDiagnostics` 패킷 | FPS와 그리기 시간 ([서버 성능](../server/performance.mdx)) |
