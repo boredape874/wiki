@@ -219,11 +219,11 @@ Step explanation
 
 ## Recipe 10. Progress bar
 
-- **[PAT-10]** Give the bar image `clip_direction` and bind `#clip_ratio` (the ratio to cut off, 0~1). A decimal is needed, so turn an integer value into 0~1 by multiplying by a real literal that starts with a dot, as in `(#v * .01)` (EXP-18). `(#v / 100)` divides two integers, so it is an integer truncated toward 0. `{vanilla, measured, code (binary)}` ([Source](../reference/source-abbreviations.mdx): VN, NB-571, NB-736 (Windows 1.26.70.3), measured (bars multiplied by `.01` only): jui70-kg1 (Windows 1.26.70.3, 2026-12-12))
+- **[PAT-10]** Give the bar image `clip_direction` and bind `#clip_ratio` (the ratio to cut off, 0~1). A decimal is needed, so turn an integer value into 0~1 by multiplying by a real literal that starts with a dot, as in `(#v * .01)` (EXP-18). `(#v / 100)` divides two integers, so it is an integer truncated toward 0. If the texture and the control have different aspect ratios, also give `keep_ratio: false`. On Windows 1.26.71.1 a 100x5 bar stretched from a 2x2 texture without it shrank to a 5x5 piece in the middle the moment `#clip_ratio` reached 0, and with `keep_ratio: false` it filled the whole 100 width (3 runs). `{vanilla, measured, code (binary)}` ([Source](../reference/source-abbreviations.mdx): VN, NB-571, NB-736 (Windows 1.26.70.3), measured (bars multiplied by `.01` only): jui70-kg1 (Windows 1.26.70.3, 2026-12-12), measured (`keep_ratio`): Windows 1.26.71.1, 2026-12-17)
 
 ```jsonc
 "bar_fill": { "type": "image", "texture": "textures/myui/bar_fill", "size": [ 100, 5 ],
-  "clip_direction": "left", "clip_pixelperfect": true,
+  "keep_ratio": false, "clip_direction": "left", "clip_pixelperfect": true,
   "bindings": [ { "binding_type": "view", "source_control_name": "data_source",
                   "source_property_name": "(1 - (#cur / #max))", "target_property_name": "#clip_ratio" } ] }
 ```
@@ -240,7 +240,7 @@ Step explanation
     "controls": [
       { "frame": { "type": "image", "texture": "textures/myui/bar_frame", "size": [ 100, 5 ] } },
       { "bar_fill": { "type": "image", "texture": "textures/myui/bar_fill", "size": [ 100, 5 ],
-          "clip_direction": "left", "clip_pixelperfect": true,
+          "keep_ratio": false, "clip_direction": "left", "clip_pixelperfect": true,
           "bindings": [
             { "binding_name": "#form_button_text", "binding_name_override": "#raw",
               "binding_type": "collection", "binding_collection_name": "form_buttons" },
