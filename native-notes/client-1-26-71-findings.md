@@ -13,3 +13,13 @@ The `minecraft:random_offset` name is at file offset `0x1083C1DF` and VA `0x1508
 ## Legacy expression string precision
 
 The ordinary `%.Ns` format branch is at `0x140DCAEC0`. It calls an unsigned base-10 parser at `0x140DCAF10`, then uses the lesser of parsed N and the existing byte length, or all bytes on parser failure, at `0x140DCAF1B`–`0x140DCAF33`. The branch forwards the pointer and length at `0x140DCAF6A`–`0x140DCAF78` without a Unicode boundary walk. Live form binding and display remain unmeasured. The corresponding 1.26.70.3 branch at `0x140DA5F80` is recorded under NB-735 / EXP-24. [1.26.70.3 expression notes](../native-binary/json-ui-1.26.70.3/17-expressions.md)
+
+The string precision branches at `0x140DA5F80` in 1.26.70.3 and `0x140DCAEC0` in 1.26.71.1 match for 89 contiguous bytes in the hash-verified binaries.
+
+## Legacy expression logical precedence
+
+The classifier matches the three-byte `and` at `0x140DC6CDB` through `0x140DC6D01` and produces token 1 at `0x140DC6FE7`. The `or` comparison at `0x140DC6E56` produces token 2 at `0x140DC6FF3`. Both tokens have rank 1 in the range `0x140DC92CF` through `0x140DC934D`. The unsigned comparison at `0x140DC9336` and `ja` at `0x140DC9339` defer only a strictly higher next rank. Equal ranks reach the reducer at `0x140DC9347`. The old `0x140DA438F` and new `0x140DC92CF` sequences match for 131 contiguous bytes. Live binding and display remain unmeasured.
+
+## Entity.getAABB
+
+The name is at file offset `0x10B48DEC`. Registration at `0x14BF976EC` through `0x14BF977AD` links callback `0x14BFC9F60`. The callback reads bounds at `0x14BFC9F80` through `0x14BFC9F97`, computes the center and half-extents at `0x14BFC9FD2` through `0x14BFC9FEE`, and stores six floats at `0x14BFC9FFF` through `0x14BFCA00C`. The documented preview `getHitboxes` API is separate and its native registration was outside this trace.
