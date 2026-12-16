@@ -510,11 +510,19 @@ See `bds-json-loader-controls-1-26-70-3.json` for raw registration and readbacks
 
 Both fresh flat worlds used stable API 2.12.0. Before installing `structure-data-controls`, run `python generate-structures.py <pack path>` to build the original small structures. Run `scriptevent re12:batch` from the server console.
 
-- **Pig `Invulnerable`:** The structure pair differs only in the byte value, 0 or 1. At 0, `applyDamage` returned `true` and `/damage` reported success count 1. Both paths reduced health from 10 to 8 and emitted one before and one after hurt signal. At 1, the return values were `false` and 0 respectively, health stayed at 10, and no hurt signal was observed. Both paths used 2 magic damage. Survival player attacks remain unmeasured.
-- **Slime `Size`:** The server AABB half-width was about 0.26 for byte 0 and 1.04 for byte 3. A horizontal ray at 0.2 blocks above the entity base hit both. Rays at 0.7 and 1.2 hit only size 3. Rendering and sizes outside this trial remain unmeasured.
+- **Pig `Invulnerable`:** The structure pair differs only in the byte value, 0 or 1. At 0, `applyDamage` returned `true` and `/damage` reported success count 1. Both paths reduced health from 10 to 8 and emitted one before and one after hurt signal. At 1, the return values were `false` and 0 respectively, health stayed at 10, and no hurt signal was observed. Both paths used 2 magic damage.
+- **Slime `Size`:** The server AABB half-width was about 0.26 for byte 0 and 1.04 for byte 3. A horizontal ray at 0.2 blocks above the entity base hit both. Rays at 0.7 and 1.2 hit only size 3. Rendering remains unmeasured.
 - **Chest slot:** The empty chest had an empty slot 0. Both a regular stone item with `Name` alone and the same stone with a `Block` tag read back as one `minecraft:stone` in slot 0. Unobtainable items were outside the trial.
 
 See `bds-structure-data-controls-1-26-70-3.json` for the raw observations.
+
+`saved-entity-controls` compares structures whose saved entities differ in one field. It uses a simulated player, so it needs a fresh flat world with the Beta APIs experiment enabled. Rebuild the structures with `python generate.py` and run `scriptevent saved:run` from the console. Both worlds gave the same results.
+
+- **Survival attack and `Invulnerable`:** `attackEntity` from a Survival simulated player reduced the pig's health from 10 to 9 at value 0 and fired `entityHitEntity` and `entityHurt`. At value 1, only `entityHitEntity` fired and health stayed at 10. Use `entityHitEntity` to detect the hit. Real client input remains unmeasured.
+- **`area_effect_cloud` `Duration`:** A cloud with value 60 was present 24 ticks after placement and gone after 104 ticks. A cloud with value 2147483647 was still present after 1,300 ticks. Longer periods and persistence across a world restart remain unmeasured.
+- **Large slime `Size`:** The server AABB half-widths for bytes 1, 4, and 80 were about 0.26, 1.04, and 1.04. Byte 80 did not enlarge the server box beyond byte 4, and its health was 1 (16 at byte 4). The rendered size remains unmeasured.
+
+See `bds-saved-entity-controls-1-26-70-3.json` for the raw observations.
 
 ### Server clock controls on Windows BDS 1.26.70.3
 
