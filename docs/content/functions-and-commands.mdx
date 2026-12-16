@@ -74,7 +74,7 @@ playsound random.glass @a ~ ~ ~
 - 게임룰 사실: `dofiretick`을 끄면 번개가 만드는 불도 막고, `showtags`를 끄면 잠긴 아이템 표시가 숨겨진다. 하루는 24000틱이다.
 - `/spreadplayers`로 안전한 무작위 텔레포트를 만든다. `/place feature minecraft:coal_ore_feature`로 놓은 결과는 월드를 다시 열기 전까지 보이지 않는 경우가 있다. 명령만으로는 플레이어별로 다르게 보이는 파티클을 만들 수 없다.
 
-- 베드락에서 `c=-1`은 명령 실행 위치에서 가장 먼 일치 대상 하나를 고른다. 먼저 `type`이나 `tag`로 후보를 좁힌다. [1.21.111 변경 내역](https://www.minecraft.net/en-us/article/the-copper-age---minecraft--bedrock-edition-1-21-111-changelog)에서 가장 먼 대상을 고르지 않던 문제를 수정했다.
+- 베드락에서 `c=-1`은 명령 실행 위치에서 가장 먼 일치 대상 하나를 고른다. 먼저 `type`이나 `tag`로 후보를 좁힌다. [1.21.111 변경 내역](https://www.minecraft.net/en-us/article/the-copper-age---minecraft--bedrock-edition-1-21-111-changelog)에서 가장 먼 대상을 고르지 않던 문제를 수정했다. Windows BDS 1.26.70.3 실측에서 같은 태그를 가진 갑옷 거치대 두 개를 명령 실행 위치에서 각각 3블록과 10블록에 뒀다. `/testfor`의 성공 수는 `c=1`, `c=-1` 모두 1이었으며, 같은 선택자를 사용한 태그 명령으로 각각 가까운 개체와 먼 개체의 ID를 확인했다.
 - `execute positioned ^ ^ ^100000 facing <좌표>`는 Windows 1.26.70.3에서 먼 실행 위치의 청크에 엔티티를 옮기지 않고 회전을 계산했다. 수평 두 방향에서 10칸 대조군과 100,000칸의 결과가 같았다. 이 결과는 임의의 각도에서의 오차 상한을 뜻하지 않는다.
 - `/fill`의 부피는 각 축의 양 끝 좌표를 모두 포함해 계산한다. Windows 1.26.70.3에서 32,768블록은 전부 변경됐고, 32,769블록은 하나도 변경되지 않았다. 비교 영역은 모두 로드된 청크였다. 큰 영역은 청크 로드와 부피 상한을 각각 확인하고 나눈다. [실측값](https://github.com/mcbe-dev/wiki/blob/research/re11-probes/addons/re11-probes/results/windows-1-26-70-3.json)
 - Windows BDS 1.26.65.1의 별도 평지 월드 두 곳에서도 같은 경계를 확인했다. 로드된 영역의 Y=80에서 1블록 대조를 통과한 뒤, 16×128×16 영역은 32,768개 채움으로 보고됐고 9×331×11 영역은 부피 오류로 거부됐다. 실패 직후 두 구간에서 흙만 유리로 교체해 32,670개와 99개를 확인했다. 대상 전체가 실패 직전과 같은 흙이었다. [BDS 콘솔 결과](https://github.com/mcbe-dev/wiki/blob/research/wiki-enhancement/addons/re12-probes/results/bds-fill-limit-1-26-65-1.json)
