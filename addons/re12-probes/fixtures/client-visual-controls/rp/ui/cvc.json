@@ -1,0 +1,100 @@
+{
+  "namespace": "cvc",
+
+  "row": {
+    "type": "label",
+    "size": [200, 10],
+    "localize": false,
+    "shadow": true,
+    "text": "#text",
+    "property_bag": {
+      "#pair": "12,34",
+      "#lead": "12ab",
+      "#three": "3",
+      "#three_number": 3,
+      "#ten": 10,
+      "#four_real": 4.0,
+      "#four_whole": 4,
+      "#count": 0,
+      "#one": "1",
+      "#stat1": "H stat one",
+      "#stat2": "H stat two",
+      "#empty": ""
+    },
+    "$expression|default": "('C0 ' + #pair)",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_property_name": "$expression",
+        "target_property_name": "#text"
+      }
+    ]
+  },
+
+  "index_row@cvc.row": {
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "cvc_rows"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((('G' + #collection_index) + (' ' + ((#one - 0) = #collection_index))) + (' ' + (#one = #collection_index)))",
+        "target_property_name": "#text"
+      }
+    ]
+  },
+
+  "index_rows": {
+    "type": "collection_panel",
+    "collection_name": "cvc_rows",
+    "size": [200, 30],
+    "controls": [
+      { "g0@cvc.index_row": { "collection_index": 0, "anchor_from": "top_left", "anchor_to": "top_left" } },
+      { "g1@cvc.index_row": { "collection_index": 1, "anchor_from": "left_middle", "anchor_to": "left_middle" } },
+      { "g2@cvc.index_row": { "collection_index": 2, "anchor_from": "bottom_left", "anchor_to": "bottom_left" } }
+    ]
+  },
+
+  "rows": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [200, 190],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [4, 64],
+    "controls": [
+      { "r0@cvc.row": {} },
+      { "r1@cvc.row": { "$expression": "('A1 ' + (('a' + #pair) - 'a'))" } },
+      { "r2@cvc.row": { "$expression": "('A2 ' + ((('a' + #pair) - 'a') + 1))" } },
+      { "r3@cvc.row": { "$expression": "('B1 ' + (#three = #three_number))" } },
+      { "r4@cvc.row": { "$expression": "('B2 ' + ((#three - 0) = #three_number))" } },
+      { "r5@cvc.row": { "$expression": "('B3 ' + (#three_number = #three_number))" } },
+      { "r6@cvc.row": { "$expression": "('D1 ' + ((#ten / #four_real) > 2))" } },
+      { "r7@cvc.row": { "$expression": "('D2 ' + ((#ten / #four_whole) > 2))" } },
+      { "r8@cvc.row": { "$expression": "('E1 ' + (#lead + 0))" } },
+      { "r9@cvc.row": { "$expression": "('E2 ' + (#lead - 0))" } },
+      {
+        "r10@cvc.row": {
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#count + 1)",
+              "target_property_name": "#count"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('F1 ' + #count)",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      },
+      { "g@cvc.index_rows": {} },
+      { "r11@cvc.row": { "$expression": "('E3 ' + (#three + 0))" } },
+      { "r12@cvc.row": { "$stat_num": 2, "$expression": "('#stat' + $stat_num)" } },
+      { "r13@cvc.row": { "$stat_num": "2", "$expression": "('#stat' + $stat_num)" } },
+      { "r14@cvc.row": { "$stat_num": 2, "$expression": "(('#stat' + $stat_num) + #empty)" } }
+    ]
+  }
+}

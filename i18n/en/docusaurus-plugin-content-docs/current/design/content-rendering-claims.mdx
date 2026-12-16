@@ -199,3 +199,29 @@ These are runs of the complete examples on the topic pages, with the code copied
 
 - The verdicts hold for this setup (stable, experiments off). `onNeighborChanged` may behave differently with "Upcoming Creator Features" on, which was not measured.
 - An item with `menu_category` `"none"` registered and could be given by script. Whether it was hidden from the creative menu was not checked.
+
+## 14. On-screen controls for script shapes, particles, bones, and structure entities
+
+Measured on 2026-12-16 on Windows 1.26.71.1 with stable `@minecraft/server` 2.12.0, in flat worlds without experiments. The packs are in `addons/re12-probes/fixtures/client-visual-controls`, and `/scriptevent cvc:<scene>` shows a scene. Two worlds were used, and `client-visual-controls-1-26-71-1.json` marks the items measured in only one of them.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| `TextPrimitive` with only spaces | 10 and 30 spaces, red `backgroundColorOverride` | the background plate is drawn and is wider for 30 | world-and-dimensions |
+| `TextPrimitive` `depthTest` | one `false` and one `true` behind a stone wall | only `false` shows through the wall | world-and-dimensions |
+| `backgroundColorOverride` range | red `1`, `0.5`, `0.05` | bright red, dark red, almost black. The range is 0 to 1 | world-and-dimensions |
+| `setVector3("variable.dir", v)` | color from `variable.dir.x`, `.y`, `.z`, three unit vectors | red, green, blue | particles |
+| `spawnParticle` and `particle_motion_parametric` | `relative_position` `[0, 1.5, 0]`, with a motionless control at the same position | drawn above the control | particles |
+| `particle_expire_if_in_blocks` | `["minecraft:glass"]`. Inside glass, inside air, glass placed later on a living particle, and a control without the component | the one inside glass is not visible. Glass placed later removes the particle within 1 second, and removing the glass does not bring it back. The control stays inside glass | particles |
+| `variable.color` on vanilla particles | green and blue through `setColorRGB` on `colored_flame_particle` and `redstone_wire_dust_particle` | green and blue for the first, red twice for the second. `colored_flame_particle` from `/particle` logs `variable.color.g` errors and is drawn black | particles |
+| Several statements in a bone rotation | `"variable.a = 30; return variable.a + 15;"`, control constant 45 | same tilt as the constant 45 | animations-and-controllers |
+| Animation JSON with a missing comma | no comma between `position` and `rotation` in a bone | no rotation. Content log `can't find animation pose` | animations-and-controllers |
+| Hangul bone name | geometry bone named `머리`, on entities with and without an animation for that name | only the shadow shows for both; the box is not drawn. The control whose bone is `body` is drawn | models-and-geometry |
+| Entity `poly_mesh` | pyramid of 5 vertices, geometry `1.12.0` | drawn | models-and-geometry |
+| Hand bone without cubes | geometry with a single bone, stone and a diamond sword through `replaceitem`. Bone names `rightItem` (with and without `enable_attachables`), `rightitem`, `other` | stone and sword both show for the first three. Nothing shows for `other` | attachables-and-items |
+| Minecart `DisplayBlock` | structure with `CustomDisplayTile` 1 and 0, gold block | gold block inside the cart at 1, empty cart at 0 | world-and-dimensions |
+| Minecart `DisplayOffset` 32 | compared with `DisplayOffset` 0 carts on supports 1.5 and 2 blocks high | level with the one on the 1.5-block support. The display block is drawn at 0.75 scale, so 16 is 0.75 blocks | world-and-dimensions |
+| `area_effect_cloud` `ParticleColor` | `-16711936` (`0xFF00FF00`), `-65536` (`0xFFFF0000`) | green particles, red particles | world-and-dimensions |
+| Slime `Size` 80 | structure bytes 4 and 80 | same size on screen | world-and-dimensions |
+| Small capitals and subscripts | `ᴀʙᴄᴅᴇꜰɢʜɪ` and `₀₁₂₃₄₅₆₇₈₉` in chat | all drawn, no boxes | file-formats |
+| UI key in `translate` | `createWorldScreen.tileDrops` and the missing key `cvc.no.such.key`. Game language Korean | `타일 아이템`; the missing key shows as is | file-formats |
+| Line breaks in the actionbar | `TOP LINE` followed by 12 line breaks, control without them | the text moves up and the background plate extends down | hud-and-titles |

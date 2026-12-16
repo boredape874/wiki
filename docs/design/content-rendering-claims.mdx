@@ -199,3 +199,29 @@ sources:
 
 - 판정은 이 환경(안정판, 실험 끔)에서의 결과다. `onNeighborChanged`는 "Upcoming Creator Features"를 켜면 달라질 수 있으나 켜서 재지는 않았다.
 - `menu_category` `"none"` 아이템은 등록되고 스크립트로 줄 수 있었다. 크리에이티브 메뉴에서 숨었는지는 확인하지 않았다.
+
+## 14. 스크립트 도형, 파티클, 본, 구조물 엔티티의 화면 대조
+
+2026-12-16, Windows 1.26.71.1, 안정 `@minecraft/server` 2.12.0, 실험 토글 없는 평지 월드다. 팩은 `addons/re12-probes/fixtures/client-visual-controls`에 있고 장면은 `/scriptevent cvc:<장면>`으로 띄운다. 월드 두 곳에서 쟀고, 한 곳에서만 잰 항목은 `client-visual-controls-1-26-71-1.json`에 표시했다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 공백만 있는 `TextPrimitive` | 공백 10개와 30개, 빨간 `backgroundColorOverride` | 배경 판이 그려지고 30개 쪽이 더 넓음 | world-and-dimensions |
+| `TextPrimitive` `depthTest` | 돌벽 뒤에 `false`와 `true` 하나씩 | `false`만 벽을 뚫고 보임 | world-and-dimensions |
+| `backgroundColorOverride` 범위 | 빨강 `1`, `0.5`, `0.05` | 밝은 빨강, 어두운 빨강, 거의 검정. 범위는 0~1 | world-and-dimensions |
+| `setVector3("variable.dir", v)` | 색을 `variable.dir.x`, `.y`, `.z`로 두고 단위 벡터 셋 | 빨강, 초록, 파랑 | particles |
+| `spawnParticle`과 `particle_motion_parametric` | `relative_position` `[0, 1.5, 0]`, 같은 위치에 움직임 없는 대조 | 대조보다 위에 그려짐 | particles |
+| `particle_expire_if_in_blocks` | `["minecraft:glass"]`. 유리 안, 공기 안, 떠 있는 입자 자리에 나중에 유리 놓기, 컴포넌트 없는 대조 | 유리 안의 것은 안 보임. 나중에 놓아도 1초 안에 사라지고 유리를 치워도 돌아오지 않음. 대조는 유리 안에서도 남음 | particles |
+| 바닐라 파티클에 `variable.color` | `setColorRGB`로 초록과 파랑. `colored_flame_particle`과 `redstone_wire_dust_particle` | 앞은 초록과 파랑, 뒤는 둘 다 빨강. `/particle`로 띄운 `colored_flame_particle`은 `variable.color.g` 오류를 내고 검게 그려짐 | particles |
+| 본 회전의 여러 문장 | `"variable.a = 30; return variable.a + 15;"`, 대조는 상수 45 | 상수 45와 같은 기울기 | animations-and-controllers |
+| 쉼표 빠진 애니메이션 JSON | 본 안 `position`과 `rotation` 사이 쉼표 없음 | 회전하지 않음. 콘텐츠 로그 `can't find animation pose` | animations-and-controllers |
+| 한글 본 이름 | 지오메트리 본 이름 `머리`. 같은 이름의 애니메이션이 있는 엔티티와 없는 엔티티 | 둘 다 그림자만 보이고 상자가 그려지지 않음. 본 이름만 `body`인 대조는 그려짐 | models-and-geometry |
+| 엔티티 `poly_mesh` | 정점 5개의 피라미드, 지오메트리 `1.12.0` | 그려짐 | models-and-geometry |
+| 큐브 없는 손 본 | 본 하나뿐인 지오메트리에 `replaceitem`으로 돌과 다이아몬드 검. 본 이름 `rightItem`(`enable_attachables` 있음, 없음), `rightitem`, `other` | 앞의 셋은 돌과 검이 모두 보임. `other`는 안 보임 | attachables-and-items |
+| 수레 `DisplayBlock` | 구조물의 `CustomDisplayTile` 1과 0, 블록은 금 블록 | 1은 수레 안에 금 블록, 0은 빈 수레 | world-and-dimensions |
+| 수레 `DisplayOffset` 32 | 표시 블록을 1.5블록과 2블록 받침 위의 `DisplayOffset` 0 수레와 비교 | 1.5블록 받침 쪽과 높이가 같음. 표시 블록이 0.75배로 그려지므로 16이 0.75블록 | world-and-dimensions |
+| `area_effect_cloud` `ParticleColor` | `-16711936`(`0xFF00FF00`), `-65536`(`0xFFFF0000`) | 초록 입자, 빨간 입자 | world-and-dimensions |
+| 슬라임 `Size` 80 | 구조물의 바이트 4와 80 | 화면 크기가 같음 | world-and-dimensions |
+| 작은 대문자와 아래 첨자 | 채팅에 `ᴀʙᴄᴅᴇꜰɢʜɪ`, `₀₁₂₃₄₅₆₇₈₉` | 네모 없이 모두 그려짐 | file-formats |
+| `translate`에 UI 키 | `createWorldScreen.tileDrops`, 없는 키 `cvc.no.such.key`. 게임 언어 한국어 | `타일 아이템`, 없는 키는 글자 그대로 | file-formats |
+| 액션바 줄바꿈 | `TOP LINE` 뒤에 줄바꿈 12개, 대조는 줄바꿈 없음 | 글자가 위로 올라가고 배경 판이 아래로 길어짐 | hud-and-titles |

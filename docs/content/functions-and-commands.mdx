@@ -332,10 +332,20 @@ EMPTY [ALPHA][BRAVO][CHARLIE][%4]
 
 ### 인라인 rawtext의 0번 자리표시자
 
-Windows Bedrock 1.26.70.3의 채팅에서 다음 세 명령을 같은 문자열 배열로 비교했다. 출력은 차례대로 `IDX0 [%0]`, `IDX1 [ALPHA]`, `IDX2 [BRAVO]`였다. `%%0`은 인자를 선택하지 않았고, 퍼센트 하나가 남은 `%0`이 그대로 표시됐다. 이 시험의 입력은 고정된 인라인 문자열이었다. 점수로 인덱스를 조립하는 경로는 미측정이다. [Microsoft Learn rawtext 형식](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson)
+Windows Bedrock 1.26.70.3의 채팅에서 다음 세 명령을 같은 문자열 배열로 비교했다. 출력은 차례대로 `IDX0 [%0]`, `IDX1 [ALPHA]`, `IDX2 [BRAVO]`였다. `%%0`은 인자를 선택하지 않았고, 퍼센트 하나가 남은 `%0`이 그대로 표시됐다. 이 시험의 입력은 고정된 인라인 문자열이었다. [Microsoft Learn rawtext 형식](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson)
 
 ```mcfunction
 /tellraw @s {"rawtext":[{"translate":"IDX0 [%%0]","with":["ALPHA","BRAVO"]}]}
 /tellraw @s {"rawtext":[{"translate":"IDX1 [%%1]","with":["ALPHA","BRAVO"]}]}
 /tellraw @s {"rawtext":[{"translate":"IDX2 [%%2]","with":["ALPHA","BRAVO"]}]}
+```
+
+### 점수로 인자 고르기
+
+`translate`를 `%%%%s`(퍼센트 넷과 `s`)로 두고 `with`의 첫 칸에 점수를 넣으면, 점수가 그다음 칸들 가운데 몇 번째를 보일지 고른다. Windows Bedrock 1.26.71.1의 `tellraw`와 `titleraw title`에서 점수 1, 2, 3은 `ALPHA`, `BRAVO`, `CHARLIE`였다. 점수 4는 고를 칸이 없어 `tellraw`에 `%4`가 그대로 보였다. `%%s`로 두면 점수 자체가 보인다.
+
+```mcfunction
+/scoreboard objectives add pick dummy
+/scoreboard players set choice pick 2
+/titleraw @s title {"rawtext":[{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"choice","objective":"pick"}},{"text":"ALPHA"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
 ```

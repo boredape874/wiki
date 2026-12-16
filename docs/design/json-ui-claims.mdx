@@ -438,6 +438,24 @@ HUD 바인딩 존재는 한 행에 라벨 셋을 두고 가렸다. `F`는 `prope
 - `$title_shadow`는 0.6에서 거짓, 0.3에서 참으로 코드의 "0.5 미만이면 참"과 같은 방향이다. 경계값은 재지 않았다. `$actionbar_text_background_alpha`는 HUD 옵션이 아니라 액션바 옵션을 따랐다. 0.3은 `> .3` 비교에서 거짓이었다(같은 값).
 - 두 옵션은 잰 뒤 0.6으로 되돌렸다(게임 안 값과 `options.txt` 모두). 월드는 `re9World`만 열었다.
 
+### 6.10 형 변환, 조립한 속성 이름, 자기 참조 하나
+
+2026-12-16, Windows 1.26.71.1이다. `hud.root_panel`에 `insert_front`로 넣은 라벨에서 쟀고 월드 두 곳의 값이 같았다. 팩은 `addons/re12-probes/fixtures/client-visual-controls`다. `#pair`는 `"12,34"`, `#lead`는 `"12ab"`, `#three`는 `"3"`, `#one`은 `"1"`, `#ten`은 정수 10이다.
+
+| 식 | 결과 | 관련 |
+|---|---|---|
+| `(('a' + #pair) - 'a')`, 거기에 `+ 1` | `12`, `13`. `#pair`를 그대로 이어 붙이면 `12,34` | EXP-30 |
+| `(#lead + 0)`, `(#lead - 0)`, `(#three + 0)` | `12`, `12`, `30` | EXP-16, EXP-30 |
+| `(#three = 3)`, `((#three - 0) = 3)`(`3`은 `property_bag`의 정수) | `false`, `true` | EXP-34 |
+| 컬렉션 칸 0, 1, 2에서 `((#one - 0) = #collection_index)`, `(#one = #collection_index)` | 앞은 칸 1에서만 `true`, 뒤는 모두 `false` | EXP-34 |
+| `((#ten / #d) > 2)`, `#d`가 `property_bag`의 `4.0`과 `4` | `true`, `false` | EXP-27 |
+| `(#count + 1)`을 다시 `#count`로 | `20`에서 멈춤. 로그 `JSON UI binding loop detected` | BND-30 |
+| `('#stat' + $stat_num)`, `$stat_num`이 정수 2와 문자열 `"2"` | 둘 다 빈칸 | BND-42 |
+| `(('#stat' + $stat_num) + #empty)`, `#empty`는 `""` | `#stat2`의 값 | BND-42 |
+
+- `(#lead + 0)`이 12인 것은 이어 붙인 `12ab0`이 앞쪽 정수로 다시 읽혀서다. 숫자만 든 문자열은 `3`이 `30`이 되므로 숫자로 바꿀 때는 `- 0`을 쓴다.
+- 이름을 조립해 속성을 읽으려면 식에 `#` 속성이 하나 있어야 한다.
+
 ## 7. 잴 수 없었던 항목
 
 - **입력창 실시간 필터**(INP-25): 액션 폼 창 안의 `common.text_edit_box`가 마우스를 올린 테두리는 보였지만, 도구의 키 입력(PostMessage, SendInput)으로 글자가 들어가지 않았다. 도구 문제인지 화면이 입력을 넘기지 않는 것인지 나누지 못했다.

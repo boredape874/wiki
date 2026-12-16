@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cvc.hangul": {
+      "loop": true,
+      "bones": {
+        "머리": {
+          "rotation": [
+            0,
+            0,
+            45
+          ]
+        }
+      }
+    }
+  }
+}

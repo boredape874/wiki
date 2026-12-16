@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cvc:hand_off",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cvc/orange"
+      },
+      "geometry": {
+        "default": "geometry.cvc.hand"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

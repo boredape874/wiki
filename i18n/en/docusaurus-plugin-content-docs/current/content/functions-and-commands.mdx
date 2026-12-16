@@ -332,10 +332,20 @@ The observation covers this build's inline format and object-form `with`. Transl
 
 ### Index zero in an inline rawtext format
 
-In Windows Bedrock 1.26.70.3 chat, the three commands below used the same string array. The outputs were `IDX0 [%0]`, `IDX1 [ALPHA]`, and `IDX2 [BRAVO]`, respectively. The zero index selected no argument and displayed the literal single-percent token `%0`. This test used fixed inline strings. Building an index from a scoreboard value remains unmeasured. [Microsoft Learn rawtext format](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson)
+In Windows Bedrock 1.26.70.3 chat, the three commands below used the same string array. The outputs were `IDX0 [%0]`, `IDX1 [ALPHA]`, and `IDX2 [BRAVO]`, respectively. The zero index selected no argument and displayed the literal single-percent token `%0`. This test used fixed inline strings. [Microsoft Learn rawtext format](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson)
 
 ```mcfunction
 /tellraw @s {"rawtext":[{"translate":"IDX0 [%%0]","with":["ALPHA","BRAVO"]}]}
 /tellraw @s {"rawtext":[{"translate":"IDX1 [%%1]","with":["ALPHA","BRAVO"]}]}
 /tellraw @s {"rawtext":[{"translate":"IDX2 [%%2]","with":["ALPHA","BRAVO"]}]}
+```
+
+### Choosing an argument by score
+
+With `translate` set to `%%%%s` (four percent signs and `s`) and a score in the first slot of `with`, the score picks which of the following slots is shown. In `tellraw` and `titleraw title` on Windows Bedrock 1.26.71.1, scores 1, 2, and 3 gave `ALPHA`, `BRAVO`, and `CHARLIE`. Score 4 has no slot to pick, and `tellraw` showed `%4` as is. With `%%s` the score itself is shown.
+
+```mcfunction
+/scoreboard objectives add pick dummy
+/scoreboard players set choice pick 2
+/titleraw @s title {"rawtext":[{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"choice","objective":"pick"}},{"text":"ALPHA"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
 ```

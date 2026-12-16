@@ -520,9 +520,11 @@ See `bds-structure-data-controls-1-26-70-3.json` for the raw observations.
 
 - **Survival attack and `Invulnerable`:** `attackEntity` from a Survival simulated player reduced the pig's health from 10 to 9 at value 0 and fired `entityHitEntity` and `entityHurt`. At value 1, only `entityHitEntity` fired and health stayed at 10. Use `entityHitEntity` to detect the hit. Real client input remains unmeasured.
 - **`area_effect_cloud` `Duration`:** A cloud with value 60 was present 24 ticks after placement and gone after 104 ticks. A cloud with value 2147483647 was still present after 1,300 ticks. Longer periods and persistence across a world restart remain unmeasured.
-- **Large slime `Size`:** The server AABB half-widths for bytes 1, 4, and 80 were about 0.26, 1.04, and 1.04. Byte 80 did not enlarge the server box beyond byte 4, and its health was 1 (16 at byte 4). The rendered size remains unmeasured.
+- **Large slime `Size`:** The server AABB half-widths for bytes 1, 4, and 80 were about 0.26, 1.04, and 1.04. Byte 80 did not enlarge the server box beyond byte 4, and its health was 1 (16 at byte 4). On screen in Windows 1.26.71.1, 80 and 4 were also the same size.
 
 See `bds-saved-entity-controls-1-26-70-3.json` for the raw observations.
+
+`CustomDisplayTile` 1 with a `DisplayBlock` on a saved minecart draws the block inside the cart. On screen in Windows 1.26.71.1, `DisplayOffset` 32 raised that block by 1.5 blocks. `ParticleColor` of an `area_effect_cloud` is a signed 32-bit ARGB value, and `-16711936` (`0xFF00FF00`) gave green particles. The comparison setups are in the [on-screen control record](../design/content-rendering-claims.mdx#14-on-screen-controls-for-script-shapes-particles-bones-and-structure-entities).
 
 ### Server clock controls on Windows BDS 1.26.70.3
 

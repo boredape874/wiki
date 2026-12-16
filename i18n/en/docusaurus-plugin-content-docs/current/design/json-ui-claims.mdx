@@ -438,6 +438,24 @@ With the options `gfx_hud_text_background_opacity` (HUD) and `gfx_actionbar_text
 - `$title_shadow` was false at 0.6 and true at 0.3, the same direction as the code's "true below 0.5". The boundary was not measured. `$actionbar_text_background_alpha` followed the actionbar option, not the HUD option. 0.3 was false in the `> .3` comparison (the same value).
 - Both options were set back to 0.6 after the measurement (both the in-game value and `options.txt`). Only the world `re9World` was opened.
 
+### 6.10 Type conversion, assembled property names, single self-reference
+
+Measured on 2026-12-16 on Windows 1.26.71.1 with labels put into `hud.root_panel` through `insert_front`. Two worlds gave the same values. The pack is `addons/re12-probes/fixtures/client-visual-controls`. `#pair` is `"12,34"`, `#lead` is `"12ab"`, `#three` is `"3"`, `#one` is `"1"`, and `#ten` is the integer 10.
+
+| Expression | Result | Related |
+|---|---|---|
+| `(('a' + #pair) - 'a')`, and the same `+ 1` | `12`, `13`. Concatenating `#pair` as is gives `12,34` | EXP-30 |
+| `(#lead + 0)`, `(#lead - 0)`, `(#three + 0)` | `12`, `12`, `30` | EXP-16, EXP-30 |
+| `(#three = 3)`, `((#three - 0) = 3)` (`3` is an integer in `property_bag`) | `false`, `true` | EXP-34 |
+| `((#one - 0) = #collection_index)` and `(#one = #collection_index)` in collection cells 0, 1, 2 | the first is `true` only in cell 1, the second is `false` in all | EXP-34 |
+| `((#ten / #d) > 2)` with `#d` `4.0` and `4` in `property_bag` | `true`, `false` | EXP-27 |
+| `(#count + 1)` written back to `#count` | stops at `20`. Log `JSON UI binding loop detected` | BND-30 |
+| `('#stat' + $stat_num)` with `$stat_num` the integer 2 and the string `"2"` | both empty | BND-42 |
+| `(('#stat' + $stat_num) + #empty)` with `#empty` `""` | the value of `#stat2` | BND-42 |
+
+- `(#lead + 0)` is 12 because the concatenated `12ab0` is read again as its leading integer. A string of digits only turns `3` into `30`, so use `- 0` to convert to a number.
+- Reading a property by an assembled name needs one `#` property in the expression.
+
 ## 7. Items that could not be measured
 
 - **Live input filter** (INP-25): a `common.text_edit_box` inside the action form window showed the hover border, but the tool's keyboard input (PostMessage, SendInput) did not put text into it. Whether the tool or the screen not forwarding input is the cause was not separated.
