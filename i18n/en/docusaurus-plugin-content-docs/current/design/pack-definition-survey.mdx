@@ -1,0 +1,60 @@
+---
+title: Comparing definitions across 43 Bedrock archives
+description: File observations on entity property writes and synchronization, block permutations, item placement, rendering and particles
+sidebar_position: 13
+sources: [private-research]
+---
+
+Which files belong in the same investigation? We checked keys within definitions from 43 add-ons, packs and worlds. One pack can contribute thousands of variants. Counts describe definitions in this sample. `{code}` (source: private-research)
+
+## Counting unit
+
+We read JSON inside `.mcaddon`, `.mcpack` and `.mcworld` entries of an outer ZIP, deduplicating byte-identical files across the sample with SHA-256. This yielded 43,509 unique JSON files. The parser accepts a UTF-8 BOM, comments and trailing commas. Whitespace variants and separate overrides of an identifier count separately. The JSON total includes manifests and other files outside the categories below.
+
+For a personal archive with this layout, run the following from the repository root with Python 3.10 or later. The counter reads in memory without executing bundled scripts or extracting files. Check `skipped` for omissions first.
+
+```sh
+python scripts/inspect-pack-sample.py sample.zip
+```
+
+## From server entity to client
+
+| Condition in a behavior pack entity definition | Definitions |
+| --- | ---: |
+| `minecraft:entity` object | 1,682 |
+| Nonempty `description.properties` | 725 |
+| At least one such property with `client_sync` true | 623 |
+| An event writes a key through `set_property` | 483 |
+| At least one written key is marked for sync in that definition | 369 |
+| Both component groups and events | 1,147 |
+
+The 369 count matches keys. An event writing A with only B synced falls outside the intersection. The count cannot establish event execution or RP consumption. Trigger the [entity](../content/entities.mdx) event and check property references, animation aliases and render controllers in the matching client definition.
+
+## Blocks and items
+
+Of 4,950 block definitions, 3,585 have `collision_box` and 3,442 have `selection_box` in base `components`. For the 3,669 with nonempty `permutations`, we inspected components inside branches separately.
+
+| Key specified in at least one branch | Block definitions |
+| --- | ---: |
+| `minecraft:collision_box` | 1,232 |
+| `minecraft:selection_box` | 1,175 |
+| `minecraft:geometry` | 1,160 |
+| `minecraft:material_instances` | 571 |
+
+A definition can occur in multiple rows but counts once per row regardless of branch count. When a [block](../content/blocks.mdx) seems to change only visually, compare the model, targeting outline and movement boundary for each state.
+
+Among 5,208 item definitions, 4,783 have `icon`, 963 have `block_placer` and 549 have `entity_placer` in base components. A visible icon leaves the placement target unverified. Follow the [item](../content/items.mdx) reference to the target ID and usage conditions.
+
+## Rendering and particles
+
+| Nonempty description entry | 1,352 client entities | 1,015 attachables |
+| --- | ---: | ---: |
+| `render_controllers` | 1,304 | 1,015 |
+| `animations` | 1,221 | 691 |
+| `scripts` | 1,197 | 835 |
+| `particle_effects` | 528 | 10 |
+| `sound_effects` | 640 | 11 |
+
+Of 1,703 particle definitions, 932 contain `emitter_rate_instant`, 747 contain `emitter_rate_steady` and 340 contain `emitter_local_space`. Both `particle_appearance_billboard` and `particle_lifetime_expression` occur in 1,692 definitions each. Equal counts need not describe identical file sets.
+
+If an effect fails to follow, distinguish emission position, rate and the coordinate space of existing [particles](../rendering/particles.mdx). See [script and resource pack traces](./pack-runtime-traces.mdx) for a moving reference point.

@@ -1,0 +1,98 @@
+---
+title: Screen transitions, progress bars and scroll position per tab
+description: Motion Lab compares fixed hit areas, animated changes in value and retaining lists across tabs
+sidebar_position: 6
+sources: [private-research, repo-jsonui-tester, bedrock-samples]
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+Animate the title and background on entry. When a tab changes, recreate only the selection indicator and summary. Keep both lists where the reader left them. This experiment separates **what changes and what persists**. Results come from a tester and separate calculations. Game measurements are pending.
+
+<iframe title="Charge, damage and scroll retention" src={useBaseUrl('/labs/motion.html?lang=en')} loading="lazy" style={{width:'100%',height:540,border:0,borderRadius:10}} />
+
+Scroll Charge, visit Damage and return. Repeat with “Reset scroll on switch” enabled. Scrub to 200 and 350ms to compare fill and trail. This is a browser illustration of the behavior.
+
+<AddonDownload id="motion-lab" />
+
+Enable the behavior pack and its resource dependency in a new test world. Get **Motion Lab Test** in Creative or use `/give @s bwiki:motion_lab_test`. Use normally for MOVE or while sneaking for STILL. STILL disables only the motion added here. Both retain lists. Values and entries are fixed examples.
+
+## 1. Opening a window and switching tabs
+
+| Target | MOVE behavior | Fixed |
+| --- | --- | --- |
+| Window entry | Background `alpha` 0.4→1, title rises 9 GUI units in 200ms and fades in over 150ms | Close, tabs and list hit areas |
+| Tab selection | Underline expands from center in 150ms. Summaries enter from opposite sides by 8 units in 200ms | Title and both scroll views |
+| Rapid changes | Replay only the newly selected summary | Other list and input positions |
+
+Two radio toggles share an action form. Use `#toggle_state` in two ways. Change only `#visible` on the list parent. Bind `(#toggle_state * 1)` to the summary factory's `#collection_length` to recreate its child on selection. ANI-37 explains why visibility alone does not restart an animation. `{code}`
+
+A line sliding in from the other tab can suggest a previous selection even on first open. Instead expand the underline locally using `clip_direction: "center"`. Immediate background feedback identifies the selection before the animation ends.
+
+A transition requiring a new server form is a separate case. Removing a window may interrupt its exit animation. Keep local navigation inside one form. If windows overlap during replacement, compare with default screen animations disabled as in HOST-43. This pack leaves those shared animations intact. `{inferred}`
+
+## 2. Animate only the difference
+
+On a 220-unit track, 20% is 44, 35% is 77 and 80% is 176. Draw track, confirmed segment and changing segment separately. `clip_ratio` is the fraction removed, so 1 hides everything and 0 shows everything (ANI-48). Set `clip_pixelperfect: false` and `keep_ratio: false` on a stretched small white texture (ANI-49, ANI-50).
+
+| Case | Fixed | Moving | Tester boundary |
+| --- | --- | --- | --- |
+| Charge 20→80 | Leftmost 44 | Reveal adjacent 132 over 400ms with `out_cubic` | Visible to 159.5 at 200ms and 176 at 450ms |
+| Damage 80→35 | Immediately show 77 red units | Hold 99 amber units for 150ms, then remove over 400ms with `in_out_sine` | 49.5 amber units at 350ms and zero at 600ms |
+
+The number and red bar show 35% immediately. Amber marks the lost amount. These two definitions from the structure in `ui/motion_lab.json` drive the trail. Give its image `"anims": ["@mlab.pause"]` and initial `"clip_ratio": 0`. Attach `clip` to an image (ANI-64).
+
+```json
+{
+  "namespace": "mlab",
+  "pause": { "anim_type": "wait", "duration": 0.15, "next": "@mlab.drain" },
+  "drain": { "anim_type": "clip", "from": 0, "to": 1, "duration": 0.4, "easing": "in_out_sine" }
+}
+```
+
+### When a live target changes during motion
+
+The example knows its endpoints. For a **renderer with access to elapsed frame time and the current displayed value**, try this JavaScript numerical experiment. Do not paste it as a JSON UI expression or send titles per frame.
+
+```js
+function follow(shown, target, elapsedMs) {
+  return target + (shown - target) * 2 ** (-elapsedMs / 100)
+}
+```
+
+The remaining distance halves every 100ms. Starting at 20 and targeting 80, compare the value after 200ms.
+
+| Calculation | 30Hz | 60Hz | 120Hz |
+| --- | ---: | ---: | ---: |
+| Move 10% of remaining distance per frame | 48.11 | 63.05 | 75.21 |
+| Use elapsed time | 65 | 65 | 65 |
+
+At 100ms the display reads 50. If the target switches to 35, continue from 50 to reach 42.5 after another 100ms. Restarting from the old target 80 would instead rise to 57.5. Snap to the exact endpoint once visual error is small enough if completion matters. Keep authoritative state separate from interpolation. See [HUD scheduling](./hud-queue.mdx).
+
+## 3. Limits of scroll retention
+
+The tester viewport is 72 units high, fitting four 18-unit rows. Charge has 12 rows and a maximum offset of 144. Damage has nine and a maximum of 90. Move both to the end and return to each tab.
+
+| Setup | Charge return | Damage return | Tradeoff |
+| --- | ---: | ---: | --- |
+| Retained lists in the pack | 144 | 90 | Hidden lists remain allocated. Useful for small frequently revisited lists |
+| Motion Reset recreates the lists | 0 | 0 | Suitable for expensive lists where restarting is acceptable |
+
+<AddonDownload id="motion-reset" />
+
+Use `/give @s bwiki:motion_reset_test` in a separate world. Repeat the same tab switches and compare the first visible row and its clipped height.
+
+This assumes the same list survives in the same form. For changes to the data and scroll range, systems that allow direct position control can remember a stable top item ID and offset within its row. Index 4 with inset 6 gives 78. Insert two rows above it and the same ID at index 6 yields 114. Shrink to nine rows and clamp to 90. This calculation does not establish arbitrary scroll writes in JSON UI.
+
+Moving just the artwork to smooth wheel scrolling can separate it from its hit area. LAY-71 leaves wheel units unresolved and LAY-79 records that `#scrolled_to_end` can start true. Avoid inferring that a long list has been read from that flag alone. Separate the scroll region from Close (LAY-57).
+
+## 4. Reproduction and limits
+
+We used [JSON UI Tester](../../tools/jsonui-tester.mdx) `5615b8d` with vanilla `v1.26.50.4`. We checked 16 combinations of desktop/pocket, 427×240/320×180, MOVE/STILL and retention/recreation at 50ms steps. Switching every 50ms left one summary and tab and Close positions stayed fixed during title entry. A tester function moved the scroll to the end. Wheel inertia, touch hits and game frame times remain unmeasured. `{code}`
+
+```sh
+node scripts/check-motion-lab.mjs /path/to/json-ui-tester /path/to/bedrock-samples/resource_pack
+node --test scripts/motion-lab.test.mjs
+```
+
+The game checklist is in `native-notes/motion-lab-checks.md` in the repository.

@@ -10,7 +10,7 @@ sources:
 
 # JSON UI optimization
 
-Everything that makes JSON UI slow is on the client. Even if a server form is heavy, server TPS stays the same and only the screen of the player who opened the form freezes (community reports). This page gathers the performance rules and community reports scattered across other chapters, by the stage where the cost arises. Rule IDs point to the original text in each chapter.
+Screen creation and drawing run on the client. If a value updates late, check the server send queue too. Even if a server form is heavy, server TPS stays the same and only the screen of the player who opened the form freezes (community reports). This page gathers the performance rules and community reports scattered across other chapters, by the stage where the cost arises. Rule IDs point to the original text in each chapter.
 
 ## 1. Cost comes from three stages
 
@@ -123,13 +123,18 @@ Windows 1.26.65.1, 2026-11-18. A grid of 4x4 cells in a server form window recei
 
 ## 8. Sub-plans
 
-Two plans apply the rules of this page to a server form button list, and one covers how to write expressions for screens with many cells.
+For button lists, compare creation and binding counts. For HUDs, isolate expression cost and sender delay.
 
 | Document | What it covers |
 | --- | --- |
 | [Grid button list](./grid-button-list.mdx) | A router builds a window, a scroll area and a 2-column grid only for this form and draws thousands of buttons (sections 2 and 4), with an example add-on |
 | [Filling the first frame without always](./collection-view-order.mdx) | Putting the label bindings of a grid cell in collection then view order to drop `always`, a measured comparison with the old `always` cells, and the steps to move over |
 | [Binding expression caching](./binding-expression-caching.mdx) | Keeping one expression in the definition and passing only the position to each cell, with the measured cost of 64 to 512 cell HUDs |
+| [Sharing button content](./shared-grid.mdx) | A test add-on with three two-column layouts that vary state backgrounds and shared content |
+| [HUD scheduling](./hud-queue.mdx) | A 400-tick simulation comparing latest values and rotation for five channels |
+| [Screen transitions, bars and scroll retention](./motion-lab.mdx) | Browser preview and test add-on for replaying indicators while keeping list position |
+| [Catalog Lab](./catalog-lab.mdx) | Compare compact labels, bars and range selection |
+| [HUD sampling](./hud-sampling.mdx) | Compare read peaks and missed notifications |
 
 The two setups compared on the same grid (Windows 1.26.65, 2026-11-18, measured). The full figures and conditions are in [Filling the first frame without always](./collection-view-order.mdx).
 
@@ -235,3 +240,18 @@ In a jsonui-tester check with all five resource packs loaded, each title showed 
 | PAT-04 | [Pattern recipes](../../json-ui/recipes.mdx) | A computed length factory example |
 
 The evidence for items marked "community report" is private research (community conversations) and is at the level of a report by one or more people. Figures differ by device and version, so measure again on your own screen.
+
+## Build the measurement kit
+
+Run both commands from the repository root. Open `static/labs/field-kit/ui-field-kit.zip` for seventeen packs, Korean guides and recording sheets with 224 expected cases. Individual archives follow `test-packname.zip`. Enable one BP/RP pair per test world. Start with Motion Lab and Motion Reset in separate worlds.
+
+```sh
+npm run build-addons
+node scripts/build-ui-field-kit.mjs
+```
+
+Kit 10 tests [virtual slots and buttons](../invui/slot-dock.mdx) in the inventory and both chest sizes without moving items.
+
+Kit 11 covers [terrain and race minimaps](./radar-lab.mdx). Build the Geo variant separately.
+
+Kits 12–17 cover [field tests and regression checks](./field-suite.mdx) for HUDs, lists, maps, input and portraits.

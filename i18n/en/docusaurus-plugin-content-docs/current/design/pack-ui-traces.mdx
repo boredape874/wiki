@@ -1,0 +1,60 @@
+---
+title: Tracing JSON UI inputs in packs
+description: Finding gaps in binding lists and isolating HUD, dialogue, scoreboard, tooltip and screen routing problems
+sidebar_position: 11
+sources: [private-research]
+---
+
+These examples come from UI files of different ages. `{code}` describes links in files. Availability in a current game still needs testing. (source: private-research)
+
+## Finding missing names in binding lists
+
+Trim each line, keep those starting with `#` and deduplicate. Both raw lists yielded the same 4,101 names. Separately, we inspected the immediate JSON files of three UI folders (87, 14 and 55 files) and collected every `binding_name` starting with `#`. Of 378 distinct names, 372 appeared in the lists. These six occurred only in the files. `{code}`
+
+| Name | File |
+| --- | --- |
+| `#form_button_length` | `server_form_controls.json` |
+| `#collection_index` | `hud_screen_controls.json`, `pause_screen_controls.json` |
+| `#menu_realms_feed_enabled`, `#network_world_player_count_visible` | Different copies of `play_screen.json` |
+| `#player_uuid` | `profile_card.json` |
+| `#realms_notification_visible` | `start_screen_controls.json` |
+
+This comparison excludes expression-only names, aliases and template variables. Packs can define their own values. For example, `#title_text` occurs on server form, NPC, disconnect, progress and add external server screens. Record the [binding](../json-ui/bindings.mdx) type, collection and host alongside the name.
+
+### Reviewing automatic extraction
+
+One property collector classifies an object as a control candidate when its name contains `@` or it has `type` or `anim_type`. `{code}` A patch that adds only `modifications` under an existing name can escape that filter. Search base and patch files together, check generated descriptions against actual input, and keep `binding_name_override` outputs out of the engine input list unless independently confirmed. `{inferred}`
+
+## Five bars on one title channel
+
+The sender for [per-bar storage](../guides/hud-server-data.mdx) keeps a previous-value array and queue per player. It prefixes a comma-separated current and maximum pair with a marker for health, mana, armor, hunger or experience. Experience uses the integer part of the percentage earned toward the current level's requirement. `{code}`
+
+| Time | Sender behavior |
+| --- | --- |
+| First sight of a player | Wait until 40 ticks past the current counter |
+| Every fifth tick after the wait | Enqueue changed strings in order. Include every string if at least 100 ticks have passed since a full refresh |
+| Every tick | Remove at most one entry from the front and send a one-tick title with no fades |
+| Player missing from active list | Remove the player's queue and previous values |
+
+If all five values change together, there are five send opportunities before the next sample. When another notification writes to the same channel, inspect the final title and each stored value separately. Reopen the HUD with unchanged values and compare before and after a full refresh. These intervals belong to the sample. `{inferred}`
+
+## Where strings split
+
+| Case | Wiring in the files `{code}` | Control inputs `{inferred}` |
+| --- | --- | --- |
+| Actionbar dialogue | The script pads background and portrait paths to width 200 each and sends via `setActionBar`. The RP displays them under `hud_actionbar_text` | Extend just the first path and check the second image and dialogue for shifts |
+| Fixed-width title | Take prefixes of 80, 160 and 240 bytes and subtract earlier prefixes and tabs | Insert Korean after byte 79, an empty field and repeated text |
+| Chat notification | After removing a marker, a semicolon selects between default and specified icons | No separator, empty icon, two separators and normal chat |
+| Scoreboard | Inspect formatting markers in `#player_name_sidebar` on `scoreboard_players` rows | Marker alone, duplicate names and rank changes |
+| Tooltip | Markers in `#hover_text` select rarity backgrounds. A separate sample displays `#selected_hover_text` in a bottom-anchored scrolling panel | Compare empty and long descriptions on hover and selection |
+
+Check the sender's unit of length. `A가` occupies four UTF-8 bytes and has JavaScript string length two. Padding in different units shifts the next field. Review truncation and subtraction in [expressions](../json-ui/expressions.mdx).
+
+## Distinguishing appearance from data source
+
+- **NPC-style form**. The BP sends `ActionFormData`. In `server_form.json`, the RP uses `#title_text` for the speaker, `#form_text` for dialogue and `#form_button_text` from `form_buttons`. It routes clicks to `button.form_button_click`. Native NPC dialogue enters through `npc_interact_screen`. `{code}`
+- **Map**. A pack separates the HUD receiver and large map. Only a matching small chest title switches `$screen_content`. The map panel reads `#hover_text` from `container_items`. Test a normal chest alongside the marked one. `{code}`
+- **Player list**. A mapping routes `button.scoreboard` to a toggle with separate touch visibility. Rows read `#gamertag` and image data from `players_collection`. Check input and `#toggle_state` if it never opens, and the collection for empty rows. `{code}`
+- **Structure editor**. The 3D export button has separate `#3d_export_visible` and `#3d_export_enabled` states. Record visibility, press acceptance and file creation separately. `{code}`
+
+[AI tracing prompts](../tools/ai-task-prompts.mdx) · [Pack and rendering examples](./pack-runtime-traces.mdx)

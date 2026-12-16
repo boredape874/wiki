@@ -1,0 +1,52 @@
+---
+title: Four ways to reduce large catalog costs
+description: Compare label packing, progress indicators and range selection in Catalog Lab
+sidebar_position: 7
+sources: [private-research, repo-jsonui-tester, bedrock-samples]
+---
+
+Start with **B for comparing bars, C for exact numbers and D for a known range**. Keep A for independent line styles. This extends the [shared background grid](./shared-grid.mdx) by changing what a button displays and when rows are built.
+
+<AddonDownload id="catalog-lab" />
+
+In a test world disable competing server form packs, enable both packs and use the item from `/give @s bwiki:catalog_lab_test`. Pick a size and a variant. Start at 10, check both lines and the icon, then compare the selected ID in chat. Large form limits in game remain unverified.
+
+## Displaying the same 2,000 records
+
+`{code}` Count controls and declared bindings in one button subtree, excluding the outer grid, scroll panel and title. The last three columns are bytes.
+
+| Mode | Controls/cell | Bindings/cell | Text | JSON | Compressed |
+|---|---:|---:|---:|---:|---:|
+| A | 9 | 9 | 67,821 | 205,822 | 17,675 |
+| B | 8 | 7 | 56,679 | 196,680 | 15,400 |
+| C | 6 | 3 | 50,500 | 190,501 | 16,818 |
+
+A pads ASCII name and detail to 12 and 20 characters before appending the percentage. B puts both lines into one label and keeps the bar. C binds the text directly with a percentage after the detail, dropping the bar and its expressions. B and C use one font scale for both lines. Check wrapping and legibility.
+
+We measured UTF-8 label bytes, a JSON button array with icon paths and raw DEFLATE level 6 on that array. With 10 items A to B cuts text from 338 to 241 bytes but increases compressed size from 208 to 223. At 2,000 C has the shortest text while B compresses best. **These figures do not measure packets, frame time or binding executions.**
+
+## When numeric names disappear
+
+`{code}` Subtracting the first four characters of `007|Item 2` triggered numeric arithmetic and lost the label in the tester (`TXT-06`). B uses this format.
+
+```text
+P007|§r007
+재료
+```
+
+Remove P from the first four bytes for the value. Remove the first five bytes from the original for the body. `§r` resets formatting and keeps even a name like `007` from leading the body with a digit. Only the header needs fixed ASCII offsets. Reject pipes, line breaks and formatting signs in both fields. For user content report invalid input or fall back to a plain form.
+
+## D builds fewer rows up front
+
+`{inferred}` With one range choice and width w the larger form has at most `max(ceil(N/w), w)` buttons. Use `ceil(sqrt(N))` to balance the terms. At 2,000 show 45 ranges in a standard form and build at most 45 B rows for the chosen one. The two JSON arrays for the first path total 1,255 + 4,294 bytes. Indices 0 and 19 in the final range map to IDs 1,981 and 2,000. Resolve against the rows actually sent. Recheck stock and permissions for purchases.
+
+An extra response can slow browsing across ranges. Cancel closes this example. Try named categories for familiar products and subdivide only oversized categories.
+
+## Reproduction and limits
+
+```sh
+node --test scripts/catalog-lab.test.mjs
+node scripts/check-catalog-lab.mjs <json-ui-tester> <bedrock-samples/resource_pack>
+```
+
+On tester `5615b8d` and samples `v1.26.50.4` each of Desktop and Pocket covered A/B/C at 10, 101, 500 and 2,000, four multilingual records each for B/C and the final 20 for B. The 101 rows span every integer percentage. Checks cover every label, icon and bar ratio and first, middle and last selections. `COL-34` remains open. In game check stale rows and wrong indices after shrinking, glyph clipping and controller navigation. See `native-notes/catalog-lab-checks.md`.
