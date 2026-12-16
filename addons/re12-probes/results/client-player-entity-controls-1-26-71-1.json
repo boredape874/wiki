@@ -1,0 +1,62 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-player-entity-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "Flat test worlds without experiments",
+  "evidence": "Visual readings of game window captures, chat lines, content log lines, and captured packets.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "full, blaze rod",
+      "observed": {
+        "attacks 0.8 s apart": [
+          "stage 1",
+          "stage 2",
+          "stage 3"
+        ],
+        "1.5 s later": "default",
+        "button held in the air": "stage 1, then default",
+        "button held on bedrock": "stages advance"
+      }
+    },
+    {
+      "scene": "full, gliding",
+      "observed": {
+        "blaze rod": "legs offset by a few pixels",
+        "stick, v.tcos0 0": "legs level"
+      }
+    },
+    {
+      "scene": "full, iron spear",
+      "observed": {
+        "hold": "held diagonally",
+        "use": "leveled horizontally"
+      }
+    },
+    {
+      "scene": "no-spear",
+      "observed": {
+        "hold and use": "same pose",
+        "log": "variable.melee_spear_equipped"
+      }
+    },
+    {
+      "scene": "as-is with 1.21.130.3",
+      "observed": {
+        "third person, hold": "same pose as no-spear",
+        "first person": "spear not visible",
+        "log": [
+          "melee_spear_equipped",
+          "mainhand_map_or_photo",
+          "offhand_map_or_photo",
+          "two_handed_map"
+        ]
+      }
+    }
+  ],
+  "unmeasured": [
+    "Other players and skins",
+    "Using the spear with the 1.21.130.3 file"
+  ]
+}

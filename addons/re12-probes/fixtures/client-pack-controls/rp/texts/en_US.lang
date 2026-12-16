@@ -1,0 +1,5 @@
+pack.name=Client pack controls
+pack.description=Glyphs, cubemaps, blocks, and structures
+cpk.layer=base
+cpk.only_base=base
+enchantment.damage.all=§kSharpness

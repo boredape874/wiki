@@ -1,0 +1,41 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-height-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "Flat test worlds without experiments",
+  "evidence": "Visual readings of game window captures, chat lines, content log lines, and captured packets.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "read near",
+      "observed": {
+        "range": [
+          -512,
+          512
+        ],
+        "-64": "bedrock",
+        "-61": "grass_block",
+        "placed": [
+          -512,
+          511
+        ],
+        "-513": "LocationOutOfWorldBoundariesError"
+      }
+    },
+    {
+      "scene": "read far, 3000 3000",
+      "observed": {
+        "-64": "air",
+        "-61": "air",
+        "placed": [
+          -512,
+          511
+        ]
+      }
+    }
+  ],
+  "unmeasured": [
+    "Other generators"
+  ]
+}

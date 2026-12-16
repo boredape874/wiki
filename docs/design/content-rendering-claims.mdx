@@ -382,3 +382,35 @@ sources:
 | 프리셋 상속 | `minecraft:follow_orbit`를 상속해 `radius` 4, `view_offset` [2, 1]만 바꿈 | 카메라가 가까워지고 플레이어가 화면 중앙에서 옆으로 밀림 | camera-and-input |
 | 1인칭 시야각 | 시야각 옵션 60, 16:9 창 | `gfx_field_of_view_toggle` 0이면 1인칭이 세로 60도이고, 발에서 1.62블록 위에 둔 `minecraft:free`와 겹침. 1이면 서 있어도 세로 약 66.3도이고 `minecraft:free`는 60도 | camera-and-input |
 | 아주 긴 액션바 | `titleraw` 글자 3,000자와 210,000자 | 3,000자는 한 줄로 표시됨. 210,000자는 클라이언트가 2분 넘게 응답하지 않아 강제 종료함 | text-and-localization |
+
+## 21. 팩과 텍스트, 블록 모양, 구조물 플레이어, 소리, 플레이어 엔티티 파일
+
+2026-12-16, 18절과 같은 조건이다. 픽스처는 `addons/re12-probes/fixtures/` 아래 `client-pack-controls`, `client-pack-overlay`, `client-pack-beta-full`, `client-pack-beta-short`, `client-height-controls`, `client-sound-controls`, `client-player-entity-controls`다. 소리는 게임 프로세스의 Windows 오디오 세션 피크를 읽었고, 사람이 듣고 판정하지 않았다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| manifest 이름의 lang 키 | `pack.name`, `pack.description`과 en_US, ko_KR lang | 한국어 게임의 월드 설정에 BP와 RP 모두 한국어 이름과 설명이 나옴. 다른 언어는 재지 않음 | manifest |
+| 베타 모듈 버전 문자열 | `@minecraft/server`에 `2.13.0-beta.1.26.70-stable`과 `2.13.0-beta` | 앞의 것은 `requested invalid version`으로 거부됨. 뒤의 것은 이름을 알아보고 Beta APIs 실험이 꺼져 있다는 다른 오류를 냄 | manifest |
+| 글리프의 진행 폭 | 1440x1440 `glyph_E5.png`, 90px 칸에 왼쪽부터 90, 50, 25px를 채움 | 화면 폭 243, 136, 69.5px. 채운 폭에 비례함. 시트는 16x16칸으로 바르게 나뉨. `glyph_E0.png`는 재지 않음 | text-and-localization |
+| 큐브맵 크기 | `overworld_cubemap` 1024x1024와 417x417 | 둘 다 그려짐 | textures |
+| 팩 순서와 lang | 같은 키를 가진 리소스 팩 두 개의 순서를 바꿈 | 위에 있는 팩의 문자열이 나옴 | manifest |
+| 긴 Molang 식 | 문장을 이어 붙인 40, 54, 57, 70 KB 식 | 모두 동작함. 깊게 중첩한 덧셈 식은 재지 않음 | molang |
+| lang 값의 `§k` | `enchantment.damage.all`을 `§kSharpness`로 덮음, 한국어 게임 | 툴팁과 아이템 이름 팝업에 작은 점의 줄로 나옴. 영문만 있는 문장에서는 글자가 흐트러짐 | text-and-localization |
+| 구조물의 `minecraft:player` | 구조물 NBT의 식별자를 `minecraft:player`로 바꿔 불러옴, 대조는 돼지 | 이름표와 그림자만 보이고 모델은 없음. `@a`와 `@e[type=player]`에 잡히지 않고 `@e[name=...]`과 `@e[r=10]`에 잡힘. 월드를 다시 열어도 남음 | entities |
+| 픽셀마다 큐브 하나 | `alpha_test` 블록 지오메트리 | 두께 있는 입체로 보임 | blocks |
+| `minecraft:facing_direction` | 플레이어 설치, 북향 모델 | `down`은 `[-90, 0, 0]`, `up`은 `[90, 0, 0]`이 맞음. 이번 설치에서는 남, 위, 아래만 나왔고 나머지 수평 방향은 시도하지 않음 | blocks |
+| 커스텀 계단의 모서리 | `minecraft:cornerable_stairs` 태그, 참나무 계단과 맞댐 | 참나무 계단과 같은 `minecraft:corner` 값이 나오고 모양도 이어짐 | blocks |
+| 뒤집은 계단 | `vertical_half` `top`에 `rotation` z 180, 참나무 계단을 아래에서 본 모양과 비교 | 모서리 본은 왼쪽과 오른쪽을 바꿔야 맞음. 동쪽과 서쪽의 y 회전도 서로 바꿔야 함 | blocks |
+| 같은 값의 `setProperty` | 200틱 동안 매 틱 같은 값, 대조는 매 틱 다른 값 | 같은 값이어도 `SetActorData`가 틱마다 하나씩 200개 나감. 다른 값도 틱마다 하나씩 나감. 값이 바뀔 때만 부르면 그만큼 줄어듦 | entities-and-components |
+| `collision_box`가 없는 몹 | 걷는 커스텀 엔티티, 서버 위치에 매 틱 파티클, 대조는 0.8x1 상자 | 기본 상자는 폭 0.6, 높이 1.8이고 위치 중앙에 있음. 걷는 동안 모델과 서버 위치가 어긋나 보이지 않음 | entities |
+| Ore UI 색 | 플레이 화면 캡처의 픽셀 | 주 버튼 `#3c8527`, 패널과 탭 `#48494a` | customizer-tool |
+| 오버월드 높이 | 형식 1.19.0, `min` -512, `max` 512, `void`, 실험 없음, 이미 만든 평지 월드에 추가 | `heightRange`가 `-512..512`. Y=-512와 511에 블록이 놓임. 기존 청크의 기반암과 잔디는 남고 3000블록 밖의 새 청크는 비어 있음 | world-and-dimensions |
+| `playMusic`의 `fade`와 `loop` | `fade` 4와 2, 0. 앞뒤 곡의 크기를 다르게 함 | 앞 곡이 그 시간 동안 일정하게 줄어 0이 된 뒤 새 곡이 처음부터 온전한 크기로 시작함. 겹치지 않음. 0이면 바로 바뀜. `loop` `true`이면 3초 곡이 12초 넘게 이어지고 `false`이면 한 번만 남 | sounds |
+| `minecraft:swing_sounds` | 커스텀 소리 이름, 아이템 형식 1.26.70과 1.21.130 | 1.26.70에서는 허공을 치면 `attack_miss`, 소를 때리면 `attack_hit`가 나고 블록을 치면 둘 다 나지 않음. 1.21.130은 `LevelSoundEvent` 목록에 없는 이름이라며 아이템을 거부함 | items |
+| 음반의 `max_distance` | `record.cat` 128, 대조는 값이 없는 `record.13` | 128이면 30, 64, 100, 124블록에서 20.7, 13.1, 5.7, 0.8로 줄고 140블록에서는 배경 수준. 값이 없으면 64블록에서 이미 들리지 않음 | sounds |
+| 음반의 `is3D` | `record.blocks`에 `false` | 300블록 떨어져도 좌우가 같고 크기도 그대로임 | sounds |
+| 공격 콤보 컨트롤러 | 0.6초 `hold_on_last_frame`과 1.6초 빈 애니메이션을 함께 재생. `query.any_animation_finished && v.attack_time > 0.0`이면 다음 단계, `query.all_animations_finished`이면 기본 | 멈춘 동안 다시 공격하면 다음 단계로, 1초를 넘기면 기본으로 돌아감 | animations-and-controllers |
+| 콤보와 누르고 있는 공격 버튼 | 같은 컨트롤러 | 블록을 캐는 동안에는 단계가 저절로 넘어감. 허공에서는 한 번만 휘둘러 첫 단계 뒤 기본으로 돌아감 | animations-and-controllers |
+| 활공 중 `v.tcos0` | 공식 1.26.70.3 `player.entity.json`에 `query.is_gliding`이면 0으로 만드는 식을 추가 | 다리의 흔들림이 없어짐. 원래 파일에서도 활공 중 흔들림은 화면에서 몇 픽셀뿐임. 팔의 대기 동작은 남음 | animations-and-controllers |
+| 창 변수가 없는 플레이어 파일 | 공식 1.26.70.3 파일에서 `melee_spear` 변수만 뺌 | 3인칭에서 사용해도 창 자세가 그대로임. 원래 파일은 비스듬히 들다가 사용하면 수평으로 겨눔. `variable.melee_spear_equipped` 오류가 이어짐 | entities-items-appendix |
+| 1.21.130.3 플레이어 파일 | 공식 샘플의 파일을 그대로 사용 | 3인칭에서 들고 있는 자세가 창 변수를 뺀 경우와 같고 1인칭에서는 창이 보이지 않음. 창 변수와 함께 `mainhand_map_or_photo`, `offhand_map_or_photo`, `two_handed_map` 오류가 남 | entities-items-appendix |

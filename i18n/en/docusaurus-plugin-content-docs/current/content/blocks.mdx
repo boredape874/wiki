@@ -352,7 +352,7 @@ Using `q.block_state('minecraft:block_face')` without the trait gives `making us
 }
 ```
 
-- `minecraft:corner_and_cardinal_direction` is used as an enabled state of `placement_direction`, with 4 directions x 5 corners (none, inner_left, outer_left, inner_right, outer_right) = 20 permutations, and adds a `minecraft:corner` state. For `blocks_to_corner_with` give a list of block IDs or `{"tags":"q.any_tag('mytag')"}`. There is no `minecraft:cornerable_block` tag, so use a custom tag or your own ID. Connecting with vanilla stairs needed the Beta APIs experiment in 26.0, and a non-connecting bug remained in 2026-04. The bug where corner became none next to an inner piece (MCPE-232019) was fixed in 26.10.
+- `minecraft:corner_and_cardinal_direction` is used as an enabled state of `placement_direction`, with 4 directions x 5 corners (none, inner_left, outer_left, inner_right, outer_right) = 20 permutations, and adds a `minecraft:corner` state. For `blocks_to_corner_with` give a list of block IDs or `{"tags":"q.any_tag('mytag')"}`. There is no `minecraft:cornerable_block` tag, so use a custom tag or your own ID. Connecting with vanilla stairs needed the Beta APIs experiment in 26.0, and a non-connecting bug remained in 2026-04. The bug where corner became none next to an inner piece (MCPE-232019) was fixed in 26.10. Custom stairs with the `minecraft:cornerable_stairs` tag joined oak stairs without experiments. When the top half uses `rotation` z 180, swap the left and right corner bones and the y rotations for east and west `{measured}`(Windows 1.26.71.1, 2026-12-16).
 - `minecraft:vertical_half` is a `placement_position` enabled state that decides top/bottom of a slab.
 
 ## 5. Multi-block

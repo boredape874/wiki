@@ -1,0 +1,14 @@
+{
+  "resource_pack_name": "cpk",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "cpk_palette": {
+      "textures": "textures/cpk/palette"
+    },
+    "cpk_diamond": {
+      "textures": "textures/cpk/diamond"
+    }
+  }
+}

@@ -352,7 +352,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
 }
 ```
 
-- `minecraft:corner_and_cardinal_direction`은 `placement_direction`의 enabled state로 쓰며 4방향 x 5코너(none, inner_left, outer_left, inner_right, outer_right) = 20 퍼뮤테이션이고 `minecraft:corner` 상태를 더한다. `blocks_to_corner_with`에는 블록 ID 목록이나 `{"tags":"q.any_tag('mytag')"}`를 준다. `minecraft:cornerable_block` 태그는 없으니 커스텀 태그나 자기 ID를 쓴다. 바닐라 계단과의 연결은 26.0에서 Beta APIs 실험이 필요했고 2026-04에도 미연결 버그가 남아 있었다. inner 조각 옆에서 corner가 none이 되던 버그(MCPE-232019)는 26.10에 수정됐다.
+- `minecraft:corner_and_cardinal_direction`은 `placement_direction`의 enabled state로 쓰며 4방향 x 5코너(none, inner_left, outer_left, inner_right, outer_right) = 20 퍼뮤테이션이고 `minecraft:corner` 상태를 더한다. `blocks_to_corner_with`에는 블록 ID 목록이나 `{"tags":"q.any_tag('mytag')"}`를 준다. `minecraft:cornerable_block` 태그는 없으니 커스텀 태그나 자기 ID를 쓴다. 바닐라 계단과의 연결은 26.0에서 Beta APIs 실험이 필요했고 2026-04에도 미연결 버그가 남아 있었다. inner 조각 옆에서 corner가 none이 되던 버그(MCPE-232019)는 26.10에 수정됐다. `minecraft:cornerable_stairs` 태그를 붙인 커스텀 계단은 실험 없이 참나무 계단과 이어졌다. 위쪽 절반을 `rotation` z 180으로 만들면 모서리 본의 왼쪽과 오른쪽, 동쪽과 서쪽의 y 회전을 서로 바꿔야 한다 `{실측}`(Windows 1.26.71.1, 2026-12-16).
 - `minecraft:vertical_half`는 `placement_position` enabled state로 반블록 위/아래를 정한다.
 
 ## 5. 멀티블록

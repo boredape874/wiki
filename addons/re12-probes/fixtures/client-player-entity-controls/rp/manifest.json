@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client player entity controls",
+    "description": "Attack combo, gliding limbs, and spear variables",
+    "uuid": "7d41e0a6-3b92-4c58-8f1d-60a9b2c4e7f1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7d41e0a6-3b92-4c58-8f1d-60a9b2c4e7f2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

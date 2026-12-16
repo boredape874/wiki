@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cpk:walker",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cpk/palette"
+      },
+      "geometry": {
+        "default": "geometry.cpk.bars"
+      },
+      "render_controllers": [
+        "controller.render.cpk"
+      ]
+    }
+  }
+}

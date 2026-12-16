@@ -1,0 +1,16 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:item": {
+    "description": {
+      "identifier": "csc:swing"
+    },
+    "components": {
+      "minecraft:icon": "stick",
+      "minecraft:swing_sounds": {
+        "attack_miss": "csc.miss",
+        "attack_hit": "csc.hit",
+        "attack_critical_hit": "csc.critical"
+      }
+    }
+  }
+}
