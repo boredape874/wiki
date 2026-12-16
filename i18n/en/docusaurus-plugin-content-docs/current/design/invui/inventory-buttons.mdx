@@ -63,7 +63,7 @@ The body is a zigzag varint left tab, varint right tab, byte filter, varint layo
 | Server that handles packets itself | Reads the number directly, so the limit of 4 does not apply | The client sent values up to 200000000 unchanged `{measured}`. Receiving them in a custom server was not tested `{unverified}` |
 
 - The limit of 4 comes from the length of the varint that holds the number. A 32-bit value takes 1 to 5 bytes, and vanilla tabs use 1 byte, which leaves the four lengths from 2 to 5. Using the order of several packets or mixing in layout values to get more was not tested. `{unverified}`
-- All three environments need the same resource pack UI. The measurements cover the player inventory. In a small chest this packet was not sent.
+- All three environments need the same resource pack UI. The measurements cover the player inventory. In a small chest, a large chest and a chest minecart this packet was not sent.
 - A modified client can send any number. Treat it as a request, like a form response, and check balance, permission, distance and cooldown on the server.
 
 ### Telling buttons apart by size in a BDS script
@@ -100,14 +100,16 @@ beforeEvents.packetReceive.subscribe(
 
 ## Measurements
 
-Windows 1.26.71.1, Desktop profile, local world, 480x270 GUI, injected mouse input. Before each press the control tree was read to see whether the pointer was on the target button.
+Windows 1.26.71.1, local world, 480x270 GUI, injected mouse input. Pocket was measured on the same PC by changing only the UI profile. Before each press the control tree was read to see whether the pointer was on the target button.
 
 | Condition | Presses | Number matched | Pointer off target | No packet | Other number | Item packets |
 |---|---|---|---|---|---|---|
-| Creative | 60 | 57 | 3 | 0 | 0 | 0 |
-| Survival, recipe book open | 60 | 59 | 0 | 1 | 0 | 0 |
+| Desktop, creative | 60 | 57 | 3 | 0 | 0 | 0 |
+| Desktop, survival, recipe book open | 60 | 59 | 0 | 1 | 0 | 0 |
+| Pocket, creative | 60 | 57 | 1 | 2 | 0 | 0 |
+| Pocket, survival | 60 | 59 | 0 | 1 | 0 | 0 |
 
-Pressing the vanilla layout buttons 60 times with the same tool also lost 2 packets. Enter with the pointer on a button sent the same number (1 try). The raw rows are in `addons/inventory-buttons/results/presses-1-26-71-1.csv`. Touch, gamepad and the Pocket profile were not measured. `{unverified}`
+Pressing the vanilla layout buttons 60 times with the same tool also lost 2 packets. Enter with the pointer on a button sent the same number (1 try). The raw rows are in `addons/inventory-buttons/results/presses-1-26-71-1.csv` and `presses-pocket-1-26-71-1.csv`. On the Pocket screen the buttons of the test pack cover some of the vanilla tabs on the left, so move them before real use. Touch and gamepad input were not measured. `{unverified}`
 
 ## Approaches that were not used
 
@@ -115,7 +117,7 @@ Pressing the vanilla layout buttons 60 times with the same tool also lost 2 pack
 |---|---|
 | Mapping 54 button IDs one by one | In the survival inventory `layout_increment`, `layout_decrement`, `left_panel_tab_increment`, `left_panel_tab_decrement` and `shift_pane_focus` sent packet 307, the last one only from layout 1. Jump, sneak, hotbar and emote IDs showed no packet 307 and no script event. `try_menu_exit`, `player_profile_card` and `interactwithtoast` were not checked individually |
 | Sending `layout_increment` 2 to 20 times per button and counting | The counts were exact, but the global mappings depend on hover, so a press right after a pointer move sent the count of the previous button |
-| Small chest screen | Pressing each button ID and each tab or layout toggle once showed no packet (1 run). Large chests and entity inventories were not measured. Buttons inside a chest use [slot presses](./menu-press-probes.mdx) |
+| Chest screens | The 54 button IDs and the tab and layout toggles were pressed one by one. A small chest (1 run), a large chest (3 runs) and a chest minecart (3 runs) showed no inventory, container or interaction packet. One more run in the large chest without a packet filter showed no packet that followed the presses. With the same capture, pressing a real slot sent `ItemStackRequest` (4 presses). Horse and donkey screens were not measured. Buttons inside a chest use [slot presses](./menu-press-probes.mdx) |
 | Several global mappings on a chest slot | Two `container_take_all_place_all` gave one request, and two or three `slot_1` gave none. Pressing a panel outside the window with an item on the cursor dropped the item |
 | Several mappings on one control | Only the first one ran |
 
