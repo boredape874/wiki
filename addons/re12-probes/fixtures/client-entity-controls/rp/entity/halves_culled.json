@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:halves_culled",
+      "materials": {
+        "default": "cec_culled"
+      },
+      "textures": {
+        "default": "textures/cec/halves"
+      },
+      "geometry": {
+        "default": "geometry.cec.halves_culled"
+      },
+      "render_controllers": [
+        "controller.render.cec_halves_culled"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

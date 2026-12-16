@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:halves",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/halves"
+      },
+      "geometry": {
+        "default": "geometry.cec.halves"
+      },
+      "render_controllers": [
+        "controller.render.cec_halves"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

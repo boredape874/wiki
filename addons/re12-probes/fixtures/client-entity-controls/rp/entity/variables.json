@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:variables",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/red"
+      },
+      "geometry": {
+        "default": "geometry.cec.variables"
+      },
+      "render_controllers": [
+        "controller.render.cec_variables"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      },
+      "animations": {
+        "pose": "animation.cec.variables.pose",
+        "none": "animation.cec.variables.none"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      }
+    }
+  }
+}

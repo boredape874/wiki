@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:mask",
+      "materials": {
+        "default": "cec_mask"
+      },
+      "textures": {
+        "default": "textures/cec/red"
+      },
+      "geometry": {
+        "default": "geometry.cec.mask"
+      },
+      "render_controllers": [
+        "controller.render.cec_mask"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

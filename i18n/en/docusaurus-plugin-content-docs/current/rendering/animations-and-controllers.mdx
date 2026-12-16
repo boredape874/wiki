@@ -99,6 +99,7 @@ A BP controller puts slash commands (`/say hi`), entity events (`@s wiki:transfo
 ## Holding the last frame and flicker
 
 - hold-on-last-frame is unstable. There is a report that making the last keyframe of every bone linear works, and `loop: "hold_on_last_frame"` keeps the last pose.
+- Without `stopExpression` in `entity.playAnimation`, a `loop` animation without a length and a 1-second `hold_on_last_frame` were back in the original pose about 5 seconds later. With `stopExpression: "0"` the pose stayed. A `hold_on_last_frame` with `animation_length` 1000000 stayed for 17 seconds even without it `{measured}` ([measurement record](../design/content-rendering-claims.mdx#16-on-screen-controls-for-entity-materials-and-animations), 2026-12-16 Windows 1.26.71.1).
 - If a loop animation pops to the default pose at the end, make the first and last keyframes equal (the bone must return to the starting pose) and make the last keyframe linear, not smooth.
 - If there is a gap between states, the same flicker occurs in controller transitions, so check that the idle end pose and the attack end pose are the same.
 - With no keyframe at the last timestamp, the entity vanished during a lying-down loop. Add the same keyframe at `animation_length`.

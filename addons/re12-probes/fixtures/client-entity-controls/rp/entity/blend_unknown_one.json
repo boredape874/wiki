@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:blend_unknown_one",
+      "materials": {
+        "default": "cec_unknown_one"
+      },
+      "textures": {
+        "default": "textures/cec/bands"
+      },
+      "geometry": {
+        "default": "geometry.cec.blend_unknown_one"
+      },
+      "render_controllers": [
+        "controller.render.cec_blend_unknown_one"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

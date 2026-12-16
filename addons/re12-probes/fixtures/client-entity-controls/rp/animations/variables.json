@@ -1,0 +1,36 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cec.variables.pose": {
+      "loop": true,
+      "bones": {
+        "left": {
+          "rotation": [
+            0,
+            0,
+            "v.rx ?? 0"
+          ]
+        },
+        "right": {
+          "rotation": [
+            0,
+            0,
+            "v.uhead.xrot"
+          ]
+        }
+      }
+    },
+    "animation.cec.variables.none": {
+      "animation_length": 0.1,
+      "bones": {
+        "left": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

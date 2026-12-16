@@ -1,0 +1,23 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cec.offscreen_off.emit": {
+      "loop": true,
+      "animation_length": 1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "dot",
+            "locator": "front",
+            "pre_effect_script": "v.got = 0;"
+          },
+          {
+            "effect": "dot",
+            "locator": "back",
+            "pre_effect_script": "v.got = 0;"
+          }
+        ]
+      }
+    }
+  }
+}

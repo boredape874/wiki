@@ -250,3 +250,50 @@ sources:
 | `emitter_transform_*`의 앞뒤 | `xy`, `xz`, `yz`를 `particles_alpha`, `particles_opaque`, `particles_blend`로 한 줄씩 띄우고 네 방향에서 봄 | `xz`는 바닥과 나란함. `particles_alpha`와 `particles_opaque`의 `xy`는 +z 쪽에서만, `yz`는 +x 쪽에서만 보임. `particles_blend`는 양쪽에서 보임. `particles_alpha` 여섯 장으로 만든 정육면체는 어느 쪽에서 봐도 면이 빠짐 | particles |
 | 중심이 화면 밖인 긴 빌보드 | `lookat_y`, 크기 `[0.5, 32]`, 중심이 화면 아래로 벗어나게 위를 봄 | 위쪽이 잘리지 않고 그려짐 | particles |
 | 변수 없이 `/particle` | `v.mv.direction_x`를 읽는 파티클 | `unable to find member variable`과 `unhandled request` 오류가 남고, 파티클은 다른 색과 크기로 그려짐 | particles |
+
+## 16. 엔티티 머티리얼과 애니메이션의 화면 대조
+
+2026-12-16, Windows 1.26.71.1, 안정 `@minecraft/server` 2.12.0, 실험 토글 없는 평지 월드 한 곳이다. 그래픽 모드는 기본값(`graphics_mode` 1)이었고, 캡처를 눈으로 읽었다. 팩은 `addons/re12-probes/fixtures/client-entity-controls`에 있고 장면은 `/scriptevent cec:<장면>`으로 띄운다. `graphics_mode` 2로 바꾼 화면도 기본 모드와 다른 점이 보이지 않아 Vibrant Visuals의 근거로 쓰지 않는다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 동작하는 블렌드 쌍 | 검정, 흰색, 회색, 반투명 빨강 띠를 파랑과 흰 줄무늬 벽 앞에 놓음. 엔티티와 파티클에 각각 14쌍 | `SourceAlpha`/`OneMinusSrcAlpha`, `One`/`One`, `DestColor`/`Zero`, `OneMinusDestColor`/`OneMinusSrcColor`, `DestColor`/`SourceColor`, `SourceAlpha`/`One`, `One`/`OneMinusSrcAlpha`는 섞이고 `One`/`Zero`는 불투명. `Zero`/`SourceColor`, `DestColor`/`One`, `Zero`/`One`은 섞이지 않고 불투명하게 그려짐 | materials-and-shaders |
+| 없는 블렌드 계수 이름 | `OneMinusDestAlpha`와 `NoSuchFactor`를 `Zero`와, `NoSuchFactor`를 `One`과 짝지음 | `Zero` 짝은 둘 다 `DestColor`/`Zero`(곱하기)와 같은 화면. `One` 짝은 `DestColor`/`One`처럼 불투명. 콘텐츠 로그에 계수 이름 오류 없음 | materials-and-shaders |
+| `alphaSrc`, `alphaDst` | 알파 블렌드에 `One`/`One`, `Zero`/`Zero` | 둘 다 지정하지 않은 것과 같은 화면 | materials-and-shaders |
+| 커스텀 파티클 머티리얼 | `materials/particles.material`에 `particles_blend`를 상속한 이름 | 그려짐. `One`/`One`은 검은 띠가 안 보이고, `DestColor`/`Zero`는 흰 띠가 안 보이며 뒤가 어두워짐 | materials-and-shaders |
+| 스텐실 외곽선 | 본체 `Always`/`Replace`, 2픽셀 큰 껍질 `NotEqual`/`Keep`, `stencilRef` 1, 2, 32. 대조는 스텐실 없는 껍질 | 셋 다 본체 안쪽에는 껍질이 없고 테두리만 보임. 대조는 껍질이 본체를 덮음 | materials-and-shaders |
+| `DisableColorWrite`만 더한 `entity` | 마스크 상자 뒤에 빨강 상자와 벽 | 빨강 상자가 마스크 모양으로 사라지고 벽과 땅은 보임. 마스크를 먼저 소환한 것과 나중에 소환한 것이 같았음. 그려지는 순서 자체는 재지 않음 | materials-and-shaders |
+| 두께 0인 면 하나 | `up` 면만 있는 큐브, `entity_alphatest`. 대조는 `-states` `DisableCulling` | 위와 아래 양쪽에서 보임. 대조는 아래에서 안 보임 | models-and-geometry |
+| 같은 평면의 두 면 | `north` 빨강, `south` 파랑, `entity_alphatest`. 대조는 `-states` `DisableCulling` | 정지 화면 세 장에서 깜빡임이 없고 양쪽 모두 빨강. 대조는 면마다 자기 색 | models-and-geometry |
+| 위 면과 아래 면의 UV 방향 | 여섯 면에 같은 화살표 그림과 같은 `uv`, `uv_size` | 위 면은 그림 아래쪽이, 아래 면은 그림 위쪽이 북쪽 모서리에 닿음. 북쪽 면의 화살표가 위아래 면으로 이어지는 방향 | models-and-geometry |
+| 부모 크기와 자식 회전 | 부모 본 `scale` `[2.5, 1, 1]`, 자식 본 Y 45도 | 자식 상자가 비스듬한 평행사변형으로 그려짐. 부모 크기가 1인 대조는 정사각형 | animations-and-controllers |
+| `uv_anim` | `offset` 0.5, `scale` 0.25. `USE_UV_ANIM`을 더한 머티리얼과 `entity_alphatest` | 정의한 쪽만 텍스처 범위가 바뀜 | render-controllers |
+| `visible_bounds` | 16블록 막대, `1x1`과 `40x40`. 원점이 화면 밖으로 나가게 위를 봄 | `1x1`은 막대 전체가 사라지고 `40x40`은 남음 | models-and-geometry |
+| `playAnimation` 컨트롤러 이름 | 왼쪽과 오른쪽 상자를 올리는 애니메이션 둘을 약 4초 사이로 재생. 다른 이름, 같은 이름, 생략 | 다른 이름은 둘 다 올라감. 같은 이름과 생략은 뒤의 것만 남음 | animations-and-controllers |
+| `playAnimation` 기본 종료식 | 길이 없는 `loop` 애니메이션, 1초 `hold_on_last_frame`, 1초 한 번 재생. 종료식 생략과 `"0"` | 약 5초 뒤 생략한 셋은 모두 원래 자세. `"0"`은 앞의 둘이 올라간 채 남고 한 번 재생은 원래 자세 | animations-and-controllers |
+| 아주 긴 `animation_length` | 1000000과 `hold_on_last_frame`, `playAnimation` 한 번 | 약 17초 뒤에도 올라간 채 남음 | animations-and-controllers |
+| 소환 직후의 `playAnimation` | 소환하고 0, 1, 2, 5, 20틱 뒤 | 같은 틱(0)은 반영되지 않고 나머지는 반영됨. 로컬 월드 한 번의 결과 | animations-and-controllers |
+| 종료식으로 변수 넣기 | `stopExpression` `"v.rx = 45;"`, `"v.uhead.xrot = 45;"`. 본 회전이 `v.rx ?? 0`, `v.uhead.xrot`을 읽음 | 해당 본이 각각 기울고 변수를 넣지 않은 엔티티는 그대로. 값이 없는 `v.uhead.xrot`은 로그에 `unable to find member variable`을 남기고, `v.rx`만 넣은 엔티티에서는 이 본도 기울어 값을 믿을 수 없었음 | animations-and-controllers |
+| 구조체 변수와 `??` | `v.uhead.xrot ?? 0` | 로그 `found left-hand-side of ?? expression that isn't a direct-variable reference`. 그 애니메이션은 적용되지 않고 `can't find animation pose`가 남음 | molang |
+| `q.delta_time`, `q.anim_time` | `pre_animation`에서 `q.delta_time`을 더한 값과 `q.anim_time`을 `q.life_time`과 나란히 놓음. 하나는 화면 밖에서 소환해 8초 뒤에 봄 | 세 값이 같은 높이. `q.delta_time`은 초이고, `q.anim_time`은 화면에 들어온 때부터 다시 세지 않음 | animations-and-controllers |
+| 키프레임 값의 속성 식 | 8초 회전의 끝 키프레임이 `q.property('cec:p')`. 시작 전에 90으로 바꾼 것과 4초에 바꾼 것 | 앞은 90도에서 끝남. 뒤는 바꾼 순간 앞과 같은 각도로 튀고 이어서 움직임 | animations-and-controllers |
+| `pre_effect_script`의 속성 | `particle_effects`의 `pre_effect_script`가 `client_sync` 속성을 읽어 파티클 색으로 | 속성 0은 빨강, 16은 초록 | particles |
+| `client_sync` `false` | 막대 높이를 그 속성으로 | 막대가 움직이지 않음. 로그 `query.property: property does not exist, consider using query.has_property.` | entities |
+| 정수 속성 하나에 18비트 | 범위 0~262143, 값 262143, 174763, 131073. 본 18개가 비트 하나씩 읽음 | 세 값 모두 비트가 맞음 | entities |
+| `should_update_bones_and_effects_offscreen` | 원점은 화면 밖, 파티클 로케이터는 화면 안. `true`와 `false` | `true`만 파티클이 나옴. 원점이 화면 안이면 둘 다 나옴 | entities |
+| `runtime_identifier` | `minecraft:armor_stand`에 `playAnimation`, `minecraft:ender_crystal`은 리소스 팩 정의 없음 | 앞은 애니메이션 컨트롤러 없이 재생됨. 뒤는 아무것도 그려지지 않음 | entities |
+
+## 17. 카메라, 입력 권한, 안개, 누르는 아이템
+
+2026-12-16, 위 16절과 같은 게임, 월드, 그래픽 모드다. 팩은 `addons/re12-probes/fixtures/client-player-controls`에 있고 장면은 `/scriptevent cpl:<장면>`으로 띄운다. 마우스와 키 입력은 자동 조작 도구로 넣었다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 자유 카메라 중 `getRotation` | `minecraft:free`, 마우스를 같은 양만큼 두 번 움직임 | 0도에서 52.0도, 103.9도로 바뀜. 화면은 그대로 | world-and-dimensions |
+| `InputPermissionCategory.Camera` 끔 | 같은 카메라, 마우스 이동 | 회전이 바뀌지 않음. `camera.clear()` 뒤에도 권한은 `false`이고 마우스로 시점이 돌지 않음 | entities-and-components |
+| `setFov`의 `easeOptions` | `fov` 30, `easeTime` 4, `Linear`, 8초에 `clear()` | 벽이 서서히 커지고 `clear()` 뒤 원래 시야로 돌아옴 | world-and-dimensions |
+| 애니메이션 `timeline`의 `/camera` | BP 애니메이션 3.0초에 `/camera @a set minecraft:free`와 `/scriptevent`, 6.0초에 `/camera @a clear` | 소환하고 60틱 뒤 실행되어 시점이 바뀌고, 그 뒤 원래 시점으로 돌아옴 | world-and-dimensions |
+| 이동 권한을 끈 상태의 점프 버튼 | `Movement`, `Jump` 끔. 점프 키를 누르고 뗌 | `getButtonState`가 누르는 동안 `Pressed`, 떼면 아님. 높이는 그대로 | events |
+| `use_duration`이 긴 아이템 | `minecraft:use_modifiers` `use_duration` 3600, `use_animation` `bow`. 오른쪽 버튼을 약 2초 누름 | 누를 때 같은 틱에 `itemUse`, `itemStartUse`(`useDuration` 72000). 뗄 때 같은 틱에 `itemReleaseUse`, `itemStopUse`(`useDuration`은 지난 틱만큼 줄어 71957, 71959) | events |
+| 물 안개 | `water` `fog_start` 200, `fog_end` 400, `fixed`. 물을 채운 유리 수조 안에서 `fog push` 전후 | 전에는 10블록 앞 기둥도 안 보이고, 뒤에는 49블록 앞 끝까지 보임 | fog-and-sky |
+| `fog push`와 재접속 | `air` 4, 12, 빨강, `fixed`를 넣고 월드를 나갔다가 다시 들어감 | 넣은 직후에는 하늘부터 바뀌고 몇 초에 걸쳐 짙어짐. 다시 들어가도 남아 있음 | fog-and-sky |

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:synced",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/blue"
+      },
+      "geometry": {
+        "default": "geometry.cec.synced"
+      },
+      "render_controllers": [
+        "controller.render.cec_synced"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      },
+      "animations": {
+        "emit": "animation.cec.synced.emit",
+        "pose": "animation.cec.synced.pose"
+      },
+      "scripts": {
+        "animate": [
+          "emit",
+          "pose"
+        ]
+      }
+    }
+  }
+}

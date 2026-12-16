@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client entity controls BP",
+    "uuid": "5c1c4b52-7c0e-4f0f-9a55-1f3f6f3b1d01",
+    "description": "Entity materials, shapes, animations, and properties",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5c1c4b52-7c0e-4f0f-9a55-1f3f6f3b1d02",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "5c1c4b52-7c0e-4f0f-9a55-1f3f6f3b1d03",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    },
+    {
+      "uuid": "5c1c4b52-7c0e-4f0f-9a55-1f3f6f3b1d04",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

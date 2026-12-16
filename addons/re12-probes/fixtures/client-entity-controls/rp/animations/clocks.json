@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cec.clocks.pose": {
+      "loop": true,
+      "bones": {
+        "life": {
+          "position": [
+            0,
+            "q.life_time * 4",
+            0
+          ]
+        },
+        "delta": {
+          "position": [
+            0,
+            "v.acc * 4",
+            0
+          ]
+        },
+        "anim": {
+          "position": [
+            0,
+            "v.seen * 4",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

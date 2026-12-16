@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:clocks",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/blue"
+      },
+      "geometry": {
+        "default": "geometry.cec.clocks"
+      },
+      "render_controllers": [
+        "controller.render.cec_clocks"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      },
+      "animations": {
+        "pose": "animation.cec.clocks.pose"
+      },
+      "scripts": {
+        "initialize": [
+          "v.acc = 0;",
+          "v.seen = 0;"
+        ],
+        "animate": [
+          "pose"
+        ],
+        "pre_animation": [
+          "v.acc = v.acc + q.delta_time;",
+          "v.seen = q.anim_time;"
+        ]
+      }
+    }
+  }
+}

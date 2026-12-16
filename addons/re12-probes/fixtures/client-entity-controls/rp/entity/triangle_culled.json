@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:triangle_culled",
+      "materials": {
+        "default": "cec_culled"
+      },
+      "textures": {
+        "default": "textures/cec/triangle"
+      },
+      "geometry": {
+        "default": "geometry.cec.triangle_culled"
+      },
+      "render_controllers": [
+        "controller.render.cec_triangle_culled"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

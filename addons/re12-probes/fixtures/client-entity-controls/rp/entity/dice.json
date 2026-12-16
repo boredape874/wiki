@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:dice",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/green"
+      },
+      "geometry": {
+        "default": "geometry.cec.dice"
+      },
+      "render_controllers": [
+        "controller.render.cec_dice"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      },
+      "animations": {
+        "roll": "animation.cec.dice.roll"
+      }
+    }
+  }
+}

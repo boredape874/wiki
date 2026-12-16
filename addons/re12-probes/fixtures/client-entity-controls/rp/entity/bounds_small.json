@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cec:bounds_small",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cec/red"
+      },
+      "geometry": {
+        "default": "geometry.cec.bounds_small"
+      },
+      "render_controllers": [
+        "controller.render.cec_bounds_small"
+      ],
+      "particle_effects": {
+        "dot": "cec:dot"
+      }
+    }
+  }
+}

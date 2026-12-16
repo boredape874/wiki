@@ -1,0 +1,190 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-entity-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "One flat test world without experiments, entered several times",
+  "evidence": "Visual readings of game window captures and content log lines. No bulk pixel comparison was made.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "blend",
+      "observed": {
+        "blended": [
+          "alpha",
+          "add",
+          "multiply",
+          "exclude",
+          "multiply_twice",
+          "add_alpha",
+          "premultiplied"
+        ],
+        "opaque": [
+          "opaque",
+          "zero_source_color",
+          "dest_color_one",
+          "zero_one",
+          "unknown_one"
+        ],
+        "same as multiply": [
+          "dest_alpha_zero",
+          "unknown_zero"
+        ],
+        "same as alpha": [
+          "alpha_one_one",
+          "alpha_zero_zero"
+        ],
+        "log": "no line about a blend factor"
+      }
+    },
+    {
+      "scene": "particles",
+      "observed": {
+        "blended": [
+          "alpha",
+          "add",
+          "multiply",
+          "exclude",
+          "multiply_twice",
+          "add_alpha",
+          "premultiplied"
+        ],
+        "opaque": [
+          "opaque",
+          "zero_source_color",
+          "dest_color_one",
+          "zero_one",
+          "unknown_one"
+        ],
+        "same as multiply": [
+          "dest_alpha_zero",
+          "unknown_zero"
+        ]
+      }
+    },
+    {
+      "scene": "outlines",
+      "observed": {
+        "outlined_none": "shell covers the body",
+        "outlined_1, outlined_2, outlined_32": "only the rim of the shell is visible"
+      }
+    },
+    {
+      "scene": "mask",
+      "observed": {
+        "box behind the mask": "hidden in the mask shape",
+        "wall and ground": "visible",
+        "spawn order": "no difference"
+      }
+    },
+    {
+      "scene": "faces",
+      "observed": {
+        "triangle": "visible from above and below",
+        "triangle_culled": "not visible from below",
+        "arrows": "picture bottom of up and picture top of down touch the north edge"
+      }
+    },
+    {
+      "scene": "overlap",
+      "observed": {
+        "halves": "red from both sides, no flicker in three captures",
+        "halves_culled": "each side shows its own color"
+      }
+    },
+    {
+      "scene": "shear",
+      "observed": {
+        "turned": "square",
+        "sheared": "slanted parallelogram"
+      }
+    },
+    {
+      "scene": "scroll",
+      "observed": {
+        "uv_defined": "texture range changed",
+        "uv_undefined": "unchanged"
+      }
+    },
+    {
+      "scene": "bounds",
+      "observed": {
+        "bounds_small": "not visible with the origin off screen",
+        "bounds_large": "visible"
+      }
+    },
+    {
+      "scene": "controllers",
+      "observed": {
+        "different": "both raised",
+        "same": "only the later one raised",
+        "omitted": "only the later one raised"
+      }
+    },
+    {
+      "scene": "endings",
+      "observed": {
+        "default": "timeless, once, hold all in the original pose",
+        "0": "timeless and hold raised, once in the original pose",
+        "long": "raised after about 17 seconds"
+      }
+    },
+    {
+      "scene": "early",
+      "observed": {
+        "0 ticks": "not applied",
+        "1, 2, 5, 20 ticks": "applied"
+      }
+    },
+    {
+      "scene": "runtime",
+      "observed": {
+        "stand": "animation applied",
+        "crystal": "nothing drawn"
+      }
+    },
+    {
+      "scene": "variables",
+      "observed": {
+        "v.rx": "bone tilted",
+        "v.uhead.xrot": "bone tilted",
+        "no variable": "upright",
+        "v.uhead.xrot unset beside v.rx": "tilted, log unable to find member variable"
+      }
+    },
+    {
+      "scene": "clocks",
+      "observed": {
+        "delta sum, anim_time, life_time": "level, also for an entity first seen after 8 seconds"
+      }
+    },
+    {
+      "scene": "dice",
+      "observed": {
+        "before": "ends at 90 degrees",
+        "during": "jumps to the angle of the control"
+      }
+    },
+    {
+      "scene": "properties",
+      "observed": {
+        "pre_effect_script": "red at 0, green at 16",
+        "unsynced": "bar does not move, log property does not exist",
+        "bits": "262143, 174763, 131073 match"
+      }
+    },
+    {
+      "scene": "offscreen",
+      "observed": {
+        "true": "particles with the origin off screen",
+        "false": "no particles with the origin off screen"
+      }
+    }
+  ],
+  "unmeasured": [
+    "Vibrant Visuals: graphics_mode 2 showed no visible difference, with or without the pbr capability in the pack",
+    "Draw order of the mask",
+    "The 32 property limit",
+    "Players who start tracking the entity later"
+  ]
+}

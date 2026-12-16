@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "cpl:hold"
+    },
+    "components": {
+      "minecraft:icon": "stick",
+      "minecraft:use_animation": "bow",
+      "minecraft:use_modifiers": {
+        "use_duration": 3600,
+        "movement_modifier": 1
+      }
+    }
+  }
+}

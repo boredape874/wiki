@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cec.unsynced.pose": {
+      "loop": true,
+      "bones": {
+        "bar": {
+          "position": [
+            0,
+            "q.property('cec:u')",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

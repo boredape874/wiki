@@ -1,0 +1,97 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-player-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "One flat test world without experiments, entered several times",
+  "evidence": "Script log values, with visual readings of game window captures for the camera and fog. Input came from an automation tool.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "free",
+      "observed": {
+        "yaw": [
+          0,
+          52.0,
+          103.9
+        ],
+        "pitch": [
+          -9.2,
+          1.2,
+          11.6
+        ]
+      }
+    },
+    {
+      "scene": "locked",
+      "observed": {
+        "yaw during and after": 0,
+        "pitch during and after": -9.2,
+        "camera permission after clear": false
+      }
+    },
+    {
+      "scene": "fov",
+      "observed": {
+        "easing": "gradual over the captures",
+        "clear": "original view"
+      }
+    },
+    {
+      "scene": "timeline",
+      "observed": {
+        "ticks from spawn to 3.0 seconds": 60,
+        "view": "changed, then back"
+      }
+    },
+    {
+      "scene": "jump",
+      "observed": {
+        "key held": "Pressed",
+        "key released": "not Pressed",
+        "height": -60.0
+      }
+    },
+    {
+      "scene": "hold",
+      "observed": {
+        "order": [
+          "itemUse",
+          "itemStartUse",
+          "itemReleaseUse",
+          "itemStopUse"
+        ],
+        "useDuration at start": 72000,
+        "runs": [
+          {
+            "ticks held": 43,
+            "useDuration at stop": 71957
+          },
+          {
+            "ticks held": 41,
+            "useDuration at stop": 71959
+          }
+        ]
+      }
+    },
+    {
+      "scene": "tank",
+      "observed": {
+        "before push": "pillar at 10 blocks not visible",
+        "after push": "far end at 49 blocks visible"
+      }
+    },
+    {
+      "scene": "fog",
+      "observed": {
+        "after about 4 seconds": "sky red, wall at 10 blocks not tinted",
+        "after about 10 seconds": "wall tinted red",
+        "after rejoining": "still red"
+      }
+    }
+  ],
+  "unmeasured": [
+    "Other input devices",
+    "Players other than the local one"
+  ]
+}
