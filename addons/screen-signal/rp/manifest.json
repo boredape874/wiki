@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]screen-signal-rp_v1.0.0",
+    "description": "v1.0.0 - Adds one button per engine button ID to the player inventory and chest screens.",
+    "uuid": "43a79c2a-63f3-43c3-95ae-c33d0e72af8b",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    { "type": "resources", "uuid": "8e763cb3-5d3c-4da8-8248-a0e2c424354a", "version": [1, 0, 0] }
+  ]
+}
