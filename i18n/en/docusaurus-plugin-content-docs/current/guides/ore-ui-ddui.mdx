@@ -154,7 +154,7 @@ Script DDUI (`CustomForm`)
 - `toggle` takes an `ObservableBoolean`, `slider` and `dropdown` take an `ObservableNumber`, and `textField` takes an `ObservableString` (vanilla metadata `server-ui-bindings` 2.1.0).
 - Pass the observable itself for updates. `obs.getData() + "..."` is evaluated only once. A label observable must be a string.
 - Do not `setData` the same observable inside its own `subscribe`. If needed, wrap it in `system.run` `{community confirmed}`.
-- Elements cannot be added after showing. Create elements that appear later in advance and give `visible` an `ObservableBoolean`. `visible: false` still takes layout space.
+- Elements cannot be added after showing. Create elements that appear later in advance and give `visible` an `ObservableBoolean`. A label whose `visible` is `false` leaves no space: the elements below move up and the window size changes. To keep the space, change the text to a space. On Windows 1.26.71.1 at 1920x1080 the distance between the labels above and below dropped from 64px to 32px when the middle label was hidden and stayed 64px when its text became a single space (3 runs). To keep the height of a two-line label, match the number of lines, as in `' \n '` `{measured}`.
 - Observables are not tied to a form. Giving the same observable to several players' forms makes the values change together, so make them per player.
 - A player has one form at a time. To open another `CustomForm` right after closing one, defer it by at least 1 tick.
 - `§` color codes work only in `label`, `header` and the title. They do not work in button, toggle or dropdown text `{community confirmed}`.

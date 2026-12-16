@@ -156,12 +156,12 @@
         "code"
       ],
       "ko": {
-        "text": "막대 이미지에 `clip_direction`을 주고 `#clip_ratio`(잘라낼 비율, 0~1)를 바인딩한다. 소수가 필요하므로 정수 값은 `(#v * .01)`처럼 점으로 시작하는 실수 리터럴을 곱해 0~1로 만든다(EXP-18). `(#v / 100)`은 두 정수의 나눗셈이라 0쪽으로 잘린 정수다.",
-        "sources": "VN, BC-facts, BC-S14, BA 3.2, NB-571, NB-736 (Windows 1.26.70.3), 실측(`.01`을 곱한 막대만): jui70-kg1 (Windows 1.26.70.3, 2026-12-12)"
+        "text": "막대 이미지에 `clip_direction`을 주고 `#clip_ratio`(잘라낼 비율, 0~1)를 바인딩한다. 소수가 필요하므로 정수 값은 `(#v * .01)`처럼 점으로 시작하는 실수 리터럴을 곱해 0~1로 만든다(EXP-18). `(#v / 100)`은 두 정수의 나눗셈이라 0쪽으로 잘린 정수다. 텍스처와 컨트롤의 가로세로 비율이 다르면 `keep_ratio: false`도 준다. Windows 1.26.71.1에서 2x2 텍스처를 늘린 100x5 막대는 이 값이 없을 때 `#clip_ratio`가 0이 되는 순간 가운데의 5x5 조각으로 줄었고, `keep_ratio: false`를 주면 100 폭을 다 채웠다(3회).",
+        "sources": "VN, BC-facts, BC-S14, BA 3.2, NB-571, NB-736 (Windows 1.26.70.3), 실측(`.01`을 곱한 막대만): jui70-kg1 (Windows 1.26.70.3, 2026-12-12), 실측(`keep_ratio`): Windows 1.26.71.1, 2026-12-17"
       },
       "en": {
-        "text": "Give the bar image `clip_direction` and bind `#clip_ratio` (the ratio to cut off, 0~1). A decimal is needed, so turn an integer value into 0~1 by multiplying by a real literal that starts with a dot, as in `(#v * .01)` (EXP-18). `(#v / 100)` divides two integers, so it is an integer truncated toward 0.",
-        "sources": "VN, BC-facts, BC-S14, BA 3.2, NB-571, NB-736 (Windows 1.26.70.3), measured (bars multiplied by `.01` only): jui70-kg1 (Windows 1.26.70.3, 2026-12-12)"
+        "text": "Give the bar image `clip_direction` and bind `#clip_ratio` (the ratio to cut off, 0~1). A decimal is needed, so turn an integer value into 0~1 by multiplying by a real literal that starts with a dot, as in `(#v * .01)` (EXP-18). `(#v / 100)` divides two integers, so it is an integer truncated toward 0. If the texture and the control have different aspect ratios, also give `keep_ratio: false`. On Windows 1.26.71.1 a 100x5 bar stretched from a 2x2 texture without it shrank to a 5x5 piece in the middle the moment `#clip_ratio` reached 0, and with `keep_ratio: false` it filled the whole 100 width (3 runs).",
+        "sources": "VN, BC-facts, BC-S14, BA 3.2, NB-571, NB-736 (Windows 1.26.70.3), measured (bars multiplied by `.01` only): jui70-kg1 (Windows 1.26.70.3, 2026-12-12), measured (`keep_ratio`): Windows 1.26.71.1, 2026-12-17"
       }
     },
     {

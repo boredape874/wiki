@@ -154,7 +154,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
 - `toggle`은 `ObservableBoolean`, `slider`와 `dropdown`은 `ObservableNumber`, `textField`는 `ObservableString`을 받는다(바닐라 metadata `server-ui-bindings` 2.1.0).
 - 갱신되게 하려면 관찰값 자체를 넘긴다. `obs.getData() + "..."`는 한 번만 평가된다. 라벨 관찰값은 문자열이어야 한다.
 - 관찰값의 자기 `subscribe` 안에서 같은 관찰값에 `setData`하지 않는다. 필요하면 `system.run`으로 감싼다 `{커뮤니티 확인}`.
-- 표시한 뒤에는 요소를 더할 수 없다. 나중에 보일 요소는 미리 만들고 `visible`에 `ObservableBoolean`을 준다. `visible: false`도 레이아웃 자리를 차지한다.
+- 표시한 뒤에는 요소를 더할 수 없다. 나중에 보일 요소는 미리 만들고 `visible`에 `ObservableBoolean`을 준다. `visible`이 `false`인 라벨은 자리를 남기지 않아 아래 요소가 올라오고 창 크기도 바뀐다. 자리를 남기려면 글을 공백으로 바꾼다. Windows 1.26.71.1, 1920x1080에서 위아래 라벨의 간격은 가운데 라벨을 숨기면 64px에서 32px로 줄었고, 공백 한 칸으로 바꾸면 64px 그대로였다(3회). 두 줄 라벨의 높이를 지키려면 `' \n '`처럼 줄 수를 맞춘다 `{실측}`.
 - 관찰값은 폼에 묶이지 않는다. 여러 플레이어 폼에 같은 관찰값을 주면 값이 함께 바뀌므로 플레이어마다 만든다.
 - 한 플레이어에게 폼은 한 번에 하나다. 닫은 직후 다른 `CustomForm`을 열려면 최소 1틱 미룬다.
 - `§` 색 코드는 `label`, `header`, 제목에서만 된다. 버튼, 토글, 드롭다운 글에서는 되지 않는다 `{커뮤니티 확인}`.

@@ -158,7 +158,8 @@ JSON UI `image`의 `#texture`에 `map/<지도 ID>_0`을 바인딩하면 그 지�
 - 지도 ID는 부호 있는 64비트 수다. 시험에서는 `-30064771071`과 `-30064771066`이었고 `ClientBoundMapItemData` 패킷에서 읽었다. 새로 만드는 지도의 ID는 [행동 팩에서 계산](#행동-팩만으로-지도-id-알아내기)할 수 있다.
 - 지도 장식(플레이어 화살표와 얼굴)은 그림에 들어 있지 않다. 위치 점은 UI에서 따로 그린다.
 - 지도를 왼손에 들면 화면 왼쪽에도 지도가 보인다.
-- 여러 플레이어, 액자 속 지도, Android와 iOS는 재지 않았다.
+- 한 번 나온 그림은 60초 동안 보지 않거나, 다른 텍스처로 바꿨다 되돌리거나, 부모를 숨기거나, `clips_children`으로 잘려도 자홍색으로 돌아가지 않았다. 지도를 올린 선반을 보는 것만으로는 그림이 나오지 않는다([기록](../design/boundary-condition-measurements.mdx#4-hud의-지도-그림)). `{실측}`
+- 여러 플레이어, Android와 iOS는 재지 않았다.
 
 재현은 [공용 HUD 버스](../design/json-ui-performance/field-suite.mdx) 애드온의 `/scriptevent bwiki:mapref <지도 ID>_0`으로 한다.
 

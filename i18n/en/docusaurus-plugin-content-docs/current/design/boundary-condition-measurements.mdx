@@ -1,0 +1,167 @@
+---
+title: Boundary condition measurements
+description: Boundary conditions of HUD title signals, progress bars, map pictures, getTopmostBlock, DDUI form input, and crafter and stonecutter buttons, each measured 3 times on Windows 1.26.71.1. The method, the results by item, and what could not be measured.
+sidebar_position: 14
+sources:
+  - repo-guide
+  - private-research
+---
+
+# Boundary condition measurements
+
+This page records repeated measurements of conditions that implementations easily get wrong: the moment a value changes, both ends of a range, and inputs that overlap in one tick. Each topic page carries a short form of its result; the numbers and conditions are here.
+
+## 1. Method
+
+- Target: Windows 1.26.71.1, a local world with one player, screen 1920x1080, GUI scale 4 (1 GUI unit is 4px). Measured on 2026-12-17.
+- Unless an item says otherwise, it was measured 3 times and the 3 verdicts were the same.
+- On the HUD, a control added to `hud_screen.json` reads the text that a script sends with `setTitle` through `#hud_title_text_string`. The window area was recorded continuously and only changed frames were compared. Times come from recorded frames, so they can be off by a frame or two.
+- Mouse and key input was injected by a tool. Runs in which the tool dropped a press were found through packets or the script log, left out, and measured again.
+- The server and the client run in one program here. These are not results for a server with network delay, several players, or other platforms.
+
+## 2. HUD title signals
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| Two titles in one tick | values for row A and row B sent one after the other in the same tick, 12 times | the first title was never drawn (0/12). In the reverse order, too, only the later title appeared | HUD |
+| Two titles 1 tick apart | as above, 1 tick apart | a screen with rows from different generations was visible for 1 to 91ms | HUD |
+| Two titles 4 ticks apart | as above, 4 ticks apart | the mismatched screen was visible for 186 to 217ms | HUD |
+| Two rows in one title | both values sent in one string, 12 times | all 12 generations appeared and no screen was mismatched | HUD |
+| Two bar widths in one tick | 1/4 width and 3/4 width sent in the same tick, 5 times | the first width was not visible (0/5) | HUD |
+| Two bar widths 2 ticks apart | as above, 2 ticks apart | the first width was visible every time (5/5), for 65 to 120ms | HUD |
+| Steps of 1 every 2 ticks | 0 to 100 and 100 to 0 | all 101 values were drawn in both directions, with the same width for the same value | HUD |
+
+## 3. Progress bars
+
+The ratio is `(1 - (#v * .01))` and `clip_direction` is `left`. Widths are for a 400px bar; the precision items use an 800px bar.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| `White` with default pixel snapping | `textures/ui/White`, no `clip_pixelperfect` | stays 4px wide from 1 to 99, and at 100 shows only a border with an empty middle | ANI-49 |
+| `White` without pixel snapping | `clip_pixelperfect: false` | grows in proportion to the value | ANI-49 |
+| 2x2 texture with default pixel snapping | no 9-slice; 1, 25, 50, 75, 99 | half width for 1 to 50, full width for 75 and 99 | ANI-49 |
+| 128x2 texture with default pixel snapping | as above | steps of 1/128 of the full width | ANI-49 |
+| No `keep_ratio`, 2x2 texture | 400x20px bar, 99 and 100 | 400px at 99; at 100 it shrinks to 20x20px in the middle | PAT-10, ANI-50 |
+| No `keep_ratio`, 128x2 texture | same bar, 100 | keeps the 400px width but the height drops from 20px to 7px | PAT-10, ANI-50 |
+| `keep_ratio: false` | both textures above, 100 | 400x20px | PAT-10, ANI-50 |
+| Integer division | `(#v / 100)` against `(#v * .01)` | the division stays at width 0 until 100. The multiplication gives 100px at 25 and 396px at 99 | ANI-03 |
+| Thirds | 1/3 as an integer percent and in 0.01% units | 264px and 267px | - |
+| Both ends of 255 steps | 1/255 and 254/255, same two bars | 1/255 gives 0px and 4px, 254/255 gives 800px and 797px. The integer percent looks full before it is full | - |
+
+Sending only when the width on screen changes, not on every value, cuts the number of titles, but a control that uses the same value in finer steps then changes late. Raising the value from 0 to 100 (in 0.01% units) every 2 ticks took 102 titles when everything was sent, 52 when equal titles were skipped, and 4 when only a change of 1 GUI unit was sent. With 4 titles the first change of the integer percent bar came 2.6 seconds (52 ticks) late. Sending when either of the two bars changes took 5 titles and was not late.
+
+## 4. Map pictures on the HUD
+
+Two maps (A and B) were drawn over floors of different colors and then put in item frames and shelves. Every run left and re-entered the world and started with an empty hand, with `map/<map ID>_0` bound to `#texture` of a HUD image. The starting view shows neither the frames nor the shelves.
+
+| Item | Result | Related |
+|---|---|---|
+| A map that has not been seen | magenta | attachables-and-items |
+| Holding the map from the inventory | the picture appears after about 0.2 seconds without sending the key again | attachables-and-items |
+| Looking at the map in a frame | appears after about 0.1 seconds without sending the key again, and stays after turning away | attachables-and-items |
+| Looking at a shelf that holds the map | still magenta after 5 seconds. The shelf draws the item icon, not the map picture | attachables-and-items |
+| Looking at a frame with the same map after the shelf | magenta at the shelf, appears at the frame | attachables-and-items |
+| Looking at a frame with another map, B | the key of A stays magenta. It appears after looking at the frame of A | attachables-and-items |
+| Alternating the keys of two maps seen before | A, B and A all appear without magenta | attachables-and-items |
+| 60 seconds out of view after being seen | the picture stays | attachables-and-items |
+| Opening and closing the inventory screen twice, 5 seconds each | the picture is there as soon as the screen closes | attachables-and-items |
+| `#texture` switched to a book icon for 30 seconds and back | appears without magenta | attachables-and-items |
+| After the chunk with the frame unloaded (`getBlock` fails) | the picture stays, and it also appears after switching to the book and back | attachables-and-items |
+| Half or all of it clipped by `clips_children` for 10 seconds | appears as soon as it moves back | attachables-and-items |
+| `#visible` of the parent off for 10 seconds | appears as soon as it is turned back on | attachables-and-items |
+| Only the frame seen, with the HUD image fully clipped, half clipped or hidden from the start and opened after 10 seconds | appears as soon as it opens, without magenta | attachables-and-items |
+
+## 5. `getTopmostBlock`
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| Skipped blocks | one block at a time at height 200 on stone at 199 | glass, ice, packed ice, a stone pressure plate, a wooden button and a stone button return 200. Leaves, cobweb, water, carpet, rail, lever and snow layer are skipped and the stone at 199 is returned | world-and-dimensions |
+| Start height | gold block at 210 and stone at 199 | omitted, 211 and 210 return the gold block. 209 and 200 return the stone. The search goes down and includes the start cell | world-and-dimensions |
+| Column that is not loaded | x 4096 | returns a `Block` at y 319 without an error, but reading `typeId` or `isAir` throws `LocationInUnloadedChunkError` | world-and-dimensions |
+| Loaded empty column | an empty End column | `undefined` | world-and-dimensions |
+| Lowest cells | one stone at y 0 and at y 1 in the End | both return that stone | world-and-dimensions |
+| Nether roof | start height omitted, 127, 126, 120 | omitted returns the bedrock at y 127. 127, 126 and 120 return the first floor below the roof, netherrack at y 95 | world-and-dimensions |
+| Call cost | 1280 calls per column, for columns of different depth and material | 2 to 12ms in total. The 1ms unit of `Date.now()` could not separate the columns | world-and-dimensions |
+
+## 6. DDUI `CustomForm`
+
+### 6.1 Input order and closing
+
+| Item | Result | Related |
+|---|---|---|
+| Dragging a slider from 0 to 100 over 2 seconds | 54 to 57 value changes arrive, and the last value is right even when each one is answered with `setData` | ore-ui-ddui |
+| Hiding a label above while dragging | the whole form moves 16px, but the slider can be dragged back without releasing | ore-ui-ddui |
+| Turning on a toggle, then moving the list with a slider | the toggle stays on, so it points to a different item on the same row. Storing the item on the server at the moment of the toggle keeps the first choice | ore-ui-ddui |
+| Pressing a button right after releasing the slider | the value read in the button callback is the last value | ore-ui-ddui |
+| Redrawing the list only after 3 ticks without a change | 2 redraws for about 27 slider changes. The value read in the button callback is the last value | ore-ui-ddui |
+| Turning on a toggle and pressing Esc at once | the toggle change arrives before the close in the same tick (4 valid runs). In 1 other run only the close arrived; whether the press was dropped or the value was lost could not be told apart | ore-ui-ddui |
+| Turning on a toggle and pressing E at once | the form closes, and the toggle change arrives first in the same tick | ore-ui-ddui |
+| E with the cursor in a text field | `e` is typed and the form stays open | ore-ui-ddui |
+| E after typing in the field and then clicking a toggle | no character is added and the form closes | ore-ui-ddui |
+
+### 6.2 Values a slider can reach
+
+The slider track was 540px wide. Choosing 0 to 999 with one slider has more steps than the track has pixels, so there are values where the mouse cannot stop. Aiming for 543 gave only 540, 542, 544 and 545. Two sliders, 0 to 99 and 0 to 9, reached 543, and neither end went past the range.
+
+### 6.3 Hidden labels and empty text
+
+The middle label was changed and the distance between the labels above and below it was measured.
+
+| Original text | Changed to | Distance |
+|---|---|---|
+| One line | `visible` set to `false` | 64px to 32px |
+| One line | a single space | stays 64px |
+| Two lines | a single space | 104px to 64px |
+| Two lines | `' \n '`, `'\n'`, U+00A0 on each line, U+200B on each line | stays 104px |
+| Three lines | only the middle line emptied, only the last line emptied | stays 144px |
+
+Showing the label again restored the original distance.
+
+## 7. A form that shows an item count
+
+While the form was open, a script counted the player's stone every 4 ticks and wrote it in a label.
+
+| Item | Result |
+|---|---|
+| Stone split into 6 and 5 | 11, adding both slots |
+| 10 stone and 1 renamed stone | 11 in total, 10 when counting only items without a `nameTag` or lore |
+| Opened with 10, then 1 received through `/give` | changes from 10 to 11 while open, and is 11 at closing |
+| `container.contains(new ItemStack('minecraft:stone', 11))` with only 10 stone | `true`. It does not compare the amount, so it cannot be used to check a quantity |
+
+## 8. Crafter and stonecutter buttons
+
+Buttons that work the same way as in [Independent buttons in the stonecutter and crafter screens](./invui/block-buttons.mdx) were built in a separate test pack.
+
+### 8.1 Crafter
+
+Button n turns off the first n slots and 0 turns on every slot. A script read the power of the redstone dust behind the comparator every tick.
+
+| Item | Setup | Result |
+|---|---|---|
+| The same button again | 4, 4, 4, 1 second apart | the power changes only on the first press. The other two presses send slot change packets but cannot be told apart from the signal |
+| 0 in between | 4, 0, 4, 0, 4, 1 second apart | all three presses of 4 are seen |
+| A short 0 | 0 after 4, then 4 after 0.17 seconds | power 0 lasts 4 ticks. Accepting only values held for 3 ticks or more sees the second 4, and 5 ticks or more does not |
+| Fast switching | 1 and 9, or 4 and 5, alternating 6 times, 0.32 seconds apart | no power in between ever appeared. A value usually lasted 6 to 8 ticks, but in 1 run of 1 and 9 it lasted only 2, and the 3 tick condition missed two presses |
+| The inventory of the crafter | `block.getComponent('minecraft:inventory')` | `undefined`. This cannot be used to check whether the crafter is empty |
+
+### 8.2 Stonecutter
+
+Buttons 1 to 12 were pressed 12 times per run, and the selection number sent by the client was read from packets. Each condition has 36 presses.
+
+| Order | Interval | Match | No signal | Another number |
+|---|---|---|---|---|
+| Only 6 | 0.32 s | 35 | 1 | 0 |
+| 6 and 7 alternating, pressed right after moving | 0.32 s | 33 | 3 | 0 |
+| 1 and 12 alternating, pressed right after moving | 0.32 s | 35 | 1 | 0 |
+| 1 and 12 alternating, pressed 0.15 s after moving | 0.33 s | 36 | 0 | 0 |
+| 1 and 12 alternating, pressed right after moving | 0.82 s | 36 | 0 | 0 |
+
+- Pressing the same number again sends a packet every time.
+- All 3 missing signals with 6 and 7 were the first press after opening the screen. Whether the input tool dropped the press or the screen did not take it could not be told apart.
+- None of the 180 presses sent the number of the previous button. The 0.3 second test in the block button page had 3 in 90, so this does not show that the rare wrong input never happens.
+
+## 9. Not measured
+
+- The order of events when closing a form with the gamepad back button, and when pressing Esc while composing Korean text, could not be reproduced with the input tool.
+- Whether my form changes when another player receives an item could not be measured with one player.
+- The first display of a map picture was measured only by re-entering the world, not by restarting the game.

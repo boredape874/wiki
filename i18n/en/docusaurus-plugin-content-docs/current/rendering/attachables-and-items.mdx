@@ -158,7 +158,8 @@ Binding `map/<map ID>_0` to `#texture` of a JSON UI `image` shows the picture of
 - The map ID is a signed 64-bit number. The test maps had `-30064771071` and `-30064771066`, read from `ClientBoundMapItemData` packets. The ID of a newly created map can be [worked out in a behavior pack](#getting-the-map-id-with-a-behavior-pack-alone).
 - Map decorations (player arrow and face) are not part of the picture. Draw position dots in the UI.
 - A map in the offhand is also visible on the left side of the screen.
-- Several players, maps in item frames, Android and iOS were not measured.
+- A picture that had appeared once did not go back to magenta after 60 seconds out of view, after switching to another texture and back, after hiding its parent, or after being clipped by `clips_children`. Looking at a shelf that holds the map does not make the picture appear ([record](../design/boundary-condition-measurements.mdx#4-map-pictures-on-the-hud)). `{measured}`
+- Several players, Android and iOS were not measured.
 
 To reproduce it, run `/scriptevent bwiki:mapref <map ID>_0` with the [shared HUD bus](../design/json-ui-performance/field-suite.mdx) add-on.
 
