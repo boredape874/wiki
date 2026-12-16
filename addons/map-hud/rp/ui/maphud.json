@@ -1,0 +1,51 @@
+{
+  "namespace": "maphud",
+
+  "map": {
+    "type": "panel",
+    "size": [ 104, 104 ],
+    "layer": 21,
+    "bindings": [
+      { "binding_name": "#hud_title_text_string" },
+      { "binding_type": "view", "source_property_name": "(('%.3s' * #hud_title_text_string) = 'MH:')", "target_property_name": "#visible" }
+    ],
+    "controls": [
+      { "edge": { "type": "image", "texture": "textures/ui/White", "color": [ 0.12, 0.12, 0.12 ], "size": [ "100%", "100%" ], "layer": 1 } },
+      {
+        "picture": {
+          "type": "image",
+          "texture": "#texture",
+          "size": [ 100, 100 ],
+          "layer": 2,
+          "bindings": [
+            { "binding_name": "#hud_title_text_string" },
+            { "binding_type": "view", "source_property_name": "(#hud_title_text_string - ('%.9s' * #hud_title_text_string))", "target_property_name": "#texture" }
+          ],
+          "controls": [
+            {
+              "pin": {
+                "type": "panel",
+                "size": [ 0, 0 ],
+                "layer": 1,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "use_anchored_offset": true,
+                "bindings": [
+                  { "binding_name": "#hud_title_text_string" },
+                  { "binding_type": "view", "source_property_name": "((('%.6s' * #hud_title_text_string) - 'MH:') - 0)", "target_property_name": "#px" },
+                  { "binding_type": "view", "source_property_name": "((('%.9s' * #hud_title_text_string) - ('%.6s' * #hud_title_text_string)) - 0)", "target_property_name": "#pz" },
+                  { "binding_type": "view", "source_property_name": "(#px * .0078125)", "target_property_name": "#anchored_offset_value_x" },
+                  { "binding_type": "view", "source_property_name": "(#pz * .0078125)", "target_property_name": "#anchored_offset_value_y" }
+                ],
+                "controls": [
+                  { "ring": { "type": "image", "texture": "textures/ui/White", "color": [ 0, 0, 0 ], "size": [ 6, 6 ], "layer": 1 } },
+                  { "dot": { "type": "image", "texture": "textures/ui/White", "color": [ 1, 1, 1 ], "size": [ 4, 4 ], "layer": 2 } }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

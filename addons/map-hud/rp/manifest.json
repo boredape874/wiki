@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]map-hud-rp_v1.0.0",
+    "description": "v1.0.0 - filled map minimap trial. Use the test item in an isolated world.",
+    "uuid": "c8967e5f-9884-4d30-95b0-2dfece0e6918",
+    "version": [ 1, 0, 0 ],
+    "min_engine_version": [ 1, 21, 90 ]
+  },
+  "modules": [
+    { "type": "resources", "uuid": "4731483b-7646-44c9-8931-2597c26271e6", "version": [ 1, 0, 0 ] }
+  ]
+}

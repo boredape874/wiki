@@ -155,12 +155,43 @@ Binding `map/<map ID>_0` to `#texture` of a JSON UI `image` shows the picture of
 | After magenta, the map is held and the key is bound again | The map picture comes back |
 | The world is left and joined again, and the map is drawn again | The same key works |
 
-- The map ID is a signed 64-bit number. The test maps had `-30064771071` and `-30064771066`, read from `ClientBoundMapItemData` packets. A way to get the ID with a behavior pack alone has not been checked.
+- The map ID is a signed 64-bit number. The test maps had `-30064771071` and `-30064771066`, read from `ClientBoundMapItemData` packets. The ID of a newly created map can be [worked out in a behavior pack](#getting-the-map-id-with-a-behavior-pack-alone).
 - Map decorations (player arrow and face) are not part of the picture. Draw position dots in the UI.
 - A map in the offhand is also visible on the left side of the screen.
 - Several players, maps in item frames, Android and iOS were not measured.
 
 To reproduce it, run `/scriptevent bwiki:mapref <map ID>_0` with the [shared HUD bus](../design/json-ui-performance/field-suite.mdx) add-on.
+
+### Getting the map ID with a behavior pack alone
+
+The Script API has no property that reads a map ID, but the ID of a newly created map can be worked out. Map IDs come from the same counter as entity IDs, and a new map takes five numbers in a row. `{code (binary)}`
+
+1. Spawn an entity, read `entity.id` and remove it.
+2. Put `new ItemStack('minecraft:filled_map')` into the player's inventory and wait 2 ticks.
+3. Spawn another entity, read its ID and remove it.
+4. If the IDs differ by 6, the map ID is the first ID + 1. Any other difference means another entity appeared in between, so discard the map and try again.
+
+Handle the ID as a `BigInt` or a string. This method cannot find the ID of an existing map.
+
+In a local world on Windows 1.26.71.1, 14 maps were created, and the computed ID and map center matched `ClientBoundMapItemData` every time. The difference was 6 on the first attempt in all of them. The number of retries in a world where entities keep spawning was not measured. `{measured}`
+
+<AddonDownload id="map-hud" />
+
+The add-on uses the computed ID to show a map minimap with a position dot in the top right corner. Use the test item or run `/scriptevent bwiki:maphud on` and `off`. Empty the offhand before starting. `{measured}` (same setup, one player)
+
+| Checked | Result |
+| --- | --- |
+| Stand in the middle of a 16x16 patch of colored blocks | The dot is in the middle of the colored square on the map (1 try) |
+| Leave the map area (128x128 blocks) | It changes to a new map (3 tries) |
+| Leave the world, join again and run `on` | It continues with the same map left in the offhand (3 tries) |
+| Walk for part of a 6 second window (3 runs) | 1290 to 1333 bytes of titles and 1008 to 1050 bytes of map updates, about 390 bytes per second together |
+| `off` | The offhand map and the minimap disappear (1 try) |
+
+- The script reads no blocks. The engine draws the picture on the held map.
+- Leaving the area creates a new map, so the old picture is not used again on return. Data of the created maps may stay in the world (whether it is removed was not checked).
+- The picture does not update unless the map is held. A behavior pack cannot write map pixels, so a custom picture such as a race course has to be a resource pack image as in [Radar Lab](../design/json-ui-performance/radar-lab.mdx).
+
+Values per run are in `addons/map-hud/results/map-id-1-26-71-1.csv`.
 
 ## Glint
 
