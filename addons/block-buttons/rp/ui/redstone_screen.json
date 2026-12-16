@@ -1,0 +1,10 @@
+{
+  "namespace": "redstone",
+  "panel_crafter": {
+    "controls": [
+      {
+        "bbtn_crafter@bbtn.crafter": {}
+      }
+    ]
+  }
+}
