@@ -149,6 +149,14 @@ Geo Smooth is a separate [Radar Geo](./radar-lab.mdx) build. Client `pre_animati
 
 Compare relative background and title movement, a 280 ms placeholder, 80 ms stagger, spring response, 16-frame circular atlas, sounds and edge tooltips. Test DRAG against LOCK. Only the browser reference implements a complete drop action.
 
+Results in the game. `{measured}` (Windows 1.26.71.1, local world, mouse; the order of the animations was filmed with a copy whose durations were 10 times longer)
+
+- DRAG moves freely inside the form and stays where it is released. Opening the form again puts it back at the start. The mapping it needs is in [INP-23](../../json-ui/input-buttons-toggles.mdx). LOCK does not move.
+- While a button is dragged, no other button under the pointer gets the hover state. A form button on the drop area, or a global mapping inside its hover control, sent no response on release (four combinations with both `consume_event` values of the drag mapping, 1 run each). If the server must know where it was dropped, ask for a confirm press after the drop.
+- A control is visible at its resting position while a `wait` animation runs. A staggered entrance that rises from 5 units below shows the control at rest and then jumps down when it uses `wait`. An `offset` animation with the same start and end keeps it waiting below.
+- `play_event` plays on every control that listens to the same button ID. With the spring on the `default` image, the `hover` image covers the pressed button and the neighbouring button springs instead. On the `hover` image only the pressed button shows it.
+- The circular timer, the placeholder and the 3D player preview are drawn, and the head in the preview follows the cursor.
+
 <AddonDownload id="slot-signal" />
 
 The [slot experiment](../invui/slot-dock.mdx) adds S. Compare physical input with P/J/S for 200 ticks each under `control`, `idle`, `jump` and `sneak`. Match press and release to video. No server operation is authorized by these observations. An indistinguishable input source rules out deployment.

@@ -14,10 +14,10 @@
       }
     },
     "property_bag": {
-      "#\u00a7b\u00a7wpl:M": [
+      "#k\u00a7b\u00a7wpl:M": [
         "m"
       ],
-      "#\u00a7b\u00a7wpl:S": [
+      "#k\u00a7b\u00a7wpl:S": [
         "s"
       ]
     },
@@ -27,7 +27,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "('#' + ('%.10s' * #title_text))",
+        "source_property_name": "('#k' + ('%.10s' * #title_text))",
         "target_property_name": "#collection_length"
       }
     ]
@@ -188,17 +188,23 @@
     "play_event": "button.polish_pick"
   },
   "stagger0": {
-    "anim_type": "wait",
+    "anim_type": "offset",
+    "from": [0, 5],
+    "to": [0, 5],
     "duration": 0.08,
     "next": "@polish.enter"
   },
   "stagger1": {
-    "anim_type": "wait",
+    "anim_type": "offset",
+    "from": [0, 5],
+    "to": [0, 5],
     "duration": 0.16,
     "next": "@polish.enter"
   },
   "stagger2": {
-    "anim_type": "wait",
+    "anim_type": "offset",
+    "from": [0, 5],
+    "to": [0, 5],
     "duration": 0.24,
     "next": "@polish.enter"
   },
@@ -358,13 +364,15 @@
                   "100%"
                 ],
                 "anims": [
-                  "@polish.stagger0",
-                  "@polish.pulse"
+                  "@polish.stagger0"
                 ]
               }
             },
             {
               "hover": {
+                "anims": [
+                  "@polish.pulse"
+                ],
                 "type": "image",
                 "texture": "textures/ui/White",
                 "color": [
@@ -457,7 +465,8 @@
             {
               "from_button_id": "button.menu_select",
               "to_button_id": "button.polish_pick",
-              "mapping_type": "pressed"
+              "mapping_type": "pressed",
+              "button_up_right_of_first_refusal": true
             },
             {
               "from_button_id": "button.menu_ok",
@@ -480,13 +489,15 @@
                   "100%"
                 ],
                 "anims": [
-                  "@polish.stagger1",
-                  "@polish.pulse"
+                  "@polish.stagger1"
                 ]
               }
             },
             {
               "hover": {
+                "anims": [
+                  "@polish.pulse"
+                ],
                 "type": "image",
                 "texture": "textures/ui/White",
                 "color": [
@@ -603,13 +614,15 @@
                   "100%"
                 ],
                 "anims": [
-                  "@polish.stagger2",
-                  "@polish.pulse"
+                  "@polish.stagger2"
                 ]
               }
             },
             {
               "hover": {
+                "anims": [
+                  "@polish.pulse"
+                ],
                 "type": "image",
                 "texture": "textures/ui/White",
                 "color": [
@@ -984,7 +997,8 @@
             {
               "from_button_id": "button.menu_select",
               "to_button_id": "button.polish_pick",
-              "mapping_type": "pressed"
+              "mapping_type": "pressed",
+              "button_up_right_of_first_refusal": true
             },
             {
               "from_button_id": "button.menu_ok",
