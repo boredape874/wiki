@@ -1,0 +1,227 @@
+{
+  "namespace": "vlist",
+
+  "fill": { "type": "image", "texture": "textures/ui/White", "size": [ "100%", "100%" ] },
+
+  "grid_face": {
+    "type": "panel",
+    "size": [ "100%", "100%" ],
+    "$color|default": [ 0.282, 0.286, 0.29 ],
+    "controls": [
+      { "bg@vlist.fill": { "color": "$color", "size": [ "100%", "100% - 1px" ] } },
+      {
+        "text": {
+          "type": "label", "layer": 3, "size": [ "100% - 8px", 10 ], "offset": [ 4, 0 ], "anchor_from": "left_middle", "anchor_to": "left_middle",
+          "localize": false, "text": "#form_button_text",
+          "bindings": [ { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" } ]
+        }
+      }
+    ]
+  },
+
+  "grid_row@common.button": {
+    "size": [ 210, 17 ],
+    "$focus_enabled": false,
+    "$pressed_button_name": "button.form_button_click",
+    "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
+    "controls": [
+      { "default@vlist.grid_face": {} },
+      { "hover@vlist.grid_face": { "$color": [ 0.184, 0.184, 0.184 ] } },
+      { "pressed@vlist.grid_face": { "$color": [ 0.427, 0.427, 0.431 ] } }
+    ]
+  },
+
+  "grid_body": {
+    "type": "panel",
+    "size": [ "100%", "100%c" ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "grid": {
+          "type": "grid",
+          "size": [ 210, "100%c" ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "grid_rescaling_type": "horizontal",
+          "grid_item_template": "vlist.grid_row",
+          "collection_name": "form_buttons",
+          "bindings": [ { "binding_name": "#form_button_length", "binding_name_override": "#maximum_grid_items", "binding_condition": "always" } ]
+        }
+      }
+    ]
+  },
+
+  "frame": {
+    "type": "image",
+    "texture": "textures/ui/White",
+    "color": [ 0.118, 0.118, 0.122 ],
+    "size": [ 236, 200 ],
+    "layer": 60
+  },
+
+  "grid_window@vlist.frame": {
+    "controls": [
+      { "close@common.close_button": { "layer": 6 } },
+      {
+        "scroll@common.scrolling_panel": {
+          "layer": 2,
+          "size": [ 222, 170 ],
+          "offset": [ 5, 20 ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "$show_background": false,
+          "$scrolling_content": "vlist.grid_body",
+          "$scroll_size": [ 5, "100% - 4px" ],
+          "$scrolling_pane_size": [ "100% - 4px", "100%" ],
+          "$scrolling_pane_offset": [ 2, 0 ],
+          "$scroll_bar_right_padding_size": [ 0, 0 ]
+        }
+      }
+    ]
+  },
+
+  "toggle_off": { "type": "panel", "size": [ "100%", "100%" ], "controls": [ { "bg@vlist.fill": { "color": [ 0.282, 0.286, 0.29 ], "size": [ "100%", "100% - 1px" ] } } ] },
+  "toggle_hover": { "type": "panel", "size": [ "100%", "100%" ], "controls": [ { "bg@vlist.fill": { "color": [ 0.184, 0.184, 0.184 ], "size": [ "100%", "100% - 1px" ] } } ] },
+  "toggle_on": { "type": "panel", "size": [ "100%", "100%" ], "controls": [ { "bg@vlist.fill": { "color": [ 0.22, 0.494, 0.141 ], "size": [ "100%", "100% - 1px" ] } } ] },
+
+  "row_toggle@common.toggle": {
+    "size": [ "100%", "100%" ],
+    "$toggle_name": "custom_toggle",
+    "$toggle_state_binding_name": "#custom_toggle_state",
+    "$toggle_binding_type": "collection",
+    "$toggle_binding_condition": "always",
+    "$toggle_grid_collection_name": "custom_form",
+    "$toggle_collection_details_type": "collection_details",
+    "$toggle_collection_detail_name": "custom_form",
+    "$unchecked_control": "vlist.toggle_off",
+    "$checked_control": "vlist.toggle_on",
+    "$unchecked_hover_control": "vlist.toggle_hover",
+    "$checked_hover_control": "vlist.toggle_on",
+    "$unchecked_locked_control": "vlist.toggle_off",
+    "$checked_locked_control": "vlist.toggle_on",
+    "$unchecked_locked_hover_control": "vlist.toggle_off",
+    "$checked_locked_hover_control": "vlist.toggle_on"
+  },
+
+  "row_text": {
+    "type": "label",
+    "size": [ "100% - 8px", 10 ],
+    "layer": 5,
+    "localize": false,
+    "text": "#text",
+    "collection_index": 0,
+    "$row|default": 0,
+    "property_bag": { "#row": "$row" },
+    "bindings": [
+      { "binding_name": "#title_text", "binding_condition": "always" },
+      { "binding_type": "collection", "binding_collection_name": "custom_form", "binding_name": "#custom_slider_text", "binding_condition": "always" },
+      { "binding_type": "view", "source_property_name": "((((#custom_slider_text - 'R: ') - 0) + #row) * 16)", "target_property_name": "#skip" },
+      { "binding_type": "view", "source_property_name": "(('%.' + (#skip + 10) + 's') * #title_text)", "target_property_name": "#head" },
+      { "binding_type": "view", "source_property_name": "(#title_text - #head)", "target_property_name": "#rest" },
+      { "binding_type": "view", "source_property_name": "('%.16s' * #rest)", "target_property_name": "#text" }
+    ]
+  },
+
+  "row_cell": {
+    "type": "collection_panel",
+    "size": [ 210, 17 ],
+    "collection_name": "custom_form",
+    "controls": [
+      { "press@vlist.row_toggle": { "collection_index": "$slot" } },
+      { "text@vlist.row_text": {} }
+    ]
+  },
+
+  "slider_bar": {
+    "type": "collection_panel",
+    "size": [ 10, 170 ],
+    "collection_name": "custom_form",
+    "controls": [
+      {
+        "position@common.slider": {
+          "size": [ 10, 170 ],
+          "collection_index": 0,
+          "$slider_name": "custom_slider",
+          "$slider_direction": "vertical",
+          "$slider_box_size": [ 10, 16 ],
+          "$slider_binding_type": "collection",
+          "$slider_collection_name": "custom_form",
+          "$slider_value_binding_name": "#custom_slider_value",
+          "$slider_binding_condition": "always",
+          "$slider_tts_text_value": "#custom_slider_text_value"
+        }
+      }
+    ]
+  },
+
+  "slider_readout": {
+    "type": "collection_panel",
+    "size": [ 180, 10 ],
+    "collection_name": "custom_form",
+    "controls": [
+      {
+        "value": {
+          "type": "label", "layer": 5, "size": [ 180, 10 ], "collection_index": 0, "localize": false, "text": "#custom_slider_text",
+          "bindings": [ { "binding_type": "collection", "binding_collection_name": "custom_form", "binding_name": "#custom_slider_text", "binding_condition": "always" } ]
+        }
+      }
+    ]
+  },
+
+  "slider_window@vlist.frame": {
+    "controls": [
+      {
+        "submit@common_buttons.light_text_button": {
+          "$pressed_button_name": "button.submit_custom_form",
+          "$button_text": "Send",
+          "size": [ 60, 16 ],
+          "offset": [ 130, 2 ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 6
+        }
+      },
+      { "close@common.close_button": { "layer": 6 } },
+      { "readout@vlist.slider_readout": { "offset": [ 5, 6 ], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 2 } },
+      {
+        "rows": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "size": [ 210, 170 ],
+          "offset": [ 5, 20 ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 2,
+          "controls": [
+            { "r0@vlist.row_cell": { "$slot": 1, "$row": 0 } },
+            { "r1@vlist.row_cell": { "$slot": 2, "$row": 1 } },
+            { "r2@vlist.row_cell": { "$slot": 3, "$row": 2 } },
+            { "r3@vlist.row_cell": { "$slot": 4, "$row": 3 } },
+            { "r4@vlist.row_cell": { "$slot": 5, "$row": 4 } },
+            { "r5@vlist.row_cell": { "$slot": 6, "$row": 5 } },
+            { "r6@vlist.row_cell": { "$slot": 7, "$row": 6 } },
+            { "r7@vlist.row_cell": { "$slot": 8, "$row": 7 } },
+            { "r8@vlist.row_cell": { "$slot": 9, "$row": 8 } },
+            { "r9@vlist.row_cell": { "$slot": 10, "$row": 9 } }
+          ]
+        }
+      },
+      { "bar@vlist.slider_bar": { "offset": [ -6, 20 ], "anchor_from": "top_right", "anchor_to": "top_right", "layer": 2 } }
+    ]
+  },
+
+  "screen_router": {
+    "type": "collection_panel",
+    "size": [ "100%", "100%" ],
+    "factory": {
+      "name": "vlist_screen",
+      "control_ids": { "g": "@vlist.grid_window", "s": "@vlist.slider_window" }
+    },
+    "property_bag": { "#k§b§wvl:G": [ "g" ], "#k§b§wvl:S": [ "s" ] },
+    "bindings": [
+      { "binding_name": "#title_text" },
+      { "binding_type": "view", "source_property_name": "('#k' + ('%.10s' * #title_text))", "target_property_name": "#collection_length" }
+    ]
+  }
+}

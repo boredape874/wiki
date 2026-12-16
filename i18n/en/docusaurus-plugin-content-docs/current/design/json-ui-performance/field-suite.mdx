@@ -67,6 +67,39 @@ This browser reference supports wheel scrolling, drag and drop and bounded toolt
 
 <iframe title="Virtual rows and drag reference" src={useBaseUrl('/labs/interaction.html')} loading="lazy" style={{width:'100%',height:720,border:0}} />
 
+### A 10,000 row list without server round trips
+
+<AddonDownload id="virtual-list" />
+
+One modal form carries 10,000 rows and shows them with 10 row controls. The value of a vertical slider is the first row number. Dragging the handle changes only the row text inside the client. The slider default sets the start position, and the reply holds the first row number and the marked rows. `{measured}` (Windows 1.26.71.1, local world, one player, 2026-12-16)
+
+1. Put a 10 byte header and 16 bytes of fixed width text per row into the title.
+2. Take the number out of the slider text `R: 5000` and use `(number + row order) * 16` as the length to skip.
+3. Each row removes a prefix of that length from the title and cuts 16 bytes.
+4. Pressing a row turns its toggle on, and `Send` submits the form.
+
+| Comparison | Slider list | Button grid list |
+|---|---|---|
+| 10,000 rows | Works | Cells overlap. With 17 high rows the computed limit is 1927 rows ([COL-49](../../json-ui/collections-and-factory.mdx)) |
+| Form size at 1000 and 10,000 rows | 16602 and 160603 bytes | 57067 and 570067 bytes |
+| Longest input gap while opening, 1000 rows (3 runs) | 245 to 272 ms | 72 to 75 ms |
+| The same at 10,000 rows (3 runs) | 274 to 317 ms | 143 to 179 ms (with overlapping cells) |
+| Start position | Yes | No |
+| Mouse wheel | Does not move | Moves |
+| Pressing a row | Marks rows, then `Send` | Replies at once with the pressed row |
+
+The input gap is the time between the `PlayerAuthInput` packets the client sends. It was 71 to 84 ms without opening a form. While the handle was dragged from one end to near the other over 2 seconds, the longest gap was 74 to 78 ms with 1000 rows and 84 to 89 ms with 10,000 (3 runs each). All 6 replies matched the screen, including several rows, an undone mark and no mark.
+
+Up to about 1900 rows, use the grid: it opens faster and supports the wheel. Use the slider list for longer lists or when a start position is needed.
+
+- Row text has to start with a letter. A remainder that started with digits became empty text (EXP-15).
+- One pixel of the handle skips several rows, so hitting an exact row among 10,000 is hard. Pressing the down arrow with the cursor on the handle did not move it by one row either (1 try).
+- Choosing and sending with one press was not achieved. Mapping both the toggle and the submit to the same press only turned the toggle on. With `toggle_on_hover`, rows the cursor had passed stayed on.
+- Opening a version that used the radio cells of `custom_dropdown` for the rows closed the client (1 time, cause not found).
+- Touch, gamepad and Korean row text were not measured.
+
+Run `/scriptevent bwiki:vlist slider 10000 5000` or `/scriptevent bwiki:vlist grid 1000`. Values per run are in `addons/virtual-list/results`.
+
 ## 14 · Terrain and rotation
 
 <AddonDownload id="radar-plus" />
