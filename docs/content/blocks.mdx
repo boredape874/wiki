@@ -28,7 +28,7 @@ MS Learn 블록 컴포넌트 전체 목록은 [블록 컴포넌트 색인](./ref
 1. 블록 기능은 블록 파일의 `format_version`이 결정한다(manifest `min_engine_version`은 BP의 Molang/명령에만 영향). 커스텀 컴포넌트 v2는 1.21.90 이상, `connection_rule`과 새 트레이트는 1.26.0 이상, `minecraft:tags` 배열은 1.26.20 이상이 필요하다.
 2. 커스텀 컴포넌트는 `system.beforeEvents.startup`의 `blockComponentRegistry.registerCustomComponent("ns:id", {...})`로 등록하고 블록 `components`에 `"ns:id": {}`로 직접 쓴다. `minecraft:custom_components` 배열과 `world.beforeEvents.worldInitialize`는 폐기됐다. 옛 트리거 컴포넌트(`minecraft:on_step_on`, `on_step_off`, `on_fall_on`, `on_interact`, `on_player_destroyed`, `on_player_placing`)와 블록 `events`(`set_block`, `spawn_loot`, `swing` 등)는 1.26.70.3 인게임 문서에 아직 실려 있지만 `{문서}` 쓸 수 없다. format 1.26.70은 `member "minecraft:on_step_on" is deprecated`, `member "events" is deprecated` 오류로, format 1.21.40, 1.20.80, 1.20.10은 `child 'minecraft:on_step_on' not valid here.`로 블록 등록을 거부했다. 모든 실험 토글을 켜도 같았다 `{실측}`(BDS 1.26.70.3 Linux, 2026-12-09).
 3. 퍼뮤테이션에 커스텀 컴포넌트를 두면 base `components`의 커스텀 컴포넌트가 사라진다(MCPE-234714, 미해결). 모든 퍼뮤테이션에 다시 정의한다.
-4. 블록 모델은 축마다 약 30px(블록 밖으로 최대 14px), 큐브만 허용된다. 너무 크거나 잘못된 지오메트리는 그 서브청크의 모든 커스텀 블록을 보이지 않게 만든다.
+4. 블록 모델은 축마다 약 30px(블록 밖으로 최대 14px), 큐브만 허용된다. 너무 크거나 잘못된 지오메트리는 그 서브청크의 모든 커스텀 블록을 보이지 않게 만든다(1.26.71.1에서 크기 한도를 넘긴 모델로 확인, [실측 기록](../design/content-rendering-claims.mdx#18-블록-모델-컬링-블록-아이템)) `{실측}`.
 5. `minecraft:collision_box`는 여러 박스 배열을 받는다(1.21.130에서 실험, 26.0에서 안정). 선택 박스는 하나뿐이다. format 1.26.70부터는 `min`/`max` 박스가 실험 없이 표준이 되고 `origin`/`size`는 지원 중단이며 박스는 최대 32개다([26.70 정식판 변경점](../basics/release-26-70.mdx)).
 6. 바닐라 블록의 JSON, 루트 테이블, 동작은 애드온으로 수정할 수 없다. 실크터치와 포춘은 하드코딩이라 스크립트로 처리한다.
 7. 월드젠으로 놓인 커스텀 블록은 `onTick`/`onPlace`가 실행되지 않는 경우가 많다.

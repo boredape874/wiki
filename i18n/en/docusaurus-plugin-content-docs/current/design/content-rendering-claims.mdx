@@ -102,7 +102,7 @@ This page collects, by topic, the records measured with the same add-on as [Meas
 |---|---|---|---|
 | Bone name case | a bar in front of the face on attachable bones `Head` and `head` (pivot `[0, 24, 0]`), head moved up and down | both followed the head | items |
 
-- Attachables using `binding` drew the box at the feet (root) with 1.12.0 geometry. After changing to 1.16.0, neither the `'rightitem'` string binding nor the `q.item_slot_to_bone_name(c.item_slot)` binding put the box anywhere on screen, and there was no log. So string binding, attachable `uv_anim`, and `loop` and `slot.hotbar` lookups in attachable `pre_animation` could not be judged and were removed from the add-on.
+- Attachables using `binding` drew the box at the feet (root) with 1.12.0 geometry. After changing to 1.16.0, neither the `'rightitem'` string binding nor the `q.item_slot_to_bone_name(c.item_slot)` binding put the box anywhere on screen, and there was no log. On 1.26.71.1 boxes with the same binding were visible in first and third person ([section 19](#19-attachables-and-the-player)). So string binding, attachable `uv_anim`, and `loop` and `slot.hotbar` lookups in attachable `pre_animation` could not be judged and were removed from the add-on.
 - The spear variables were checked in the files, not measured in game. Vanilla 1.26.50 `player.entity.json` declares `variable.fp_melee_spear_use_attachable_rotation_z`, `tp_melee_spear_use_attachable_rotation_z`, `fp_melee_spear_attack_attachable_rotation_z` and `tp_melee_spear_attack_attachable_position_z` as `public`, and vanilla `spear.animation_controllers.json` reads `c.owning_entity->query.ticks_since_last_kinetic_weapon_hit`.
 
 ## 9. Blocks
@@ -297,3 +297,62 @@ Measured on 2026-12-16 in the same game, world, and graphics mode as section 16.
 | Item with a long `use_duration` | `minecraft:use_modifiers` `use_duration` 3600, `use_animation` `bow`, right button held for about 2 seconds | on press, `itemUse` and `itemStartUse` (`useDuration` 72000) in the same tick. On release, `itemReleaseUse` and `itemStopUse` in the same tick, with `useDuration` reduced by the elapsed ticks (71957, 71959) | events |
 | Water fog | `water` `fog_start` 200, `fog_end` 400, `fixed`, before and after `fog push` inside a glass tank filled with water | before, not even a pillar 10 blocks away is visible. After, the far end at 49 blocks is visible | fog-and-sky |
 | `fog push` and rejoining | `air` 4, 12, red, `fixed`, then leaving the world and entering again | right after the push the sky changes first, and the fog thickens over a few seconds. It is still there after rejoining | fog-and-sky |
+
+## 18. Block models, culling, and block items
+
+Measured on 2026-12-16 in a flat world with the same game and graphics mode as section 16. The packs are in `addons/re12-probes/fixtures/client-block-controls`, and `/scriptevent cbc:<scene>` shows a scene. Window captures were read by eye.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| Repeats in flipbook `frames` | `ticks_per_frame` 40, `[0, 1]` and `[0, 0, 0, 1]` | the second one shows frame 0 three times as long | textures-and-atlases |
+| `atlas_tile` missing from `terrain_texture` | the name is only in `flipbook_textures` and is used in the block's `material_instances` | a `Missing referenced asset` error is logged, but the texture is drawn on the block and animates | textures-and-atlases |
+| Model size limits | 30, 31, and 32 pixels on one axis. 13, 14, and 15 pixels outside the block | drawn up to 30 pixels and 14 pixels. 31 pixels logs `greater than 1 + 14/16ths`, 15 pixels logs `outside the error bounds`, and neither is drawn. Placing a block over the limit also hides the other custom blocks in the same subchunk until it is removed. Custom blocks in the next subchunk stay visible | blocks |
+| `same_block` culling | two equal glass blocks side by side | the touching faces disappear with the rule. They stay when `minecraft:geometry` has no `culling` | blocks |
+| Culling rule for a hidden bone | an extra rule for a bone turned off by `bone_visibility` | the other rules still work and no error is logged | blocks |
+| Expressions in `bone_visibility` | `q.block_state('cbc:on')`, and 8 part bones switched by the bits of two 16-value states | bones turn on and off with the states without `permutations`. Only a few combinations were checked | blocks |
+| `material_instance` in uv | `cbc_named` on the faces of one cube and the same key in the block's `material_instances` | only that cube has that texture | blocks |
+| `uv_lock` | `transformation` of 90 degrees around z, arrow texture | with `true` the front arrow still points up, without it the arrow turns. One side face shows the arrow pointing down even with `true` | blocks |
+| Stacked translucent planes | 40 black planes with alpha 15/255, `blend` | (163, 168, 168) behind them becomes (15, 16, 16), about 9.5 percent | block-rendering |
+| Render methods far away | render distance 6 chunks, 55 blocks away | `alpha_test` and `alpha_test_single_sided` disappear. `alpha_test_single_sided_to_opaque` stays, with the transparent pixels filled black | block-rendering |
+| Gap between overlapping faces | gap of 0 and 0.025 pixels, oblique view | at 7 blocks only 0 flickers and 0.025 is clean. At about 66 and 137 blocks 0.025 flickers in part as well | block-rendering |
+| `item_display_transforms` | geometry 1.21.110, `gui` with rotation 0 and `fit_to_frame` `false`, smaller in first person | flat in the slot and small in the hand. `fit_to_frame` in `firstperson_righthand` makes the game reject the whole file, and the block in the hand is not visible | attachables-and-items |
+| `block_placer` item without an icon | linked to a flipbook block | drawn as the block model in the slot and in the hand, and the texture animates | items |
+| `use_on` that never matches | only `minecraft:reserved6` in `use_on` | looks like the block, but a right click places nothing. The item without the limit places the block | items |
+| Picture made of sign text | full block characters, 9 by 4 lines, signs side by side | thin gaps between characters and the sign borders stay visible, so the signs do not join into one picture | text-and-localization |
+
+The pixel values of the `§` color codes, read from an on-screen title:
+
+| Code | Color | Code | Color | Code | Color | Code | Color |
+|---|---|---|---|---|---|---|---|
+| `§0` | `#000000` | `§1` | `#0000aa` | `§2` | `#00aa00` | `§3` | `#00aaaa` |
+| `§4` | `#aa0000` | `§5` | `#aa00aa` | `§6` | `#ffaa00` | `§7` | `#aaaaaa` |
+| `§8` | `#545454` | `§9` | `#447fff` | `§a` | `#54ff54` | `§b` | `#54ffff` |
+| `§c` | `#ff5454` | `§d` | `#ff54ff` | `§e` | `#ffff54` | `§f` | `#ffffff` |
+| `§g` | `#efce16` | `§h` | `#d9ccb8` | `§i` | `#a9b4b7` | `§j` | `#8f727d` |
+| `§m` | `#ee222c` | `§n` | `#c87363` | `§p` | `#ffbf1e` | `§q` | `#13a045` |
+| `§s` | `#5fecff` | `§t` | `#577bff` | `§u` | `#b66cdd` | `§v` | `#ff6a00` |
+
+## 19. Attachables and the player
+
+Measured on 2026-12-16 under the same conditions as section 18. The packs are in `addons/re12-probes/fixtures/client-attachable-controls`, and `/scriptevent cac:<scene>` shows a scene. There was one player, and the behavior pack's `player.json` is a minimal definition of our own with properties and an animation controller. When the game option `gfx_hidehand` is 1, held attachables are not drawn even in third person through a free camera, so it was 0 here.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| Attachable with a vanilla identifier | `minecraft:stick` | replaces the model in the hand. The slot icon does not change | attachables-and-items |
+| `q.item_slot_to_bone_name(c.item_slot)` binding | geometry 1.16.0, the same item in both hands | visible in first and third person, and the main hand and off hand items each stay on their own hand | attachables-and-items |
+| Name of the bound bone | `hold`, `body`, `root` | all three stay on the hand. They do not follow the player's `body` or `root` | attachables-and-items |
+| Comparing `c.item_slot` | `c.item_slot == 'main_hand'` and `'off_hand'` in the attachable's animation | only one is true in each hand | attachables-and-items |
+| `texture_meshes` | `texture` set to a key of the attachable's `textures`, diamond-shaped texture | draws a thin solid in the shape of the pixels | attachables-and-items |
+| `q.anim_time` in a render controller | texture array index `math.mod(q.anim_time, 3)` | red, green, and blue take turns | render-controllers |
+| Properties of the holder | `q.property` sets a bar height and a texture array index | follows the value with `client_sync` `true`. With `false` it is 0 with a `property does not exist` error | entities |
+| Property changed every tick | a float with `client_sync` `true` raised by 1 per tick, counting consecutive frames with an equal value. The control is `q.life_time` | the same value lasts up to 6 or 7 frames. The control stays at 0. The client does not interpolate the value | entities |
+| Cooldown category no item defines | `startItemCooldown('cac_free', 200)`, `q.cooldown_time_remaining('cac_free') / 10` | the bar starts almost full and is at half after 5 seconds. The unit is seconds | items |
+| Cooldown and rejoining | 2000 ticks, then leaving at once and entering again | `getItemCooldown` goes from 1999 to 0 | items |
+| `variable.attack_time` | BP controller transition `variable.attack_time > 0` | fires once for a swing at the air and once for a swing at a block | animations-and-controllers |
+| `v.tcos0` | head height `v.tcos0 * 0.5` in an animation started with `playAnimation` | the head moves up and down while walking | animations-and-controllers |
+| Turning `waist` | `waist` rotated around x up to 360 degrees | head, body, arms, legs, and held items roll together | animations-and-controllers |
+| Size of a held block | `rightitem` rotation `[-20, 44, 0]`, position `[10.8, 9.84, 10.8]`, scale 2.67, TNT | about one block in size and almost aligned to the axes. It tilts slightly with the arm sway | animations-and-controllers |
+| `q.get_default_bone_pivot('rightarm', 1)` | default skin | 22. A slim skin was not measured | models-and-geometry |
+| `q.position_delta` | 100 times the value, read from the head height | y is about -0.08 even when standing still. While walking the horizontal length is about 0.118, less than the distance per tick of about 0.216. The length over three axes is the same with the frame rate limited to 30 | molang |
+| Replacing `animation.elytra.gliding` | the same name with `leftwing` and `rightwing` at 60 and -60 degrees around z | the wings are level while gliding. Without it they have the vanilla upward angle | animations-and-controllers |
+| Stop expression of `/playanimation` | `animation.creeper.swelling`, with 1.6 assigned to `v.swelling_scale1` and `v.swelling_scale2` in the stop expression | head, body, and arms grow. The legs do not. The first frame logs unknown variable errors. The extent from `getAABB` stays 0.3 and 0.9 | animations-and-controllers |

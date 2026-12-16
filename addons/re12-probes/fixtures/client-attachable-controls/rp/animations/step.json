@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cac.step": {
+      "loop": true,
+      "bones": {
+        "bar0": {
+          "scale": [
+            1,
+            "v.property_max / 10",
+            1
+          ]
+        },
+        "bar1": {
+          "scale": [
+            1,
+            "v.clock_max / 10",
+            1
+          ]
+        },
+        "bar2": {
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

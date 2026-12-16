@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Client attachable controls BP",
+    "uuid": "7c2e5da3-7b46-4f90-a3d8-60e1fb4e2d71",
+    "description": "Held models, cooldowns, player properties, and player animations",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7c2e5da3-7b46-4f90-a3d8-60e1fb4e2d72",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "7c2e5da3-7b46-4f90-a3d8-60e1fb4e2d73",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    },
+    {
+      "uuid": "7c2e5da3-7b46-4f90-a3d8-60e1fb4e2d74",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-attachable-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "One flat test world without experiments, entered several times",
+  "evidence": "Visual readings of game window captures, chat lines, and content log lines. No bulk pixel comparison was made.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "hold minecraft:stick",
+      "observed": {
+        "hand": "replaced model",
+        "slot": "vanilla icon"
+      }
+    },
+    {
+      "scene": "hold cac:slot",
+      "observed": {
+        "main hand": "only the main_hand bar",
+        "off hand": "only the off_hand bar"
+      }
+    },
+    {
+      "scene": "hold cac:body, cac:root",
+      "observed": {
+        "position": "on the hand, same height as the bone named hold"
+      }
+    },
+    {
+      "scene": "hold cac:mesh",
+      "observed": {
+        "shape": "thin solid in the shape of the pixels"
+      }
+    },
+    {
+      "scene": "hold cac:time",
+      "observed": {
+        "texture": "red, green, blue in turn"
+      }
+    },
+    {
+      "scene": "hold cac:layer",
+      "observed": {
+        "property 2": "blue"
+      }
+    },
+    {
+      "scene": "hold cac:prop",
+      "observed": {
+        "client_sync true": "bar at the value",
+        "client_sync false": "bar at 0, log property does not exist"
+      }
+    },
+    {
+      "scene": "hold cac:step, ramp",
+      "observed": {
+        "longest run of equal property values in frames": "6 to 7",
+        "longest run of equal life_time values": 0
+      }
+    },
+    {
+      "scene": "cool, left",
+      "observed": {
+        "bar": "almost full at the start, half after 5 seconds of 10",
+        "ticks before and after entering again": [
+          1999,
+          0
+        ]
+      }
+    },
+    {
+      "scene": "left click",
+      "observed": {
+        "air": "one swing line",
+        "block": "one swing line"
+      }
+    },
+    {
+      "scene": "anim",
+      "observed": {
+        "swing": "head follows v.tcos0 while walking",
+        "roll": "the whole body and held items roll",
+        "block": "TNT about one block in size",
+        "pivot": 22,
+        "fall": "about 0.08 at rest",
+        "delta": "about 0.118 while walking",
+        "speed": "about 4.3 while walking"
+      }
+    },
+    {
+      "scene": "elytra",
+      "observed": {
+        "override": "level wings",
+        "without override": "raised wings"
+      }
+    },
+    {
+      "scene": "box after animation.creeper.swelling",
+      "observed": {
+        "picture": "head, body, and arms larger, legs unchanged",
+        "extent": [
+          0.3,
+          0.9
+        ]
+      }
+    }
+  ],
+  "unmeasured": [
+    "Anything that needs a second player",
+    "Slim skin",
+    "Skin jacket layer",
+    "Vibrant Visuals"
+  ]
+}

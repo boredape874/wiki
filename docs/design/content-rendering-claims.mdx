@@ -102,7 +102,7 @@ sources:
 |---|---|---|---|
 | 본 이름 대소문자 | 어태처블 본 `Head`와 `head`(피벗 `[0, 24, 0]`)에 얼굴 앞 막대, 고개를 위아래로 | 둘 다 고개를 따라 움직임 | items |
 
-- 결합(`binding`)을 쓴 어태처블은 1.12.0 지오메트리에서 상자가 발밑(루트)에 그려졌다. 1.16.0으로 고친 뒤에는 `'rightitem'` 문자열 결합과 `q.item_slot_to_bone_name(c.item_slot)` 결합 모두 상자를 화면에서 찾지 못했고 로그도 없었다. 그래서 문자열 결합, 어태처블 `uv_anim`, 어태처블 `pre_animation`의 `loop`와 `slot.hotbar` 조회는 판단하지 못했고 애드온에서 뺐다.
+- 결합(`binding`)을 쓴 어태처블은 1.12.0 지오메트리에서 상자가 발밑(루트)에 그려졌다. 1.16.0으로 고친 뒤에는 `'rightitem'` 문자열 결합과 `q.item_slot_to_bone_name(c.item_slot)` 결합 모두 상자를 화면에서 찾지 못했고 로그도 없었다. 1.26.71.1에서는 같은 결합의 상자가 1인칭과 3인칭에서 보였다([19절](#19-어태처블과-플레이어)). 그래서 문자열 결합, 어태처블 `uv_anim`, 어태처블 `pre_animation`의 `loop`와 `slot.hotbar` 조회는 판단하지 못했고 애드온에서 뺐다.
 - 창 변수는 게임에서 재지 않고 파일로 확인했다. 바닐라 1.26.50 `player.entity.json`이 `variable.fp_melee_spear_use_attachable_rotation_z`, `tp_melee_spear_use_attachable_rotation_z`, `fp_melee_spear_attack_attachable_rotation_z`, `tp_melee_spear_attack_attachable_position_z`를 `public`으로 선언하고, 바닐라 `spear.animation_controllers.json`이 `c.owning_entity->query.ticks_since_last_kinetic_weapon_hit`를 읽는다.
 
 ## 9. 블록
@@ -297,3 +297,62 @@ sources:
 | `use_duration`이 긴 아이템 | `minecraft:use_modifiers` `use_duration` 3600, `use_animation` `bow`. 오른쪽 버튼을 약 2초 누름 | 누를 때 같은 틱에 `itemUse`, `itemStartUse`(`useDuration` 72000). 뗄 때 같은 틱에 `itemReleaseUse`, `itemStopUse`(`useDuration`은 지난 틱만큼 줄어 71957, 71959) | events |
 | 물 안개 | `water` `fog_start` 200, `fog_end` 400, `fixed`. 물을 채운 유리 수조 안에서 `fog push` 전후 | 전에는 10블록 앞 기둥도 안 보이고, 뒤에는 49블록 앞 끝까지 보임 | fog-and-sky |
 | `fog push`와 재접속 | `air` 4, 12, 빨강, `fixed`를 넣고 월드를 나갔다가 다시 들어감 | 넣은 직후에는 하늘부터 바뀌고 몇 초에 걸쳐 짙어짐. 다시 들어가도 남아 있음 | fog-and-sky |
+
+## 18. 블록 모델, 컬링, 블록 아이템
+
+2026-12-16, 16절과 같은 게임, 그래픽 모드의 평지 월드다. 팩은 `addons/re12-probes/fixtures/client-block-controls`에 있고 장면은 `/scriptevent cbc:<장면>`으로 띄운다. 화면 캡처를 눈으로 읽었다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 플립북 `frames` 반복 | `ticks_per_frame` 40, `[0, 1]`과 `[0, 0, 0, 1]` | 뒤쪽은 0번 프레임이 세 번 이어진 만큼 오래 보임 | textures-and-atlases |
+| `terrain_texture`에 없는 `atlas_tile` | `flipbook_textures`에만 이름을 적고 블록 `material_instances`에서 사용 | `Missing referenced asset` 오류가 남지만 블록에는 텍스처가 그려지고 움직임 | textures-and-atlases |
+| 모델 크기 한도 | 한 축 30, 31, 32픽셀. 블록 밖으로 13, 14, 15픽셀 | 30픽셀과 14픽셀까지 그려짐. 31픽셀은 `greater than 1 + 14/16ths`, 15픽셀은 `outside the error bounds` 오류가 남고 안 그려짐. 한도를 넘긴 블록을 놓으면 같은 서브청크의 다른 커스텀 블록도 사라지고, 치우면 다시 보임. 옆 서브청크의 커스텀 블록은 그대로 보임 | blocks |
+| `same_block` 컬링 | 같은 유리 블록 두 개를 붙임 | 규칙을 쓴 쪽은 맞닿은 면이 사라짐. `minecraft:geometry`에 `culling`을 적지 않은 쪽은 남음 | blocks |
+| 꺼진 본의 컬링 규칙 | `bone_visibility`로 끈 본을 가리키는 규칙을 더함 | 나머지 규칙은 그대로 동작하고 오류가 없음 | blocks |
+| `bone_visibility`의 식 | `q.block_state('cbc:on')`, 그리고 16값 상태 두 개의 비트로 8조각 본을 켜고 끔 | `permutations` 없이 상태대로 본이 켜지고 꺼짐. 고른 몇 조합만 확인 | blocks |
+| uv의 `material_instance` | 큐브 하나의 면에 `cbc_named`를 적고 블록 `material_instances`에 같은 키 | 그 큐브만 해당 텍스처 | blocks |
+| `uv_lock` | z축 90도 `transformation`, 화살표 텍스처 | `true`이면 앞면 화살표가 위를 그대로 가리키고, 없으면 같이 돌아감. 옆면 하나는 `true`에서도 화살표가 아래를 가리킴 | blocks |
+| 겹친 반투명 면 | 알파 15/255인 검은 면 40장, `blend` | 뒤의 (163, 168, 168)이 (15, 16, 16)이 됨. 약 9.5퍼센트 | block-rendering |
+| 먼 거리의 렌더 방식 | 렌더 거리 6청크, 55블록 떨어짐 | `alpha_test`, `alpha_test_single_sided`는 사라지고 `alpha_test_single_sided_to_opaque`는 남아 투명 픽셀이 검게 채워짐 | block-rendering |
+| 겹친 면의 간격 | 간격 0과 0.025픽셀, 비스듬히 봄 | 7블록에서는 0만 깜빡이고 0.025는 깨끗함. 약 66블록과 137블록에서는 0.025도 일부 깜빡임 | block-rendering |
+| `item_display_transforms` | 지오메트리 1.21.110, `gui` 회전 0과 `fit_to_frame` `false`, 1인칭 크기 축소 | 칸에서는 평평하고 손에서는 작게 그려짐. `firstperson_righthand`에 `fit_to_frame`을 적으면 파일 전체가 거부되고 손의 블록이 안 보임 | attachables-and-items |
+| 아이콘 없는 `block_placer` 아이템 | 플립북 블록을 연결 | 칸과 손 모두 블록 모델로 그려지고 텍스처도 움직임 | items |
+| 놓을 수 없는 `use_on` | `use_on`에 `minecraft:reserved6`만 적음 | 블록처럼 보이지만 우클릭해도 놓이지 않음. 제한이 없는 아이템은 놓임 | items |
+| 표지판 글자 화면 | 꽉 찬 블록 문자 9글자 4줄, 표지판을 나란히 | 글자 사이의 가는 틈과 표지판 테두리가 보여 한 장으로 이어지지 않음 | text-and-localization |
+
+화면 제목에 찍은 `§` 색 코드의 실제 픽셀 값은 다음과 같다.
+
+| 코드 | 색 | 코드 | 색 | 코드 | 색 | 코드 | 색 |
+|---|---|---|---|---|---|---|---|
+| `§0` | `#000000` | `§1` | `#0000aa` | `§2` | `#00aa00` | `§3` | `#00aaaa` |
+| `§4` | `#aa0000` | `§5` | `#aa00aa` | `§6` | `#ffaa00` | `§7` | `#aaaaaa` |
+| `§8` | `#545454` | `§9` | `#447fff` | `§a` | `#54ff54` | `§b` | `#54ffff` |
+| `§c` | `#ff5454` | `§d` | `#ff54ff` | `§e` | `#ffff54` | `§f` | `#ffffff` |
+| `§g` | `#efce16` | `§h` | `#d9ccb8` | `§i` | `#a9b4b7` | `§j` | `#8f727d` |
+| `§m` | `#ee222c` | `§n` | `#c87363` | `§p` | `#ffbf1e` | `§q` | `#13a045` |
+| `§s` | `#5fecff` | `§t` | `#577bff` | `§u` | `#b66cdd` | `§v` | `#ff6a00` |
+
+## 19. 어태처블과 플레이어
+
+2026-12-16, 18절과 같은 조건이다. 팩은 `addons/re12-probes/fixtures/client-attachable-controls`에 있고 장면은 `/scriptevent cac:<장면>`으로 띄운다. 플레이어는 한 명이고, 행동 팩의 `player.json`은 속성과 애니메이션 컨트롤러를 넣은 자체 최소 정의다. 게임 옵션 `gfx_hidehand`가 1이면 자유 카메라로 본 3인칭에서도 손의 어태처블이 그려지지 않아서 0으로 두고 쟀다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 바닐라 식별자 어태처블 | `minecraft:stick` | 손의 모델이 바뀌고 칸의 아이콘은 그대로 | attachables-and-items |
+| `q.item_slot_to_bone_name(c.item_slot)` 결합 | 지오메트리 1.16.0, 같은 아이템을 양손에 | 1인칭과 3인칭에서 보이고 주 손과 보조 손이 각각 제 손에 붙음 | attachables-and-items |
+| 결합한 본의 이름 | `hold`, `body`, `root` | 셋 다 손에 붙음. 플레이어의 `body`나 `root`를 따라가지 않음 | attachables-and-items |
+| `c.item_slot` 비교 | 어태처블 애니메이션 식 `c.item_slot == 'main_hand'`, `'off_hand'` | 주 손과 보조 손에서 각각 하나만 참 | attachables-and-items |
+| `texture_meshes` | `texture`에 어태처블 `textures`의 키, 마름모 모양 텍스처 | 픽셀 모양대로 얇은 입체가 그려짐 | attachables-and-items |
+| 렌더 컨트롤러의 `q.anim_time` | 텍스처 배열 인덱스 `math.mod(q.anim_time, 3)` | 빨강, 초록, 파랑이 차례로 바뀜 | render-controllers |
+| 든 플레이어의 속성 | `q.property`로 막대 높이와 텍스처 배열 인덱스를 정함 | `client_sync` `true`이면 값대로 바뀜. `false`이면 0이고 `property does not exist` 오류 | entities |
+| 매 틱 바꾼 속성 | `client_sync` `true`인 float를 틱마다 1씩 올리고, 값이 그대로인 연속 프레임 수를 셈. 대조는 `q.life_time` | 같은 값이 최대 6에서 7프레임 이어짐. 대조는 0. 클라이언트가 값을 보간하지 않음 | entities |
+| 아이템에 없는 쿨다운 분류 | `startItemCooldown('cac_free', 200)`, `q.cooldown_time_remaining('cac_free') / 10` | 막대가 거의 가득 찬 높이에서 시작해 5초 뒤 절반. 단위는 초 | items |
+| 쿨다운과 재접속 | 2000틱을 걸고 바로 나갔다가 다시 들어감 | `getItemCooldown`이 1999에서 0이 됨 | items |
+| `variable.attack_time` | BP 컨트롤러 전환 `variable.attack_time > 0` | 허공을 칠 때와 블록을 칠 때 모두 한 번씩 전환됨 | animations-and-controllers |
+| `v.tcos0` | `playAnimation`으로 건 애니메이션에서 머리 높이 `v.tcos0 * 0.5` | 걷는 동안 머리가 오르내림 | animations-and-controllers |
+| `waist` 회전 | `waist` x축 회전을 360도까지 | 머리, 몸, 팔, 다리와 든 아이템이 함께 구름 | animations-and-controllers |
+| 손의 블록 크기 | `rightitem` 회전 `[-20, 44, 0]`, 위치 `[10.8, 9.84, 10.8]`, 크기 2.67, TNT | 거의 축에 맞은 한 칸 크기. 팔의 흔들림만큼 조금 기움 | animations-and-controllers |
+| `q.get_default_bone_pivot('rightarm', 1)` | 기본 스킨 | 22. 슬림 스킨은 재지 않음 | models-and-geometry |
+| `q.position_delta` | 머리 높이로 100배 값을 읽음 | 가만히 서 있어도 y는 약 -0.08. 걷는 동안 수평 크기는 약 0.118로, 한 틱 이동 거리 약 0.216보다 작음. 프레임 제한을 30으로 바꿔도 세 축 크기가 같음 | molang |
+| `animation.elytra.gliding` 덮기 | 같은 이름으로 `leftwing`, `rightwing` z축 60, -60도 | 활공 중 날개가 수평으로 펴짐. 빼면 위로 비스듬한 바닐라 각도 | animations-and-controllers |
+| `/playanimation`의 중지 식 | `animation.creeper.swelling`, 중지 식에서 `v.swelling_scale1`, `v.swelling_scale2`에 1.6 대입 | 머리, 몸, 팔이 커짐. 다리는 그대로. 첫 프레임에 변수를 모른다는 오류. `getAABB`의 반지름은 0.3, 0.9로 그대로 | animations-and-controllers |

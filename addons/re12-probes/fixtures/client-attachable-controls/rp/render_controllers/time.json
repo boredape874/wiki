@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.cac_time": {
+      "arrays": {
+        "textures": {
+          "Array.all": [
+            "Texture.layer0",
+            "Texture.layer1",
+            "Texture.layer2"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.all[math.mod(q.anim_time, 3)]"
+      ]
+    }
+  }
+}

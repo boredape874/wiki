@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "minecraft:stick",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "layer0": "textures/cac/green"
+      },
+      "geometry": {
+        "default": "geometry.cac.stick"
+      },
+      "render_controllers": [
+        "controller.render.cac_stick"
+      ]
+    }
+  }
+}
