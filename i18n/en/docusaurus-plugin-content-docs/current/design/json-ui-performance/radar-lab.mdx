@@ -46,7 +46,15 @@ The supplied Magnificent Minimap illustrates title and subtitle reception with t
 
 Following the [race minimap research](../../guides/hud-server-data.mdx), Radar Geo adds synchronized properties and render controllers to BP and RP player definitions. `models/entity/player.geo.json` holds six dedicated planes and preserves the skin skeleton. Try `lift_60`, `lift_90`, `lift_120` and `lift_150` to calibrate the bones above an off-screen `live_player_renderer`. Pins use `1 + X + 91 × Z`, reserving zero for hidden. Use the default pack for terrain and held tests.
 
-`{inferred}` This avoids title traffic but needs tests for clipping, skin preview interference, sync latency and player overrides. Treat synchronized properties as potentially visible to others. **Use Geo alone in a fresh local 1.26.50 series world.** It reads two definitions from sample revision `46ba6ea` in an optional local build.
+Bones attached to the doll are drawn larger than the control and outside it. With a 44x44 control below the bottom edge of the screen, a course picture about 140 wide and four pins appeared at the top right. Only the edge of the screen cut the picture. `{measured}` (Windows 1.26.71.1, GUI 480x270, local world, one player, 1 try per case)
+
+- In both the plain and the Smooth build the pins ran along the road on courses A and B. In `race_a`, moving 32 blocks north, south, east and west moved the pin that way by about a quarter of the map width.
+- The bones did not appear in the third person world, on the inventory doll or on the pause screen doll, and nothing stayed after `off`.
+- The condition value in `scripts.animate` is used as a weight. Passing the course number 2 moved the bones twice as far, so compare it with `> 0`.
+- A positive `position` X on a bone is to the right on the screen.
+- Match the player definition to the game version. With the 1.26.50.4 definition on 1.26.71.1, errors such as `unhandled request for unknown variable 'variable.two_handed_map'` filled tens of thousands of log lines a minute. The 1.26.70.3 definition gave none.
+
+Skin types, sync delay, several players and conflicts with other player packs were not measured. `{unverified}` Treat synchronized properties as potentially visible to others. **Use Geo alone in a fresh local 1.26.70 series world.** It reads two definitions from sample revision `8f675ac` (v1.26.70.3) in an optional local build.
 
 ```sh
 node scripts/check-radar-lab.mjs <json-ui-tester> <bedrock-samples/resource_pack>

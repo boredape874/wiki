@@ -34,6 +34,7 @@ sources: [private-research]
 | 인벤토리 버튼 | `navigation_tab` 토글의 강제 인덱스 | 상자 화면에서는 이 신호가 나가지 않는다 |
 | 블록 화면 버튼 | 행동 팩이면 제작기 칸 수, 패킷을 읽는 서버면 석재 절단기 번호 | 제작기에 아이템 칸을 남기면 커서의 아이템이 들어가 번호가 틀어진다 ([블록 화면 버튼](./invui/block-buttons.mdx)) |
 | 3D 미리보기 | 폼은 `live_player_renderer`, HUD는 액터 초상화 | 초상화는 플레이어 ID가 후보 목록에 있어야 한다 ([액터 초상화](./hidden-elements/actor-portrait-renderer.mdx)) |
+| 타이틀을 쓰지 않는 HUD 그림 | 플레이어 속성으로 움직이는 본을 HUD의 `live_player_renderer`에 붙인다. 컨트롤보다 크게 그려진다 | 플레이어 정의를 바꾸므로 다른 플레이어 팩과 겹치고 게임 버전마다 맞춰야 한다 ([Radar Geo](./json-ui-performance/radar-lab.mdx)) |
 
 여러 리소스 팩을 합칠 때는 `ui/` 파일 이름과 이름공간을 팩마다 다르게 둔다. 같은 경로의 새 파일은 하나만 읽힌다.
 

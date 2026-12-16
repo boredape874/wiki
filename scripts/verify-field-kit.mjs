@@ -70,12 +70,12 @@ if(process.argv.includes('--geo')){
 }
 console.log(JSON.stringify({packs:report.length,cases:total,report},null,2));
 if(process.argv.includes('--bundle')){
-  assert.equal(total,253,'Use --geo --bundle together');
+  assert.equal(total,256,'Use --geo --bundle together');
   const combined={...all};
   for(const [i,id] of ['radar-geo','radar-geo-smooth'].entries()){
     for(const [file,bytes] of Object.entries(zip('test-'+id+'.zip')))combined[(18+i)+'-'+id+'/'+file]=bytes;
   }
-  const guide='\n\n18-radar-geo 원본과 19-radar-geo-smooth 보간판은 같은 월드에서 동시에 켜지 않는다. 두 판 모두 별도 시험 월드에서만 사용한다. 전체 19개 팩과 253개 조건이다. checksums.json은 개별 ZIP의 SHA-256을 적는다.\n';
+  const guide='\n\n18-radar-geo 원본과 19-radar-geo-smooth 보간판은 같은 월드에서 동시에 켜지 않는다. 두 판 모두 별도 시험 월드에서만 사용한다. 전체 19개 팩과 256개 조건이다. checksums.json은 개별 ZIP의 SHA-256을 적는다.\n';
   combined['START-ko.txt']=Buffer.from(decode(all['START-ko.txt']).replace('Geo 두 판은 별도 압축으로 설치한다.','Geo 두 판은 폴더 18, 19에 별도로 들어 있다.')+guide);
   combined['checksums.json']=Buffer.from(JSON.stringify(report,null,2));
   const bundle=zipSync(combined,{mtime:new Date(2026,0,1),level:6});

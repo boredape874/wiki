@@ -34,6 +34,7 @@ This page lists what can be reused as it is when the code spread over the trial 
 | Inventory buttons | The forced index of a `navigation_tab` toggle | Chest screens do not send this signal |
 | Block screen buttons | The crafter slot count for a behavior pack, the stonecutter number for a server that reads packets | With item slots left in the crafter, an item on the cursor goes in and shifts the number ([block screen buttons](./invui/block-buttons.mdx)) |
 | 3D preview | `live_player_renderer` in a form, the actor portrait on the HUD | The portrait needs a player ID that is in the candidate list ([actor portrait](./hidden-elements/actor-portrait-renderer.mdx)) |
+| HUD pictures without the title | Bones moved by player properties on a `live_player_renderer` in the HUD. They are drawn larger than the control | It changes the player definition, so it conflicts with other player packs and has to follow each game version ([Radar Geo](./json-ui-performance/radar-lab.mdx)) |
 
 When several resource packs are joined, give the files in `ui/` and their namespaces a different name in each pack. Only one of the new files with the same path is read.
 

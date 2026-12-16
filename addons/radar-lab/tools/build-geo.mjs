@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { zipSync, strToU8, unzipSync } from 'fflate';
-const rev='46ba6ea985fb5a92d79a9419198f10dda14c199d';
+const rev='8f675ac1018d3c170a8cc1027421275c7867ad2b';
 const repo=process.argv[2];
 const smooth=process.argv.includes('--smooth');
 const label=smooth?'radar-geo-smooth':'radar-geo';
@@ -24,7 +24,7 @@ const ids=smooth?[
 ]:['c836790e-46e4-436a-9b2a-4b3e66c45a91','2ab7fd90-1e7b-43bb-b6d9-041ab20f533b','db119aa4-bf94-4b8f-a962-c188f68bf112','08bf8393-d064-4717-a52d-125603e7ac17','fd4056af-a125-48f6-ae9b-97d1e55ffadd'];
 for (const manifest of [rp,bp]) {
   manifest.header.name=manifest.header.name.replace('radar-lab',label);
-  manifest.header.min_engine_version=[1,26,50];
+  manifest.header.min_engine_version=[1,26,70];
   manifest.header.description='v1.0.0 - Experimental player renderer. Separate world only.';
   for(const entry of [manifest.header,...manifest.modules]) entry.uuid=ids.shift();
 }
@@ -58,7 +58,7 @@ export function hide(p) {
 const server=sample('behavior_pack/entities/player.json');
 const definition=server['minecraft:entity'].description;
 const prop=(max,value=0)=>({type:'int',range:[0,max],default:value,client_sync:true});
-definition.properties={...definition.properties,'radar:course':prop(2),'radar:lift':prop(160,120)};
+definition.properties={...definition.properties,'radar:course':prop(2),'radar:lift':prop(160,105)};
 const client=sample('resource_pack/entity/player.entity.json');
 const desc=client['minecraft:client_entity'].description;
 desc.materials.radar='entity_alphablend';
@@ -80,7 +80,7 @@ for (const [i,key] of ['A','B','p0','p1','p2','p3'].entries()) {
   const uv={uv:[0,0],uv_size:[side,side]};
   geometry.push({description:{identifier:'geometry.'+name,texture_width:side,texture_height:side,visible_bounds_width:24,visible_bounds_height:30,visible_bounds_offset:[0,5,0]},
     bones:[{name,pivot:[0,0,0],cubes:[{origin:[-size/2,-size/2,-.125],size:[size,size,.25],uv:{north:uv,south:uv}}]}]});
-  let x=pin?"(45 - math.mod("+property+" - 1, 91)) * 64 / 90":"0";
+  let x=pin?"(math.mod("+property+" - 1, 91) - 45) * 64 / 90":"0";
   let y=pin?"(45 - math.floor(("+property+" - 1) / 91)) * 64 / 90":"0";
   if (smooth && pin) {
     const valid="("+active+" ? ("+property+" > 0) : 0)";
@@ -98,13 +98,13 @@ for (const [i,key] of ['A','B','p0','p1','p2','p3'].entries()) {
   bones[name]={position:[active+' ? '+x+' : 0',active+" ? q.property('radar:lift') + "+y+" : 0",pin?-1.5+(i-2)*.25:0]};
 }
 desc.animations.radar_pose='animation.radar.pose';
-desc.scripts.animate.push({radar_pose:active});
+desc.scripts.animate.push({radar_pose:active+' > 0'});
 put('geo_bp/entities/player.json',server);
 put('geo_rp/entity/player.entity.json',client);
 put('geo_rp/models/entity/player.geo.json',{format_version:'1.12.0','minecraft:geometry':geometry});
 put('geo_rp/render_controllers/radar.render_controllers.json',{format_version:'1.8.0',render_controllers:controllers});
 put('geo_rp/animations/radar.animation.json',{format_version:'1.8.0',animations:{'animation.radar.pose':{loop:true,bones}}});
-put('geo_rp/ui/hud_screen.json',{namespace:'hud',root_panel:{modifications:[{array_name:'controls',operation:'insert_back',value:[{radar_view:{type:'custom',renderer:'live_player_renderer',anchor_from:'bottom_right',anchor_to:'top_right',offset:[-39,5],size:[44,44],layer:20,property_bag:{'#look_at_cursor':false}}}]}]}});
+put('geo_rp/ui/hud_screen.json',{namespace:'hud',root_panel:{modifications:[{array_name:'controls',operation:'insert_back',value:[{radar_view:{type:'custom',renderer:'live_player_renderer',anchor_from:'bottom_right',anchor_to:'top_right',offset:[-58,5],size:[44,44],layer:20,property_bag:{'#look_at_cursor':false}}}]}]}});
 const fixed={mtime:new Date(2026,0,1)};
 const packet=zipSync(files,fixed);
 const cases=[
@@ -116,11 +116,11 @@ const cases=[
  ['차원 이동 및 재접속','옛 표시가 사라지는지 확인']
 ];
 if (smooth) cases.push(['demo_a 정지 화면 비교','4틱 경계 사이에 중간 위치가 있는지 원본과 비교'],['동쪽 32블록 이동 뒤 정지','수렴 지연, 축별 오차 기록'],['동쪽 50블록 급이동','축별 19.2 모델 단위 이상이면 즉시 보정']);
-const guide=(smooth?'Smooth 대조군. 다른 월드에 원본을 두고 동일한 화면 크기와 lift로 비교한다. 첫 관찰과 축별 큰 이동은 즉시 배치한다. 몰랑 평가와 보간은 실기 미확인이다.\n':'')+`Radar Geo • 별도 실험판, 게임 실측 전
-Mojang bedrock-samples v1.26.50.4의 두 player 정의에 속성과 추가 렌더러를 병합한 로컬 시험본이다. 원본은 https://github.com/Mojang/bedrock-samples 와 해당 EULA를 따른다.
+const guide=(smooth?'Smooth 대조군. 다른 월드에 원본을 두고 동일한 화면 크기와 lift로 비교한다. 첫 관찰과 축별 큰 이동은 즉시 배치한다. 몰랑 평가와 보간은 실기 미확인이다.\n':'')+`Radar Geo • 별도 실험판
+Mojang bedrock-samples v1.26.70.3의 두 player 정의에 속성과 추가 렌더러를 병합한 로컬 시험본이다. 원본은 https://github.com/Mojang/bedrock-samples 와 해당 EULA를 따른다.
 동일 계열 게임의 새 시험 월드에 이 팩만 설치한다. Radar Lab이나 다른 player 팩을 함께 켜지 않는다. 원본 스킨 본을 교체하지 않고 player.geo.json에 전용 평면 6개를 추가한다.
 각 명령은 /scriptevent bwiki:radar demo_a 형식이다. demo_a, demo_b, race_a, race_b, join, status, off를 쓴다. 지형과 손 모드는 기본판에 있다.
-demo_a를 먼저 켠 뒤 lift_60, lift_90, lift_120, lift_150을 차례로 실행한다. 기본 120. 플레이어 몸은 화면 아래에 두고 지도 본의 높이만 바꾼다.
+demo_a를 먼저 켠 뒤 lift_60, lift_90, lift_120, lift_150을 차례로 실행한다. 기본 105. 플레이어 몸은 화면 아래에 두고 지도 본의 높이만 바꾼다.
 race_a는 실행자의 위치를 중심으로 가로세로 128블록이다. 두 번째 플레이어가 join 후 동서남북 32블록씩 이동한다. 지도 폭, 중심, 점 좌표를 캡처하고 1/4 이동과 비교한다. 채팅의 status는 서버 목표 좌표만 확인한다.
 표시가 없으면 콘텐츠 로그, 속성 등록, UI 렌더러 잘림, 스킨과 시점을 기록한다. 회전, 사망, 재접속, 다른 UI에서 표시가 새는지도 검사한다. 보이지 않는 조건도 그대로 기록한다.
 `;
