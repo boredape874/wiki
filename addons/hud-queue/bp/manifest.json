@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]hud-queue-bp_v1.0.1",
+    "description": "v1.0.1 - hud-queue comparison. Use the test item in a separate world.",
+    "uuid": "5d559ba1-d439-4fba-a3cf-5c5f9fa64f9d",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "880e7271-9fbd-44b7-ab67-db9270a7bc14",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "1161918b-7cee-44ba-93e9-57f1fb0ab0ba",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "305a1ea7-357d-4425-aa13-50ad794f446b",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

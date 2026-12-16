@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]polish-lab-bp_v1.0.0",
+    "description": "v1.0.0 - polish-lab field trial. Use the test item in an isolated world.",
+    "uuid": "5fd83eec-d3aa-4d58-bcf5-a86035863985",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "888c56e3-5591-4b1b-b12d-3c5aa17b71f0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "6bab7f35-ad03-46b4-941c-7dadfa327d6c",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b28145ea-b9a7-427b-befc-1dfaf3607821",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

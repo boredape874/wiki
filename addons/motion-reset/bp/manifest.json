@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]motion-reset-bp_v1.0.0",
+    "description": "v1.0.0 - motion-reset comparison. Use the test item in a separate world.",
+    "uuid": "defe63a7-147d-4518-b4f2-6bb2e3f1ff33",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9f9b3f3c-8f6c-4b8d-9ddb-9fdecf81e5e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "a40e5110-1c07-405b-aec1-0fc2b5e4d382",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "64dbaf8b-6e23-4b43-bfdc-f0ee3e787503",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

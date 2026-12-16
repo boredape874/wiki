@@ -1,0 +1,22 @@
+{
+  "format_version": 2,
+
+  "header": {
+    "name": "[mcbe-dev-wiki]catalog-lab-bp_v1.0.0",
+    "description": "v1.0.0 - Compare label packing, progress displays and range selection with Catalog Lab Test.",
+    "uuid": "d145c53b-084f-4558-b45d-e3903e06d826",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+
+  "modules": [
+    {"type": "data", "uuid": "a1d43fda-8e49-43f0-bd66-201e1ca5fb84", "version": [1, 0, 0]},
+    {"type": "script", "language": "javascript", "uuid": "2f683776-a618-4a56-8ee5-e6b86d5064d0", "entry": "scripts/main.js", "version": [1, 0, 0]}
+  ],
+
+  "dependencies": [
+    {"uuid": "38d37640-9a02-48c9-a4b8-f992fd80958d", "version": [1, 0, 0]},
+    {"module_name": "@minecraft/server", "version": "2.0.0"},
+    {"module_name": "@minecraft/server-ui", "version": "2.0.0"}
+  ]
+}

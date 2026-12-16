@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+
+  "header": {
+    "name": "[mcbe-dev-wiki]motion-lab-rp_v1.0.0",
+    "description": "v1.0.0 - Motion Lab. Use the test item for animated tabs or sneak and use for reduced motion.",
+    "uuid": "4b67f295-c000-422a-ac52-499cb9d22a89",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+
+  "modules": [{"type": "resources", "uuid": "be289b48-3731-4901-b565-483fa2cfe1e0", "version": [1, 0, 0]}]
+}

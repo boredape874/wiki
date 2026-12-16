@@ -1,0 +1,7 @@
+{
+  "resource_pack_name": "bwiki_motion_reset",
+
+  "texture_name": "atlas.items",
+
+  "texture_data": {"bwiki_motion_reset_test": {"textures": "textures/items/book_normal"}}
+}

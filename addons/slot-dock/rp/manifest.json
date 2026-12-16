@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]slot-dock-rp_v1.0.0",
+    "description": "v1.0.0 - Inventory and chest controls. Use Slot Dock Test to start observation.",
+    "uuid": "a1b9a687-4167-47cf-ad92-dc4cf8b0f266",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0dd7325e-681a-4236-809a-fe986769ec63",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

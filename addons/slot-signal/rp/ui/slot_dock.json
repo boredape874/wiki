@@ -1,0 +1,515 @@
+{
+  "namespace": "sprobe",
+  "slot": {
+    "type": "toggle",
+    "size": [
+      18,
+      18
+    ],
+    "layer": 1,
+    "focus_enabled": true,
+    "sound_name": "random.click",
+    "sound_volume": 1.0,
+    "sound_pitch": 1.0,
+    "toggle_name": "sprobe_tabs",
+    "radio_toggle_group": true,
+    "toggle_group_forced_index": "$slot",
+    "toggle_group_default_selected": 0,
+    "toggle_on_button": "toggle.toggle_on",
+    "toggle_off_button": "toggle.toggle_off",
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.menu_select",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "button.menu_ok",
+        "mapping_type": "focused"
+      }
+    ],
+    "checked_control": "on",
+    "checked_hover_control": "on",
+    "checked_locked_control": "on",
+    "checked_locked_hover_control": "on",
+    "unchecked_control": "off",
+    "unchecked_hover_control": "off_hover",
+    "unchecked_locked_control": "off",
+    "unchecked_locked_hover_control": "off",
+    "controls": [
+      {
+        "off": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.1,
+            0.155,
+            0.21
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "off_hover": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.18,
+            0.26,
+            0.33
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "on": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.04,
+            0.52,
+            0.43
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "caption": {
+          "type": "label",
+          "text": "$caption",
+          "localize": false,
+          "color": [
+            0.95,
+            0.98,
+            1
+          ],
+          "layer": 3
+        }
+      }
+    ],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle"
+  },
+  "key": {
+    "type": "button",
+    "size": [
+      18,
+      18
+    ],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "layer": 4,
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "sound_name": "random.click",
+    "sound_volume": 1.0,
+    "sound_pitch": 1.0,
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "$action",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "$action",
+        "mapping_type": "focused"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.1,
+            0.155,
+            0.21
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.61,
+            0.22,
+            0.29
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.42,
+            0.12,
+            0.17
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "cross": {
+          "type": "label",
+          "text": "$caption",
+          "localize": false,
+          "layer": 3,
+          "color": [
+            0.95,
+            0.98,
+            1
+          ]
+        }
+      }
+    ],
+    "focus_enabled": true
+  },
+  "ping": {
+    "anim_type": "alpha",
+    "from": 1,
+    "to": 1,
+    "duration": 100000,
+    "play_event": "button.sprobe_ping"
+  },
+  "dock": {
+    "type": "image",
+    "texture": "textures/ui/White",
+    "color": [
+      0.04,
+      0.08,
+      0.12
+    ],
+    "size": [
+      178,
+      20
+    ],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [
+      0,
+      1
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "virtual_A@sprobe.slot": {
+          "$slot": 0,
+          "$caption": "A",
+          "offset": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "result_A": {
+          "type": "label",
+          "text": "INFO",
+          "localize": false,
+          "color": [
+            0.6,
+            1,
+            0.89
+          ],
+          "layer": 3,
+          "offset": [
+            -30,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "virtual_A",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "virtual_B@sprobe.slot": {
+          "$slot": 1,
+          "$caption": "B",
+          "offset": [
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "result_B": {
+          "type": "label",
+          "text": "HELP",
+          "localize": false,
+          "color": [
+            0.6,
+            1,
+            0.89
+          ],
+          "layer": 3,
+          "offset": [
+            -30,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "virtual_B",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "probe_P@sprobe.key": {
+          "$caption": "P",
+          "$action": "button.sprobe_ping",
+          "offset": [
+            78,
+            0
+          ]
+        }
+      },
+      {
+        "probe_J@sprobe.key": {
+          "$caption": "J",
+          "$action": "button.jump",
+          "offset": [
+            98,
+            0
+          ]
+        }
+      },
+      {
+        "probe_X@sprobe.key": {
+          "$caption": "X",
+          "$action": "button.menu_exit",
+          "offset": [
+            118,
+            0
+          ]
+        }
+      },
+      {
+        "lamp": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            12,
+            2
+          ],
+          "offset": [
+            -3,
+            8
+          ],
+          "layer": 8,
+          "color": [
+            0.3,
+            1,
+            0.4
+          ],
+          "alpha": 0,
+          "anims": [
+            "@sprobe.ping"
+          ]
+        }
+      },
+      {
+        "probe_S@sprobe.key": {
+          "$caption": "S",
+          "$action": "button.sneak",
+          "offset": [
+            138,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "side": {
+    "type": "image",
+    "texture": "textures/ui/White",
+    "color": [
+      0.04,
+      0.08,
+      0.12
+    ],
+    "size": [
+      42,
+      80
+    ],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [
+      2,
+      0
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "virtual_A@sprobe.slot": {
+          "$slot": 0,
+          "$caption": "A",
+          "offset": [
+            2,
+            -29
+          ]
+        }
+      },
+      {
+        "result_A": {
+          "type": "label",
+          "text": "INFO",
+          "localize": false,
+          "color": [
+            0.6,
+            1,
+            0.89
+          ],
+          "layer": 3,
+          "offset": [
+            0,
+            -11
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "virtual_A",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "virtual_B@sprobe.slot": {
+          "$slot": 1,
+          "$caption": "B",
+          "offset": [
+            22,
+            -29
+          ]
+        }
+      },
+      {
+        "result_B": {
+          "type": "label",
+          "text": "HELP",
+          "localize": false,
+          "color": [
+            0.6,
+            1,
+            0.89
+          ],
+          "layer": 3,
+          "offset": [
+            0,
+            -11
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "virtual_B",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "probe_P@sprobe.key": {
+          "$caption": "P",
+          "$action": "button.sprobe_ping",
+          "offset": [
+            2,
+            8
+          ]
+        }
+      },
+      {
+        "probe_J@sprobe.key": {
+          "$caption": "J",
+          "$action": "button.jump",
+          "offset": [
+            22,
+            8
+          ]
+        }
+      },
+      {
+        "probe_X@sprobe.key": {
+          "$caption": "X",
+          "$action": "button.menu_exit",
+          "offset": [
+            22,
+            28
+          ]
+        }
+      },
+      {
+        "lamp": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "size": [
+            12,
+            2
+          ],
+          "offset": [
+            -10,
+            18
+          ],
+          "layer": 8,
+          "color": [
+            0.3,
+            1,
+            0.4
+          ],
+          "alpha": 0,
+          "anims": [
+            "@sprobe.ping"
+          ]
+        }
+      },
+      {
+        "probe_S@sprobe.key": {
+          "$caption": "S",
+          "$action": "button.sneak",
+          "offset": [
+            2,
+            28
+          ]
+        }
+      }
+    ]
+  }
+}

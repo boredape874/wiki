@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]shared-grid-rp_v1.0.0",
+    "description": "v1.0.0 - Compare repeated faces, shared content and visual feedback with the Shared Grid Test item.",
+    "uuid": "da4efdcc-62e2-407c-b5c8-e8ea1daa8238",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3a895532-fa99-469e-bd91-396c9aed66d6",
+      "version": [1, 0, 0]
+    }
+  ]
+}

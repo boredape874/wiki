@@ -1,0 +1,744 @@
+{
+  "namespace": "mlab",
+
+  "arrive": {"anim_type": "offset", "from": [12, 16], "to": [12, 7], "duration": 0.2, "easing": "out_cubic"},
+
+  "appear": {"anim_type": "alpha", "from": 0, "to": 1, "duration": 0.15, "easing": "out_sine"},
+
+  "go_left": {"anim_type": "offset", "from": [16, 10], "to": [8, 10], "duration": 0.2, "easing": "out_cubic"},
+
+  "go_right": {"anim_type": "offset", "from": [0, 10], "to": [8, 10], "duration": 0.2, "easing": "out_cubic"},
+
+  "mark": {"anim_type": "clip", "from": 1, "to": 0, "duration": 0.15, "easing": "out_cubic"},
+
+  "intro": {"anim_type": "alpha", "from": 0.4, "to": 1, "duration": 0.2, "easing": "out_cubic"},
+
+  "grow": {"anim_type": "clip", "from": 1, "to": 0, "duration": 0.4, "easing": "out_cubic"},
+
+  "drain": {"anim_type": "clip", "from": 0, "to": 1, "duration": 0.4, "easing": "in_out_sine"},
+
+  "pause": {"anim_type": "wait", "duration": 0.15, "next": "@mlab.drain"},
+
+  "tab": {
+    "type": "toggle",
+    "size": [116, 23],
+    "layer": 1,
+    "focus_enabled": true,
+    "sound_name": "random.click",
+    "sound_volume": 1.0,
+    "sound_pitch": 1.0,
+    "toggle_name": "mlab_tabs",
+    "radio_toggle_group": true,
+    "toggle_group_forced_index": "$tab_index",
+    "toggle_group_default_selected": 0,
+    "toggle_on_button": "toggle.toggle_on",
+    "toggle_off_button": "toggle.toggle_off",
+    "button_mappings": [
+      {"from_button_id": "button.menu_select", "to_button_id": "button.menu_select", "mapping_type": "pressed"},
+      {"from_button_id": "button.menu_ok", "to_button_id": "button.menu_ok", "mapping_type": "focused"}
+    ],
+    "checked_control": "on",
+    "checked_hover_control": "on",
+    "checked_locked_control": "on",
+    "checked_locked_hover_control": "on",
+    "unchecked_control": "off",
+    "unchecked_hover_control": "off_hover",
+    "unchecked_locked_control": "off",
+    "unchecked_locked_hover_control": "off",
+    "controls": [
+      {"off": {"type": "image", "texture": "textures/ui/White", "color": [0.1, 0.155, 0.21], "size": ["100%", "100%"]}},
+      {"off_hover": {"type": "image", "texture": "textures/ui/White", "color": [0.18, 0.26, 0.33], "size": ["100%", "100%"]}},
+      {"on": {"type": "image", "texture": "textures/ui/White", "color": [0.15, 0.32, 0.34], "size": ["100%", "100%"]}},
+      {"caption": {"type": "label", "text": "$caption", "localize": false, "color": [0.95, 0.98, 1], "layer": 3}}
+    ]
+  },
+
+  "close": {
+    "type": "button",
+    "size": [20, 20],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [-7, 2],
+    "layer": 4,
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "sound_name": "random.click",
+    "sound_volume": 1.0,
+    "sound_pitch": 1.0,
+    "button_mappings": [
+      {"from_button_id": "button.menu_select", "to_button_id": "button.menu_exit", "mapping_type": "pressed"},
+      {"from_button_id": "button.menu_ok", "to_button_id": "button.menu_exit", "mapping_type": "focused"}
+    ],
+    "controls": [
+      {"default": {"type": "image", "texture": "textures/ui/White", "color": [0.1, 0.155, 0.21], "size": ["100%", "100%"]}},
+      {"hover": {"type": "image", "texture": "textures/ui/White", "color": [0.61, 0.22, 0.29], "size": ["100%", "100%"]}},
+      {"pressed": {"type": "image", "texture": "textures/ui/White", "color": [0.42, 0.12, 0.17], "size": ["100%", "100%"]}},
+      {"cross": {"type": "label", "text": "X", "localize": false, "layer": 3, "color": [0.95, 0.98, 1]}}
+    ]
+  },
+
+  "entry": {
+    "type": "panel",
+    "size": ["100%", 18],
+    "controls": [
+      {
+        "shade": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.1, 0.155, 0.21],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [0, 0],
+          "size": ["100% - 2px", 17],
+          "layer": 1
+        }
+      },
+      {
+        "number": {
+          "type": "label",
+          "localize": false,
+          "text": "$num",
+          "color": [0.67, 0.76, 0.83],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [5, 4],
+          "size": [22, 11],
+          "layer": 4
+        }
+      },
+      {
+        "item": {
+          "type": "label",
+          "localize": false,
+          "text": "$item",
+          "color": [0.95, 0.98, 1],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [29, 4],
+          "size": [134, 11],
+          "layer": 4
+        }
+      },
+      {
+        "value": {
+          "type": "label",
+          "localize": false,
+          "text": "$value",
+          "color": "$tone",
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [174, 4],
+          "size": [42, 11],
+          "layer": 4
+        }
+      }
+    ]
+  },
+
+  "charge_rows": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": ["100% - 3px", "100%c"],
+    "controls": [
+      {"line_1@mlab.entry": {"$num": "01", "$item": "Copper", "$value": "+1", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_2@mlab.entry": {"$num": "02", "$item": "Quartz", "$value": "+8", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_3@mlab.entry": {"$num": "03", "$item": "Jade", "$value": "+15", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_4@mlab.entry": {"$num": "04", "$item": "Amber", "$value": "+3", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_5@mlab.entry": {"$num": "05", "$item": "Opal", "$value": "+10", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_6@mlab.entry": {"$num": "06", "$item": "Onyx", "$value": "+17", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_7@mlab.entry": {"$num": "07", "$item": "Copper", "$value": "+5", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_8@mlab.entry": {"$num": "08", "$item": "Quartz", "$value": "+12", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_9@mlab.entry": {"$num": "09", "$item": "Jade", "$value": "+19", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_10@mlab.entry": {"$num": "10", "$item": "Amber", "$value": "+7", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_11@mlab.entry": {"$num": "11", "$item": "Opal", "$value": "+14", "$tone": [0.3, 0.91, 0.74]}},
+      {"line_12@mlab.entry": {"$num": "12", "$item": "Onyx", "$value": "+2", "$tone": [0.3, 0.91, 0.74]}}
+    ]
+  },
+
+  "charge_scroll@common.scrolling_panel": {
+    "$scrolling_content": "mlab.charge_rows",
+    "$show_background": false,
+    "$scroll_size": [5, "100% - 4px"],
+    "$scrolling_pane_size": ["100% - 4px", "100% - 2px"],
+    "$scrolling_pane_offset": [2, 0],
+    "$scroll_bar_right_padding_size": [0, 0],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [0, 0],
+    "size": [236, 74],
+    "layer": 3
+  },
+
+  "charge_move": {
+    "type": "panel",
+    "size": [236, 34],
+    "controls": [
+      {
+        "underline": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.3, 0.91, 0.74],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [0, 0],
+          "size": [116, 2],
+          "layer": 3,
+          "clip_direction": "center",
+          "clip_pixelperfect": false,
+          "clip_ratio": 1,
+          "anims": ["@mlab.mark"]
+        }
+      },
+      {
+        "metric": {
+          "type": "label",
+          "localize": false,
+          "text": "CHARGE   20 > 80",
+          "color": [0.95, 0.98, 1],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 10],
+          "size": [160, 11],
+          "layer": 4,
+          "anims": ["@mlab.go_left", "@mlab.appear"]
+        }
+      },
+      {
+        "target": {
+          "type": "label",
+          "localize": false,
+          "text": "80%",
+          "color": [0.3, 0.91, 0.74],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [200, 10],
+          "size": [31, 11],
+          "layer": 4
+        }
+      },
+      {
+        "track": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.1, 0.155, 0.21],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 25],
+          "size": [220, 6],
+          "layer": 1
+        }
+      },
+      {
+        "base": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.3, 0.91, 0.74],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 25],
+          "size": [44, 6],
+          "layer": 2
+        }
+      },
+      {
+        "delta": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.3, 0.91, 0.74],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [52, 25],
+          "size": [132, 6],
+          "layer": 2,
+          "clip_direction": "left",
+          "clip_pixelperfect": false,
+          "clip_ratio": 1,
+          "anims": ["@mlab.grow"]
+        }
+      }
+    ]
+  },
+
+  "charge_still": {
+    "type": "panel",
+    "size": [236, 34],
+    "controls": [
+      {
+        "underline": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.3, 0.91, 0.74],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [0, 0],
+          "size": [116, 2],
+          "layer": 3
+        }
+      },
+      {
+        "metric": {
+          "type": "label",
+          "localize": false,
+          "text": "CHARGE   20 > 80",
+          "color": [0.95, 0.98, 1],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 10],
+          "size": [160, 11],
+          "layer": 4,
+          "anims": []
+        }
+      },
+      {
+        "target": {
+          "type": "label",
+          "localize": false,
+          "text": "80%",
+          "color": [0.3, 0.91, 0.74],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [200, 10],
+          "size": [31, 11],
+          "layer": 4
+        }
+      },
+      {
+        "track": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.1, 0.155, 0.21],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 25],
+          "size": [220, 6],
+          "layer": 1
+        }
+      },
+      {
+        "base": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.3, 0.91, 0.74],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 25],
+          "size": [44, 6],
+          "layer": 2
+        }
+      },
+      {
+        "final": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.3, 0.91, 0.74],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [52, 25],
+          "size": [132, 6],
+          "layer": 2
+        }
+      }
+    ]
+  },
+
+  "damage_rows": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": ["100% - 3px", "100%c"],
+    "controls": [
+      {"line_1@mlab.entry": {"$num": "01", "$item": "Shield", "$value": "-1", "$tone": [1, 0.72, 0.31]}},
+      {"line_2@mlab.entry": {"$num": "02", "$item": "Barrier", "$value": "-8", "$tone": [1, 0.72, 0.31]}},
+      {"line_3@mlab.entry": {"$num": "03", "$item": "Armor", "$value": "-15", "$tone": [1, 0.72, 0.31]}},
+      {"line_4@mlab.entry": {"$num": "04", "$item": "Ward", "$value": "-3", "$tone": [1, 0.72, 0.31]}},
+      {"line_5@mlab.entry": {"$num": "05", "$item": "Guard", "$value": "-10", "$tone": [1, 0.72, 0.31]}},
+      {"line_6@mlab.entry": {"$num": "06", "$item": "Shield", "$value": "-17", "$tone": [1, 0.72, 0.31]}},
+      {"line_7@mlab.entry": {"$num": "07", "$item": "Barrier", "$value": "-5", "$tone": [1, 0.72, 0.31]}},
+      {"line_8@mlab.entry": {"$num": "08", "$item": "Armor", "$value": "-12", "$tone": [1, 0.72, 0.31]}},
+      {"line_9@mlab.entry": {"$num": "09", "$item": "Ward", "$value": "-19", "$tone": [1, 0.72, 0.31]}}
+    ]
+  },
+
+  "damage_scroll@common.scrolling_panel": {
+    "$scrolling_content": "mlab.damage_rows",
+    "$show_background": false,
+    "$scroll_size": [5, "100% - 4px"],
+    "$scrolling_pane_size": ["100% - 4px", "100% - 2px"],
+    "$scrolling_pane_offset": [2, 0],
+    "$scroll_bar_right_padding_size": [0, 0],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [0, 0],
+    "size": [236, 74],
+    "layer": 3
+  },
+
+  "damage_move": {
+    "type": "panel",
+    "size": [236, 34],
+    "controls": [
+      {
+        "underline": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [1, 0.72, 0.31],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [120, 0],
+          "size": [116, 2],
+          "layer": 3,
+          "clip_direction": "center",
+          "clip_pixelperfect": false,
+          "clip_ratio": 1,
+          "anims": ["@mlab.mark"]
+        }
+      },
+      {
+        "metric": {
+          "type": "label",
+          "localize": false,
+          "text": "HEALTH   80 > 35",
+          "color": [0.95, 0.98, 1],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 10],
+          "size": [160, 11],
+          "layer": 4,
+          "anims": ["@mlab.go_right", "@mlab.appear"]
+        }
+      },
+      {
+        "target": {
+          "type": "label",
+          "localize": false,
+          "text": "35%",
+          "color": [1, 0.72, 0.31],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [200, 10],
+          "size": [31, 11],
+          "layer": 4
+        }
+      },
+      {
+        "track": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.1, 0.155, 0.21],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 25],
+          "size": [220, 6],
+          "layer": 1
+        }
+      },
+      {
+        "base": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [1, 0.39, 0.39],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 25],
+          "size": [77, 6],
+          "layer": 2
+        }
+      },
+      {
+        "delta": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [1, 0.72, 0.31],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [85, 25],
+          "size": [99, 6],
+          "layer": 2,
+          "clip_direction": "left",
+          "clip_pixelperfect": false,
+          "clip_ratio": 0,
+          "anims": ["@mlab.pause"]
+        }
+      }
+    ]
+  },
+
+  "damage_still": {
+    "type": "panel",
+    "size": [236, 34],
+    "controls": [
+      {
+        "underline": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [1, 0.72, 0.31],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [120, 0],
+          "size": [116, 2],
+          "layer": 3
+        }
+      },
+      {
+        "metric": {
+          "type": "label",
+          "localize": false,
+          "text": "HEALTH   80 > 35",
+          "color": [0.95, 0.98, 1],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 10],
+          "size": [160, 11],
+          "layer": 4,
+          "anims": []
+        }
+      },
+      {
+        "target": {
+          "type": "label",
+          "localize": false,
+          "text": "35%",
+          "color": [1, 0.72, 0.31],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [200, 10],
+          "size": [31, 11],
+          "layer": 4
+        }
+      },
+      {
+        "track": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.1, 0.155, 0.21],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 25],
+          "size": [220, 6],
+          "layer": 1
+        }
+      },
+      {
+        "base": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [1, 0.39, 0.39],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 25],
+          "size": [77, 6],
+          "layer": 2
+        }
+      }
+    ]
+  },
+
+  "window": {
+    "type": "panel",
+    "size": [252, 176],
+    "layer": 60,
+    "controls": [
+      {
+        "frame": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "keep_ratio": false,
+          "color": [0.055, 0.086, 0.13],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [0, 0],
+          "size": [252, 176],
+          "layer": 1,
+          "anims": "$frame_anims"
+        }
+      },
+      {
+        "title": {
+          "type": "label",
+          "localize": false,
+          "text": "$heading",
+          "color": [0.95, 0.98, 1],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 7],
+          "size": [194, 11],
+          "layer": 4,
+          "anims": "$entry_anims"
+        }
+      },
+      {"close@mlab.close": {}},
+      {
+        "charge_tab@mlab.tab": {
+          "$caption": "Charge",
+          "$tab_index": 0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 26],
+          "size": [116, 23],
+          "layer": 5
+        }
+      },
+      {
+        "damage_tab@mlab.tab": {
+          "$caption": "Damage",
+          "$tab_index": 1,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [128, 26],
+          "size": [116, 23],
+          "layer": 5
+        }
+      },
+      {
+        "footer": {
+          "type": "label",
+          "localize": false,
+          "text": "Scroll each list, then switch back",
+          "color": [0.67, 0.76, 0.83],
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 162],
+          "size": [230, 11],
+          "layer": 4,
+          "font_scale_factor": 0.8
+        }
+      },
+      {
+        "charge_gate": {
+          "type": "stack_panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 49],
+          "size": [236, 34],
+          "layer": 4,
+          "factory": {"name": "mlab_charge", "control_name": "$charge_cue"},
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "charge_tab",
+              "source_property_name": "(#toggle_state * 1)",
+              "target_property_name": "#collection_length"
+            }
+          ]
+        }
+      },
+      {
+        "charge_history": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 86],
+          "size": [236, 74],
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "charge_tab",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [{"charge_view@mlab.charge_scroll": {}}]
+        }
+      },
+      {
+        "damage_gate": {
+          "type": "stack_panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 49],
+          "size": [236, 34],
+          "layer": 4,
+          "factory": {"name": "mlab_damage", "control_name": "$damage_cue"},
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "damage_tab",
+              "source_property_name": "(#toggle_state * 1)",
+              "target_property_name": "#collection_length"
+            }
+          ]
+        }
+      },
+      {
+        "damage_history": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [8, 86],
+          "size": [236, 74],
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "binding_condition": "always",
+              "source_control_name": "damage_tab",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [{"damage_view@mlab.damage_scroll": {}}]
+        }
+      }
+    ]
+  },
+
+  "move@mlab.window": {
+    "$frame_anims": ["@mlab.intro"],
+    "$heading": "MOTION LAB   /   MOVE",
+    "$entry_anims": ["@mlab.arrive", "@mlab.appear"],
+    "$charge_cue": "mlab.charge_move",
+    "$damage_cue": "mlab.damage_move"
+  },
+
+  "still@mlab.window": {
+    "$frame_anims": [],
+    "$heading": "MOTION LAB   /   STILL",
+    "$entry_anims": [],
+    "$charge_cue": "mlab.charge_still",
+    "$damage_cue": "mlab.damage_still"
+  },
+
+  "screen_router": {
+    "type": "collection_panel",
+    "size": ["100%", "100%"],
+    "factory": {"name": "mlab_screen", "control_ids": {"m": "@mlab.move", "s": "@mlab.still"}},
+    "property_bag": {"#§b§wml:M": ["m"], "#§b§wml:S": ["s"]},
+    "bindings": [
+      {"binding_name": "#title_text"},
+      {"binding_type": "view", "source_property_name": "('#' + ('%.10s' * #title_text))", "target_property_name": "#collection_length"}
+    ]
+  }
+}
