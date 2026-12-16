@@ -62,11 +62,11 @@ for(const folder of dirs){
   const files=check(folder.slice(3));
   for(const [key,bytes] of Object.entries(files))assert.ok(Buffer.from(bytes).equals(all[folder+'/'+key]),key);
 }
-assert.equal(total,224);
+assert.equal(total,227);
 assert.ok(read('report.html').equals(all['report.html']));
 if(process.argv.includes('--geo')){
   check('radar-geo',true);check('radar-geo-smooth',true);
-  assert.equal(total,253);
+  assert.equal(total,256);
 }
 console.log(JSON.stringify({packs:report.length,cases:total,report},null,2));
 if(process.argv.includes('--bundle')){

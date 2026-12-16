@@ -261,13 +261,13 @@
                       "bindings": [
                         {
                           "binding_type": "view",
-                          "source_property_name": "((('%.24s' * #saved) - ('%.21s' * #saved)) * .01)",
+                          "source_property_name": "(((('%.24s' * #saved) - ('%.21s' * #saved)) - 0) * .01)",
                           "target_property_name": "#anchored_offset_value_x",
                           "source_control_name": "bus_latch"
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "((('%.27s' * #saved) - ('%.24s' * #saved)) * .01)",
+                          "source_property_name": "(((('%.27s' * #saved) - ('%.24s' * #saved)) - 0) * .01)",
                           "target_property_name": "#anchored_offset_value_y",
                           "source_control_name": "bus_latch"
                         }

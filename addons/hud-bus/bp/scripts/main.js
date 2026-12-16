@@ -1,12 +1,12 @@
 import {system,world} from '@minecraft/server';
-import {step,modes} from './bus.js';
-const PACK_VERSION = "v1.0.0";
+import {guarded,step,modes} from './bus.js';
+const PACK_VERSION = "v1.1.0";
 const runs=new Map();
 function stop(p){
   const s=runs.get(p.id);
   if (!s) return;
   runs.delete(p.id);
-  p.onScreenDisplay.setTitle('V1:OFF',{fadeInDuration:0,stayDuration:2,fadeOutDuration:0});
+  p.onScreenDisplay.setTitle(guarded(s.mode)?'V2:OFF':'V1:OFF',{fadeInDuration:0,stayDuration:2,fadeOutDuration:0});
   if(s.mode==='alerts') p.onScreenDisplay.setActionBar('');
   const line='[Bus] '+JSON.stringify({mode:s.mode,ticks:s.t,titles:s.calls,skipped:s.dropped,chars:s.chars,secondary:s.secondary,elapsedMs:Date.now()-s.started});
   p.sendMessage(line);
@@ -15,7 +15,7 @@ function stop(p){
 function start(p,mode) {
   if(!modes.includes(mode)) return;
   stop(p);
-  if(mode!=='off') runs.set(p.id,{mode,t:0,seq:0,calls:0,dropped:0,chars:0,secondary:0,started:Date.now()});
+  if(mode!=='off') runs.set(p.id,{mode,t:0,seq:0,generation:Math.floor(Date.now()/1000)%676,calls:0,dropped:0,chars:0,secondary:0,started:Date.now()});
   p.sendMessage('HUD Bus '+PACK_VERSION+' '+mode);
 }
 const last=new Map();

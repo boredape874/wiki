@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {terrain,mark,smooth,target,advance} from '../addons/radar-plus/bp/scripts/plus.js';
 import {scan} from '../addons/radar-lab/bp/scripts/model.js';
-import {step,modes} from '../addons/hud-bus/bp/scripts/bus.js';
+import {accepts,packGuarded,step,modes} from '../addons/hud-bus/bp/scripts/bus.js';
 import {view,restore,act,initial,frame} from '../addons/window-lab/bp/scripts/list.js';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -48,6 +48,25 @@ test('transport schedule, intentional loss, replay and competing title',()=>{
     table.push({mode,frames:frames.length,dropped:s.dropped});
   }
   console.table(table);
+});
+function receiveGuarded(mode){
+  const s={mode,seq:0,dropped:0,generation:7},seen=[];
+  let saved='';
+  for(let i=0;i<400;i++){
+    const {title}=step(s,i);
+    if(title&&accepts(saved,title))saved=title;
+    seen.push(saved);
+  }
+  return seen;
+}
+test('guarded bus ignores replays, follows a new generation and sticks when the generation is reused',()=>{
+  const replay=receiveGuarded('guard-stale'),reset=receiveGuarded('guard-reset'),reuse=receiveGuarded('guard-reuse');
+  assert.equal(replay[44],replay[40]);
+  assert.notEqual(replay[48],replay[40]);
+  assert.equal(reset[200].slice(3,8),'ai001');
+  assert.equal(reuse[200],reuse[199]);
+  assert.ok(accepts(packGuarded(1,999,[]),packGuarded(1,1000,[])));
+  assert.ok(!accepts(packGuarded(1,1000,[]),packGuarded(1,999,[])));
 });
 test('eight nearby viewers share samples and fog stays private',()=>{
   const table=[];

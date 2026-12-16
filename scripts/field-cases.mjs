@@ -2,7 +2,7 @@
 export function addTrials(add) {
 const perf=['실제 프레임 p95 ms','입력 지연 ms','누락 수'];
 add('hud-bus','공용 HUD 통신과 손실 복구',
-`일반 사용으로 full → dirty → loss → stale → collision → split → alerts → off를 순환한다. 직접 시작은 /scriptevent bwiki:bus full 에서 마지막 인자를 교체한다. 같은 모의 상태로 400틱 재생하고 매 회 채팅의 titles, skipped, chars, secondary, elapsedMs와 종료 직전 영상을 기록한다. 종료용 OFF는 titles에서 제외한다. 본문 길이는 압축 전 글자 수다.
+`일반 사용으로 full → dirty → loss → stale → collision → split → alerts → guard-stale → guard-reset → guard-reuse → off를 순환한다. 직접 시작은 /scriptevent bwiki:bus full 에서 마지막 인자를 교체한다. 같은 모의 상태로 400틱 재생하고 매 회 채팅의 titles, skipped, chars, secondary, elapsedMs와 종료 직전 영상을 기록한다. 종료용 OFF는 titles에서 제외한다. 본문 길이는 압축 전 글자 수다.
 오른쪽 위 SEQ, HP, MP, QUEST, PARTY, COINS, 작은 위치 점을 관찰한다. 0틱에는 1,100,0,0,1,10과 (10,10)이다. HP는 20틱마다, 코인은 180틱까지 오르며 4틱마다 표본을 낸다. 첫 프레임·40·44·48·60틱 부근과 종료 직전 화면을 비교한다. loss는 송신 단계에서 고의로 생략한다. 실제 패킷 손실은 별도로 측정한다. stale은 고의로 이전 값을 보내므로 일시적인 후퇴도 기록한다.
 기존에 사이드바나 보스 바가 있는 별도 시험 월드에서만 추가 수신을 관찰한다. 첫째와 둘째 보스 이름이 서로 바뀌는지, 원래 HUD 및 타이틀 영역이 중복되는지 확인한다. 없는 입력은 미지원으로 기록한다. 대상 팩 자체에서 보스를 만들거나 점수판을 수정하지 않는다.
 지도 확인은 이전 시험을 종료한 후 /scriptevent bwiki:mapref control 로 책 아이콘부터 확인한다. 다음에는 별도 확인한 실제 지도 리소스 키에서 map/ 뒤 숫자_숫자 부분만 인자로 전달한다. 42_1은 표현식 검사 예시이며 유효한 지도 ID를 뜻하지 않는다. 키를 모르면 네이티브 확인으로 보류한다. /scriptevent bwiki:mapref off 로 끈다.`,
@@ -13,6 +13,9 @@ add('hud-bus','공용 HUD 통신과 손실 복구',
  ['collision','42틱 Other title 포함 57회. 마지막 저장값과 일반 제목이 같이 남는지 확인'],
  ['split','56회와 부제목 단독 갱신 20회. S10 등 단독 변경 수신 확인'],
  ['alerts','56회와 액션바 20회. 알림과 HUD 동시 유지'],
+ ['guard-stale','44틱에 PLAIN만 이전 순번으로 되돌아가고 GUARDED는 유지'],
+ ['guard-reset','200틱에 세대가 바뀌어 PLAIN과 GUARDED 모두 순번 1부터 표시'],
+ ['guard-reuse','200틱 이후 GUARDED가 새 순번을 거부하고 멈춤'],
  ['off','표시 제거. 다른 제목이 가려지지 않는지 확인'],
  ['사이드바','기존 목표 제목과 일치 여부'],['보스 두 행','기존 보스별 이름 및 행 순서 비교'],
  ['mapref control','책 아이콘 표시'],['mapref 실제 키','손에 든 지도, 내려놓은 직후, 다른 지도 교체 후의 접근 가능성 기록']

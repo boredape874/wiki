@@ -1,0 +1,148 @@
+{
+  "namespace": "busguard",
+  "field": {
+    "type": "label",
+    "size": ["100%", 10],
+    "text": "#text",
+    "localize": false,
+    "layer": 2,
+    "color": [0.86, 0.96, 1],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "$latch",
+        "source_property_name": "$value",
+        "target_property_name": "#text"
+      }
+    ]
+  },
+  "view": {
+    "type": "image",
+    "texture": "textures/ui/White",
+    "size": [80, 54],
+    "color": "$color",
+    "layer": 20,
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "$latch",
+        "source_property_name": "((('%.3s' * #saved) = 'V2:') and (not (#saved = 'V2:OFF')))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "rows": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "size": ["100% - 8px", 44],
+          "layer": 1,
+          "controls": [
+            {
+              "heading": {
+                "type": "label",
+                "size": ["100%", 12],
+                "text": "$heading",
+                "localize": false,
+                "layer": 2,
+                "color": [1, 0.86, 0.4]
+              }
+            },
+            { "GSEQ@busguard.field": { "$value": "('SEQ ' + (('%.8s' * #saved) - ('%.5s' * #saved)))" } },
+            { "GHP@busguard.field": { "$value": "('HP ' + (('%.11s' * #saved) - ('%.8s' * #saved)))" } },
+            { "GCOINS@busguard.field": { "$value": "('COINS ' + (('%.23s' * #saved) - ('%.20s' * #saved)))" } }
+          ]
+        }
+      }
+    ]
+  },
+  "host": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "controls": [
+      {
+        "plain_latch": {
+          "type": "panel",
+          "size": [0, 0],
+          "property_bag": { "#saved": "" },
+          "bindings": [
+            { "binding_name": "#hud_title_text_string", "binding_name_override": "#raw" },
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#saved",
+              "binding_condition": "visibility_changed"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.3s' * #raw) = 'V2:') and (not (#raw = #saved)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "guard_latch": {
+          "type": "panel",
+          "size": [0, 0],
+          "property_bag": { "#saved": "" },
+          "bindings": [
+            { "binding_name": "#hud_title_text_string", "binding_name_override": "#raw" },
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#saved",
+              "binding_condition": "visibility_changed"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.5s' * #raw)",
+              "target_property_name": "#generation"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.5s' * #saved)",
+              "target_property_name": "#saved_generation"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.8s' * #raw) - ('%.5s' * #raw)) - 0)",
+              "target_property_name": "#sequence"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.8s' * #saved) - ('%.5s' * #saved)) - 0)",
+              "target_property_name": "#saved_sequence"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#sequence - #saved_sequence)",
+              "target_property_name": "#delta"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.3s' * #raw) = 'V2:') and ((not (#generation = #saved_generation)) or ((#delta > 0) and (#delta < 500)) or ((#delta + 500) < 0)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "plain_view@busguard.view": {
+          "$latch": "plain_latch",
+          "$heading": "PLAIN",
+          "$color": [0.2, 0.09, 0.08],
+          "offset": [-92, 15]
+        }
+      },
+      {
+        "guard_view@busguard.view": {
+          "$latch": "guard_latch",
+          "$heading": "GUARDED",
+          "$color": [0.05, 0.16, 0.12],
+          "offset": [-8, 15]
+        }
+      }
+    ]
+  }
+}

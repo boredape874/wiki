@@ -11,7 +11,7 @@
           },
           {
             "binding_type": "view",
-            "source_property_name": "(not ((('%.3s' * #hud_title_text_string) = 'V1:') or (('%.3s' * #hud_title_text_string) = 'M1:')))",
+            "source_property_name": "(not ((('%.3s' * #hud_title_text_string) = 'V1:') or (('%.3s' * #hud_title_text_string) = 'V2:') or (('%.3s' * #hud_title_text_string) = 'M1:')))",
             "target_property_name": "#visible"
           }
         ]
@@ -29,6 +29,9 @@
           },
           {
             "mapref@bus.mapref": {}
+          },
+          {
+            "guard@busguard.host": {}
           }
         ]
       }

@@ -21,7 +21,7 @@ function pack(root, vanilla) {
   }
   return { name: vanilla ? 'vanilla' : 'field-suite', files, vanilla };
 }
-import {pack as packet,sample} from '../addons/hud-bus/bp/scripts/bus.js';
+import {pack as packet,packGuarded,sample} from '../addons/hud-bus/bp/scripts/bus.js';
 import {frame,initial,view,act} from '../addons/window-lab/bp/scripts/list.js';
 import {encode} from '../addons/radar-plus/bp/scripts/model.js';
 const vanillaPack=pack(vanilla,true);
@@ -53,6 +53,18 @@ for(const size of [320,427]) for (const platform of ['desktop','pocket']) for(co
     assert.equal(get('HP')?.eff.text,'HP 90');
     show('V1:OFF');
     assert.ok(!get('bus_display'));
+    const sequences=()=>{
+      const found={};
+      walk(tree,n=>{if(n.name==='GSEQ'&&n.effVisible)found[n.parent.parent.name]=n.eff.text;});
+      return [found.plain_view,found.guard_view];
+    };
+    show(packGuarded(1,12,sample(40)));assert.deepEqual(sequences(),['SEQ 12','SEQ 12']);
+    show(packGuarded(1,10,sample(36)));assert.deepEqual(sequences(),['SEQ 10','SEQ 12']);
+    show(packGuarded(1,13,sample(44)));assert.deepEqual(sequences(),['SEQ 13','SEQ 13']);
+    show(packGuarded(2,1,sample(0)));assert.deepEqual(sequences(),['SEQ 1','SEQ 1']);
+    show(packGuarded(3,999,sample(0)));
+    show(packGuarded(3,1000,sample(0)));assert.deepEqual(sequences(),['SEQ 0','SEQ 0']);
+    show('V2:OFF');assert.deepEqual(sequences(),[undefined,undefined]);
     show('M1:control');assert.ok(get('known'));
     show('M1:map/42_1');assert.equal(get('ref')?.eff.texture,'map/42_1');
     show('M1:off');assert.ok(!get('mapref'));
@@ -82,7 +94,7 @@ for(const size of [320,427]) for (const platform of ['desktop','pocket']) for(co
     walk(still.tree,n=>{if(n.name==='heading'&&n.effVisible)heading=n.eff.text;});
     assert.equal(heading,'STUDIO   /   STILL');
   }
-  assert.deepEqual(findings.filter(f=>/bus\.|wl\.|polish\.|radarplus\./.test(f.where)).map(f=>f.msg),[]);
+  assert.deepEqual(findings.filter(f=>/bus\.|busguard\.|wl\.|polish\.|radarplus\./.test(f.where)).map(f=>f.msg),[]);
   console.log(name,platform,size,'OK');
 }
 const signalPacks=[vanillaPack,pack(fileURLToPath(new URL('../addons/slot-signal/rp',import.meta.url)),false)];
