@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:lighting_settings": {
+    "description": {
+      "identifier": "cdf:green"
+    },
+    "directional_lights": {
+      "orbital": {
+        "sun": {
+          "illuminance": 100.0,
+          "color": [
+            120,
+            255,
+            120
+          ]
+        },
+        "moon": {
+          "illuminance": 0.1,
+          "color": [
+            120,
+            255,
+            120
+          ]
+        },
+        "orbital_offset_degrees": 0.0
+      }
+    },
+    "ambient": {
+      "color": "#FFFFFF",
+      "illuminance": 0.02
+    }
+  }
+}

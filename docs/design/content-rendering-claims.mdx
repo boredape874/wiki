@@ -414,3 +414,20 @@ sources:
 | 활공 중 `v.tcos0` | 공식 1.26.70.3 `player.entity.json`에 `query.is_gliding`이면 0으로 만드는 식을 추가 | 다리의 흔들림이 없어짐. 원래 파일에서도 활공 중 흔들림은 화면에서 몇 픽셀뿐임. 팔의 대기 동작은 남음 | animations-and-controllers |
 | 창 변수가 없는 플레이어 파일 | 공식 1.26.70.3 파일에서 `melee_spear` 변수만 뺌 | 3인칭에서 사용해도 창 자세가 그대로임. 원래 파일은 비스듬히 들다가 사용하면 수평으로 겨눔. 3인칭 컨트롤러에서 `variable.melee_spear_equipped` 오류가 이어짐. 1인칭 컨트롤러의 같은 오류는 원래 파일에서도 남음 | entities-items-appendix |
 | 1.21.130.3 플레이어 파일 | 공식 샘플의 파일을 그대로 사용 | 3인칭에서 들고 있는 자세가 창 변수를 뺀 경우와 같고 1인칭에서는 창이 보이지 않음. 창 변수와 함께 `mainhand_map_or_photo`, `offhand_map_or_photo`, `two_handed_map` 오류가 남 | entities-items-appendix |
+
+## 22. Vibrant Visuals의 하늘, 로컬 조명, 머티리얼
+
+2026-12-16, Windows 1.26.71.1, 실험 토글 없는 평지 월드다. `graphics_mode`를 2로 바꾸고 게임을 다시 시작한 뒤 캡처를 눈으로 읽었다. 픽스처는 `addons/re12-probes/fixtures/client-deferred-controls`이고, 머티리얼 장면은 16절의 `client-entity-controls`를 함께 켰다. 빨간 커스텀 하늘이 같은 화면에 보이는 것으로 Vibrant Visuals가 켜졌음을 확인했다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 생물군계마다 다른 하늘 | client biome의 `minecraft:atmosphere_identifier`와 `minecraft:lighting_identifier`. `plains`는 빨강, `the_end`는 초록 | 평원 하늘은 빨강, End 하늘은 초록. 한 차원 안의 두 생물군계 경계는 재지 않음 | vv-settings |
+| 횃불 빛 색 | `local_light_settings`의 `minecraft:torch`에 `#00ff00` | 바닥, 벽, 방어구 거치대에 초록 빛이 비침. `point_light`와 `static_light` 모두 같음 | local-lighting |
+| `pbr` capability | 같은 팩에서 manifest의 `capabilities`만 뺌 | 횃불 빛과 하늘이 모두 바닐라 색이고 일반 렌더링으로 보임 | local-lighting |
+| 횃불의 그림자 | 횃불 옆에 방어구 거치대와 돌, 바로 뒤에 벽. `block_light_quality` 3 | `static_light`와 `point_light` 모두 벽에 그림자가 없음. `point_light`가 그림자를 만드는 조건은 찾지 못함 | local-lighting |
+| `overworld_cubemap` | 면마다 색이 다른 512x512 이미지 6장, 빨간 하늘 설정과 함께 | 큐브맵이 보이고 커스텀 하늘 색을 덮음. 구름과 조명은 Vibrant Visuals 그대로 | fog-and-sky |
+| 블렌드 쌍 | 16절의 엔티티 14쌍 | 섞이는 쌍과 불투명하게 그려지는 쌍이 기본 모드와 같음 | materials-and-shaders |
+| 블렌드 쌍의 색 | 같은 장면 | `DestColor`/`Zero`의 흰 띠가 사라지지 않고 뒤를 푸르게 어둡게 함. `OneMinusDestColor`/`OneMinusSrcColor`는 흰 벽 앞의 흰 띠가 반전되지 않고 밝게 남음. `One`/`One`의 검은 띠는 기본 모드처럼 안 보임 | materials-and-shaders |
+| 스텐실 외곽선 | 16절의 `stencilRef` 1, 2, 32 | 셋 다 테두리만 보이고 깨지지 않음. 스텐실 없는 대조는 껍질이 본체를 덮음 | materials-and-shaders |
+
+- `client-entity-controls`와 `pbr` capability가 없는 다른 팩만 켠 월드는 `graphics_mode` 2에서도 일반 렌더링으로 보였다. 원인은 가려내지 않았다. 옵션 값만으로 Vibrant Visuals가 켜졌다고 판단할 수 없다.

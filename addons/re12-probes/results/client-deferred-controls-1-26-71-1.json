@@ -1,0 +1,57 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-deferred-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "Flat test worlds without experiments",
+  "evidence": "Visual readings of game window captures.",
+  "graphicsMode": 2,
+  "scenes": [
+    {
+      "scene": "red sky control",
+      "observed": {
+        "plains": "red",
+        "the_end": "green"
+      }
+    },
+    {
+      "scene": "torch, pbr capability",
+      "observed": {
+        "point_light": "green light, no shadows",
+        "static_light": "green light, no shadows"
+      }
+    },
+    {
+      "scene": "torch, no pbr capability",
+      "observed": {
+        "light": "vanilla",
+        "sky": "vanilla"
+      }
+    },
+    {
+      "scene": "cubemap with red sky settings",
+      "observed": {
+        "shown": "cubemap"
+      }
+    },
+    {
+      "scene": "client-entity-controls blend",
+      "observed": {
+        "blending pairs": "same as graphics_mode 1",
+        "white band of DestColor and Zero": "visible tint"
+      }
+    },
+    {
+      "scene": "client-entity-controls outlines",
+      "observed": {
+        "stencilRef 1, 2, 32": "rim only",
+        "no stencil": "shell covers the body"
+      }
+    }
+  ],
+  "unmeasured": [
+    "A point_light that casts shadows: no positive control",
+    "A border between two biomes in one dimension",
+    "Why the world stayed in normal rendering with client-entity-controls and a pack without the pbr capability"
+  ]
+}

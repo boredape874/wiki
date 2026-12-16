@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:atmosphere_settings": {
+    "description": {
+      "identifier": "cdf:red"
+    },
+    "rayleigh_strength": 5.0,
+    "sky_zenith_color": [
+      160,
+      0,
+      0
+    ],
+    "sky_horizon_color": [
+      255,
+      90,
+      90
+    ]
+  }
+}

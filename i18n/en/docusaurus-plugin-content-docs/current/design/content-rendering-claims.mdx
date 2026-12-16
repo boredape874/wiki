@@ -414,3 +414,20 @@ Measured on 2026-12-16 under the same conditions as section 18. The packs are in
 | `v.tcos0` while gliding | an expression that sets it to 0 when `query.is_gliding`, added to the official 1.26.70.3 `player.entity.json` | the legs stop swinging. Even with the original file the swing while gliding is only a few pixels on screen. The idle motion of the arms stays | animations-and-controllers |
 | Player file without spear variables | the official 1.26.70.3 file minus the `melee_spear` variables | in third person, using the spear does not change the pose. With the original file it is held diagonally and leveled while in use. `variable.melee_spear_equipped` errors continue from the third-person controller. The same error from the first-person controller appears with the original file too | entities-items-appendix |
 | Player file from 1.21.130.3 | the file from the official samples, unchanged | the third-person holding pose is the same as without the spear variables, and the spear is not visible in first person. Errors appear for `mainhand_map_or_photo`, `offhand_map_or_photo`, and `two_handed_map` as well as the spear variable | entities-items-appendix |
+
+## 22. Sky, local lighting, and materials in Vibrant Visuals
+
+2026-12-16, Windows 1.26.71.1, a flat world without experiments. `graphics_mode` was set to 2, the game was restarted, and the captures were read by eye. The fixture is `addons/re12-probes/fixtures/client-deferred-controls`, and the material scenes also used `client-entity-controls` from section 16. A red custom sky in the same capture confirmed that Vibrant Visuals was on.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| A different sky per biome | `minecraft:atmosphere_identifier` and `minecraft:lighting_identifier` in the client biome. Red for `plains`, green for `the_end` | the plains sky is red and the End sky is green. A border between two biomes in one dimension was not measured | vv-settings |
+| Torch light color | `#00ff00` for `minecraft:torch` in `local_light_settings` | green light on the floor, the wall, and an armor stand. The same with `point_light` and `static_light` | local-lighting |
+| `pbr` capability | the same pack with only `capabilities` removed from the manifest | torch light and sky both have vanilla colors, and the screen looks like normal rendering | local-lighting |
+| Torch shadows | an armor stand and stone next to the torch, with a wall right behind. `block_light_quality` 3 | no shadow on the wall with either `static_light` or `point_light`. No condition that makes `point_light` cast shadows was found | local-lighting |
+| `overworld_cubemap` | six 512x512 images with one color per face, together with the red sky settings | the cubemap shows and covers the custom sky color. Clouds and lighting stay those of Vibrant Visuals | fog-and-sky |
+| Blend pairs | the 14 entity pairs of section 16 | the pairs that blend and the pairs drawn opaque are the same as in the default mode | materials-and-shaders |
+| Colors of the blend pairs | the same scene | the white band of `DestColor`/`Zero` does not disappear and darkens the background with a blue tint. With `OneMinusDestColor`/`OneMinusSrcColor` the white band in front of a white wall stays bright and is not inverted. The black band of `One`/`One` is invisible as in the default mode | materials-and-shaders |
+| Stencil outline | `stencilRef` 1, 2, and 32 of section 16 | all three show only the rim and are not broken. In the control without stencil the shell covers the body | materials-and-shaders |
+
+- A world with only `client-entity-controls` and another pack without the `pbr` capability looked like normal rendering even with `graphics_mode` 2. The cause was not isolated. The option value alone does not show that Vibrant Visuals is on.
