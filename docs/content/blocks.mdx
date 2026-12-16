@@ -365,7 +365,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
 
 - 안정 버전: 수직 멀티블록과 수평 멀티블록(침대) 모두 26.50에서 안정이다. 1.26.40 안정판은 `no parser available for version 1.26.40` 오류를 낸다.
 - 필수와 제한: `minecraft:movable`을 반드시 정의해야 한다(immovable 또는 popped, 피스톤 이동 미지원). `placement_filter`, `replaceable`, `random_offset`, `movable`, `precipitation_interactions`, `minecraft:block_entity`는 root 전용이다(퍼뮤테이션에 두면 `Component ... is not valid in multi block permutations`). block_entity는 약 1.26.50에 다시 유효해졌고 부품당 하나씩 붙는다. `precipitation_interactions`를 퍼뮤테이션에 두면 26.30.25부터 블록 전체가 로드되지 않는다. 방향 트레이트는 `cardinal_direction`만 동작한다(connection, placement_position, n-way 미지원).
-- 방향: `placement_direction`이 `cardinal_direction`을 켜면 트레이트의 `direction`은 무시되고 배치 방향(`y_rotation_offset` 포함)을 따른다. 한 축만 지원하므로 3D/다축은 스크립트로 만든다.
+- 방향: `placement_direction`이 `cardinal_direction`을 켜면 트레이트의 `direction`은 무시되고 배치 방향(`y_rotation_offset` 포함)을 따른다. 한 축만 지원하므로 3D/다축은 스크립트로 만든다. 정의 하나로 위와 아래 양쪽 설치를 지원할 수도 없으니, 위로 자라는 블록과 아래로 자라는 블록을 따로 만들고 설치 전 스크립트로 고르라는 조언이 있다 `{단일 보고}`.
 - 동작: 기본 부품을 놓으면 나머지가 놓인다. 기본이 아닌 부품을 `setblock`/`fill`로 놓으면 실패한다(2026-03-11 수정). 어느 부품을 부수든 전부 부서지고 먼저 부서진 부품의 루트만 떨어진다. 부품마다 루트를 다르게 하려면 `q.block_state('minecraft:multi_block_part')` 조건 퍼뮤테이션에 루트를 둔다. `onBreak`는 한 번 발생하고 `onPlayerBreak`는 발생하지 않는다. 비기본 부품은 설치 시 엔티티 충돌 검사를 건너뛴다. 각 부품은 pending tick 하나로 계산된다.
 - 상태 변경: 2026-05(1.26.20 무렵)부터는 같은 틱에 모든 부품의 상태를 바꿔야 하며 part 0만 바꾸면 블록이 깨진다. Mojang은 스크립트/명령으로 부품 하나씩 설정하는 것을 의도적으로 막았다고 했다. `beforeOnPlayerPlace`의 `permutationToPlace`는 모든 부품을 갱신한다.
 - 스크립트: `block.setType(typeId)`는 기본 퍼뮤테이션(첫 부품)을 놓아 전체를 만든다. `setPermutation()`은 한 부품만 놓고 part 0에 쓰면 클라이언트에 유령 부품만 생긴다. 상태를 바꾸려면 `block.getParts()`(순서 보장)로 각 부품에 설정한다.
@@ -534,6 +534,8 @@ part.setPermutation(BlockPermutation.resolve(part.typeId, {
 ## 10. 사운드
 
 blocks.json의 `sound`는 여전히 유효하다. `default`는 음높이만 다른 돌 소리다. blocks.json 사운드는 그 이름의 블록 모두를 바꾸고 전역으로 바꾸려면 같은 이름의 오디오 파일을 교체한다. 엔드 이끼 소리는 `moss_block`, `moss_carpet`, 나무 설치 소리는 `use.wood`다. 금 블록은 돌과 같은 "metal" 소리를 쓰고 철/구리는 자기 ID가 있다. 물속에 놓을 때 설치 소리가 나지 않는다(바닐라도 같음). 1.26.30에 instrument sound 컴포넌트가 추가됐다.
+
+커스텀 블록의 소리는 `minecraft:sound` 컴포넌트와 `blocks.json` 가운데 하나로만 정한다. 둘을 함께 둔 팩에서 커스텀 파괴음 대신 돌 소리가 났고, `blocks.json`을 지우자 고쳐졌다 `{단일 보고}`. 컴포넌트를 쓰면 RP `sounds.json`의 `block_sounds`에 같은 이름의 항목을 두고 `events`의 `hit`, `place`, `break`에 소리를 적는다. `/playsound`로는 나는데 블록에서 나지 않으면 소리 정의가 아니라 블록 연결이 원인이다.
 
 ## 11. 채굴, 도구, 루트 테이블
 

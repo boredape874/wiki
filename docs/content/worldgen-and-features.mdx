@@ -111,6 +111,8 @@ sources:
 
 - 지형과 상관없이 자기 지지 블록 위에 식물 무리를 놓으려면 지지 블록과 식물을 담은 구조물을 y 오프셋 -1로 놓거나, aggregate 피처나 double-plant 피처를 쓴다.
 - 2칸 꽃은 `minecraft:multipart_block_column_feature`에 `tip_block`(`upper_block_bit: true`), `frustum_block`(`upper_block_bit: false`), `height_range` 2..2, `direction: "UP"`, `may_replace` air, `may_place_on` grass_block을 준다.
+- 천장에 매달기 `{미검증}`: 구조물 피처는 늘 아래에서 위로 놓여, `snap_to_surface`로 천장에 붙이면 천장 속으로 자란다. 높이가 일정한 구조물은 scatter 피처로 감싸 그 높이만큼 아래로 오프셋을 주라는 조언이 있다. 종유석 같은 기둥은 `minecraft:multipart_block_column_feature`에 `direction: "DOWN"`, `height_range`, 그리고 `hanging: true`인 `base_block`, `middle_block`, `frustum_block`, `tip_block`을 준다.
+- `single_block_feature`가 `places_block`에 적은 방향 상태(예: `minecraft:block_face`)와 다르게 놓이면 `may_attach_to`에 `"auto_rotate": false`를 넣어 본다. `auto_rotate`는 붙는 면에 맞춰 블록을 돌리는 설정이다([레퍼런스](./reference/features-11.mdx)). 이 조언의 결과는 보고되지 않았다 `{미검증}`.
 - `cave_carver_feature`는 바이옴 의존이고 8방향이다. 물로 하려면 air 대신 water로 설정한다. y는 부모 피처/룰의 입력 좌표에 상대적이다. 동굴 크기는 `width_modifier`, 반경 배수, `y_scale`, `height_limit`으로 조절한다. 크레이터용 carver는 없다.
 - 기타: fossil 피처는 입력 위치에 놓이지 않는다(242159/242161). 수평 나무 장식에는 `cardinal_direction`과 `growth` 상태를 둘 다 가진 블록이 필요하다(242146). `minecraft:feature_pool_element`는 하드코딩된 바닐라 피처만 참조할 수 있다.
 - 이끼 번짐(뼛가루)은 바닐라 피처 `minecraft:moss_patch_bonemeal_feature`(`minecraft:vegetation_patch_feature`, format 1.16.0)의 `replaceable_blocks`가 정한다. `BP/features/`에 복사해 블록을 추가한다(식별자를 덮어쓰므로 피처 룰 불필요).

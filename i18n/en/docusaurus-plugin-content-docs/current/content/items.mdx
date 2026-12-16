@@ -109,7 +109,7 @@ A comment notes that `cooldown.duration` and `swing_duration.value` should be se
 
 ## 3. Icons and item_texture.json
 
-- `minecraft:icon` is a string inside `components`, not `description` (`"minecraft:icon": "electrite_spear"`). Do not use the `textures.default` object form. The value is a key of `textures/item_texture.json` and uses lowercase only (uppercase gives `Missing referenced asset`). Usually no namespace is put in the key. If you did use a namespace, opinions split between matching it in icon the same way, that it becomes `:`, and that you should use `.`. In one case a key like `ns:icon_x` worked once the file path was fixed. Format 1.10 has no BP icon and defines it in the RP item file (vanilla `appleEnchanted`). `requires either an icon atlas or icon texture` means there is no icon.
+- `minecraft:icon` goes inside `components`, not `description`. Both a string (`"minecraft:icon": "electrite_spear"`) and an object (`"minecraft:icon": { "textures": { "default": "electrite_spear" } }`) are valid ([reference](./reference/item-components-4.mdx)). In one case the icon vanished after raising the item's `format_version` and the object form fixed it `{single report}`. The value is a key of `textures/item_texture.json` and uses lowercase only (uppercase gives `Missing referenced asset`). Usually no namespace is put in the key. If you did use a namespace, opinions split between matching it in icon the same way, that it becomes `:`, and that you should use `.`. In one case a key like `ns:icon_x` worked once the file path was fixed. Format 1.10 has no BP icon and defines it in the RP item file (vanilla `appleEnchanted`). `requires either an icon atlas or icon texture` means there is no icon.
 - item_texture.json form:
 
 ```json

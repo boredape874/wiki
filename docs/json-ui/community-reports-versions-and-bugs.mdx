@@ -71,6 +71,7 @@ sources:
 - **26.64 / 26.65 (2026-11-16)**: 26.64에서 리소스 팩의 Ore UI 접근이 보안 문제로 막혀 리소스 팩으로 만든 커스텀 Ore UI가 더는 동작하지 않는다(ALT-11). 26.65는 2026-11-16부터 배포됐다. 이 시점 `@minecraft/server-ui`는 stable 2.3.0, beta 2.4.0-beta.1.26.63-stable이다.
 - **26.70 stable (2026-12-08)**: JSON UI 바인딩 루프와 상태 자식 컨트롤이 없는 버튼("unknown button control types")이 content log 오류로 찍힌다([개발 워크플로와 디버깅](./community-reports-hud-and-expressions.mdx#개발-워크플로와-디버깅)) `{단일 보고}`. 마법부여 이름이 번역되지 않는 버그가 두 사람에게서 보고됐다.
 - **27.0.20 preview (2026-12-02)**: 가상 컨테이너 화면은 여전히 DDUI가 아니라 JSON UI다. Ore UI 파일이 `gui/dist/hbui`에서 `ore-ui` 폴더로 옮겨졌다([Ore UI 개요](../ore-ui/overview.mdx)). 만들고 있는 Ore UI 크리에이티브 인벤토리와 거래 화면이 들어 있지만 켜져 있지 않다. JSON UI는 Marketplace에서 "허용되지만 지원되지 않는다"는 말이 같은 대화에서 나왔다 `*single report*`.
+- **26.71 stable (2026-12-15)**: Ore UI 메인 메뉴가 JSON UI 시작 화면을 대신하며 점진적으로 켜진다([커뮤니티 노트](./community-reports.mdx)) `{커뮤니티 확인}`. 팩의 UI 파일에 잘못 놓인 `#`이 없는데도 `#` 문자를 큰따옴표 밖에서 쓸 수 없다는 content log 오류가 난다는 보고가 두 사람에게서 나왔다(원인 미확인, 정확한 버전 기록 없음) `{미검증}`.
 
 ## 도구와 자료
 

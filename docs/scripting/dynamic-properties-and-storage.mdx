@@ -157,7 +157,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
 - **저장 엔티티 DB의 함정**(ShulkerDB 리뷰에서 정리): vault 엔티티가 제거될 때 다른 곳에 최신 사본이 있는 항목까지 지움, 청크 언로드를 엔티티 제거로 오인한 뒤 언로드 청크에 스폰해 크래시, 비운 vault 엔티티를 월드에 남기면 재시작 때 복제돼 엉뚱한 것을 집음, `BigInt` 값이 `setDynamicProperties` 일괄 저장을 깨뜨림. 스폰 위치는 stable `dimension.heightRange.max`로 정하고 스폰 전에 `dimension.isChunkLoaded(location)`을 확인한다. 엔티티 기반 DB는 Realms에서 못 쓴다는 주장은 `{미검증}`.
 - **아주 큰 데이터**(수백만 블록): 아이템/책은 비현실적. 콘솔 로그 덤프, 구조물 연결, BDS면 server-net 외부 DB(외부 sqlite로 옮겨 TPS 저하 해결 사례). 파일 쓰기 API 없음. 데이터 내보내기는 DP를 가진 엔티티를 구조물로 저장하거나 콘텐츠 로그 복사.
 - **스택 가능한 아이템의 숨은 데이터**: lore에 서식 코드(`§0` 시퀀스)로 숫자를 인코딩하거나 만료 틱(`system.currentTick + N`)을 기록(다른 값이면 스택되지 않음). lore는 데이터 저장으로는 취약하다는 의견도.
-- **메모리 상태**: 모듈 스코프 Map/변수는 `/reload`·종료 시 사라짐(월드 퇴장/재로드까지 유지). 전역 `let`은 모든 플레이어가 공유(서버당 BP 하나). 플레이어 객체에 상태를 저장하지 말고 `player.id` 키 Map 사용(WeakMap도 가능).
+- **메모리 상태**: 모듈 스코프 Map/변수는 `/reload`·종료 시 사라짐(월드 퇴장/재로드까지 유지). 전역 `let`은 모든 플레이어가 공유(서버당 BP 하나). 플레이어 객체에 상태를 저장하지 말고 `player.id` 키 Map 사용. 엔티티를 키로 쓴 `WeakMap`은 메모리가 남는다는 보고가 있다([성능과 메모리](./debugging-and-tooling.mdx#성능과-메모리)).
 
 #### 공개 저장소의 저장 구현
 
