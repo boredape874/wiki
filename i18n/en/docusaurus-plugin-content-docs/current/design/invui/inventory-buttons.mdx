@@ -56,8 +56,14 @@ The body is a zigzag varint left tab, varint right tab, byte filter, varint layo
 | 102 | `cc 01 04 00 02 00` |
 | 9000 | `d0 8c 01 04 00 02 00` |
 
-- Use it on custom servers that handle packets themselves.
-- We found no stable Script API event that exposes the value. On BDS, tell the buttons apart by packet size as shown below.
+| Environment | Telling buttons apart | Basis and conditions |
+|---|---|---|
+| Behavior pack in a local world or on Realms | Not possible | We found no stable Script API event that receives this packet, and `@minecraft/server-net` works only on BDS `{docs}`. A script only learns that the survival inventory opened or closed, through `entityContainerOpened` and `entityContainerClosed` `{measured}` |
+| Behavior pack on BDS | Up to 4 when one press is identified by packet size | Needs the Beta APIs experiment and permission for `@minecraft/server-net` `{measured}` |
+| Server that handles packets itself | Reads the number directly, so the limit of 4 does not apply | The client sent values up to 200000000 unchanged `{measured}`. Receiving them in a custom server was not tested `{unverified}` |
+
+- The limit of 4 comes from the length of the varint that holds the number. A 32-bit value takes 1 to 5 bytes, and vanilla tabs use 1 byte, which leaves the four lengths from 2 to 5. Using the order of several packets or mixing in layout values to get more was not tested. `{unverified}`
+- All three environments need the same resource pack UI. The measurements cover the player inventory. In a small chest this packet was not sent.
 - A modified client can send any number. Treat it as a request, like a form response, and check balance, permission, distance and cooldown on the server.
 
 ### Telling buttons apart by size in a BDS script
