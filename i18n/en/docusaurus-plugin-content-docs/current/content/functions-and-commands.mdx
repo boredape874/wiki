@@ -342,10 +342,16 @@ In Windows Bedrock 1.26.70.3 chat, the three commands below used the same string
 
 ### Choosing an argument by score
 
-With `translate` set to `%%%%s` (four percent signs and `s`) and a score in the first slot of `with`, the score picks which of the following slots is shown. In `tellraw` and `titleraw title` on Windows Bedrock 1.26.71.1, scores 1, 2, and 3 gave `ALPHA`, `BRAVO`, and `CHARLIE`. Score 4 has no slot to pick, and `tellraw` showed `%4` as is. With `%%s` the score itself is shown.
+With `translate` set to `%%%%s` (four percent signs and `s`) and a score in the first slot of `with`, the score picks which of the following slots is shown. In `tellraw` and `titleraw title` on Windows Bedrock 1.26.71.1, scores 1, 2, and 3 gave `ALPHA`, `BRAVO`, and `CHARLIE`. Score 4 has no slot to pick, and `tellraw` showed `%4` as is. Score 0 picks none of the following slots and shows only `0`, so add 1 to a score that counts from 0. With `%%s` the score itself is shown.
 
 ```mcfunction
 /scoreboard objectives add pick dummy
 /scoreboard players set choice pick 2
 /titleraw @s title {"rawtext":[{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"choice","objective":"pick"}},{"text":"ALPHA"},{"text":"BRAVO"},{"text":"CHARLIE"}]}}]}
+```
+
+Putting the same structure in each slot picks one entry by two scores. Row 2 and column 1 gave `B1`, row 2 and column 3 gave `B3`, and row 1 and column 3 gave `A3` (measured with three columns).
+
+```mcfunction
+/tellraw @s {"rawtext":[{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"row","objective":"pick"}},{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"col","objective":"pick"}},{"text":"A1"},{"text":"A2"}]}},{"translate":"%%%%s","with":{"rawtext":[{"score":{"name":"col","objective":"pick"}},{"text":"B1"},{"text":"B2"}]}}]}}]}
 ```

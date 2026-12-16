@@ -514,6 +514,30 @@ Measured on 2026-12-16 in the same game and world as 6.11, with stable `@minecra
 - An expression works in the `binding_name` of a collection binding. `(#form_button_text = 'two')` passed to `#visible` showed cell 2 and hid cell 3.
 - With `(not ((#form_button_text - 'X') = #form_button_text))` in the same place, a cell whose text has `X` showed, but a single cell without `X` froze the game as the form opened. This happened with factories and with fixed cells. With fixed cells it did not recover after a minute and the game was closed by force. Taking the text into `#t` first and computing `(not ((#t - 'X') = #t))` in a view binding worked for all four buttons.
 
+### 6.13 Chat lines, tooltips, scroll bars, form transitions, delimiter splits, brarchive
+
+2026-12-16, a flat test world on Windows 1.26.71.1. The fixtures are `client-screen-controls` and `client-pack-layout-controls` under `addons/re12-probes/fixtures/`.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| Subtraction when the text starts with `<`, `>`, or `=` | `'[!]'` subtracted from `#text` of a HUD chat line | 0 in all three cases. `(abc)` and `a<b` stay as they are. Subtracting from `('@' + #text)` gives the right text every time | EXP-30 |
+| Player chat and a prefix condition | `(not ((#text - '[!]') = #text))` | the line starts with `<name>`, so chat without the marker is also true | PAT-09 |
+| A marker typed by a player | compare after subtracting `'[!]'` from `('@' + #text)` | the notice background shows when a player types `[!]`, and not for chat without it | PAT-09 |
+| A condition that matches only the start of the line | compare after subtracting `'@cst:'` from `('@' + #text)` | `cst:` lines sent by a script are hidden, and a `cst:` line typed by a player is shown | PAT-09 |
+| Hidden lines and the maximum count | 3 normal lines, then 40 hidden lines, then 20 more | the 3 lines stay after 40 and are gone after 60. They stay for the same time when no more lines are sent | COL-16 |
+| Splitting name and lore in a tooltip | name padded to 20 characters, `('%.30s' * #h)` and the rest | the name and the two lore lines go to separate labels | `#hover_text` |
+| Scroll bar order | `scroll_box` written before `track`, and the bar group before the content | with the same names, dragging and track clicks work as in vanilla | controls-and-layout |
+| Form transition time | `$transition_time_push` and `$transition_time_pop` of `third_party_server_screen` at 3 and 0 | with 3 the previous form slides and fades out and the next one comes in. With 0 it changes in place at once | screen-hosts-and-data |
+| Updates needed for a delimiter split | the title changed every tick 400 times, delimiter position moved between 10 and 99 | positions 60 and 61 are already right in the same frame. Many `binding loop detected` lines are logged | EXP-63, BND-30 |
+| Bar made of two pieces | one piece sized by `#size_binding_x`, one following with `#anchored_offset_value_x` | no gap in any of 10 captures taken while moving | bindings |
+| `#collection_length` | from the texts `2`, `0`, and `3` of a collection binding | 2, 0, and 3 dots are drawn, both directly from the expression and through a view binding | bindings |
+| Toggle state and `anims` | `requires` set to `"#checked"`, `(#checked = true)`, and `true` | the first always moves and the second never does. Only a `#visible` fed by `#toggle_state` follows the toggle | INP-15 |
+| `$pressed_button_name` on the pause screen | the settings button set to `button.menu_continue` | pressing the settings button returns to the game | input-buttons-toggles |
+| Large grid changing every tick | `setActionBar` with a nested `translate` per cell that picks a letter, 100, 400, and 851 cells | the script takes 18, 61, and about 130 ms per tick on average, so 851 cells update only about 7 times a second. The frame rate was not measured | script performance |
+| Loose `ui/` and `__brarchive/ui.brarchive` | a pack with both, one with only loose files, one with only the archive | with both, the archive is used, with or without `pack_optimization_version` | brarchive |
+
+- The cost of 851 cells depends on how the expression is built. These values are for nine arguments per cell.
+
 ## 7. Items that could not be measured
 
 - **Live input filter** (INP-25): a `common.text_edit_box` inside the action form window showed the hover border, but the tool's keyboard input (PostMessage, SendInput) did not put text into it. Whether the tool or the screen not forwarding input is the cause was not separated.

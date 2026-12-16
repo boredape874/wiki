@@ -1,0 +1,139 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-screen-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "Flat test worlds without experiments",
+  "evidence": "Visual readings of game window captures, chat lines, content log lines, and captured packets.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "pause screen, settings button",
+      "observed": {
+        "pressed name": "button.menu_continue",
+        "result": "returns to the game"
+      }
+    },
+    {
+      "scene": "parse",
+      "observed": {
+        "separator positions read": [
+          60,
+          61
+        ],
+        "shown": "correct in the same capture",
+        "log": "binding loop detected"
+      }
+    },
+    {
+      "scene": "bar",
+      "observed": {
+        "captures while moving": 10,
+        "gaps": 0
+      }
+    },
+    {
+      "scene": "form cst:length",
+      "observed": {
+        "texts": [
+          2,
+          0,
+          3
+        ],
+        "dots": [
+          2,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "scene": "form cst:toggle",
+      "observed": {
+        "requires #checked": "always moves",
+        "requires (#checked = true)": "never moves",
+        "requires true": "moves",
+        "visible from #toggle_state": "follows the toggle"
+      }
+    },
+    {
+      "scene": "form cst:scroll, box before track",
+      "observed": {
+        "drag": "scrolls",
+        "track click": "scrolls to rows 42 to 59"
+      }
+    },
+    {
+      "scene": "chain, slow",
+      "observed": {
+        "change": "3 s slide and fade"
+      }
+    },
+    {
+      "scene": "chain, zero",
+      "observed": {
+        "change": "immediate, in place"
+      }
+    },
+    {
+      "scene": "say, hidden lines after 3 normal lines",
+      "observed": {
+        "40": "normal lines stay",
+        "60": "normal lines gone"
+      }
+    },
+    {
+      "scene": "chat subtraction of [!]",
+      "observed": {
+        "starts with <, >, =": 0,
+        "(abc), a<b": "unchanged",
+        "with @ in front": "correct"
+      }
+    },
+    {
+      "scene": "typed chat",
+      "observed": {
+        "[!] typed": "notice background",
+        "plain typed": "no background",
+        "cst: typed, anchored with @": "visible",
+        "cst: from script, anchored with @": "hidden"
+      }
+    },
+    {
+      "scene": "item",
+      "observed": {
+        "first 30 bytes": "padded name",
+        "rest": "two lore lines"
+      }
+    },
+    {
+      "scene": "tellraw, two scores",
+      "observed": {
+        "row 2 column 1": "B1",
+        "row 2 column 3": "B3",
+        "row 1 column 3": "A3",
+        "score 0": "0"
+      }
+    },
+    {
+      "scene": "grid",
+      "observed": {
+        "cells": [
+          100,
+          400,
+          851
+        ],
+        "script ms per tick": [
+          "18",
+          "61",
+          "119 to 153"
+        ]
+      }
+    }
+  ],
+  "unmeasured": [
+    "Client frame rate of the grid scene",
+    "Chat screen maximum count",
+    "Other input devices"
+  ]
+}

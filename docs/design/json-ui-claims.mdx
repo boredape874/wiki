@@ -514,6 +514,30 @@ HUD 바인딩 존재는 한 행에 라벨 셋을 두고 가렸다. `F`는 `prope
 - 컬렉션 바인딩의 `binding_name`에 식을 쓸 수 있다. `(#form_button_text = 'two')`를 `#visible`로 넘기면 2번 칸만 보이고 3번 칸은 숨었다.
 - 같은 자리에 `(not ((#form_button_text - 'X') = #form_button_text))`를 쓰면 글에 `X`가 든 칸은 보였지만, `X`가 없는 칸이 하나라도 있으면 폼을 여는 순간 게임이 멈췄다. 팩토리와 고정 칸에서 모두 그랬고, 고정 칸은 1분이 지나도 풀리지 않아 게임을 강제로 닫았다. 글을 `#t`에 먼저 받고 view 바인딩으로 `(not ((#t - 'X') = #t))`를 계산하면 네 버튼 모두에서 동작했다.
 
+### 6.13 채팅 줄, 툴팁, 스크롤 막대, 폼 전환, 구분자 자르기, brarchive
+
+2026-12-16, Windows 1.26.71.1의 평지 시험 월드다. 픽스처는 `addons/re12-probes/fixtures/` 아래 `client-screen-controls`와 `client-pack-layout-controls`다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 글이 `<`, `>`, `=`로 시작할 때의 빼기 | HUD 채팅 줄의 `#text`에서 `'[!]'`를 뺌 | 세 경우 모두 0. `(abc)`와 `a<b`는 그대로. `('@' + #text)`에서 빼면 모두 바르게 나옴 | EXP-30 |
+| 플레이어 채팅과 접두사 조건 | `(not ((#text - '[!]') = #text))` | 줄이 `<이름>`으로 시작하므로 표식이 없는 채팅도 참이 됨 | PAT-09 |
+| 플레이어가 친 표식 | `('@' + #text)`에서 `'[!]'`를 빼서 비교 | 플레이어가 `[!]`를 쳐도 공지 배경이 나옴. 표식이 없는 채팅에는 안 나옴 | PAT-09 |
+| 줄 맨 앞에만 맞는 조건 | `('@' + #text)`에서 `'@cst:'`를 빼서 비교 | 스크립트가 보낸 `cst:` 줄은 숨고 플레이어가 친 `cst:` 줄은 보임 | PAT-09 |
+| 숨긴 줄과 최대 개수 | 일반 줄 3개 뒤에 숨는 줄 40개, 이어서 20개 | 40개까지는 3개가 남고 60개가 되면 사라짐. 같은 시간 동안 줄을 더 보내지 않으면 남음 | COL-16 |
+| 툴팁의 이름과 lore 나누기 | 20자로 채운 이름, `('%.30s' * #h)`와 나머지 | 이름과 lore 두 줄이 다른 라벨에 나뉨 | `#hover_text` |
+| 스크롤 막대 순서 | `scroll_box`를 `track`보다 앞에 적고 막대 묶음을 내용보다 앞에 둠 | 이름이 같으면 끌기와 트랙 클릭이 바닐라와 같게 동작 | controls-and-layout |
+| 폼 전환 시간 | `third_party_server_screen`의 `$transition_time_push`와 `$transition_time_pop`을 3과 0 | 3이면 이전 폼이 미끄러지며 흐려지고 다음 폼이 들어옴. 0이면 같은 자리에서 바로 바뀜 | screen-hosts-and-data |
+| 구분자 자르기의 걸리는 갱신 수 | 타이틀을 400번 매 틱 바꾸고 구분자 위치를 10에서 99 사이로 옮김 | 위치 60과 61도 같은 화면에서 이미 맞음. `binding loop detected`는 많이 쌓임 | EXP-63, BND-30 |
+| 두 조각 막대 | `#size_binding_x`로 폭을 바꾸는 조각과 `#anchored_offset_value_x`로 따라가는 조각 | 움직이는 중에 찍은 10장 모두 틈이 없음 | bindings |
+| `#collection_length` | 컬렉션 바인딩의 글 `2`, `0`, `3`에서 | 점이 2, 0, 3개 그려짐. 식에서 직접 받아도, view 바인딩을 거쳐도 같음 | bindings |
+| 토글 상태와 `anims` | `requires`에 `"#checked"`, `(#checked = true)`, `true` | 첫째는 늘 움직이고 둘째는 안 움직임. `#toggle_state`를 받은 `#visible`만 토글을 따라감 | INP-15 |
+| 일시 정지 화면의 `$pressed_button_name` | 설정 버튼을 `button.menu_continue`로 | 설정 버튼을 누르면 게임으로 돌아감 | input-buttons-toggles |
+| 매 틱 바뀌는 큰 격자 | 칸마다 중첩 `translate`로 글자를 고르는 `setActionBar`, 100, 400, 851칸 | 스크립트가 틱마다 평균 18, 61, 약 130 ms를 써서 851칸은 1초에 약 7번만 갱신됨. 화면 프레임 속도는 재지 않음 | 스크립트 성능 |
+| 풀린 `ui/`와 `__brarchive/ui.brarchive` | 둘 다 있는 팩, 풀린 파일만 있는 팩, 묶음만 있는 팩 | 둘 다 있으면 묶음이 쓰임. `pack_optimization_version`이 있어도 없어도 같음 | brarchive |
+
+- 851칸은 식의 구조가 다르면 비용이 달라진다. 이 값은 칸마다 인자 아홉 개를 두는 방식의 결과다.
+
 ## 7. 잴 수 없었던 항목
 
 - **입력창 실시간 필터**(INP-25): 액션 폼 창 안의 `common.text_edit_box`가 마우스를 올린 테두리는 보였지만, 도구의 키 입력(PostMessage, SendInput)으로 글자가 들어가지 않았다. 도구 문제인지 화면이 입력을 넘기지 않는 것인지 나누지 못했다.
