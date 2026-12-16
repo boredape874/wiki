@@ -38,7 +38,7 @@
       "scene": "no-spear",
       "observed": {
         "hold and use": "same pose",
-        "log": "variable.melee_spear_equipped"
+        "log": "third-person controller: variable.melee_spear_equipped; the first-person controller logs it with the original file too"
       }
     },
     {

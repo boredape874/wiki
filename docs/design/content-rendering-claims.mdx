@@ -412,5 +412,5 @@ sources:
 | 공격 콤보 컨트롤러 | 0.6초 `hold_on_last_frame`과 1.6초 빈 애니메이션을 함께 재생. `query.any_animation_finished && v.attack_time > 0.0`이면 다음 단계, `query.all_animations_finished`이면 기본 | 멈춘 동안 다시 공격하면 다음 단계로, 1초를 넘기면 기본으로 돌아감 | animations-and-controllers |
 | 콤보와 누르고 있는 공격 버튼 | 같은 컨트롤러 | 블록을 캐는 동안에는 단계가 저절로 넘어감. 허공에서는 한 번만 휘둘러 첫 단계 뒤 기본으로 돌아감 | animations-and-controllers |
 | 활공 중 `v.tcos0` | 공식 1.26.70.3 `player.entity.json`에 `query.is_gliding`이면 0으로 만드는 식을 추가 | 다리의 흔들림이 없어짐. 원래 파일에서도 활공 중 흔들림은 화면에서 몇 픽셀뿐임. 팔의 대기 동작은 남음 | animations-and-controllers |
-| 창 변수가 없는 플레이어 파일 | 공식 1.26.70.3 파일에서 `melee_spear` 변수만 뺌 | 3인칭에서 사용해도 창 자세가 그대로임. 원래 파일은 비스듬히 들다가 사용하면 수평으로 겨눔. `variable.melee_spear_equipped` 오류가 이어짐 | entities-items-appendix |
+| 창 변수가 없는 플레이어 파일 | 공식 1.26.70.3 파일에서 `melee_spear` 변수만 뺌 | 3인칭에서 사용해도 창 자세가 그대로임. 원래 파일은 비스듬히 들다가 사용하면 수평으로 겨눔. 3인칭 컨트롤러에서 `variable.melee_spear_equipped` 오류가 이어짐. 1인칭 컨트롤러의 같은 오류는 원래 파일에서도 남음 | entities-items-appendix |
 | 1.21.130.3 플레이어 파일 | 공식 샘플의 파일을 그대로 사용 | 3인칭에서 들고 있는 자세가 창 변수를 뺀 경우와 같고 1인칭에서는 창이 보이지 않음. 창 변수와 함께 `mainhand_map_or_photo`, `offhand_map_or_photo`, `two_handed_map` 오류가 남 | entities-items-appendix |
