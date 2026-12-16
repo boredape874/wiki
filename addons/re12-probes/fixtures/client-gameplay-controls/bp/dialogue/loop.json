@@ -1,0 +1,41 @@
+{
+  "format_version": "1.17",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "cgp_self",
+        "npc_name": "self",
+        "text": "Close this with Escape",
+        "on_close_commands": [
+          "/scriptevent cgp:log closed self",
+          "/dialogue open @initiator @initiator cgp_self"
+        ],
+        "buttons": [
+          {
+            "name": "Stop",
+            "commands": [
+              "/kill @initiator"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "cgp_npc",
+        "npc_name": "npc",
+        "text": "Close this with Escape",
+        "on_close_commands": [
+          "/scriptevent cgp:log closed npc",
+          "/dialogue open @e[type=npc,c=1] @initiator cgp_npc"
+        ],
+        "buttons": [
+          {
+            "name": "Stop",
+            "commands": [
+              "/kill @initiator"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

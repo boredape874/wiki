@@ -1,0 +1,38 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cgp.pair": {
+      "loop": true,
+      "bones": {
+        "bar0": {
+          "scale": [
+            1,
+            "v.twin / 60",
+            1
+          ]
+        },
+        "bar1": {
+          "scale": [
+            1,
+            "v.variant / 60",
+            1
+          ]
+        },
+        "bar2": {
+          "scale": [
+            1,
+            "v.mark / 60",
+            1
+          ]
+        },
+        "bar3": {
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

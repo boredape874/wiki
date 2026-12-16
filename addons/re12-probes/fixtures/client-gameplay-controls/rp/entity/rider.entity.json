@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cgp:rider",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/cgp/palette"
+      },
+      "geometry": {
+        "default": "geometry.cgp.gauge"
+      },
+      "render_controllers": [
+        "controller.render.cgp_gauge"
+      ],
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      },
+      "animations": {
+        "pose": "animation.cgp.rider"
+      }
+    }
+  }
+}

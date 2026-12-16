@@ -78,7 +78,7 @@ Dragonfly has no such API, so you build hooks that send packets to the session. 
 | A player model that exists in no world | [fake-blocks-and-chunks.mdx](fake-blocks-and-chunks.mdx) |
 | Title and subtitle | Send the subtitle before the title, because the client shows the subtitle together with the next title. If sent as a raw JSON title, the client converts translation keys into its own language |
 
-To follow a player from above with a camera, instead of resending `Set` every tick (for example every other tick at 72 degrees, 16 blocks up, 0.1 s easing), use the client's `minecraft:fixed_boom` preset so the client follows the player itself. A preset based on `follow_orbit` (60 degrees down, 12 blocks) serves the same purpose `{code, needs measurement}`.
+To follow a player from above with a camera, instead of resending `Set` every tick (for example every other tick at 72 degrees, 16 blocks up, 0.1 s easing), use the client's `minecraft:fixed_boom` preset so the client follows the player itself. A preset based on `follow_orbit` (60 degrees down, 12 blocks) serves the same purpose `{code}`. A preset that inherits `follow_orbit` and changes only `radius` and `view_offset` takes effect on 1.26.71.1 `{measured}`.
 
 ## Camera spline (real client) `{measured}`
 

@@ -1,0 +1,183 @@
+{
+  "edition": "Windows Bedrock",
+  "version": "1.26.71.1",
+  "fixture": "client-gameplay-controls",
+  "scriptModule": "@minecraft/server 2.12.0",
+  "worlds": "One flat test world without experiments, entered several times",
+  "evidence": "Visual readings of game window captures, chat lines, and content log lines. Field of view and teleport positions come from pixel edges of a striped wall 9.5 blocks away.",
+  "graphicsMode": 1,
+  "scenes": [
+    {
+      "scene": "empty_food, plain_food, minecraft:bread",
+      "observed": {
+        "full hunger, survival": "both custom foods start and complete, bread only fires itemUse"
+      }
+    },
+    {
+      "scene": "attack_cooldown",
+      "observed": {
+        "entity hit": 59,
+        "air swing": 0,
+        "use": 0,
+        "use at 37 ticks left": "starts and completes"
+      }
+    },
+    {
+      "scene": "use_cooldown",
+      "observed": {
+        "swing": 0,
+        "use": 59
+      }
+    },
+    {
+      "scene": "hold cgp:lance",
+      "observed": {
+        "walking into the target": "5 entityAttack",
+        "standing 3 s": "no damage"
+      }
+    },
+    {
+      "scene": "rider, push",
+      "observed": {
+        "walking": "still riding",
+        "push 3, 24.1 blocks/s": "riding false on the next tick"
+      }
+    },
+    {
+      "scene": "pair",
+      "observed": {
+        "property against property": "0 differing frames in 9 s",
+        "variant against mark_variant": 0,
+        "variant against property": "more than 90 differing frames"
+      }
+    },
+    {
+      "scene": "shove, glidepast",
+      "observed": {
+        "q.cape_flap_amount": "near 0",
+        "q.modified_move_speed": "rises"
+      }
+    },
+    {
+      "scene": "hop",
+      "observed": {
+        "captures": "positions between the two ends visible"
+      }
+    },
+    {
+      "scene": "respawn",
+      "observed": {
+        "captures": "only the two ends visible"
+      }
+    },
+    {
+      "scene": "carry",
+      "observed": {
+        "steps": [
+          0.25,
+          0.5,
+          2
+        ],
+        "captures at per-tick positions": "21 of 22"
+      }
+    },
+    {
+      "scene": "glide",
+      "observed": {
+        "push 0": [
+          0.94,
+          0.817,
+          0.937,
+          1.013,
+          1.063,
+          1.108
+        ],
+        "push 0.05": [
+          0.103,
+          0.538,
+          0.995,
+          1.47,
+          1.879,
+          2.321
+        ]
+      }
+    },
+    {
+      "scene": "dragon",
+      "observed": {
+        "75 and about 115 blocks": "dragon visible",
+        "plain entity": "visible at 63, not at 75, still alive",
+        "behavior": "stays in place, breaks blocks, 5 contact damage, no boss bar"
+      }
+    },
+    {
+      "scene": "particle minecraft:colored_flame_particle",
+      "observed": {
+        "shape": "black flame",
+        "log": "unable to find member variable .r, .g, .b every frame"
+      }
+    },
+    {
+      "scene": "bulk 32",
+      "observed": {
+        "blocks": 40960,
+        "ms": 464,
+        "log": "[Watchdog] Slowdown, 11ms average"
+      }
+    },
+    {
+      "scene": "signs 400",
+      "observed": {
+        "frame rate gauge": "not lower than idle"
+      }
+    },
+    {
+      "scene": "slots",
+      "observed": {
+        "25 ms between wheel steps": [
+          "2 3",
+          "3 5",
+          "5 6",
+          "6 8",
+          "8 1"
+        ]
+      }
+    },
+    {
+      "scene": "dialogue cgp_self, cgp_npc",
+      "observed": {
+        "@initiator as the NPC": "not reopened, error about the missing NPC component",
+        "NPC selector": "reopened"
+      }
+    },
+    {
+      "scene": "orbit",
+      "observed": {
+        "cgp:orbit": "closer, player off center"
+      }
+    },
+    {
+      "scene": "field of view",
+      "observed": {
+        "option": 60,
+        "first person, toggle 0": 60.2,
+        "first person, toggle 1": 66.3,
+        "minecraft:free": 60,
+        "matching eye height": 1.62
+      }
+    },
+    {
+      "scene": "title",
+      "observed": {
+        "3000": "one line",
+        "210000": "client unresponsive for over 2 minutes, force closed"
+      }
+    }
+  ],
+  "unmeasured": [
+    "A riding player and dismount_conditions",
+    "A 210,000 character command inside a function file: the client crashed once while loading a world with such a file, and the cause was not isolated",
+    "Cape flap while falling",
+    "Frame rate on other devices"
+  ]
+}

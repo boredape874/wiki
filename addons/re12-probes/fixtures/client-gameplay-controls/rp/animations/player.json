@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cgp.player.fps": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "position": [
+            0,
+            "v.cgp_rate = math.lerp(v.cgp_rate ?? 60, 1 / math.max(q.delta_time, 0.001), 0.02); return v.cgp_rate / 10;",
+            0
+          ]
+        },
+        "rightArm": {
+          "position": [
+            0,
+            "v.cgp_worst = math.max((v.cgp_worst ?? 0) * 0.995, q.delta_time); return v.cgp_worst * 100;",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

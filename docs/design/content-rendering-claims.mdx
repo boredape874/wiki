@@ -356,3 +356,29 @@ sources:
 | `q.position_delta` | 머리 높이로 100배 값을 읽음 | 가만히 서 있어도 y는 약 -0.08. 걷는 동안 수평 크기는 약 0.118로, 한 틱 이동 거리 약 0.216보다 작음. 프레임 제한을 30으로 바꿔도 세 축 크기가 같음 | molang |
 | `animation.elytra.gliding` 덮기 | 같은 이름으로 `leftwing`, `rightwing` z축 60, -60도 | 활공 중 날개가 수평으로 펴짐. 빼면 위로 비스듬한 바닐라 각도 | animations-and-controllers |
 | `/playanimation`의 중지 식 | `animation.creeper.swelling`, 중지 식에서 `v.swelling_scale1`, `v.swelling_scale2`에 1.6 대입 | 머리, 몸, 팔이 커짐. 다리는 그대로. 첫 프레임에 변수를 모른다는 오류. `getAABB`의 반지름은 0.3, 0.9로 그대로 | animations-and-controllers |
+
+## 20. 아이템 사용, 엔티티 동기화, 카메라, 대화창
+
+2026-12-16, 18절과 같은 조건이다. 팩은 `addons/re12-probes/fixtures/client-gameplay-controls`에 있고 장면은 `/scriptevent cgp:<장면>`으로 띄운다. 플레이어는 한 명이고 화면은 약 60프레임이었다. 화면 캡처, 채팅에 찍은 이벤트와 틱, 콘텐츠 로그를 읽었다.
+
+| 항목 | 구성 | 결과 | 관련 |
+|---|---|---|---|
+| 빈 `minecraft:food` | `"minecraft:food": {}`, 배고픔이 가득 찬 서바이벌 | 먹기가 시작되고 끝남. `can_always_eat` `false`를 적은 커스텀 음식도 똑같이 먹힘. 대조인 바닐라 빵은 `itemUse`만 나고 시작되지 않음 | items |
+| `minecraft:cooldown`의 `type` | 3초, `attack`과 `use` | `attack`은 엔티티를 때렸을 때만 59틱이 걸리고 허공 휘두르기와 사용에는 걸리지 않음. 남은 시간 동안 사용도 막지 않음. `use`는 사용에만 걸림 | items |
+| `minecraft:kinetic_weapon` 피해 | `damage_conditions.min_relative_speed` 4 | 들고 걸어가 부딪히면 5의 `entityAttack` 피해. 서서 3초 들고 있으면 피해 없음 | items |
+| `dismount_conditions.min_speed` 9 | 커스텀 엔티티에 태운 커스텀 엔티티 | 걷는 속도(초당 약 4.3블록)로 지나가면 그대로 타고 있고, 초당 약 24블록으로 밀린 다음 틱에 내려짐. 플레이어가 탄 경우는 재지 않음 | items |
+| 한 이벤트에서 바꾼 값 | 매 틱 속성 두 개, `minecraft:variant`, `minecraft:mark_variant`를 함께 바꾸고 다른 프레임을 셈 | 속성끼리, 그리고 `variant`와 `mark_variant`끼리는 9초 동안 어긋난 프레임이 없음. `variant`와 속성은 90프레임 넘게 어긋남 | entities |
+| `q.cape_flap_amount` | 망토가 없는 커스텀 엔티티를 `applyImpulse`와 매 틱 순간이동으로 수평 이동 | 이동 속도 쿼리는 올라가지만 이 값은 0 근처에 머묾 | molang |
+| 엔티티 순간이동 | 7틱마다 6블록을 오가는 `teleport`, 대조는 지우고 다시 소환 | 순간이동은 중간 위치가 화면에 보이고, 다시 소환하면 두 자리에만 보임 | entities-and-components |
+| 플레이어 순간이동 | 매 틱 0.25, 0.5, 2블록씩 수평 `teleport`, 1인칭 | 캡처 22장 중 21장에서 카메라가 틱마다의 위치에 그대로 있음. 프레임 사이를 메우지 않아 끊겨 보임 | entities-and-components |
+| 활공 중 `applyImpulse` | 매 틱 z축 0.05, 대조는 0 | 2.5초 뒤 속도가 2.32까지 쌓임. 대조는 1.11 | entities-and-components |
+| `minecraft:ender_dragon` 재정의 | BP와 RP에서 같은 식별자를 최소 정의로 바꾸고 일반 커스텀 엔티티와 같은 모델 사용 | 75블록과 약 115블록에서 드래곤만 보임. 일반 엔티티는 63블록에서 보이고 75블록에서는 안 보임 | entities |
+| 재정의한 드래곤의 동작 | `minecraft:boss` 없음, 오버월드 | 날지 않고 그 자리에 있음. 주변 블록을 부수고 닿은 엔티티에 5의 피해를 줌. 보스 막대는 없음 | entities |
+| 변수가 없는 파티클 | `minecraft:colored_flame_particle`을 변수 없이 소환 | 검은 불꽃이 그려지고 `variable.color.r`, `.g`, `.b`마다 Molang 오류가 매 프레임 남음 | particles |
+| 한 틱의 큰 작업 | `setPermutation` 40,960번 | 464 ms가 걸리고 `[Watchdog] Slowdown` 경고가 이어짐. 스크립트는 멈추지 않음 | overview-and-modules |
+| 표지판 49개 갱신 | 8틱마다 4줄을 모두 바꿈 | 대기 상태와 비교해 프레임 속도가 떨어지지 않음. 이 PC 한 대의 결과 | world-and-dimensions |
+| 휠과 `selectedSlotIndex` | 25 ms마다 한 칸, 매 틱 읽음 | 한 틱에 두 칸을 건너뛴 값이 나옴(3에서 5, 8에서 1). 9칸 고리에서 가까운 쪽을 고르면 방향은 알 수 있음. 숫자 키로 바꾼 것과는 구분되지 않음 | entities-and-components |
+| 대화 다시 열기 | `on_close_commands`에서 같은 장면을 엶, Escape로 닫음 | `dialogue open @initiator @initiator`는 선택한 액터에 NPC 구성 요소가 없다는 오류로 열리지 않음. `dialogue open @e[type=npc,c=1] @initiator`는 다시 열림 | screen-hosts-and-data |
+| 프리셋 상속 | `minecraft:follow_orbit`를 상속해 `radius` 4, `view_offset` [2, 1]만 바꿈 | 카메라가 가까워지고 플레이어가 화면 중앙에서 옆으로 밀림 | camera-and-input |
+| 1인칭 시야각 | 시야각 옵션 60, 16:9 창 | `gfx_field_of_view_toggle` 0이면 1인칭이 세로 60도이고, 발에서 1.62블록 위에 둔 `minecraft:free`와 겹침. 1이면 서 있어도 세로 약 66.3도이고 `minecraft:free`는 60도 | camera-and-input |
+| 아주 긴 액션바 | `titleraw` 글자 3,000자와 210,000자 | 3,000자는 한 줄로 표시됨. 210,000자는 클라이언트가 2분 넘게 응답하지 않아 강제 종료함 | text-and-localization |

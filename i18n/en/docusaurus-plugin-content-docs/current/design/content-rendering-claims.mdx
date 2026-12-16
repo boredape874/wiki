@@ -356,3 +356,29 @@ Measured on 2026-12-16 under the same conditions as section 18. The packs are in
 | `q.position_delta` | 100 times the value, read from the head height | y is about -0.08 even when standing still. While walking the horizontal length is about 0.118, less than the distance per tick of about 0.216. The length over three axes is the same with the frame rate limited to 30 | molang |
 | Replacing `animation.elytra.gliding` | the same name with `leftwing` and `rightwing` at 60 and -60 degrees around z | the wings are level while gliding. Without it they have the vanilla upward angle | animations-and-controllers |
 | Stop expression of `/playanimation` | `animation.creeper.swelling`, with 1.6 assigned to `v.swelling_scale1` and `v.swelling_scale2` in the stop expression | head, body, and arms grow. The legs do not. The first frame logs unknown variable errors. The extent from `getAABB` stays 0.3 and 0.9 | animations-and-controllers |
+
+## 20. Item use, entity sync, camera, and dialogue
+
+Measured on 2026-12-16 under the same conditions as section 18. The packs are in `addons/re12-probes/fixtures/client-gameplay-controls`, and `/scriptevent cgp:<scene>` shows a scene. There was one player and the window ran at about 60 frames per second. Window captures, events with ticks printed to chat, and the content log were read.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| Empty `minecraft:food` | `"minecraft:food": {}`, survival with full hunger | eating starts and completes. A custom food with `can_always_eat` `false` is eaten the same way. Vanilla bread as the control only fires `itemUse` and does not start | items |
+| `type` of `minecraft:cooldown` | 3 seconds, `attack` and `use` | `attack` starts 59 ticks only when an entity is hit, not on a swing at the air or on use, and does not block use while it runs. `use` starts only on use | items |
+| `minecraft:kinetic_weapon` damage | `damage_conditions.min_relative_speed` 4 | walking into the target while holding use deals 5 `entityAttack` damage. Standing still for 3 seconds deals none | items |
+| `dismount_conditions.min_speed` 9 | a custom entity riding another custom entity | passing at walking speed (about 4.3 blocks per second) leaves it riding. It is dismounted one tick after the player is pushed at about 24 blocks per second. A riding player was not measured | items |
+| Values changed in one event | two properties, `minecraft:variant`, and `minecraft:mark_variant` changed together every tick, counting frames that differ | no differing frame in 9 seconds between the two properties, or between `variant` and `mark_variant`. `variant` and the property differ in more than 90 frames | entities |
+| `q.cape_flap_amount` | a custom entity without a cape moved horizontally by `applyImpulse` and by a teleport every tick | the move speed query rises but this value stays near 0 | molang |
+| Entity teleport | `teleport` over 6 blocks every 7 ticks. The control removes and spawns the entity again | the teleported entity is visible at positions in between. The respawned one is only seen at the two ends | entities-and-components |
+| Player teleport | horizontal `teleport` of 0.25, 0.5, and 2 blocks every tick, first person | in 21 of 22 captures the camera is exactly at a per-tick position. Frames in between are not filled, so the motion looks stepped | entities-and-components |
+| `applyImpulse` while gliding | 0.05 on z every tick. The control uses 0 | the speed builds up to 2.32 after 2.5 seconds. The control reaches 1.11 | entities-and-components |
+| Redefined `minecraft:ender_dragon` | the same identifier replaced by a minimal definition in the BP and RP, with the same model as a plain custom entity | only the dragon is visible at 75 and about 115 blocks. The plain entity is visible at 63 blocks and not at 75 | entities |
+| Behavior of the redefined dragon | no `minecraft:boss`, in the overworld | it does not fly and stays in place. It breaks blocks around it and deals 5 damage to entities it touches. There is no boss bar | entities |
+| Particle without its variables | `minecraft:colored_flame_particle` spawned without variables | a black flame is drawn and Molang errors for `variable.color.r`, `.g`, and `.b` are logged every frame | particles |
+| Large work in one tick | 40,960 `setPermutation` calls | takes 464 ms and `[Watchdog] Slowdown` warnings follow. The script is not stopped | overview-and-modules |
+| Updating 49 signs | all 4 lines changed every 8 ticks | the frame rate does not drop compared with idle. This is the result of one PC | world-and-dimensions |
+| Wheel and `selectedSlotIndex` | one step every 25 ms, read every tick | a tick can skip two slots (3 to 5, 8 to 1). Picking the shorter way around the 9 slots still gives the direction. It cannot be told apart from a number key | entities-and-components |
+| Opening a dialogue again | `on_close_commands` opens the same scene, closed with Escape | `dialogue open @initiator @initiator` fails because the selected actor has no NPC component. `dialogue open @e[type=npc,c=1] @initiator` opens it again | screen-hosts-and-data |
+| Preset inheritance | inherits `minecraft:follow_orbit` and changes only `radius` 4 and `view_offset` [2, 1] | the camera moves closer and the player moves to the side of the screen center | camera-and-input |
+| First person field of view | field of view option 60, 16:9 window | with `gfx_field_of_view_toggle` 0, first person is 60 degrees vertical and matches `minecraft:free` placed 1.62 blocks above the feet. With 1 it is about 66.3 degrees even when standing, while `minecraft:free` stays at 60 | camera-and-input |
+| Very long action bar | `titleraw` text of 3,000 and 210,000 characters | 3,000 characters are shown on one line. With 210,000 the client did not respond for over 2 minutes and was force closed | text-and-localization |
