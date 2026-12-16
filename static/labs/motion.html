@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Lab · MCBE</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:14px/1.4 system-ui,sans-serif;background:#0d1623;color:#f0f6fa;--mint:#54e4bd;--amber:#ffbd59;--accent:var(--mint)}
+body{margin:0;display:grid;place-items:center;min-height:100svh}
+main{width:min(100%,540px);padding:14px;display:grid;gap:12px;font-variant-numeric:tabular-nums}
+header,.line,.transport,.options{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{min-height:30px}
+h1{font:700 16px/1.3 ui-monospace,monospace;letter-spacing:.1em;margin:0}
+small,footer,.options{color:#aec4d8;font-size:12px}
+button{color:inherit;background:#1b2c40;border:1px solid transparent;font:600 14px system-ui;min-height:36px;padding:5px 12px;border-radius:6px;cursor:pointer}
+button:hover{background:#274158}
+button:active{background:#304f66}
+:focus-visible{outline:2px solid white;outline-offset:2px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+nav button{position:relative;border-radius:3px}
+nav button[aria-pressed=true]{background:#243d4a;color:var(--accent)}
+nav button[aria-pressed=true]::after{position:absolute;content:"";inset:auto 0 0;height:3px;background:currentColor;transform:scaleX(var(--mark,1))}
+#summary{position:relative;padding:12px;background:#152537;border:1px solid #274058;border-radius:8px}
+#summary b{font-size:13px;letter-spacing:.06em}
+#target{font-size:19px;color:var(--accent)}
+.track{display:flex;background:#33485c;height:12px;border-radius:3px;overflow:hidden;margin:8px 0}
+#base{background:var(--mint)}#delta{background:var(--accent)}
+#metric{min-height:19px}
+.history{overflow-y:auto;height:128px;scrollbar-gutter:stable;scrollbar-color:#7598ad #19293b;overscroll-behavior:contain}
+.row{height:32px;display:flex;align-items:center;background:#19293b;padding:0 12px;border-bottom:2px solid #0d1623}
+.row span{color:#91a9c2;font:12px monospace;margin-right:18px}
+.row b{margin-left:auto;color:var(--accent)}
+.transport button{background:#d8f9ee;color:#0d2932;min-width:80px;font-size:13px}
+input{accent-color:var(--mint)}input[type=range]{min-width:40px;flex:1}
+output{min-width:56px;text-align:right;font:13px monospace}
+.options{flex-wrap:wrap;justify-content:flex-start;gap:5px 18px}
+label{display:flex;gap:5px;align-items:center;cursor:pointer;min-height:24px}
+footer{border-top:1px solid #2d4359;padding-top:8px}
+@media(max-width:340px){main{padding:8px;gap:9px}button{padding:4px}.options{gap:3px}h1{font-size:14px}}
+</style>
+<main>
+<header><h1>MOTION LAB</h1><small id="model"></small></header>
+<nav><button id="charge" aria-pressed="true"></button><button id="damage" aria-pressed="false"></button></nav>
+<section id="summary">
+<div class="line"><b id="metric"></b><strong id="target"></strong></div>
+<div class="track"><div id="base"></div><div id="delta"></div></div>
+<small class="line"><span id="detail"></span><span id="width"></span></small>
+</section>
+<div>
+<div id="a" class="history" tabindex="0"></div>
+<div id="b" class="history" tabindex="0" hidden></div>
+</div>
+<div class="transport"><button id="replay"></button><input type="range" id="time" min="0" max="600" step="1" value="600"><output id="elapsed" for="time">600 ms</output></div>
+<div class="options"><label><input type="checkbox" id="still"><span id="reduced"></span></label><label><input type="checkbox" id="reset"><span id="rebuild"></span></label></div>
+<footer id="tip"></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const en = new URLSearchParams(location.search).get('lang') === 'en';
+document.documentElement.lang = en ? 'en' : 'ko';
+const tr = (ko,eng) => en ? eng : ko;
+const labels = {
+  model: tr('브라우저 모의실험','Browser simulation'),charge:tr('충전','Charge'),damage:tr('피해','Damage'),
+  replay:tr('다시 재생','Replay'),reduced:tr('모션 끄기','No motion'),rebuild:tr('탭 전환 시 맨 위로','Reset scroll on switch'),
+  tip:tr('목록을 내린 뒤 다른 탭을 거쳐 돌아오세요. 시간 막대를 움직이면 전환을 한 장면씩 볼 수 있습니다.',
+         'Scroll down, switch tabs and return. Drag the timeline to inspect the transition.')
+};
+for (const [id,text] of Object.entries(labels)) $(id).textContent=text;
+$('time').setAttribute('aria-label',tr('전환 경과 시간','Transition time'));
+for (const [id,items,total] of [['a',['Copper','Quartz','Jade','Amber','Opal','Onyx'],12],['b',['Shield','Barrier','Armor','Ward','Guard'],9]]) {
+  $(id).setAttribute('aria-label',id==='a'?labels.charge:labels.damage);
+  for (let i=0;i<total;i++){
+    const row=document.createElement('div');
+    row.className='row';
+    row.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+items[i%items.length]+'<b>'+(id==='a'?'+':'−')+(i*7%19+1)+'</b>';
+    $(id).append(row);
+  }
+}
+let damage=false, frame=0;
+const clamp = x => Math.min(1,Math.max(0,x));
+const cubic = x => 1-(1-clamp(x))**3;
+function paint(ms, opening=false){
+  const t=$('still').checked?600:ms;
+  const enter=cubic(t/200);
+  const reveal=Math.sin(Math.PI/2*clamp(t/150));
+  const tail=(1+Math.cos(Math.PI*clamp((t-150)/400)))/2;
+  const base=damage?35:20, delta=damage?45*tail:60*cubic(t/400);
+  const title=document.querySelector('h1');
+  title.style.transform='translateY('+(opening?9*(1-enter):0)+'px)';
+  title.style.opacity=opening?reveal:1;
+  $('metric').style.transform='translateX('+((damage?-8:8)*(1-enter))+'px)';
+  $('metric').style.opacity=reveal;
+  document.documentElement.style.setProperty('--mark',cubic(t/150));
+  $('base').style.background=damage?'#ff6565':'var(--mint)';
+  $('base').style.width=base+'%';
+  $('delta').style.width=delta+'%';
+  $('detail').textContent=damage?tr('남은 잔상','Trail remaining'):tr('화면에 보이는 충전량','Visible charge');
+  $('width').textContent=(damage?delta:base+delta).toFixed(1)+(damage?'%p':'%');
+  $('time').value=ms;
+  $('elapsed').textContent=ms+' ms';
+}
+function replay(opening){
+  cancelAnimationFrame(frame);
+  if ($('still').checked) return paint(600);
+  const start=performance.now();
+  function step(now){
+    const time=Math.max(0,Math.min(600,Math.round(now-start)));
+    paint(time,opening);
+    if (time<600) frame=requestAnimationFrame(step);
+  }
+  step(start);
+}
+function tab(next,init=false){
+  if (!init && damage===next) return;
+  damage=next;
+  $('charge').setAttribute('aria-pressed',String(!next));
+  $('damage').setAttribute('aria-pressed',String(next));
+  document.documentElement.style.setProperty('--accent',next?'var(--amber)':'var(--mint)');
+  $('a').hidden=next;
+  $('b').hidden=!next;
+  if ($('reset').checked) $(next?'b':'a').scrollTop=0;
+  $('metric').textContent=next?tr('체력  80 → 35','HEALTH  80 → 35'):tr('충전  20 → 80','CHARGE  20 → 80');
+  $('target').textContent=next?'35%':'80%';
+  replay(init);
+}
+$('charge').onclick=()=>tab(false);
+$('damage').onclick=()=>tab(true);
+$('replay').onclick=()=>replay(true);
+$('time').oninput=e=>{cancelAnimationFrame(frame);paint(Number(e.target.value),true)};
+$('still').onchange=()=>{ $('time').disabled=$('still').checked; replay(true) };
+$('still').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('time').disabled=$('still').checked;
+tab(false,true);
+</script>
+</html>
