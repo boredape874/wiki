@@ -83,6 +83,29 @@ This browser reference supports wheel scrolling, drag and drop and bounded toolt
 
 Fast movement can exceed the scan budget. Measure blanks alongside age. `rotate` cycles 16 views every 20 ticks. Set `a` or `b` at the caller and have peers `join`. The display tracks the viewer, two ranked peers and the next target. Pass eight ordered checkpoints. IDs break ties. The local trial has no course lock. Arrows indicate off-map points. `smooth` interpolates between four-tick samples on the server each tick. Compare traffic and delay.
 
+Measured on 2026-12-16 in a local world on Windows 1.26.71.1 with one player, three runs per mode. Each run walked for 8 seconds and stood still for 4 (about 12 to 13 seconds). Cells show the lowest and highest of the three runs. `{measured}`
+
+| Mode | Block reads | Oldest sample, ticks | `SetTitle` count | `SetTitle` size, bytes | First map without blanks |
+|---|---:|---:|---:|---:|---:|
+| terrain | 585 to 594 | 40 | 49 to 50 | 5733 to 5850 | 1.79 to 1.81 s |
+| near | 585 | 48 | 37 to 50 | 4329 to 5850 | 1.78 to 1.80 s |
+| wide | 585 | 32 to 152 | 21 to 49 | 2457 to 5733 | 1.57 to 1.61 s |
+| private | 585 | 40 | 49 to 50 | 5733 to 5850 | 1.81 to 1.82 s |
+| stagger | 585 | 40 | 49 to 50 | 5733 to 5850 | 1.79 to 1.81 s |
+| slice | 585 | 40 | 49 | 5733 | 1.78 to 1.83 s |
+| fog | 250 to 251 | 36 | 46 to 48 | 5382 to 5616 | never |
+| demo | 0 | n/a | 63 to 65 | 2583 to 2665 | n/a |
+| smooth | 0 | n/a | 260 to 261 | 10660 to 10701 | n/a |
+| rotate | 0 | n/a | 259 | 10619 | n/a |
+
+- Up to 72 of 81 cells were blank at the start, and the terrain modes had blanks for 8 to 9 frames. `fog` leaves unseen cells blank, so blanks remain to the end.
+- `smooth` sent about four times as many titles as `demo`. `rotate` also sent one every tick.
+- With one player, the shared cache and the spread reads show no saving. Read counts for several players come only from the model above.
+- The cause of the 152 tick age in `wide` (one run) and of the low title counts in `near` and `wide` (one run each) is unknown.
+- The course image, dots on the road, edge arrow and terrain colors were seen on screen. Display delay was not measured.
+
+Values per run are in `addons/radar-plus/results/route-1-26-71-1.csv`.
+
 Geo Smooth is a separate [Radar Geo](./radar-lab.mdx) build. Client `pre_animation` interpolates each axis with immediate placement for large jumps. Compare in separate worlds. Skin compatibility, interpolation and real synchronization still need measurements.
 
 ## 15–17 · Input and rendering
