@@ -4,8 +4,15 @@ import type * as Preset from '@docusaurus/preset-classic';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import remarkDoubleTildeOnly from './src/plugins/remark-double-tilde-only.mjs';
+import remarkStaticVideo from './src/plugins/remark-static-video.mjs';
 import remarkRuleRefs from './src/plugins/remark-rule-refs.mjs';
 import { loadRules } from './scripts/rules.mjs';
+
+// Keep the fast compiler and in-memory dev cache. Disk caches grow with
+// each client/server, locale and configuration version.
+if (process.env.WIKI_DISK_CACHE !== '1') {
+  process.env.DOCUSAURUS_NO_PERSISTENT_CACHE = '1';
+}
 
 const isEn = process.env.DOCUSAURUS_CURRENT_LOCALE === 'en';
 
@@ -39,7 +46,7 @@ const config: Config = {
   favicon: 'img/favicon.ico',
   url: process.env.SITE_URL ?? 'https://wiki.mcbe.dev',
   baseUrl: process.env.BASE_URL ?? '/',
-  future: { v4: { removeLegacyPostBuildHeadAttribute: true }, faster: true },
+  future: { v4: { removeLegacyPostBuildHeadAttribute: true }, faster: true, experimental_vcs: false },
   onBrokenLinks: 'throw',
   // npm run check validates anchors of relative links (./, ../ and prefix-less) and same-page #links
   // (scripts/page-checks.mjs anchorErrors); rule-ID anchors are collected by RuleAnchor. So a broken anchor fails here too.
@@ -48,7 +55,16 @@ const config: Config = {
   i18n: {
     defaultLocale: 'ko',
     locales: ['ko', 'en'],
-    localeConfigs: { ko: { label: '한국어' }, en: { label: 'English' } },
+    localeConfigs: {
+      ko: { label: '한국어' },
+      en: {
+        label: 'English',
+        // Single-locale builds normally drop the prefix, including in cross-language links.
+        ...(process.env.WIKI_LOCALIZED_BUILD === '1'
+          ? { baseUrl: path.posix.join(process.env.BASE_URL ?? '/', 'en/') }
+          : {}),
+      },
+    },
   },
   presets: [
     [
@@ -58,7 +74,11 @@ const config: Config = {
           path: 'docs',
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
-          remarkPlugins: [remarkDoubleTildeOnly, [remarkRuleRefs, { locales: ruleLocales }]],
+          remarkPlugins: [
+            remarkDoubleTildeOnly,
+            [remarkStaticVideo, { staticRoot: path.resolve(__dirname, 'static') }],
+            [remarkRuleRefs, { locales: ruleLocales }],
+          ],
         },
         blog: false,
         pages: false,
