@@ -7,7 +7,7 @@ sources: [private-research, repo-jsonui-tester, bedrock-samples, race-minimap]
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-**17 standard kits cover 224 cases.** Two separate Geo builds add 29 cases. Numbers below come from models and the tester. Duplicate rows in `results.csv` for game observations. Use one BP/RP pair per world.
+**17 standard kits cover 227 cases.** Two separate Geo builds add 29 cases. Numbers below come from models and the tester. Duplicate rows in `results.csv` for game observations. Use one BP/RP pair per world.
 
 | Kit | Start | Compare with |
 |---|---|---|
@@ -22,7 +22,38 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <AddonDownload id="hud-bus" />
 
-A `V1:` frame stores a sequence number, HP, MP, quest, party, coins, X and Z as three digits each. Labels read the last captured frame. The 400 tick model sends 100 full frames or 56 with change detection and a 20 tick refresh. Coins step up every four ticks. `loss` skips five sends in ticks 40–56 and recovers at 60. `stale` replays an older value at tick 44. The receiver accepts it. Look for recovery at 48. `collision`, `split` and `alerts` mix ordinary titles, subtitle updates and action bars respectively. Totals exclude shutdown.
+A `V1:` frame stores a sequence number, HP, MP, quest, party, coins, X and Z as three digits each. Labels read the last captured frame. The 400 tick model sends 100 full frames or 56 with change detection and a 20 tick refresh. Coins step up every four ticks. `loss` skips five sends in ticks 40–56 and recovers at 60. `stale` replays an older value at tick 44. The `V1:` receiver accepts it and shows it until tick 48. `collision`, `split` and `alerts` mix ordinary titles, subtitle updates and action bars respectively. Totals exclude shutdown.
+
+Each mode ran for 400 ticks at least three times in the game while the `SetTitle` packets the client received were counted. Counts and sizes were the same in every run of a mode. `{measured}` (Windows 1.26.71.1, local world)
+
+| Mode | Titles | Other updates | Total `SetTitle` size |
+|---|---|---|---|
+| full | 100 | 0 | 4322 bytes |
+| dirty | 56 | 0 | 2430 bytes |
+| loss | 51 | 0 | 2215 bytes |
+| stale | 56 (1 sequence regression) | 0 | 2430 bytes |
+| collision | 57 | 0 | 2457 bytes |
+| split | 56 | 76 subtitles | 3309 bytes |
+| alerts | 56 | 21 action bars | 2738 bytes |
+
+Sizes include the shutdown call and the timing packets. Each `setTitle` call with durations sends one extra timing packet.
+
+### Rejecting old messages
+
+A `V2:` message has a two-letter generation in front of the sequence number. The receiver accepts a different generation. Within one generation it accepts a message only when the sequence difference is 1 to 499 or below -500, which also covers the step from 999 to 0. The `guard-` modes draw a receiver without the check (PLAIN) next to one with it (GUARDED), both fed by the same message. Results of 3 runs each: `{measured}` (Windows 1.26.71.1)
+
+| Mode | PLAIN | GUARDED |
+|---|---|---|
+| `guard-stale`: an old message is replayed at tick 44 | Went back from 11 to 10, then recovered with the next message | Did not go back |
+| `guard-reset`: at tick 200 the sequence restarts at 1 with a new generation | Showed the new values | Showed the new values |
+| `guard-reuse`: at tick 200 only the sequence restarts | Showed the new values | Stayed at 46 and refused the new values to the end |
+
+- When the server restarts the sequence, it must also change the generation. This applies to server restarts, rejoins and script reloads.
+- Every message carries the full state, so lost messages are not requested again. The next message restores the state, and one goes out every 20 ticks even when nothing changed.
+- Leaving the world during a run and rejoining cleared the stored value and hid the display, and a new run appeared at once (3 tries). `{measured}` Send the full state once to a player who joins.
+- Multiplying a sliced digit string directly by `.01` left the coordinate at 0. Converting it to a number first with `((... - 0) * .01)` made it move. `{measured}` The UI tester did not catch this difference.
+
+The raw rows are in `addons/hud-bus/results/`. The sequence numbers in the `guard` file were read from the position of a marker that exists only in the test world.
 
 Observe existing sidebar and boss rows in a prepared world. Try `bwiki:mapref control` first, then supply the numeric suffix of a known runtime map key only. A correct string does not establish texture access. Leave unknown keys ungraded.
 
