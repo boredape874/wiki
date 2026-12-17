@@ -57,3 +57,8 @@ Reference neutral (161A-166A, 185A, 21 captures): wsat 103.9-104.0, gray ramp me
 - R172 FOV part of R171B, R177B manual effects, R178 portal, R179 nausea (needs a consenting operator), R180 underwater, R182 reflection aim, R187B settings screen, R188 form cycle with runtime switch, R189 two devices: hold.
 - R181B / R184C: unsupported on the ordinary client (native).
 - Settings restored after the run: graphics_mode back to 1, bloom 1, upscaling 100 %, gfx_upscaling 0.
+
+## R183 follow-up: upscaling_mode at Resolution 50 and 100 (3 reps each, static capture 6 s after the command, then a 600 px look while capturing)
+- Edge mean over the world chart, static: Resolution 50 upscaling_mode 0 (TAAU per native) 5.26-5.34, mode 1 (Bilinear) 8.09-8.11; Resolution 100 mode 0 14.10-14.14, mode 1 14.08-14.11.
+- At Resolution 100 the two modes differ by mean 1.03 per pixel, below the rep-to-rep difference of the same mode (1.31): no measurable difference, consistent with the native reading that the upscaler is skipped at 100 %.
+- At Resolution 50 mode 0 is softer than mode 1 when static. This does not match the expectation that TAAU is sharper when still; the mode-to-name mapping is from the native reading and was not checked on screen. Rotation ghosting not analysed yet (frames kept).
