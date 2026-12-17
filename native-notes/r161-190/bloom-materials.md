@@ -203,3 +203,34 @@
   3. 1과 2가 모두 무변화면 metal 판의 머티리얼을 entity_alphatest로 바꾼 행을 추가한다. 이때만 바뀌면 원인은 ForwardPBRTransparent 쪽 결합이다.
 - 다른 가설: 콘텐츠 로그에 texture set 오류가 있으면 형식 문제다. 로그를 켜고 "texture set" 문자열을 찾는다. 바닐라 VV 팩 자체가 바뀌어 보이는지(바닐라 몹의 MERS 반사)는 VV 활성 확인용으로 함께 찍는다.
 - 미확인 범위: 액터 텍스처의 PBR 데이터 결합 함수(PBRTextureDataManager 계열), 플래그 +0x185와 비트 0x5001의 의미, 1.16.100의 하한 거부 여부.
+
+## 실측 후속 R172 3차
+
+입력: (1) 팩 그대로 lamp(entity_alphatest, MER 발광 255)를 time 18000, 블룸 0에서 찍으면 중심 68.1/73.1/88.3으로 달빛 받은 흰 면과 같고 발광이 없음. (2) slope 판을 format_version 1.21.30 + metalness_emissive_roughness_subsurface [255,0,0,0](알파 0)로 바꿔도 time 0에서 glass와 같음. 콘텐츠 로그에 texture set 오류 없음. manifest는 최상위 capabilities ['pbr'](build.mjs 23행). 그래서 형식과 반투명 경로는 원인이 아니고, 이 팩의 엔티티 텍스처에 texture_set이 결합되지 않는 것으로 좁혀진다.
+
+- 판정: 원인 분리 근거 (결합 함수는 찾지 못함, 아래 A/B/C 실측이 결정적)
+- 층 확장자: PNG MER는 코드상 거부되지 않는다.
+  - 확장자 목록 함수 0x140fe9ca0 (1.26.71.1 0x14100ec10)의 목록은 0번 .tga .png .jpg .jpeg .hdr .ktx, 1번 빈 확장자 + 같은 여섯 개, 3번 .texture_set.json 하나, 4번 .texture_set.json + 1번 목록이다. .texture_set.json 문자열(0x15086c753)은 정적 초기화 0x141031dc0에서 이 목록에 들어간다.
+  - texture_set 로더 0x147022a60 (1.26.71.1 0x147047dc0)은 3번 목록으로 경로 + .texture_set.json을 먼저 찾고, 없으면 1번 목록으로 이미지를 찾는다. 층 이미지 로더 0x14702d880 (1.26.71.1 0x147052be0)도 1번 목록을 쓴다. 탐색 순서는 빈 확장자, .tga, .png 순이라 TGA와 PNG 모두 받는다. 같은 이름의 TGA가 있으면 TGA가 먼저 잡힌다. 층 이미지를 못 찾거나 해석에 실패하면 "Specified image could not be found" 또는 "Failed to parse the image after loading" 오류를 낸다. 조용히 버리는 분기는 보지 못했다.
+  - 바닐라 creeper 세트(vanilla_1.21.90 팩: creeper.png, creeper_mers.tga, creeper.texture_set.json 1.21.30)가 TGA인 것은 바닐라 제작 관행으로 보며, 코드상 PNG만 막는 조건은 없다.
+- 엔티티 정의 점검(pack.mjs 34~45행): identifier vv:<name>, client entity format_version 1.10.0, materials.default는 폭 8이면 entity_alphablend 아니면 entity_alphatest, textures.default 'textures/vv/<texture>', geometry.default, render_controllers ['controller.render.default']. 텍스처 키는 default 하나이고 바닐라 controller.render.default는 Texture.default를 쓴다. 커스텀 머티리얼 이름이나 배열 식은 없다. 탐색을 깨는 항목은 찾지 못했다.
+- 결합 쪽에서 확인한 것과 못 한 것:
+  - 일반 텍스처 로더 0x1430a41c0 (1.26.71.1 0x1430c9680)는 가상 함수 표에서 불리는 비동기 작업이고, 요청 객체의 한 필드(+0x60)가 0이면 모드 1, 아니면 모드 2로 0x1470220c0을 부른다. 다른 플래그 하나는 리소스 쪽 가상 함수 세 개의 결과다. 두 값의 뜻(PBR 층 요청 여부인지)은 해석하지 못했다. 다른 호출자는 TextureAtlas.cpp(블록 아틀라스, 0x14332b480)와 0x14315d8f0, 0x143353b50이다.
+  - 아이템 손 렌더러(_layerFromNormalMode, _layerFromMersMode)와 아이템 아이콘(createMergedTileFromLayers)은 texture_set 층을 직접 합성하는 함수 이름이 바이너리에 있지만, 액터용 같은 이름은 없다. 액터 PBR 텍스처가 어디서 결합되는지는 찾지 못했다. 사전 로드 목록, 렌더 컨트롤러 define, 팩별 플래그 중 어느 것이 조건인지 코드로 말할 수 없다.
+  - 참고: 바닐라 엔티티 세트는 기본 vanilla 팩이 아니라 버전 팩 vanilla_1.21.90에 있다. 그 manifest에는 capabilities ["pbr"]와 pack_optimization_version "0.1.0"이 있다. pack_optimization_version의 효과는 모른다.
+- 결정적인 값싼 실측 (같은 판, 같은 시각, 블룸 0, 디더링 끔):
+  - A: 판 textures.default를 바닐라 'textures/entity/creeper/creeper'로 바꾼다.
+  - B: creeper.png만 팩 textures/vv/creeper_plain으로 복사하고 세트는 두지 않는다.
+  - C: creeper.png, creeper_mers.tga, creeper.texture_set.json을 팩 textures/vv/에 같은 이름으로 복사한다.
+  - 판독: A와 B가 같으면 커스텀 엔티티(vv:)에는 바닐라 세트도 결합되지 않는다. 원인은 엔티티 쪽 조건(식별자 이름공간, 렌더 컨트롤러, 사전 로드)이다. 다음 단계로 판을 minecraft: 식별자의 바닐라 엔티티 client entity를 덮어쓰는 방식으로 옮긴다. A가 B와 다르고 C가 A와 같으면 팩 세트는 결합된다. 이 경우 원래 세트의 차이(PNG MER, 1.16.100, 이름)를 하나씩 되돌려 찾는다. A가 B와 다르고 C가 B와 같으면 팩 안 경로의 세트만 결합되지 않는다. 그다음 C를 textures/entity/vv/ 아래에 둔 D를 추가한다.
+  - creeper MERS는 금속성과 발광이 작을 수 있어 차이가 작다. 차이를 키우려면 정오에 판 법선이 태양 반사 방향을 향하는 기울인 판을 쓰거나, 세 조건을 패치 RGB 평균의 차이로 기록한다.
+- 미확인 범위: 액터 PBR 결합 함수와 그 조건, 요청 필드 +0x60과 리소스 플래그의 뜻, pack_optimization_version의 효과.
+
+## R172, R173 실측 결론
+
+실측(Windows 1.26.71.1, VV, 각 3회)으로 R172, R173 행은 "커스텀 엔티티 PBR 미적용"으로 마감됐다.
+
+- 커스텀 `vv:` 판: 노멀을 Y로 기울인 slope, MER [255,0,0] 금속, 1.21.30 MERS [255,0,0,0], 알파 테스트 lamp의 발광 255 모두 평탄 유리 판과 같았다(차이 0.4 이내). 콘텐츠 로그에 texture set 오류는 없었다.
+- A/B/C 대조: 같은 판에 바닐라 경로 텍스처(바닐라 세트 있음), 세트 없는 팩 복사본, 세트와 TGA MERS를 더한 팩 복사본을 붙였을 때 time 0과 18000 모두 평균 RGB가 같았다. 커스텀 엔티티에는 바닐라 세트도 붙지 않는다.
+- 바닐라 `minecraft:armor_stand`: 팩에 `textures/entity/armor_stand.texture_set.json`을 두자 누락 텍스처 무늬가 나왔다. 팩 세트가 바닐라 엔티티의 세트를 대체한다는 뜻이고, 색 층 `armor_stand`를 세트와 같은 팩 안에서 찾지 못한 결과로 본다. 발광 여부는 이 때문에 판정하지 못했다.
+- 남은 코드 질문: 커스텀 엔티티와 바닐라 엔티티를 가르는 조건(액터 PBR 결합 함수)은 찾지 못했다.
