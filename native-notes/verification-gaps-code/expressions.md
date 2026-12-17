@@ -138,3 +138,52 @@ Windows 1.26.71.1 HUD 라벨 실측(3회)에서 `('#calc' + (#a * 1))`이 `#a`�
 - 우회 방법: 액션바 팩토리(`hud_actionbar_text_factory`)의 `control_ids`로 만들어지는 자기 정의에서 `"text": "$actionbar_text"`를 쓰거나, 식에 쓸 때는 `"$atext": "$actionbar_text"`로 한 번 받아 쓴다(`$actionbar_text`는 `__string` 객체라 식 안에서 직접 비교하면 늘 거짓, 규칙 FILE 쪽과 NB-697). 변수는 생성 때 정해지고 값이 바뀌면 팩토리가 컨트롤을 다시 만든다.
 - 실측으로 넘길 것: 없음(이름이 없다는 것은 바이너리 검색으로 정해진다). 필요하면 `/title @s actionbar xyz` 뒤 팩토리 컨트롤의 `$actionbar_text` 라벨이 `xyz`를 보이는지로 대체 경로만 확인한다.
 - 미확인 범위: 등록되지 않은 전역 이름이 빈 문자열인지 null인지(라벨에서는 둘 다 빈칸)는 읽지 않았다.
+
+## Motion Lab 라디오 토글 초기 상태
+
+실측(Windows 1.26.71.1, 마우스, 3회): 처음 열면 Charge 탭이 선택된 것처럼 보이지만 밑줄과 요약이 없고, Reset 판에서는 Charge 목록이 아예 보이지 않는다. 둘 다 첫 탭 클릭 뒤에 나온다. 팩은 `addons/motion-lab/rp/ui/motion_lab.json`, `addons/motion-reset/rp/ui/motion_reset.json`이다. 아래는 코드 판독에 의한 예측이다.
+
+- 판정: 부분 근거
+- 규칙에 넣을 문장: Windows 1.26.70.3 코드에서 toggle의 처음 상태는 생성자나 파서가 아니라 따로 불리는 초기화 함수(0x145e33490 / 0x145e58940, 222바이트 일치)가 정하고, 그 함수는 켜짐 값을 자기 property bag의 `#toggle_state`에 쓰면서 값이 바뀌었으면 구독자에게 알린다(bag bool 쓰기 0x140e70e50 / 0x140e95dc0, 190바이트 일치). view 바인딩 구독은 만들 때 소스 bag에 그 키가 이미 있을 때 바로 한 번 계산하므로(0x145e2c930 / 0x145e51de0, 2761바이트 일치), 초기화가 구독 앞이든 뒤든 값은 전달되어야 하고, 첫 프레임에 값이 없다면 초기화가 첫 클릭 전에 돌지 않았을 가능성이 크다. 라디오 토글은 처음 상태에 `toggle_default_state`를 쓰지 않는다(NB-814).
+- 근거: NB-813, NB-814, NB-816, NB-817, NB-818, NB-643, NB-645, NB-145, NB-149, ANI-37, NB-606. 초기화 0x145e33490 / 0x145e58940, 초기화를 부르는 두 곳 0x145e99400 / 0x145ebe8b0 (298바이트 일치, vtable 0x1504f97a0 칸에서만 참조, 직접 호출 없음)와 0x145e33f80 (toggle vtable 0x1504f85f0의 +0x98 칸에서만 참조), 리셋 0x145e32b10 / 0x145e57fc0 (158바이트 일치, toggle vtable 13번 칸), 상태 쓰기 0x145e325f0 / 0x145e57aa0 (150바이트 일치), 표시 갱신 0x145e32bb0 / 0x145e58060 (1564바이트 일치), 구독 호출 0x145e77060 / 0x145e9c510.
+
+### 팩의 정의
+
+- 탭 `mlab.tab`: `type: toggle`, `toggle_name: mlab_tabs`, `radio_toggle_group: true`, `toggle_group_forced_index: $tab_index`(Charge 0, Damage 1), `toggle_group_default_selected: 0`, `toggle_default_state`와 `toggle_on_hover` 없음. 상태 컨트롤은 `off`, `off_hover`, `on`, `caption` 순서의 자식이고 이미지 셋에는 `layer`가 없다.
+- 밑줄과 요약: `charge_gate`(stack_panel, `factory` `control_name: $charge_cue`)가 view 바인딩 `source_control_name: charge_tab`, `(#toggle_state * 1)`을 `#collection_length`로 받는다. Damage도 같은 꼴이다.
+- 목록: Lab 판은 `charge_history`(panel)가 `#toggle_state`를 `#visible`로 받는다. Reset 판은 같은 자리가 stack_panel 팩토리(`rebuild_charge`)이고 `(#toggle_state * 1)`을 `#collection_length`로 받는다. 두 판의 차이는 이것뿐이다.
+- 첫 프레임에 `#toggle_state`가 전달되지 않으면 `#collection_length`는 기본 0이라 밑줄, 요약, Reset 판 목록이 만들어지지 않고, Lab 판 목록은 `#visible`의 기본값(참)으로 보인다. 이 결과는 실측과 맞는다. 같은 이유로 Lab 판에서는 Damage 목록도 첫 프레임에 보이며 Charge 목록과 겹칠 것으로 예측한다.
+
+### 처음 상태가 bag에 들어가는 때
+
+- 초기화(0x145e33490)는 라디오가 아니면 `toggle_default_state` 비트를, 라디오면 자기 인덱스가 `toggle_group_default_selected`와 같은지를 켜짐으로 정한 뒤 bag의 `#toggle_state`에 bool을 쓰고 표시 갱신(NB-816)을 한다.
+- bag bool 쓰기(0x140e70e50)는 지금 값이 같은 bool이면 아무것도 하지 않고, 그 밖(키 없음 포함)에는 값을 쓰고 그 키의 구독을 부른다. 클릭 때의 상태 쓰기(NB-817)와 같은 쓰기 함수다.
+- view 바인딩 구독(0x145e2c930)은 등록한 뒤 소스 bag에 키가 있으면 바로 한 번 콜백을 부르고, 없으면 다음 변경을 기다린다. 그래서 두 순서 모두 값이 전달되고, 코드로 남는 설명은 "첫 클릭 전에는 초기화가 돌지 않았다"이다. 초기화를 부르는 vtable 두 칸이 화면 생성 중 언제 불리는지는 따라가지 못했다.
+- 이 가설에서 Charge 탭이 선택된 것처럼 보이는 것은 표시 갱신이 한 번도 돌지 않아 `off`, `off_hover`, `on`이 모두 보이고 배열 뒤의 `on`이 위에 그려지기 때문이다. 이 설명이 맞으면 Damage 탭도 첫 프레임에 `on` 색으로 보이고, 마우스를 올린 탭만 hover 이벤트의 표시 갱신(NB-815)으로 바로 바뀐다.
+- 반대 가설(초기화는 돌았고 `source_control_name` 해석이 늦어 구독이 늦게 생김)은 구독할 때 키가 있으면 바로 계산되므로 코드와 맞지 않는다.
+
+### 라디오의 `toggle_default_state`
+
+- 라디오 토글의 초기화는 `toggle_default_state`를 보지 않는다(NB-814). Charge 탭에 `toggle_default_state: true`를 더해도 처음 전달은 바뀌지 않는다는 예측이다.
+- 리셋(toggle vtable 13번 칸)은 켜짐을 `toggle_default_state` 비트로 되돌리므로, 이 칸이 불렸다면 Charge는 꺼짐 모양이어야 해 이번 현상의 원인으로 보지 않는다.
+
+### 첫 프레임에 보이게 하는 팩 변경
+
+- 받는 쪽에 처음 값을 둔다: `charge_gate`와 Reset 판 `charge_history`에 `"property_bag": {"#collection_length": 1}`, Lab 판 `damage_history`에 `"visible": false`. 첫 클릭 뒤에는 view 바인딩이 값을 덮어쓴다. `control_name` 꼴 팩토리가 이 처음 값을 생성 때 읽는지는 코드로 확인하지 않았다.
+- `on` 이미지를 `visible: false`로 두면 첫 프레임에 두 탭 모두 꺼진 모양이 된다.
+
+### 6번 빠른 탭 뒤 600 ms 노란 잔상
+
+- 팩의 노랑 막대는 `clip_ratio: 0`에서 시작해 wait 0.15초 뒤 drain 0.4초로 사라진다(합계 0.55초). 요약은 Damage를 고를 때마다 팩토리가 새로 만들고 애니메이션은 처음부터 재생되므로(ANI-37, NB-606), 마지막 Damage 선택 뒤 약 0.55초의 노랑은 팩 설계대로다.
+- 반증할 관찰: 마지막 탭이 Charge였는데도 노랑이 보이거나, 0.55초를 프레임 몇 개 넘게 넘어서도 노랑이 남는 경우.
+
+### 실측으로 넘길 것
+
+- 처음 열었을 때 Damage 탭도 `on` 색인지, 마우스를 올린 탭만 색이 바로 바뀌는지.
+- Lab 판 첫 프레임에 Damage 목록이 Charge 목록 위에 겹쳐 보이는지.
+- 받는 쪽 처음 값을 넣은 판에서 첫 프레임에 밑줄, 요약, 목록이 보이는지.
+
+### 미확인 범위
+
+- 초기화를 부르는 vtable 칸(0x145e99400, 0x145e33f80)이 화면 생성, 레이아웃, 첫 입력 중 언제 불리는지. 이것이 정해져야 판정이 코드 근거 확보가 된다.
+- 팩토리가 만든 창 안 toggle에서만 초기화가 늦는지, 보통 화면 트리에서도 같은지.
