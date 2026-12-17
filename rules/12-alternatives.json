@@ -228,11 +228,11 @@
       ],
       "ko": {
         "text": "엔진은 JSON UI 정의 두 개를 팩 스택에서 풀어 facet `vanilla.resourcePackOverrides`로 게임 중 Ore UI(`gameplay.html` 전체: 사망·침대·인벤토리·DDUI·거래 등)에 넘긴다. `common_buttons.light_text_button`의 하위 컨트롤 `default`·`hover`·`pressed`·`locked`에서 `$new_ui_button_texture`(배경, 나인슬라이스 포함), `$text_color`(글자색), `$border_color`(테두리색)를, `common_buttons.focus_border`에서 `texture`를 가져가 primary·secondary 버튼의 기본·hover/focus·pressed/selected·disabled 상태에 입힌다. 따라서 `_global_variables.json`의 `$light_button_*_text_color`나 `textures/ui/button_borderless_light*.png`를 바꾼 팩은 Ore UI 사망 화면 버튼까지 바꾼다(서버 팩으로 실측). 다른 정의·속성은 넘어가지 않고, 게임 밖 메뉴 번들은 이 facet을 쓰지 않는다.",
-        "sources": "OL 4장·6장, NB-928 (Windows 1.26.70.3)"
+        "sources": "OL 4장·6장, NB-928 (Windows 1.26.70.3), 실측(사망 화면 버튼): OL 6장 (Windows 1.26.52, 2026-10-23)"
       },
       "en": {
         "text": "The engine resolves two JSON UI definitions from the pack stack and passes them through the facet `vanilla.resourcePackOverrides` to the in-game Ore UI (the whole `gameplay.html`: death, bed, inventory, DDUI, trade and so on). From the child controls `default`, `hover`, `pressed` and `locked` of `common_buttons.light_text_button` it takes `$new_ui_button_texture` (background, including the nine-slice), `$text_color` (text color) and `$border_color` (border color), and from `common_buttons.focus_border` it takes `texture`, and applies them to the default, hover/focus, pressed/selected and disabled states of primary and secondary buttons. So a pack that changes `$light_button_*_text_color` in `_global_variables.json` or `textures/ui/button_borderless_light*.png` also changes the Ore UI death screen buttons (measured with a server pack). No other definitions or properties are passed, and the out-of-game menu bundle does not use this facet.",
-        "sources": "OL chapters 4 and 6, NB-928 (Windows 1.26.70.3)"
+        "sources": "OL chapters 4 and 6, NB-928 (Windows 1.26.70.3), measured (death screen buttons): OL section 6 (Windows 1.26.52, 2026-10-23)"
       }
     },
     {
