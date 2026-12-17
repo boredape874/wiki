@@ -44,7 +44,7 @@ const config: Config = {
   tagline: isEn
     ? 'Minecraft Bedrock JSON UI, add-ons, Script API and servers in one place'
     : '마인크래프트 배드락 JSON UI, 애드온, Script API, 서버 종합 정리',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/wiki-logo.png',
   url: process.env.SITE_URL ?? 'https://wiki.mcbe.dev',
   baseUrl: process.env.BASE_URL ?? '/',
   future: { v4: { removeLegacyPostBuildHeadAttribute: true }, faster: true, experimental_vcs: false },
@@ -100,7 +100,16 @@ const config: Config = {
     ],
   ],
   themeConfig: {
-    navbar: { title: 'MCBE 개발 위키', items: [
+    navbar: {
+      title: 'MCBE 개발 위키',
+      logo: {
+        src: 'img/wiki-logo.png',
+        alt: '',
+        width: 32,
+        height: 32,
+        style: { imageRendering: 'pixelated' },
+      },
+      items: [
         { type: 'localeDropdown', position: 'right', className: 'navbar-locale' },
         {
           type: 'dropdown',
@@ -113,7 +122,8 @@ const config: Config = {
             { href: `${repoUrl}/commit/${commit}`, label: `commit ${commit.slice(0, 7)}${commitTime ? ` · ${commitTime}` : ''}` },
           ],
         },
-      ] },
+      ],
+    },
     footer: { style: 'dark', copyright: '출처와 라이선스는 각 페이지 하단 표에 적는다.' },
     prism: {
       theme: prismThemes.github,
