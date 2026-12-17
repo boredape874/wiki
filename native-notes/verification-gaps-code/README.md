@@ -22,7 +22,8 @@ main 4d188a18 기준 검증 공백 조사에서 코드 근거나 원자료 대�
 | HOST-54 `cache_screen` | 코드 근거 확보 | 화면을 뺄 때 화면 이름을 키로 트리를 보관하고, 다시 만들 때 꺼내 재사용한 뒤 항목을 지운다. 바닐라에서 켠 화면은 `inventory_screen_common`과 `pause_screen`이다. |
 | HOST-54 `load_screen_immediately` | 코드 근거 확보 | 켜면 화면 마무리 단계를 그 자리에서 실행하고, 끄면 `Background screen loading` 작업으로 미룬다. 몇 프레임 늦는지는 코드로 정할 수 없다. |
 | HOST-54 `cache_screen` 서버 폼 | 부분 근거 | 서버 폼도 같은 조회 경로를 지나지만, 실측에서 true와 false의 다시 열기가 같았다. 보관이 꺼진 상태인지, 닫기 경로가 다른지, 새 컨트롤러가 상태를 되돌리는지는 가르지 못했다. |
-| HOST-54 `close_on_player_hurt` | 부분 근거 | 게터만 찾았다. 넷이즈 대조 실측 M-N06에서 true인 화면은 `entity_attack`, `projectile`, `entity_explosion`, `magic` 피해에 닫혔고 원인 없는 피해와 `fall` 등에는 남았다. 1.26.71.1에서 원인 없는 `/damage`로 폼이 닫히지 않은 실측과 맞는다. |
+| HOST-54 `cache_screen` 보관 스위치 | 부분 근거 | 보관 표에 넣을지는 엔진 전역 스위치 하나가 함께 정한다. 이름은 찾지 못했다. 1.26.71.1 Windows 실측에서는 서버 폼과 `pause_screen` 모두 효과가 관찰되지 않았다. |
+| HOST-54 `close_on_player_hurt` | 부분 근거 | 게터만 찾았다. 1.26.71.1 실측(서버 폼 덮어쓰기, 각 3회)에서 `entity_attack`, `magic`, `projectile` 피해에 닫혔고 `fall`과 원인 없는 피해에는 남았으며, 덮어쓰기가 없으면 `entity_attack`에도 남았다. 넷이즈 대조 실측 M-N06과 같다. |
 | LAY-70 | 부분 근거 | 비우기 예약을 직접 부르는 곳은 `screen_not_flushable`을 지키는 "비우고 넣기" 하나다. 게임 사건별로 어느 모드를 쓰는지는 찾지 못했다. |
 | HOST-54 나머지 | 부분 근거 | `gamepad_cursor`와 `gamepad_cursor_deflection_mode`는 읽는 곳을 찾았다. `is_modal`, `use_custom_pocket_toast`, `should_be_skipped_during_automation`은 부르는 곳을 찾지 못했다. |
 | BND-03 | 원자료 대조 일치 | 설치본 205개 파일의 수가 규칙의 1.26.70.3 값과 같다. 1.26.50.4 수치는 원자료가 없어 다시 세지 못했다. |
