@@ -252,3 +252,12 @@
   - E2: vv: 판에 min_engine_version "1.8.0"과 materials.default "armor_stand".
   - E3: vv: 판의 render_controllers를 controller.render.armor_stand로.
   - E1만 효과가 있으면 "커스텀 엔티티는 PBR 미적용(실측), 바닐라 엔티티 덮어쓰기로 대체"로 기록한다. 코드상 미지원 근거는 아직 없다.
+
+## R172, R173 E1 이후 실측 결론
+
+실측(Windows 1.26.71.1, VV, 시험 빌드)으로 위 가설은 모두 기각됐다.
+
+- E1(`minecraft:armor_stand` 정의를 덮어 판 지오메트리와 세트가 있는 불투명 텍스처를 씀), E3(`controller.render.armor_stand`)은 같은 텍스처의 `vv:` 판과 밝기 분포가 0.5 이내로 같았다. E1과 E2에서 이름 붙은 `armor_stand` 머티리얼은 알파 90인 판을 잘라 판이 그려지지 않았다.
+- E1에 color와 MERS [0,255,255,0] 세트를 붙인 판과 같은 조건의 `vv:` 판은 time 18000, 블룸 0에서 6회 모두 평균 RGB가 같았고 발광이 없었다.
+- F1: 바닐라 `minecraft:armor_stand` 정의를 그대로 두고 팩에 색 층과 발광 MERS 세트를 두자 나무색은 정상으로 돌아왔지만(앞의 누락 텍스처는 색 층이 팩에 없던 탓) 발광은 없었다.
+- 결론: 이 빌드에서 엔티티의 MERS 발광은 바닐라 정의에서도 화면에 보이지 않았다. 노멀은 액터 PBR 머티리얼에 노멀 샘플러가 없고 바닐라 엔티티 세트도 normal 층을 쓰지 않으므로 엔티티에서 보이지 않는다고 본다(코드와 데이터, 실측과 맞음). 커스텀 엔티티만의 제한이 아니다.
