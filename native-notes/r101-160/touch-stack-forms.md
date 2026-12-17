@@ -274,3 +274,29 @@
   - 포커스된 컨트롤의 가운데로 가상 커서를 옮겨 hover 를 강제하는 0x146422210 은 그 인자가 켜진 호출이 버튼 처리 안의 한 곳뿐이라 화면을 열 때는 쓰이지 않는 것으로 보인다.
   - vanilla 버튼은 menu_select 를 pressed, menu_ok 를 focused 로 매핑한다. pressed 는 hover 비트(또는 always_listen_to_input 일 때 사각형 안)가 필요하고, focused 는 플래그 0x82 면 통과한다(NB-805, NB-806). 마우스 왼쪽 클릭이 menu_ok 도 내는지는 근거 없음.
 - 반증할 실측: 실제 마우스로 새 폼을 연 뒤 움직이지 않고 버튼이 없는 곳을 클릭한다. 0 번이 제출되면 focused 경로, 아무것도 없으면 hover 경로 문제다. 실제 마우스에서 재현되지 않으면 이 항목은 닫는다.
+
+## 실측 후속 R151, R152
+
+실측(Windows 1.26.71.1, MCP 마우스 주입, 각 3회): 151A 기본 폼은 이동 벡터 0, 위치와 핫바 불변, Esc 한 번에 닫힘. 151B pass 팩(`absorbs_input` false, `is_showing_menu` false, `render_game_behind`, `always_accepts_input`, `always_listen_to_input`)은 이동 벡터와 핫바 4가 통과하고 십자선은 보이며 핫바는 숨는다. long_form은 크기는 적용됐지만 화면 가운데 왼쪽에 놓였다. Esc는 폼 위에 일시 정지 메뉴를 열고 두 번째 Esc에서 둘 다 닫힌다(UserClosed). 152B/C repeat 팩은 버튼 위 포인터에서 hover는 그려지지만 클릭 9/9회가 응답 없음이었고, `should_steal_mouse` true 빌드도 같았다.
+
+- 판정: 원인 분리 근거 (클릭, Esc), 팩 수정 필요 (long_form 위치)
+- OS·빌드: Windows 1.26.70.3 읽기, 1.26.71.1 대응 확인.
+- 근거:
+  - 맨 위 화면이 바뀔 때의 처리 0x141252380 (71.1 0x141277310, 2748바이트 전체 일치). 20 NB-679.
+  - 입력 매핑 전환 0x1413ba320 (71.1 0x1413df2b0). 길이 1384로 같고 바이트 92%가 같으며 차이는 주소 변위다.
+  - 포인터 위치 입력 0x146442120 (71.1 0x1464674d0), hover 루프 0x146432250 (71.1 0x146457600).
+  - 문서: 20 NB-674, NB-679, 22 NB-955, 19 NB-803, NB-804, NB-806, NB-809. 실측 kc4-5, kc5-3. vanilla 1.26.70 `server_form.json`.
+- 확인한 처리 단계:
+  1. 입력 매핑 선택. 맨 위 화면이 바뀌면 0x141252380이 0x1413ba320에 bool 하나를 넘긴다. 이 값은 클라이언트 가상 함수 +0x478이 null이 아닌 값을 돌려주고(플레이어로 추정), 다른 검사(+0x128)가 참이면 맨 위 화면의 `is_showing_menu` 게터(+0x138)의 반대, 거짓이면 클라이언트 가상 함수 +0x740의 값일 때 참이다. bool이 거짓이면 "screen", "screenEditor", "screenDeath" 가운데 하나의 입력 매핑을 고르고, 참이면 저장된 다른 매핑 이름(+0x50)을 쓴다. 그 이름은 읽지 않았지만 게임 조작 매핑으로 보인다(추론).
+  2. 클릭. `is_showing_menu: false`인 폼이 맨 위면 "screen" 매핑이 아닌 쪽이 걸린다. 151B에서 이동과 핫바가 통과한 것, `is_showing_menu` true였던 kc5-3에서 이동이 막힌 것과 맞다. 마우스 왼쪽 클릭을 `button.menu_select`로 바꾸는 것이 "screen" 매핑이라면 이 상태에서는 클릭이 화면의 버튼 매핑에 오지 않는다(추론, 매핑 표는 읽지 않음). hover는 매핑과 따로 포인터 위치 이벤트로 계산되므로 계속 된다. `absorbs_input`은 히트 결과 처리 한 곳만 막고, `always_accepts_input`은 맨 위가 아닌 화면에만 입력을 주며(NB-955), `always_listen_to_input`은 이미 들어온 버튼 ID를 처리하게 할 뿐 새로 만들지 않는다(NB-804). `should_steal_mouse`도 매핑 선택에 쓰이지 않는다. 따라서 Windows 마우스에서 이동과 버튼 클릭을 한 화면에서 함께 얻는 팩 속성 조합은 코드상 없다.
+  3. long_form 위치. vanilla `main_screen_content`는 크기 [0, 0]인 panel이고 `long_form`은 그 안의 factory가 만든다. 부모가 0x0이면 `right_middle`은 화면 가운데 점이고, 폼의 오른쪽 가운데가 그 점에 붙은 뒤 offset [-10, 0]만큼 더 왼쪽으로 간다. anchor와 offset이 적용된 결과다.
+  4. Esc. `third_party_server_screen`의 Esc 닫기는 `button.menu_cancel`의 global 매핑이다. 2의 매핑 전환 때문에 Esc가 menu_cancel로 오지 않고 게임 조작 쪽 일시 정지로 처리된 것으로 보인다(추론). kc4-5에서 `is_showing_menu: false`를 준 인벤토리도 Esc로 닫히지 않고 `pause_screen`이 열렸다.
+- 팩 수정:
+  - long_form 위치: ui.mjs `forms()`의 server_form.json에 `main_screen_content: {size: ['100%', '100%']}`를 더한다. 같은 factory의 `custom_form`은 기본 anchor가 가운데라 위치가 바뀌지 않는다.
+  - 클릭과 이동: 둘을 나눈다. 클릭 시험(152B/C)은 `is_showing_menu`를 기본값 true로 둔 팩에서, 이동 시험(151B)만 pass 팩에서 돌린다. pass 팩에서 버튼 대용이 필요하면 `from_button_id`를 비운 pressed 매핑(NB-803)을 쓴다. 클릭이 아니라 hover 변화로 발동한다.
+  - Esc: pass 팩에서 Esc로 폼만 닫는 경로는 코드상 없다. 두 번 Esc를 정상 경로로 기록하거나 서버 쪽에서 닫는다.
+- 다른 가설 / 반증할 실측 / 미확인 범위:
+  - 저장된 매핑 이름(+0x50)과 "screen" 매핑의 키 표, +0x128 검사와 +0x740 대체 경로의 뜻은 읽지 않았다. 다른 `from_button_id`로 클릭을 받을 수 있는지는 근거 없음.
+  - 반증 실측 1: pass 팩에서 `is_showing_menu`만 true로 바꾼다. 클릭이 되고 이동이 막히면 2가 맞다.
+  - 반증 실측 2: `main_screen_content` 크기 수정 뒤 폼이 화면 오른쪽 가장자리에서 10 떨어지면 3이 맞다.
+  - 두 번째 Esc가 일시 정지와 폼을 함께 닫는 경로는 읽지 않았다.
