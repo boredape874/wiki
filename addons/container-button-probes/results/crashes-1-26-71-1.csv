@@ -1,0 +1,12 @@
+container,button,target,value,previous_press,game_closed
+stonecutter,D0,button.drop_one,container_items 0,none,true
+stonecutter,C3,button.container_take_all_place_all and disabled_button,container_items 0-2,L104,true
+stonecutter,K0,button.container_take_all_place_all,container_items 0,none,true
+anvil,K0,button.container_take_all_place_all,container_items 0,none,true
+crafting_table,K0,button.container_take_all_place_all,container_items 0,none,true
+inventory,K0,button.container_take_all_place_all,container_items 0,none,true
+furnace,L103,navigation_tab,103,T101,true
+furnace,L103,navigation_tab,103,none,true
+furnace,T102,navigation_tab,102,T101,true
+furnace,F6,navigation_tab,6,none,true
+furnace,F7,navigation_tab,7,none,true
