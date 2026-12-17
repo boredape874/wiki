@@ -69,7 +69,7 @@ export function assets(put){
     texture(key+'_mer',size,size,(x,y)=>[0,key==='lamp'&&lamp(x,y)?255:0,key==='smooth'?0:key==='rough'?255:128]);
     if(key!=='lamp'){
       ts.normal=key+'_normal';
-      texture(ts.normal,16,16,(x)=>key==='slope'?[x<8?204:51,128,230]:[128,128,255]);
+      texture(ts.normal,16,16,(x,y)=>key==='slope'?(y<8?[128,204,230]:[128,51,230]):[128,128,255]);
     }
     put('textures/vv/'+key+'.texture_set.json',{format_version:'1.16.100','minecraft:texture_set':ts});
   }
