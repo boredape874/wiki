@@ -10,6 +10,8 @@
 | [composition-and-effects.md](./composition-and-effects.md) | 2 | R177-R180, R185-R187 |
 | [color-grading.md](./color-grading.md) | 3, 5 | R161-R168, R188-R190 |
 | [bloom-materials.md](./bloom-materials.md) | 4 | R169-R176 |
+| [screen-effects-native.md](./screen-effects-native.md) | 화면 효과 목록 | 멀미, 포탈, 상태 효과, 오버레이, 카메라, 안개의 구현과 켜는 코드 |
+| [screen-effects-public.md](./screen-effects-public.md) | 화면 효과 목록 | 같은 효과를 켜는 공개 명령, Script API, 팩 경로와 출처 |
 
 ## 실측 계획에 영향을 주는 판독
 
