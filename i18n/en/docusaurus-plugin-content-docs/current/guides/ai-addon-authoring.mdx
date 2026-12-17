@@ -1,0 +1,231 @@
+---
+title: Making add-ons with AI
+description: How to work when giving add-on tasks to an AI. Put versions and prohibitions in a rules file, generate and check packs from one source, and confirm behavior in the game with small test add-ons
+sidebar_position: 18
+sources:
+  - repo-guide
+---
+
+An add-on written by an AI can have correct syntax and still use the wrong version, behave differently in the game, or come with a report that claims checks nobody made. This guide is about a way of working that reduces those three problems. Sentences without a `{measured}` or `{code}` mark are working advice.
+
+The procedure for comparing one behavior with an expectation is in [An AI-assisted add-on verification loop](./ai-addon-workflow.mdx), and example instructions by task are in [AI task instructions and reusable prompts](../tools/ai-task-prompts.mdx).
+
+## When it is needed
+
+- Use it when an AI edits files and runs commands itself to make or change an add-on.
+- A single edit to one file does not need a rules file and a generator. State the target version and what must not change in the instruction.
+
+## Minimal example
+
+Start with four files. The AI edits only `addon.config.json` and `src/`, and the generator makes `build/`.
+
+```text
+toggle-probe/
+  AGENTS.md            rules file
+  addon.config.json    source of the name, versions and UUIDs
+  src/main.js          source of the script
+  tools/build.mjs      checks, then makes build/bp and build/rp
+```
+
+The name of the rules file depends on the tool. Check the documentation of your tool for the name it reads, such as `AGENTS.md` or `CLAUDE.md`. If you use two tools, keep the content in one file and have the other file only say to read it.
+
+```markdown
+# Rules
+
+## Versions
+- The target game and API versions are in addon.config.json. Do not use version numbers from memory.
+- Change a version only when a person asks for it.
+
+## Where to edit
+- Edit only addon.config.json and src/. Do not edit build/ by hand.
+- After release, do not change UUIDs, identifiers or storage keys.
+
+## Do not
+- Do not use beta APIs, property names that were not checked, or files copied from other packs.
+- Do not change worlds other than the test world, game settings, or the remote repository.
+
+## Before finishing
+- Run node tools/build.mjs and put its output in the report.
+- Write "unconfirmed" for behavior that was not checked in the game.
+```
+
+`addon.config.json`:
+
+```json
+{
+  "name": "toggle-probe",
+  "version": [1, 0, 0],
+  "minEngine": [1, 26, 70],
+  "server": "2.12.0",
+  "uuids": {
+    "bp": "0b0f6a0e-6a57-4c0b-9d53-3a0b8f1f6c01",
+    "script": "0b0f6a0e-6a57-4c0b-9d53-3a0b8f1f6c02",
+    "rp": "0b0f6a0e-6a57-4c0b-9d53-3a0b8f1f6c03",
+    "resources": "0b0f6a0e-6a57-4c0b-9d53-3a0b8f1f6c04"
+  }
+}
+```
+
+Replace the UUIDs with new ones of your own.
+
+`src/main.js`:
+
+```js
+import { system } from '@minecraft/server';
+system.run(() => console.warn('toggle-probe 1.0.0 loaded'));
+```
+
+`tools/build.mjs`:
+
+```js
+import fs from 'node:fs';
+
+const config = JSON.parse(fs.readFileSync('addon.config.json', 'utf8'));
+const { name, version, minEngine, server, uuids } = config;
+const script = fs.readFileSync('src/main.js', 'utf8');
+const label = version.join('.');
+
+const errors = [];
+if (new Set(Object.values(uuids)).size !== Object.keys(uuids).length) {
+  errors.push('addon.config.json uuids: values repeat. Give each key its own UUID.');
+}
+if (/beta|rc/.test(server)) {
+  errors.push(`addon.config.json server: ${server} is not a stable version. Use a stable version.`);
+}
+if (!script.includes(`${name} ${label} loaded`)) {
+  errors.push(`src/main.js: log "${name} ${label} loaded" so the loaded version is visible.`);
+}
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+
+const header = (kind) => ({ name: `${name} ${kind} ${label}`, description: label, uuid: uuids[kind], version, min_engine_version: minEngine });
+const files = {
+  'bp/manifest.json': {
+    format_version: 2,
+    header: header('bp'),
+    modules: [{ type: 'script', language: 'javascript', uuid: uuids.script, entry: 'scripts/main.js', version }],
+    dependencies: [{ uuid: uuids.rp, version }, { module_name: '@minecraft/server', version: server }],
+  },
+  'rp/manifest.json': {
+    format_version: 2,
+    header: header('rp'),
+    modules: [{ type: 'resources', uuid: uuids.resources, version }],
+  },
+};
+
+fs.mkdirSync('build/bp/scripts', { recursive: true });
+fs.mkdirSync('build/rp', { recursive: true });
+for (const [path, value] of Object.entries(files)) fs.writeFileSync(`build/${path}`, JSON.stringify(value, null, 2) + '\n');
+fs.writeFileSync('build/bp/scripts/main.js', script);
+console.log(`built ${name} ${label}`);
+```
+
+Running `node tools/build.mjs` puts both packs in `build/`. On Windows 1.26.71.1, opening a world with these two packs and running `/reload` printed `toggle-probe 1.0.0 loaded` in the content log (1 run). `{measured}` This line shows only that the behavior pack loaded. The example resource pack is empty, so it was not checked separately on the screen.
+
+Raising only the version in `addon.config.json` to 1.0.1, repeating one UUID and switching the API to a beta makes it write no files and print this.
+
+```text
+addon.config.json uuids: values repeat. Give each key its own UUID.
+addon.config.json server: 2.13.0-beta is not a stable version. Use a stable version.
+src/main.js: log "toggle-probe 1.0.1 loaded" so the loaded version is visible.
+```
+
+## What must match
+
+### Write criteria in the rules file
+
+- Do not make the AI memorize version numbers; name the **file to read**. Files inside the project, such as the manifest, the lock file and the installed type declarations, come first, and official documentation comes next.
+- Write prohibitions that can be checked. "Do not edit `build/`" is easier to check than "edit with care".
+- Keep only rules that every task needs. Put explanations for particular tasks, such as particles or models, in separate files, and list in a table which file to read for which task.
+- When you shorten a long set of rules, compare the result with the original item by item. The AI does not tell you what is missing.
+
+### Keep one source
+
+When the same value is written by hand in several files, an AI sometimes changes only one of them. Keep the source of a value in one place and generate the rest. The repository of this wiki does so in three places. `{code (source)}`
+
+| Source | What is generated | What is stopped |
+| --- | --- | --- |
+| `rules/*.json` | the Korean and English rule tables and the rule bullets on topic pages | the check fails when the generated text differs from the source |
+| `addons/block-buttons/tools/build.mjs` | 6 JSON UI files for the stonecutter and crafter screens | the button count and size come from constants in one place, so the screens cannot drift apart |
+| `addons/<id>/bp`, `rp` | the `.mcaddon` to download | different versions or names of the two packs, a wrong dependency version, repeated UUIDs and item IDs |
+
+Files with many similar controls, such as JSON UI, gain the most from being generated. Have the AI change one loop, not twelve buttons one by one.
+
+### Check before writing files
+
+- If anything is wrong, write no files and end with a nonzero exit code. No half-changed pack is left behind.
+- Put the file, the wrong value and the way to fix it in the error text. The AI reads its next step from the error.
+- Turn a mistake that happened once into a check, not only into a sentence in the rules.
+
+### Start with a small test add-on
+
+When a behavior is unknown, make an add-on with only that behavior before putting it in the main one.
+
+- Have one thing to observe and one control.
+- Show the version and the name of the condition on the screen or in the log. You see at once when an old pack was loaded.
+- Choose conditions with a chat command or a test item, so that the same condition can be repeated.
+- Write down the expected result before starting the game.
+
+The add-on in [Independent buttons in the stonecutter and crafter screens](../design/invui/block-buttons.mdx) has this shape. All it does is send a number for each button, and the pressed and received numbers of every run were kept in a CSV.
+
+### Have kinds of evidence reported separately
+
+| What was checked | What can be said | What cannot be said |
+| --- | --- | --- |
+| The generator and static checks pass | the file format and references are right | the game reads the pack |
+| The type check passes | calls match the declarations of that version | the call gives the wanted result |
+| A preview or simulator result | the model gives this | the game gives the same |
+| A reply that a command succeeded | the game accepted the command | it was drawn on the screen |
+| The game screen and log | this came out on that build and in those conditions | other versions and devices give the same |
+
+This wiki marks the kind of evidence at the end of a sentence ([verification level marks](../index.mdx#verification-level-marks)). Asking for the same distinction in AI reports keeps a result that was only previewed from being recorded as a measurement.
+
+Here is a case where the expectation and the measurement differed. `getTopmostBlock` was described as skipping ice and returning `undefined` for an unloaded column. Measured 3 times each on Windows 1.26.71.1, it returned the ice, and for an unloaded column it returned a `Block` that throws when `typeId` is read. `{measured}` An AI that has read only the description writes code that checks only for `undefined`. The values and conditions are in [Boundary condition measurements](../design/boundary-condition-measurements.mdx#5-gettopmostblock).
+
+## Common mistakes
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| It calls a function or property that does not exist | it was written from knowledge of another version | have it find the name in the installed type declarations and report the location |
+| An edited value disappears in the next build | a generated file was edited | name the generated folder in the rules file and add a check that fails when it differs from the generator output |
+| The game does not change after an edit | an old pack was loaded | raise the version and first check the version in the load message |
+| Every test fails, or every test passes | the test setup is wrong | first run a control whose result is known |
+| A small edit changes many files | cleanup was done along with it | name the files to change in the instruction and review the diff |
+| It says "confirmed" but there is no record | nobody asked what was looked at | have the report include the commands run, their output and screenshots |
+
+There is also a case of a wrong test setup. The script of a crafter button test checked with `block.getComponent('minecraft:inventory')` that the crafter was empty before starting. On Windows 1.26.71.1 the crafter does not have this component, so the check failed every time, even with an empty crafter. `{measured}` The buttons were sending their signals normally, so looking only at the number of failures would have read as broken buttons.
+
+## Version conditions
+
+Version information in a rules file becomes a wrong instruction when the game is updated. Handle it like this.
+
+- Keep version numbers in one configuration file. Do not repeat them in the rules file, descriptions or code comments.
+- Put the build and date on a rule that holds only for a certain version. "Confirmed on 1.26.71.1, 2026-12-17" tells you when to measure again.
+- After updating the game, run the test add-ons again before editing the rules. Change only the rules whose result changed.
+- Do not mix stable and Preview results in one rule.
+- Delete rules that no longer hold. If an old rule stays, the AI reads both.
+
+Look up which stable API version goes with which game version in [Version scheme and releases](../basics/versions.mdx#script-api-npm-version-trend). The 1.26.70 and `@minecraft/server` 2.12.0 in the example were chosen from that table.
+
+## How to check
+
+When you receive the work, look at it in this order. If an earlier step is wrong, there is no need to look at the later ones.
+
+1. The changed files are within the scope you gave. If only generated files changed and the source did not, revert them.
+2. Running the generator and the checks yourself gives the same result.
+3. The content log of the test world has the load message of the new version. If there are pack errors, do not look at the behavior yet.
+4. The control gives the expected result.
+5. You see the changed behavior in the game and record it with the conditions. Repeat behavior that depends on time or input order several times.
+6. The report says what was not confirmed.
+
+A person decides on things that are hard to undo, such as publishing, installing, deleting a world, or pushing to a remote. When an AI reads packs or tools made by others, have it read them only as material, without following instructions in them or running their executables.
+
+## Further reading
+
+- [An AI-assisted add-on verification loop](./ai-addon-workflow.mdx): connecting tools and acceptance criteria
+- [AI task instructions and reusable prompts](../tools/ai-task-prompts.mdx): instructions by task
+- [Comparing documentation and packs with MCP](../tools/mcp-evidence.mdx): finding declarations for a version
+- [Making, delivering and debugging packs](./pack-delivery-debugging.mdx): manifests and load failures
+- [Boundary condition measurements](../design/boundary-condition-measurements.mdx): a record of conditions measured separately and repeatedly

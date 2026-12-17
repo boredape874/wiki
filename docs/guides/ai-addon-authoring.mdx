@@ -1,0 +1,231 @@
+---
+title: AI로 애드온 만들기
+description: AI에게 애드온 작업을 맡길 때 규칙 파일로 버전과 금지 사항을 주고, 원본 하나에서 팩을 생성하며 검사하고, 작은 시험 애드온으로 게임에서 확인하는 작업 방식
+sidebar_position: 18
+sources:
+  - repo-guide
+---
+
+AI가 쓴 애드온은 문법이 맞아도 버전이 틀리거나, 게임에서 다르게 움직이거나, 확인하지 않은 것을 확인했다고 보고할 수 있다. 이 가이드는 그 세 가지를 줄이는 작업 방식을 다룬다. `{실측}`, `{코드}` 표시가 없는 문장은 작업 권장이다.
+
+한 동작을 예상과 대조하는 절차는 [AI와 함께 만드는 애드온 검증 루프](./ai-addon-workflow.mdx)에, 작업별 지시문 예시는 [AI 작업 지시와 재사용 프롬프트](../tools/ai-task-prompts.mdx)에 있다.
+
+## 언제 쓰나
+
+- AI가 파일을 직접 고치고 명령을 실행하는 환경에서 애드온을 새로 만들거나 고칠 때 쓴다.
+- 파일 하나를 한 번 고치는 일에는 규칙 파일과 생성기까지 만들 필요가 없다. 대상 버전과 바꾸지 말 것만 지시에 적는다.
+
+## 최소 예제
+
+파일 네 개로 시작한다. AI는 `addon.config.json`과 `src/`만 고치고, `build/`는 생성기가 만든다.
+
+```text
+toggle-probe/
+  AGENTS.md            규칙 파일
+  addon.config.json    이름, 버전, UUID의 원본
+  src/main.js          스크립트의 원본
+  tools/build.mjs      검사하고 build/bp, build/rp를 만든다
+```
+
+규칙 파일의 이름은 도구마다 다르다. `AGENTS.md`, `CLAUDE.md`처럼 쓰는 도구가 읽는 이름을 그 도구의 문서에서 확인한다. 두 도구를 함께 쓰면 내용은 한 파일에 두고 다른 파일에서는 그 파일을 읽으라고만 적는다.
+
+```markdown
+# 규칙
+
+## 버전
+- 대상 게임과 API 버전은 addon.config.json을 따른다. 기억하는 버전 번호를 쓰지 않는다.
+- 버전을 바꾸는 작업은 사람이 시킬 때만 한다.
+
+## 고치는 곳
+- addon.config.json과 src/만 고친다. build/는 손으로 고치지 않는다.
+- 공개한 뒤에는 UUID, 식별자, 저장 키를 바꾸지 않는다.
+
+## 하지 않는 일
+- 베타 API, 확인하지 않은 속성 이름, 다른 팩에서 복사한 파일을 넣지 않는다.
+- 시험 월드가 아닌 월드, 게임 설정, 원격 저장소를 바꾸지 않는다.
+
+## 끝내기 전에
+- node tools/build.mjs를 실행하고 출력을 보고에 붙인다.
+- 게임에서 확인하지 않은 동작은 "미확인"으로 적는다.
+```
+
+`addon.config.json`:
+
+```json
+{
+  "name": "toggle-probe",
+  "version": [1, 0, 0],
+  "minEngine": [1, 26, 70],
+  "server": "2.12.0",
+  "uuids": {
+    "bp": "0b0f6a0e-6a57-4c0b-9d53-3a0b8f1f6c01",
+    "script": "0b0f6a0e-6a57-4c0b-9d53-3a0b8f1f6c02",
+    "rp": "0b0f6a0e-6a57-4c0b-9d53-3a0b8f1f6c03",
+    "resources": "0b0f6a0e-6a57-4c0b-9d53-3a0b8f1f6c04"
+  }
+}
+```
+
+UUID는 직접 새로 만든 값으로 바꾼다.
+
+`src/main.js`:
+
+```js
+import { system } from '@minecraft/server';
+system.run(() => console.warn('toggle-probe 1.0.0 loaded'));
+```
+
+`tools/build.mjs`:
+
+```js
+import fs from 'node:fs';
+
+const config = JSON.parse(fs.readFileSync('addon.config.json', 'utf8'));
+const { name, version, minEngine, server, uuids } = config;
+const script = fs.readFileSync('src/main.js', 'utf8');
+const label = version.join('.');
+
+const errors = [];
+if (new Set(Object.values(uuids)).size !== Object.keys(uuids).length) {
+  errors.push('addon.config.json uuids: values repeat. Give each key its own UUID.');
+}
+if (/beta|rc/.test(server)) {
+  errors.push(`addon.config.json server: ${server} is not a stable version. Use a stable version.`);
+}
+if (!script.includes(`${name} ${label} loaded`)) {
+  errors.push(`src/main.js: log "${name} ${label} loaded" so the loaded version is visible.`);
+}
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+
+const header = (kind) => ({ name: `${name} ${kind} ${label}`, description: label, uuid: uuids[kind], version, min_engine_version: minEngine });
+const files = {
+  'bp/manifest.json': {
+    format_version: 2,
+    header: header('bp'),
+    modules: [{ type: 'script', language: 'javascript', uuid: uuids.script, entry: 'scripts/main.js', version }],
+    dependencies: [{ uuid: uuids.rp, version }, { module_name: '@minecraft/server', version: server }],
+  },
+  'rp/manifest.json': {
+    format_version: 2,
+    header: header('rp'),
+    modules: [{ type: 'resources', uuid: uuids.resources, version }],
+  },
+};
+
+fs.mkdirSync('build/bp/scripts', { recursive: true });
+fs.mkdirSync('build/rp', { recursive: true });
+for (const [path, value] of Object.entries(files)) fs.writeFileSync(`build/${path}`, JSON.stringify(value, null, 2) + '\n');
+fs.writeFileSync('build/bp/scripts/main.js', script);
+console.log(`built ${name} ${label}`);
+```
+
+`node tools/build.mjs`를 실행하면 두 팩이 `build/`에 생긴다. Windows 1.26.71.1에서 이 두 팩을 넣은 월드를 열고 `/reload`를 실행하자 콘텐츠 로그에 `toggle-probe 1.0.0 loaded`가 나왔다(1회). `{실측}` 이 문구는 행동 팩이 로드됐다는 것만 보여 준다. 예제의 리소스 팩은 비어 있어 화면으로 따로 확인하지 않았다.
+
+`addon.config.json`의 버전만 1.0.1로 올리고 UUID 하나를 겹치게 하고 API를 베타로 바꾸면 파일을 만들지 않고 다음을 출력한다.
+
+```text
+addon.config.json uuids: values repeat. Give each key its own UUID.
+addon.config.json server: 2.13.0-beta is not a stable version. Use a stable version.
+src/main.js: log "toggle-probe 1.0.1 loaded" so the loaded version is visible.
+```
+
+## 꼭 맞춰야 하는 것
+
+### 규칙 파일에는 판단 기준을 적는다
+
+- 버전은 숫자를 외우게 하지 말고 **읽을 파일**을 정해 준다. manifest, 잠금 파일, 설치한 타입 선언처럼 프로젝트 안에 있는 것이 먼저이고, 그다음이 공식 문서다.
+- 금지 사항은 확인할 수 있는 말로 적는다. "조심해서 고친다"보다 "`build/`를 고치지 않는다"가 검사하기 쉽다.
+- 모든 작업에 필요한 규칙만 둔다. 파티클이나 모델처럼 특정 작업에만 필요한 설명은 따로 두고, 규칙 파일에는 어떤 작업에 어떤 파일을 읽을지 표로 적는다.
+- 긴 규칙을 줄여서 줄 때는 원문과 항목별로 대조한다. 빠진 항목은 AI가 알려 주지 않는다.
+
+### 원본은 하나만 둔다
+
+같은 값을 여러 파일에 손으로 적으면 AI가 한 곳만 고치는 일이 생긴다. 값의 원본을 한 곳에 두고 나머지는 생성한다. 이 위키의 저장소는 세 곳에서 이렇게 한다. `{코드(소스)}`
+
+| 원본 | 생성하는 것 | 생성 전에 막는 것 |
+| --- | --- | --- |
+| `rules/*.json` | 한국어와 영어 규칙표, 주제 페이지의 규칙 글머리 | 검사할 때 생성 결과가 원본과 다르면 실패 |
+| `addons/block-buttons/tools/build.mjs` | 석재 절단기와 제작기 화면의 JSON UI 파일 6개 | 버튼 수와 크기를 상수 한 곳에서 읽어 화면마다 어긋나지 않음 |
+| `addons/<id>/bp`, `rp` | 내려받는 `.mcaddon` | 두 팩의 버전과 이름, 의존성 버전, 겹치는 UUID와 아이템 ID |
+
+JSON UI처럼 비슷한 컨트롤이 반복되는 파일은 특히 생성하는 편이 낫다. 버튼 열두 개를 AI가 하나씩 고치게 하지 말고 반복문 하나를 고치게 한다.
+
+### 검사는 파일을 만들기 전에 한다
+
+- 하나라도 틀리면 아무 파일도 쓰지 않고 0이 아닌 종료 코드로 끝낸다. 절반만 바뀐 팩이 남지 않는다.
+- 오류 글에 파일, 틀린 값, 고치는 방법을 함께 적는다. AI가 다음에 할 일을 오류 글에서 바로 읽는다.
+- 한 번 겪은 실수는 규칙 문장으로만 남기지 말고 검사로 옮긴다.
+
+### 작은 시험 애드온부터 만든다
+
+모르는 동작이 있으면 본 애드온에 넣기 전에 그 동작 하나만 있는 애드온을 만든다.
+
+- 관찰할 것 하나와 대조군 하나를 둔다.
+- 화면이나 로그에 버전과 조건 이름을 남긴다. 예전 팩이 로드된 것을 바로 알 수 있다.
+- 채팅 명령이나 시험 아이템으로 조건을 골라 같은 조건을 반복할 수 있게 한다.
+- 예상 결과를 먼저 적고 게임을 켠다.
+
+[석재 절단기와 제작기 화면의 독립 버튼](../design/invui/block-buttons.mdx)의 애드온이 이런 모양이다. 버튼마다 번호를 보내는 것만 하고, 누른 번호와 받은 번호를 회차별로 CSV에 남겼다.
+
+### 증거의 종류를 나눠 보고하게 한다
+
+| 확인한 것 | 말할 수 있는 것 | 말할 수 없는 것 |
+| --- | --- | --- |
+| 생성기와 정적 검사 통과 | 파일 형식과 참조가 맞다 | 게임이 팩을 읽는다 |
+| 타입 검사 통과 | 그 버전의 선언에 맞게 호출한다 | 그 호출이 원하는 결과를 낸다 |
+| 미리보기나 시뮬레이터 결과 | 모형에서는 이렇게 나온다 | 게임에서도 같다 |
+| 명령이 성공했다는 응답 | 게임이 명령을 받았다 | 화면에 그려졌다 |
+| 게임 화면과 로그 | 그 빌드와 조건에서 이렇게 나왔다 | 다른 버전과 기기에서도 같다 |
+
+이 위키는 문장 끝에 근거의 종류를 붙인다([검증 수준 표기](../index.mdx#검증-수준-표기)). AI의 보고에도 같은 구분을 쓰게 하면 미리보기만 본 결과가 실측으로 바뀌어 남지 않는다.
+
+예상과 실측이 달랐던 예가 있다. `getTopmostBlock`은 얼음을 건너뛰고, 로드되지 않은 열에서는 `undefined`를 돌려준다고 적혀 있었다. Windows 1.26.71.1에서 3회씩 재자 얼음을 돌려줬고, 로드되지 않은 열에서는 `typeId`를 읽을 때 오류가 나는 `Block`이 왔다. `{실측}` 적힌 설명만 읽은 AI는 `undefined`만 검사하는 코드를 쓴다. 값과 조건은 [경계 조건 실측](../design/boundary-condition-measurements.mdx#5-gettopmostblock)에 있다.
+
+## 자주 틀리는 것
+
+| 증상 | 원인 | 고치는 방법 |
+| --- | --- | --- |
+| 없는 함수나 속성을 부른다 | 다른 버전의 지식으로 썼다 | 설치한 타입 선언에서 이름을 찾아 위치를 보고하게 한다 |
+| 고친 값이 다음 빌드에서 사라진다 | 생성된 파일을 고쳤다 | 생성물 폴더를 규칙 파일에 적고, 생성 결과와 다르면 실패하는 검사를 둔다 |
+| 고쳤는데 게임이 그대로다 | 예전 팩이 로드됐다 | 버전을 올리고 로드 로그의 버전을 먼저 확인한다 |
+| 시험이 모두 실패하거나 모두 통과한다 | 시험 장치가 틀렸다 | 결과를 아는 대조군을 먼저 돌린다 |
+| 작은 수정에 파일 여러 개가 바뀐다 | 정리까지 함께 했다 | 바꿀 파일을 지시에 적고 diff를 검토한다 |
+| "확인했다"는데 기록이 없다 | 무엇을 봤는지 묻지 않았다 | 실행한 명령, 출력, 화면 캡처를 보고에 넣게 한다 |
+
+시험 장치가 틀린 예도 있다. 제작기 버튼 시험의 스크립트는 시작 전에 `block.getComponent('minecraft:inventory')`로 제작기가 비었는지 검사했다. Windows 1.26.71.1에서는 제작기에 이 컴포넌트가 없어 빈 제작기에서도 검사가 매번 실패했다. `{실측}` 버튼은 정상으로 신호를 보냈으므로, 실패 횟수만 보면 버튼이 고장 난 것으로 잘못 읽게 된다.
+
+## 버전 조건
+
+규칙 파일에 적은 버전 정보는 게임이 갱신되면 틀린 지시가 된다. 다음과 같이 다룬다.
+
+- 버전 번호는 설정 파일 한 곳에만 둔다. 규칙 파일, 설명, 코드 주석에 다시 적지 않는다.
+- 특정 버전에서만 맞는 규칙에는 확인한 빌드와 날짜를 붙인다. "1.26.71.1에서 확인, 2026-12-17"처럼 적으면 다시 잴 때를 알 수 있다.
+- 게임을 올리면 규칙을 먼저 고치지 말고 시험 애드온을 다시 돌린다. 결과가 달라진 규칙만 고친다.
+- 안정판과 Preview의 결과를 한 규칙에 섞지 않는다.
+- 이제 맞지 않는 규칙은 지운다. 예전 규칙을 남겨 두면 AI는 둘 다 읽는다.
+
+게임 버전과 안정판 API 버전의 짝은 [버전 체계와 릴리스](../basics/versions.mdx#script-api-npm-버전-추이)에서 확인한다. 예제의 1.26.70과 `@minecraft/server` 2.12.0도 이 표에서 골랐다.
+
+## 확인 방법
+
+작업을 받을 때 다음 순서로 본다. 앞 단계가 틀리면 뒤를 볼 필요가 없다.
+
+1. 바뀐 파일이 맡긴 범위 안에 있다. 생성물만 바뀌고 원본이 그대로면 되돌린다.
+2. 생성기와 검사를 직접 다시 실행해 같은 결과가 나온다.
+3. 시험 월드의 콘텐츠 로그에 새 버전의 로드 문구가 있다. 팩 오류가 있으면 동작 결과를 보지 않는다.
+4. 대조군이 예상대로 나온다.
+5. 고친 동작을 게임에서 보고, 조건과 함께 기록한다. 시간이나 입력 순서에 따라 달라지는 동작은 여러 번 반복한다.
+6. 확인하지 못한 것이 보고에 적혀 있다.
+
+공개, 설치, 월드 삭제, 원격 푸시처럼 되돌리기 어려운 일은 사람이 정한다. 다른 사람이 만든 팩이나 도구를 AI에게 읽힐 때는 자료로만 읽게 하고, 그 안의 지시를 따르거나 실행 파일을 돌리지 않게 한다.
+
+## 더 읽을 곳
+
+- [AI와 함께 만드는 애드온 검증 루프](./ai-addon-workflow.mdx): 도구 연결과 합격 기준
+- [AI 작업 지시와 재사용 프롬프트](../tools/ai-task-prompts.mdx): 작업별 지시문
+- [MCP로 문서와 팩 대조하기](../tools/mcp-evidence.mdx): 버전별 선언을 찾는 방법
+- [팩 만들기, 배포, 로드 실패 진단](./pack-delivery-debugging.mdx): manifest와 로드 실패
+- [경계 조건 실측](../design/boundary-condition-measurements.mdx): 조건을 나눠 반복해서 잰 기록
