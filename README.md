@@ -9,12 +9,19 @@
 Node 22 이상이 필요하다.
 
 ```bash
-npm ci
+npm ci --include=dev
 npm start            # 개발 서버 (출처 레지스트리 병합과 출처 목록 생성 후 실행)
 npm run build        # 정적 사이트 빌드. 깨진 링크가 있으면 실패한다
 npm run check        # frontmatter, 출처 id, 링크, 라이선스, MDX 검사
 npm test             # 검사·생성 스크립트 단위 시험
 ```
+
+문서 편집과 검사만 할 때는 `npm ci --omit=dev`로 설치하고 `npm test`, `npm run check`를 실행한다. 개발 서버와 정적 빌드가 필요할 때는 `npm ci --include=dev`로 다시 설치한다. 두 명령 모두 기존 `node_modules`를 교체한다.
+
+- 편집 중에는 `npm start`를 켜 둔다. 한국어 배포 화면만 점검하려면 `npm run build -- --locale ko --out-dir build-preview`로 전체 배포 폴더와 분리한다.
+- 옵션 없는 `npm run build`는 CPU 4개 이상, 메모리 8 GiB 이상에서 한국어와 영어를 병렬로 빌드한 뒤 `build/en`을 합친다. 메모리가 부족하면 PowerShell에서 `$env:WIKI_PARALLEL='0'`으로 순차 실행한다. `'1'`은 병렬 실행을 강제한다. CLI 인수가 있으면 Docusaurus에 그대로 전달한다.
+- 전체 빌드 뒤 `node scripts/check-built-site.mjs`로 두 언어의 홈페이지와 검색 파일, 문서에 삽입한 영상의 경로와 내용을 확인한다. Pages에서도 업로드 전에 실행한다.
+- 기본값은 Rspack 디스크 캐시를 끈다. `WIKI_DISK_CACHE=1`로 명시적으로 켜면 `node_modules/.cache/rspack`이 다시 커질 수 있다. Pages는 Node와 npm 버전, 운영체제와 아키텍처, 패키지 설정이 일치할 때 빌드 전 설치 폴더만 복원한다.
 
 `npm run check`의 ERR은 실패, WARN은 출력만 한다. 새 검사의 수준은 `scripts/check.mjs` 맨 위 `SEVERITY`에서 검사 이름마다 `'warn'`이나 `'error'`로 정한다. 문서를 다 고친 검사는 `'error'`로 올린다.
 
