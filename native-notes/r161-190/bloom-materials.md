@@ -137,3 +137,41 @@
 - high.hdr: 헤더와 RLE 스캔라인이 stb 디코더 조건에 맞고 탐색 확장자 목록에 .hdr이 있다. 같은 이름의 png가 없으므로 .hdr이 선택된다.
 - 엔티티 머티리얼: 폭 8 판은 entity_alphablend(컬링 켜짐, 카메라 쪽 면만 보임), 나머지는 entity_alphatest(컬링 꺼짐).
 - fog: format 1.16.100 distance.air만 정의, 스키마에 맞다.
+
+# 실측 후속
+
+입력: Windows 1.26.71.1, graphics_mode 2(VV), 3회. R170B 링 휘도가 170A와 같음(블룸 끔 79.0, 켬 133.7). R172 flat과 slope, R173 거칠기 0, 128, 255 사이에 판 뒤와 이동 띠 모두 차이 없음. 아래는 코드와 머티리얼에서 나온 예측이다.
+
+## 실측 후속 R170B HDR과 PNG가 같은 이유
+
+- 판정: 원인 분리 근거 (가장 유력한 원인은 G 버퍼 albedo 저장 단계의 0~1 제한, 코드로 형식은 확인하지 못함)
+- 팩이 실제로 참조하는 파일: pack.mjs 52행에서 hdr 팩에만 high 엔티티를 만들고 client entity textures.default는 textures/vv/high다. art.mjs 77~80행은 high.hdr, high_mer.png, high.texture_set.json(color high, MER high_mer)만 만든다. high.png, high.tga, high.jpg 형제 파일은 없다. 확장자 목록은 .tga, .png, .jpg, .jpeg, .hdr, .ktx 순서라서 형제 PNG가 먼저 잡힐 수 없다. runtime.js 65행은 hdr 장면에서 high를 스폰한다. 탐색 단계에서 다른 파일로 바뀔 경로는 없다.
+- 노출과 톤매핑으로 가려졌을 가능성: 낮다. Bloom.material.bin은 톤매핑 전의 HDR 장면 색(s_HDRi)을 읽고 BloomBlend도 ColorPostProcessing 전에 있다. 블룸 입력에서 광원이 4배 밝았다면 임계 후 피라미드 에너지가 커져 링 휘도가 달라져야 한다. 자동 노출이 일부를 보정할 수는 있어도 소수점 한 자리까지 같게 만들 근거는 없다. 링 값이 정확히 같다는 것은 블룸 입력 자체가 같았다는 뜻으로 읽는다.
+- 블룸 입력이 같아지는 두 경로:
+  1. G 버퍼 제한(유력): lamp와 high는 entity_alphatest라 ActorPrepass의 GeometryPrepassAlphaTest로 간다(추론). 이 패스는 색을 G 버퍼 ColorMetalnessSubsurface에, 발광을 EmissiveAmbientLinearRoughness에 쓴다. 이름대로면 색과 금속성, SSS가 한 대상에, 발광, 앰비언트, 거칠기가 다른 한 대상에 묶여 있어서 발광은 MER G의 스칼라이고 발광 색은 albedo에서 온다. albedo 대상이 0~1 정규화 형식이면 4.0은 1.0으로 저장되어 PNG 255와 같아진다. G 버퍼 형식 상수는 찾지 못했다(이름 참조 0x144a3d260, 0x144a468a0, 0x144c42ec0, G 버퍼 클리어 [ClearGBuffer][ScenePrepass] 0x144bcc750 안 0x144bd816e).
+  2. 로드 시 8비트 변환: loadImageFromMemory 0x140b99790 (1.26.71.1 0x140bbe6d0)는 HDR이면 float로 읽지만, 액터 texture_set 생성 단계가 8비트 형식을 요구하면 stb 변환으로 1.0에서 잘린다. 이 단계는 읽지 못했다.
+- 원인을 가르는 팩 변경 (pack.mjs entity() 호출 추가, 파일 하나씩):
+  - 전방 경로 비교: lamp와 high를 같은 텍스처로 한 번 더 등록하되 client entity materials.default를 entity_alphablend로 둔 lamp_fwd, high_fwd를 만든다. 텍스처 알파는 이미 255라 모양은 같다. ActorForwardPBR ForwardPBRTransparent는 G 버퍼를 거치지 않고 HDR 장면 색에 바로 블렌드한다. high_fwd가 lamp_fwd보다 밝거나 링이 크면 원인 1, 둘이 같으면 원인 2다.
+  - 발광 끔 비교: high_mer와 lamp_mer의 G를 0으로 둔 high_dim, lamp_dim을 추가한다. 블룸 끔에서 중심 RGB가 서로 같으면 색 층 자체가 1.0으로 잘린 것이고, high_dim이 더 밝으면(태양 확산광으로 1.0 초과 반사) 색은 HDR로 남아 있고 발광 경로만 잘린 것이다.
+  - 로드 확인: 콘텐츠 로그에 "Specified image could not be found"나 "Failed to parse the image after loading"이 high에 대해 있는지 본다. 없고 판 중심이 흰색이면 .hdr은 로드되었다.
+- 미확인 범위: G 버퍼 대상 형식, 발광 항이 albedo를 곱하는 정확한 식, 액터 texture_set의 이미지 형식 변환.
+
+## 실측 후속 R172, R173 노멀과 거칠기 차이가 없는 이유
+
+- 판정: 예상 변경 (경로는 있으나 현재 장면 배치에서는 차이가 거의 0으로 예측됨) + 팩 수정 권장
+- 반투명 엔티티도 PBR을 읽는다: ActorForwardPBR의 ForwardPBRTransparent 패스 구간에서 s_NormalTexture 252회, s_MERSTexture 252회, s_SpecularIBLRecords 216회, PBRTextureFlags 216회, DirectionalLightSourceDiffuseColorAndIlluminance 228회가 셰이더 반영 정보에 나온다. 불투명, 알파 테스트 패스와 같은 수준이다. 반투명이라 정반사를 건너뛴다는 근거는 없다. ActorPrepass(GeometryPrepass, GeometryPrepassAlphaTest)도 노멀과 MER를 읽는다.
+- 특정 지오메트리, 머티리얼, format_version 요구: texture_set 파서(0x14702b050, 1.26.71.1 0x1470503b0)의 오류 조건에 걸리는 것이 없고, 엔티티 쪽에서 별도 지오메트리나 머티리얼 이름을 요구하는 코드는 찾지 못했다. 다만 PBRTextureFlags와 MetalnessUniform, RoughnessUniform, EmissiveUniform이 함께 있어서 texture_set이 붙지 않으면 고정값으로 그려질 수 있다. 붙었는지는 아래 금속성 판으로 확인한다.
+- 현재 배치에서 차이가 안 보이는 이유(기하 계산):
+  - 카메라는 +Z(남쪽)를 보고 판의 보이는 면은 북쪽(-Z), 즉 카메라 쪽을 향한다. 정반사 방향은 카메라 뒤 북쪽 수평선이다. Minecraft 태양은 동쪽에서 머리 위를 지나 서쪽으로 가므로 북쪽 수평선에 오지 않는다. 북쪽 하늘은 거의 균일해서 거칠기로 흐려도 같은 색이다.
+  - 정오 태양은 바로 위라서 수평 법선과 N.L이 0이다. flat과 slope 모두 직사광 확산 성분이 0이고, slope는 X 방향으로만 기울어 이것을 바꾸지 못한다.
+  - 금속성 0이면 정면 반사율이 약 4%이고 판 알파가 0.35라서 반사 성분이 화면 값 1~2단계 안에 묻힐 수 있다.
+  - 배경 굴절과 투과 블러는 원래 경로가 없다(R172, R173 본문).
+- 정반사가 보일 위치:
+  - slope의 법선(+-0.6, 0, 0.8)은 반사 방향을 동쪽 또는 서쪽 낮은 수평선(수평에서 약 16도 북쪽)으로 돌린다. /time set 0(해 뜰 무렵, 태양 동쪽 수평선)과 /time set 12000(해 질 무렵, 서쪽)에서 slope 판의 왼쪽 또는 오른쪽 절반에 하이라이트가 생길 수 있다. 어느 절반인지는 탄젠트 방향에 따라 다르다.
+  - 정오에 확실히 보려면 판이 위쪽과 카메라 쪽의 중간(법선이 북쪽 위 45도)을 향해야 한다. 그러면 태양 정반사가 판 중앙 부근에 맺히고 거칠기 0은 작은 점, 255는 넓고 약한 광택이 된다.
+- 팩 수정 권장 (art.mjs, pack.mjs):
+  - art.mjs 72행 slope 노멀을 Y로 기울인다: (x,y)=>key==='slope'?(y<8?[128,204,230]:[128,51,230]):[128,128,255]. 정오에 한쪽 절반이 태양을 향해 확산광으로 밝아져야 한다. 두 절반이 같으면 노멀 맵이 엔티티에 붙지 않은 것이다.
+  - 금속성 확인 판 metal을 추가한다: MER [255,0,0](거칠기 0), 색은 기존 245. 금속성 1이면 확산이 사라지고 하늘 반사만 남아 판 색이 바뀐다. glass와 같으면 texture_set이 엔티티에 적용되지 않은 것이다.
+  - 거칠기 비교용 기울인 판: geo 파일 board 본에 pivot을 판 아래 모서리로 두고 X축 45도 회전을 준 변형을 만든다(부호는 판 위쪽이 카메라에서 멀어지는 쪽). 판이 카메라를 뚫지 않게 거리 1.3 대신 3 이상에 둔다. 정오에 smooth, flat, rough를 비교한다.
+- 반증할 실측: Y 기울인 slope의 두 절반 밝기 차, metal과 glass의 색 차, 기울인 판의 하이라이트 크기. 셋 다 차이가 없으면 VV에서 이 엔티티에 texture_set이 붙지 않는다는 쪽으로 판정을 옮긴다.
+- 미확인 범위: 탄젠트 공간 축 방향과 Y 부호, 반사율 계산식, 반투명 판의 정반사가 알파에 곱해지는지.

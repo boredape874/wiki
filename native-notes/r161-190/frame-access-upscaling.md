@@ -66,3 +66,22 @@
 - 다른 가설: 참조 순서는 코드 배치 순서이고 실행 순서를 직접 증명하지 않는다. `FullScreenOverlayTransparent`(호박, 가루눈 오버레이)가 업스케일 전 내부 해상도에서 그려지는지 후에 그려지는지는 확정하지 않았다. EASU 경로는 코드에 있으나 PC 언어 파일과 프리셋에는 TAAU와 Bilinear만 있으므로 PC에서 EASU를 고를 방법은 확인되지 않았다. `ColorCorrectedUI`라는 이름은 UI에도 별도 색 처리가 있을 수 있음을 뜻하지만 내용은 읽지 않았다.
 - 반증할 실측: Resolution을 낮췄을 때 HUD 글자 경계도 함께 흐려지면 UI가 업스케일 앞에 있다는 뜻이므로 위 순서가 틀렸다.
 - 미확인 범위: 프레임 그래프의 실제 실행 순서(역컴파일하지 않음), Bilinear 선택 시 FSR1 BILINEAR 모드를 쓰는지 별도 블릿을 쓰는지, 모바일의 Automatic 해상도 동작, Fancy·Simple 모드의 해상도 처리.
+
+## 실측 후속 R183
+
+현장 결과(Windows 1.26.71.1, VV): `upscaling_percentage` 50에서 월드만 흐려지고 HUD는 그대로였다. `gfx_upscaling=1`에 렌더 배율 100%에서는 변화가 없었다. 아래는 이 결과에 대한 코드 판독이다.
+
+- 판정: 원인 분리 근거. 100%(배율 1.0)에서는 VV 업스케일러(TAAU, FSR1 Bilinear, FSR1 EASU)가 프레임 그래프에서 통째로 빠진다. `gfx_upscaling`은 VV 설정이 아니라 RTX 모드의 업스케일링 토글이다.
+- 실측 영향: VV에서 업스케일 방식 차이를 보려면 Resolution을 100 미만으로 낮춘 뒤 `upscaling_mode`만 바꿔 비교한다. 100%에서 TAAU와 Bilinear를 바꿔 차이가 없는 것은 정상이다. `gfx_upscaling`은 VV 실험 변수에서 뺀다.
+- OS·빌드: Windows 1.26.70.3 정적 분석, 1.26.71.1에서 같은 판정 코드를 바이트 패턴으로 확인했다. vanilla `__brarchive/ui/settings_sections.brarchive`, 사용자 `options.txt`.
+- 근거:
+  - 옵션 키(사용자 options.txt 실제 키): `gfx_upscaling`, `upscaling_mode`, `upscaling_percentage`, `target_resolution`. 등록 함수는 1.26.70.3 0x1437b39a0(71: 0x1437d8e60, 4096바이트 일치)이다. `gfx_upscaling`은 0x1437ccfeb에서 키 문자열을 직접 만들고 표시 이름 `options.upscaling`(Upscaling)을 붙인다. `upscaling_mode`(0x1437e67b6)와 `upscaling_percentage`(0x1437e65fb)도 같은 함수에서 쓴다.
+  - 설정 화면(vanilla settings_sections): `upscaling_toggle`(`#graphics_upscaling`, 표시 이름 `options.upscaling`, 툴팁 `#rtx_disabled_option_upsell_tooltip_text`)은 `#graphics_mode_is_ray_traced`일 때만 보인다. `upscaling_mode` 드롭다운(TAAU, Bilinear)과 `upscaling_percentage` 슬라이더(Resolution)는 `#graphics_mode_is_deferred`(VV)일 때만 보인다.
+  - RTX 쪽 업스케일 함수 1.26.70.3 0x14cb90060은 `Upscaling Mode: DLSS`, `Upscaling Mode: Fallback`, `Upscaling Mode: Off`와 DLSS 매개변수만 쓴다. VV 프레임 그래프와는 다른 경로다.
+  - VV 업스케일 판정: 프레임 그래프 함수(70 0x144bcc750, 판정 위치 0x144bccc56~0x144bccc7f / 71 0x144bf1c00, 판정 위치 0x144bf2106, 판정 명령열 전체 일치, 상수도 같음)는 설정 구조에서 업스케일 방식 정수와 배율 실수를 읽는다. 배율이 1.0보다 작은지를 한 번 판정하고, 방식이 0이면 TAAU 플래그, 방식이 2 또는 3이면 FSR1 플래그를 세운다. 두 플래그 모두 그 뒤 "배율 1.0 미만" 판정과 AND 된다. 따라서 배율이 1.0이면 두 경로 모두 꺼진다.
+  - TAAU 플래그는 G 버퍼 프리패스 앞 준비 단계 두 곳(70 0x144bd30b1, 0x144bd3c9f), 깊이 복사 부근의 대상 선택(0x144bec0f9), `WaitOnUpscalingOutput` 앞 TAAU 작업(0x144c0b51e)에서 검사된다. FSR1 플래그는 색 보정 호출(0x14cc510a0) 바로 뒤의 FSR1 블록(0x144c11967)과 그 앞 준비(0x144c117d4)에서 검사된다.
+  - FSR1 설정 함수(70 0x14cc5b1f0, 71 0x14cc81380)는 한 바이트 값으로 "Bilinear Upsample"과 "FSR1 EASU Upsample" 중 하나를 패스 이름으로 고르고, 다른 바이트 값이 켜져 있으면 "FSR1 RCAS" 선명화 패스를 하나 더 붙인다. Bilinear 모드도 FSR1 컴퓨트 머티리얼의 BILINEAR 변형으로 그린다는 뜻이다.
+- 확인한 처리 단계: VV에서 배율이 1.0이면 월드는 출력 해상도로 바로 그려지고, 색 보정 뒤 업스케일 패스 없이 백버퍼로 간다. TAAU의 이력 버퍼, 모션 벡터 쪽 준비, 업스케일 작업도 같은 플래그에 묶여 있어 1:1 시간 누적은 일어나지 않는다고 판독된다. 배율이 1.0 미만일 때만 방식 값에 따라 TAAU 또는 FSR1(Bilinear, EASU, 선택적 RCAS)이 붙는다.
+- 다른 가설: 서브픽셀 지터(`SubPixelOffset` 유니폼, 여러 머티리얼에 있음)는 다른 곳에서 정해질 수 있다. 100%에서도 지터가 켜져 있다면 이력 없이 지터만 남아 미세한 떨림이 보일 수 있으나, 이 값을 정하는 코드는 읽지 않았다. options.txt의 `upscaling_mode` 값(현재 0)과 렌더러 방식 값(0 TAAU, 2·3 FSR1)의 대응도 확인하지 않았다. 렌더러 값 1의 의미도 모른다.
+- 확인해 줄 실측: Resolution 50에서 TAAU와 Bilinear를 바꾸면 차이가 나야 한다(TAAU는 정지 시 선명하고 카메라를 돌리면 잔상, Bilinear는 고르게 흐리고 잔상 없음). 같은 둘을 Resolution 100에서 바꾸고 정지 화면을 픽셀 단위로 비교했을 때 같고, 카메라를 빠르게 돌려도 TAAU 잔상이 없으면 우회 판독이 맞다. RTX 지원 GPU에서 RTX 모드로 바꾸면 `gfx_upscaling` 토글이 보이고 VV의 두 컨트롤은 사라져야 한다.
+- 미확인 범위: 서브픽셀 지터의 활성 조건, `upscaling_mode` 저장값과 렌더러 방식 값의 대응, 방식 1과 3의 정체(EASU가 3인지), Automatic(0%) 해상도에서 실제 배율을 정하는 코드, 모바일.
