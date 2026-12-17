@@ -62,3 +62,7 @@ Reference neutral (161A-166A, 185A, 21 captures): wsat 103.9-104.0, gray ramp me
 - Edge mean over the world chart, static: Resolution 50 upscaling_mode 0 (TAAU per native) 5.26-5.34, mode 1 (Bilinear) 8.09-8.11; Resolution 100 mode 0 14.10-14.14, mode 1 14.08-14.11.
 - At Resolution 100 the two modes differ by mean 1.03 per pixel, below the rep-to-rep difference of the same mode (1.31): no measurable difference, consistent with the native reading that the upscaler is skipped at 100 %.
 - At Resolution 50 mode 0 is softer than mode 1 when static. This does not match the expectation that TAAU is sharper when still; the mode-to-name mapping is from the native reading and was not checked on screen. Rotation ghosting not analysed yet (frames kept).
+
+## R172 follow-up: slope normal tilted along Y (kit art.mjs, 3 reps at noon and at time 0)
+- Plate luminance, upper band / lower band: noon A 145.4-145.6 / 134.0-134.2, B 145.5-145.7 / 134.0; time 0 A 99.8-100.1 / 87.1, B 99.8 / 87.1. Flat and tilted normals give the same values within 0.3.
+- With the sun overhead or at the horizon the tilted half does not brighten: by the native test logic the normal map of the texture_set is not applied to this entity plate. R173 roughness (same plate) stays unexplained by placement alone. Metal MER and 45 degree plate variants not run.
