@@ -9,6 +9,8 @@ sources:
   - redstone-tools-qc
 ---
 
+import ShelfBlockExample from '@site/src/examples/ShelfBlock.mdx';
+
 ## 개념: BDS와 무엇이 다른가
 
 BDS에서는 커스텀 블록·아이템·엔티티를 **BP JSON과 Script API**로 정의한다. Dragonfly(Go) 서버에는 BP와 Script API 실행기가 없다. 대신 **게임 로직은 서버 언어 코드**로 쓰고, 보이는 것(텍스처, 모델, 애니메이션, 사운드, 언어, 파티클, JSON UI)은 **리소스팩**에 둔다. 서버는 정의를 접속 때 클라이언트에 컴포넌트 형태로 전송한다. 즉 "애드온 = Go로 짠 게임 로직 + 리소스팩"이다. (출처: 비공개 조사)
@@ -182,38 +184,7 @@ Windows 1.26.65 클라이언트 바이너리에서 읽었다 `{코드(바이너�
 
 시험 서버 코드를 줄인 것이다. 블록 타입이 Dragonfly `world.NBTer`(`EncodeNBT`, `DecodeNBT`)를 구현하면 Dragonfly가 그 NBT를 청크의 블록 엔티티로 싣는다. `probeBlock`은 `world.CustomBlock`을 구현한 블록 타입이고, `data`는 위 표의 map이다(Byte는 `byte`, Short는 `int16`, Int는 `int32`). 원형은 Dragonfly 리스너가 돌려준 `session.Conn`을 감싼 `hookConn`이 `StartGameContext`에서 블록 항목(`data.CustomBlocks`)을 고쳐 넣는다. `shelfArchName`은 원형을 줄 블록의 식별자다.
 
-```go
-type shelfNBTBlock struct {
-	probeBlock
-	data map[string]any
-}
-
-func (b shelfNBTBlock) EncodeNBT() map[string]any { return maps.Clone(b.data) }
-func (b shelfNBTBlock) DecodeNBT(data map[string]any) any {
-	b.data = data
-	return b
-}
-
-func patchShelf(e *protocol.BlockEntry) {
-	if e.Name != shelfArchName {
-		return
-	}
-	data, _ := e.Properties["vanilla_block_data"].(map[string]any)
-	if data == nil {
-		data = map[string]any{}
-		e.Properties["vanilla_block_data"] = data
-	}
-	data["block_archetype"] = map[string]any{"type": "shelf_block"}
-	delete(e.Properties, "properties")
-}
-
-func (c *hookConn) StartGameContext(ctx context.Context, data minecraft.GameData) error {
-	for i := range data.CustomBlocks {
-		patchShelf(&data.CustomBlocks[i])
-	}
-	return c.Conn.StartGameContext(ctx, data)
-}
-```
+<ShelfBlockExample />
 
 표지판은 같은 `shelfNBTBlock`에 `Sign` NBT를 담고, 항목의 `type`을 `sign_block`으로 준다.
 
@@ -258,6 +229,9 @@ Dragonfly는 BP 역할만 한다. 자동 팩 생성(커스텀 블록·아이템�
   - 엔티티에서 `query.is_item_name_any('slot.weapon.mainhand', 0, ...)`로 주 손 아이템을 보고 손에 쥐는 모양 아이템만 따로 돌려 보정할 수 있다. 3인칭 아이템 변환 값은 공개 자료에 없어, 막대기는 크기 0.65가 맞았다.
   - 클라이언트 엔티티 텍스처는 아이템마다 고를 수 없다(렌더 컨트롤러 배열과 변형 값이 아이템 수만큼 필요).
   - 꽉 찬 큐브 블록은 손에서 입체로 그려져 각도가 다르다. 큐브 블록은 보조 손, 그 밖은 주 손에 쥐여 맞췄다.
+  - 손에 쥐는 모양 아이템을 보정할 뼈를 기본 자세 뼈(`rightitem_pose`) 아래에 두면 애니메이션 회전이 기본 회전에 더해지지 않고 따로 곱해진다. Java판 회전 차이([0, -90, 55])를 거꾸로 적용하면 막대기가 아래로 납작하게 숨어 맞지 않았다.
+  - 들고 있는 엔티티는 블록 면 앞에 둔다. 면에서 깊이 0이면 아이템이 블록 안에 숨는다. 맞았던 값은 블록 가운데에서 면 쪽으로 주 손 0.05, 보조 손 0.025다. 정면을 보게 하는 엔티티 yaw는 북 180, 동 -90, 서 90, 남 0이다.
+  - 팩을 다시 보내지 않고 자세를 고치려면 서버가 회전 세 값(5도 단위, -180~180)을 엔티티 `variant`에, 크기(1~255%)와 위치(-16~15px)를 `mark_variant`에 묶어 넣고 애니메이션이 풀어 쓴다(`query.variant > 0 ? ... : 기본값`). 바꾼 값은 바로 보인다. Molang 숫자는 32비트 실수라 묶은 값마다 2^24 아래로 두어야 정확하다.
 - **부수기 균열과 파편** `{기록}`: 클라이언트는 부수기 균열과 파편을 블록 지오메트리 큐브 위에 그린다. 큐브가 작거나 투명하면 보이지 않고, 파편은 텍스처 픽셀에서 색을 딴다.
 - **블록 아이템 그림** `{기록}`: 블록 아이템은 인벤토리·폼에서 블록 모양 그대로 그려지고, 칸에 꽉 차게 키워진다. 9/16 크기로 보이게 하려면 투명한 16픽셀 틀 큐브 안에 넣는다. 인벤토리에서는 남쪽 면이 보이므로 정면을 남쪽에 둔다. 아이템 아이콘 텍스처는 따로 없어도 된다.
 - **블록 상태 순서** `{기록}`: 클라이언트는 블록 런타임 ID를 블록 상태 순서대로 짝짓는다. 상태를 하나로 합쳐 번호로 담으면 서버와 순서가 어긋날 일이 없다.
@@ -265,4 +239,3 @@ Dragonfly는 BP 역할만 한다. 자동 팩 생성(커스텀 블록·아이템�
 - **블록 텍스처 애니메이션** `{문서, 기록}`: `textures/flipbook_textures.json`의 항목 하나가 `terrain_texture.json`의 타일 하나를 움직인다. 이미지는 세로 띠(폭 16, 높이 16 x 프레임 수)이고 `ticks_per_frame`, `frames`(순서 배열), `blend_frames`(기본 켬)를 준다. 커스텀 블록은 `material_instances`의 텍스처가 그 타일이면 다른 컴포넌트 없이 움직인다. 두 파일은 팩끼리 병합된다. 모든 블록이 같은 박자로 움직이고, 켜고 끄기는 블록 상태 퍼뮤테이션으로 텍스처를 바꿔서 한다. 아이템 아이콘에서는 판에 따라 움직이지 않는다(Bedrock Wiki).
 - **상호작용 블록** `{기록}`: 서버가 상호작용 블록(Dragonfly `Activatable`)으로 보낸 블록 위에서는 클라이언트가 든 블록을 놓는 것을 예측하지 않는다.
 - **디버그 셰이프 글자 방향** `{기록}`: 디버그 셰이프의 `Rotation`은 [pitch, yaw, roll] 도 단위이고, yaw 0이면 북쪽에서 읽힌다. 엔티티 yaw(남 0, 북 180)와 기준이 달라 그대로 쓰면 남북이 뒤집힌다. 라디안 값을 넣으면 사실상 0도다.
-

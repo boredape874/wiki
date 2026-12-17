@@ -102,8 +102,37 @@ The role of each key of the entity file (`materials`, `textures`, `geometry`, `r
 - The problem of a floating lead position (locator name `lead`, MCPE-184865) was solved by splitting an entity that switched between several geometries with a render controller into separate entities.
 - In the 2025-11 build, the entity locators of the player and attachables broke (particles did not come out of locators). `rightItem` is a child of rightHand and there is no independent equipment locator. In a custom player geo the arm is a child of body in the game but not in samples.
 - For how to link with particles, see [Particles](./particles.mdx).
-- Undocumented geometry keys: all four geometry parsers of Windows 1.26.65.1 read `neverRender` on bones and `ignore_inherited_scale`, which looks like a locator key. `null_target` does not exist in the executable and is not read. `{code}` (2026-12-07 decompilation). `{measured}` `neverRender` is accepted only in format 1.8.0 geometry (1.21.0 says "not valid here") and does not draw that bone's cubes. `ignore_inherited_scale` is accepted without error on an object-form locator, but under a bone scaled to 0.25 the attached particle sat at the same place as with a locator without the key ([record](../design/addon-technique-ideas.mdx#14-more-rendering-items-and-packets)). A later measurement on a bone scaled 3x showed the same position but the attached particle kept its original size ([discovered techniques, section 8](../design/discovered-techniques.mdx#8-keeping-particle-size-on-a-growing-body)).
+- Undocumented geometry keys: all four geometry parsers of Windows 1.26.65.1 read `neverRender` on bones and `ignore_inherited_scale`, which looks like a locator key. `null_target` does not exist in the executable and is not read. `{code}` (2026-12-07 decompilation). `{measured}` `neverRender` is accepted only in format 1.8.0 geometry (1.21.0 says "not valid here") and does not draw that bone's cubes. `ignore_inherited_scale` is accepted without error on an object-form locator, but under a bone scaled to 0.25 the attached particle sat at the same place as with a locator without the key ([record](../design/addon-technique-ideas.mdx#14-more-rendering-items-and-packets)). A later measurement on a bone scaled 3x showed the same position but the attached particle kept its original size ([discovered techniques, section 8](#keeping-particle-size-on-a-growing-body)).
 - `uv_rotation` on an entity cube face works, but per-face `material_instance` had no effect on entities (geometry 1.21.0) `{measured}` ([record](../design/addon-technique-ideas.mdx#62-per-face-keys-on-entity-cubes-partly-works)).
+
+## Keeping particle size on a growing body
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#8-keeping-particle-size-on-a-growing-body)
+
+**Principle.** With `"ignore_inherited_scale": true` on an object-form locator, the locator position still follows the parent bone's scale, but whatever is attached to it does not inherit that scale. Particles attached to a body that grows by animation do not grow with it.
+
+**Observation** `{measured}`: the `body` bone was scaled 3x by animation, and the same particle (local space disc, radius 0.5 blocks) was attached to two locators on that bone.
+
+| Locator | Circle center | Circle radius |
+| --- | --- | --- |
+| No key | About 1.5 blocks from the body (3x the 8 pixel offset) | About 1.4 blocks (3x) |
+| `ignore_inherited_scale: true` | Same | About 0.46 blocks (original size) |
+
+**Minimal repro** `{measured}`. `locators` of the geometry bone:
+
+```json
+"locators": {
+  "loc_ignore": { "offset": [8, 8, 0], "rotation": [0, 0, 0], "ignore_inherited_scale": true }
+}
+```
+
+**Limits.**
+
+- `rotation` is required on an object-form locator. Without it, "Required child rotation not found" makes **the whole geometry file** fail validation.
+- Tested with a local space emitter. World space particles never take the bone scale in the first place.
+- The position is not decoupled. To fix the position too, put the locator on a bone that is not scaled.
+
+**Use.** Keeping a growing boss's eye glow or flames at their original size.
 
 ## Mesh (poly mesh) models
 

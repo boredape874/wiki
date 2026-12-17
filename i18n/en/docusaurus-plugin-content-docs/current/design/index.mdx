@@ -1,32 +1,48 @@
 ---
-title: Design docs and example add-ons
-description: The list of design docs that confirmed rules in game while building real screens, and an index of the example add-ons each doc lets you download.
+title: Measurements and example add-ons
+description: Implementation examples by topic, cross-topic measurements and downloadable test add-ons.
 sidebar_position: 0
 sources:
   - repo-guide
 ---
 
-A design doc is a record of building one screen or technique and confirming JSON UI rules in game along the way. Each doc gives the goal, the setup, the measured results and the open items, and most attach an example add-on you can import and turn on right away. Evidence levels follow the legend of the [full rule ID table](../reference/rules.mdx).
+Start with the task below. Each topic links the working example to its limits and measurements. The original reports keep the test setup, unsuccessful attempts and open questions. See [evidence levels](../reference/rules.mdx).
+
+| Topic | Start here | Examples and measurements |
+| --- | --- | --- |
+| [Pack setup and delivery](../basics/index.mdx#implementation-choices-and-evidence) | [Making, delivering and debugging packs](../guides/pack-delivery-debugging.mdx) | [Pack structure and development environment](../basics/pack-structure.mdx) |
+| [Screen changes and input](../json-ui/index.mdx#implementation-choices-and-evidence) | [Modifying a vanilla screen](../guides/modify-vanilla-screen.mdx) | [Tracing JSON UI inputs in packs](../design/pack-ui-traces.mdx) · [UI framework parts and what is verified](../design/ui-framework.mdx) |
+| [Lists and rendering costs](../json-ui/index.mdx#implementation-choices-and-evidence) | [Collections and factories](../json-ui/collections-and-factory.mdx) | [JSON UI optimization](../design/json-ui-performance/index.mdx) · [Grid buttons](../design/json-ui-performance/grid-button-list.mdx) · [Initial population](../design/json-ui-performance/collection-view-order.mdx) · [Shared button content](../design/json-ui-performance/shared-grid.mdx) · [Expression caching](../design/json-ui-performance/binding-expression-caching.mdx) · [Long lists](../design/json-ui-performance/catalog-lab.mdx) |
+| [Images and transitions](../json-ui/index.mdx#implementation-choices-and-evidence) | [Images and animation](../json-ui/images-and-animation.mdx) | [Screen transitions, progress bars and scroll position per tab](../design/json-ui-performance/motion-lab.mdx) |
+| [Validation and regression tests](../json-ui/index.mdx#implementation-choices-and-evidence) | [Debugging, verification and version management](../json-ui/debugging-and-versions.mdx) | [Measuring unverified JSON UI claims](../design/json-ui-claims.mdx) · [Field tests and regression checks](../design/json-ui-performance/field-suite.mdx) |
+| [Forms and reskinning](../server-ui/index.mdx#implementation-choices-and-evidence) | [Reskinning a server form](../guides/reskin-server-form.mdx) | [Building a research screen with tabs and selection in one server form](../design/server-form-research-screen.mdx) · [Showing part of the world in 3D with the structure renderer](../design/structure-renderer.mdx) |
+| [Chest and inventory input](../server-ui/index.mdx#implementation-choices-and-evidence) | [Building chest UIs and inventory menus](../guides/chest-and-inventory-menus.mdx) | [Visual slots](../design/invui/slot-dock.mdx) · [Inventory buttons](../design/invui/inventory-buttons.mdx) · [Workstation buttons](../design/invui/block-buttons.mdx) · [Entity menus](../design/invui/entity-inventory-ui.mdx) · [Input interception](../design/invui/input-interception.mdx) · [Press tests](../design/invui/menu-press-probes.mdx) · [Hotbar swap](../design/invui/hotbar-swap-buttons.mdx) · [DDUI imitation](../design/invui/ddui/index.mdx) |
+| [HUD and minimaps](../server-ui/index.mdx#implementation-choices-and-evidence) | [Showing server data on the HUD](../guides/hud-server-data.mdx) | [Item icons](../design/hud-item-icons.mdx) · [Send order](../design/json-ui-performance/hud-queue.mdx) · [Staggered reads](../design/json-ui-performance/hud-sampling.mdx) · [Terrain and racing maps](../design/json-ui-performance/radar-lab.mdx) |
+| [Page changes and DDUI](../ore-ui/index.mdx#implementation-choices-and-evidence) | [Changing Ore UI pages and server-driven DDUI](../guides/ore-ui-ddui.mdx) | [Modifying Ore UI pages](../ore-ui/modifying-pages.mdx) |
+| [Block definitions and visuals](../content/index.mdx#implementation-choices-and-evidence) | [Making a custom block with an add-on](../guides/custom-block-addon.mdx) | [Blocks](../content/blocks.mdx) |
+| [Items and 3D visuals](../content/index.mdx#implementation-choices-and-evidence) | [Custom items and 3D item display](../guides/custom-items-3d.mdx) | [Items](../content/items.mdx) · [Failed numeric ID inference](../design/item-aux-id.mdx) |
+| [Entities and properties](../content/index.mdx#implementation-choices-and-evidence) | [Making a custom entity](../guides/custom-entity.mdx) | [Comparing definitions across 43 Bedrock archives](../design/pack-definition-survey.mdx) |
+| [World generation and dimensions](../content/index.mdx#implementation-choices-and-evidence) | [Adding worldgen features and structures](../guides/worldgen-features.mdx) | [Worldgen - features, structures, jigsaw](../content/worldgen-and-features.mdx) |
+| [Script execution and diagnostics](../scripting/index.mdx#implementation-choices-and-evidence) | [Starting with the Script API and handling events](../guides/script-api-events.mdx) | [Tracing scripts and resource packs together](../design/pack-runtime-traces.mdx) |
+| [Custom content delivery](../server/index.mdx#implementation-choices-and-evidence) | [Sending custom blocks and items from a server](../guides/server-custom-blocks-items.mdx) | [Custom items, blocks, entities and names (Dragonfly server)](../server/custom-items-and-blocks.mdx) |
+| [AI workflows and MCP verification](../tools/index.mdx#implementation-choices-and-evidence) | [An AI-assisted add-on verification loop](../guides/ai-addon-workflow.mdx) | [AI task instructions and reusable prompts](../tools/ai-task-prompts.mdx) · [Comparing documentation and packs with MCP](../tools/mcp-evidence.mdx) |
+| [Models and visibility](../rendering/index.mdx#implementation-choices-and-evidence) | [Models and geometry](../rendering/models-and-geometry.mdx) | [Content and rendering claim measurements](../design/content-rendering-claims.mdx) |
 
 ## Docs
 
+These reports span multiple tasks. Check the game version and distinguish a pack survey from an in-game test.
+
 | Doc | Covers |
 | --- | --- |
-| [UI framework parts and what is verified](./ui-framework.mdx) | Reusable modules from the trial add-ons, what to choose for each part, and the range checked in the game |
-| [JSON UI optimization](./json-ui-performance/index.mdx) | What makes screens slow and how to reduce it. Sub pages: [Grid button list](./json-ui-performance/grid-button-list.mdx), [Filling the first frame without always](./json-ui-performance/collection-view-order.mdx), [Binding expression caching](./json-ui-performance/binding-expression-caching.mdx) |
-| [Building a research screen with tabs and selection in one server form](./server-form-research-screen.mdx) | Tabs, an item list and details drawn with one action form |
-| [Drawing item icons and counts dynamically on the HUD](./hud-item-icons.mdx) | The item icon and count of the block you look at, drawn on the HUD |
-| [Playing with InvUI](./invui/entity-inventory-ui.mdx) | Using an entity inventory screen as a menu. Sub pages: [Intercepting user input](./invui/input-interception.mdx), [Chest slot buttons with the hotbar swap](./invui/hotbar-swap-buttons.mdx), [Comparing chest slot press methods](./invui/menu-press-probes.mdx), [Imitating DDUI with InvUI](./invui/ddui/index.mdx) |
-| [Deep research on little-known elements](./hidden-elements/index.mdx) | Checks whether JSON UI elements vanilla rarely uses can actually be used |
+| [Deep research on little-known elements](./hidden-elements/index.mdx) · [Entity portraits](./hidden-elements/actor-portrait-renderer.mdx) | Checks whether JSON UI elements vanilla rarely uses can actually be used |
 | [Measuring unverified JSON UI claims](./json-ui-claims.mdx) | Claims left unverified, inferred or in conflict, measured with one add-on |
 | [Content and rendering claim measurements](./content-rendering-claims.mdx) | Records on entities, render controllers, particles, sounds, materials, biomes, attachables, blocks and language files, measured with the same add-on |
 | [Boundary condition measurements](./boundary-condition-measurements.mdx) | Repeated measurements of boundary conditions for HUD titles, progress bars, map pictures, `getTopmostBlock`, DDUI input, and crafter and stonecutter buttons |
 | [Add-on technique ideas measured](./addon-technique-ideas.mdx) | Combination and workaround ideas that make you ask "does this work too?", judged by measurement and reverse engineering |
-| [Showing part of the world in 3D with the structure renderer](./structure-renderer.mdx) | `3d_structure_renderer` placed in a server form |
-| [[Failed] Inferring numeric item IDs (aux) from the Script API](./item-aux-id.mdx) | An attempt to find the layout rules of numeric item IDs |
 | [Tracing UI inputs](./pack-ui-traces.mdx) | Missing bindings, HUD sends, forms and dialogue entry points |
 | [Tracing scripts and resource packs](./pack-runtime-traces.mdx) | Settings, storage, coordinates, rendering and subpacks |
 | [Definition survey](./pack-definition-survey.mdx) | Deduplicated definitions across 43 archives |
+| [Techniques tested on Windows 1.26.65](./discovered-techniques.mdx) | Camera paths, animated icons, particle scale and state-dependent glass culling |
 
 ## Example add-ons
 

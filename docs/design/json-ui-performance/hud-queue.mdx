@@ -31,40 +31,9 @@ sources: [private-research]
 
 빈 틱이 충분하면 두 기본 방식의 결과가 같다. 알림이 끼면 값 교체만으로도 오래된 전송은 사라졌다. 그런데 전송 후 지운 키들이 매번 같은 순서로 다시 들어가 일부 채널이 자주 밀렸다. 다음 순번을 따로 두니 이 입력에서 380건을 정확히 76건씩 나눴다. 2틱 수집에서는 순환도 모든 중간값을 보여 주지 못한다. `{코드}`
 
-## 플레이어 한 명에 적용하는 예
+## 구현 본문
 
-```js
-function createSender() {
-  const keys = ["hp", "mp", "armor", "food", "xp"]
-  const pending = new Map()
-  let next = 0
-  return {
-    update(key, payload) {
-      if (keys.includes(key)) pending.set(key, payload)
-    },
-    sendOne(display) {
-      for (let n = 0; n < keys.length; n++) {
-        const key = keys[next]
-        next = (next + 1) % keys.length
-        if (!pending.has(key)) continue
-        display.setTitle(pending.get(key))
-        pending.delete(key)
-        return
-      }
-    }
-  }
-}
-```
-
-플레이어별로 하나씩 두고 퇴장할 때 버린다. `update`에는 [수신 래치](../../guides/hud-server-data.mdx)가 이해하는 표식까지 포함한 문자열을 넣는다. 알림 전용 틱에는 `sendOne`을 호출하지 않는다. 재접속·HUD 재생성 뒤에는 전체 값을 다시 보낸다. 위 코드는 전송 순서 예시로 기존 팩의 타이틀 지속 시간 설정과 예외 처리는 별도로 맞춘다.
-
-**교체할 수 있는 상태에만 쓴다.** 피해 발생, 보상, 확인 요청처럼 횟수와 순서가 중요한 사건은 따로 보존한다. 최신 체력이 다시 높아져도 저체력 경고를 꼭 보여야 한다면 경고를 별도 사건으로 만든다.
-
-```sh
-node --test scripts/hud-queue.test.mjs
-```
-
-게임에서는 한 채널만 자주 바뀌는 경우도 비교한다. 송신 틱, 같은 채널의 다음 송신까지 간격, 수신 라벨이 실제로 바뀐 프레임을 함께 남긴다. [버튼 목록](./shared-grid.mdx)의 생성 비용과 구분해 본다.
+- <RuleAnchor id="플레이어-한-명에-적용하는-예" />[HUD 전송 대기열 구현](../../server-ui/hud-and-titles.mdx#hud-전송-대기열-구현)
 
 ## 게임에서 같은 입력 재생하기
 

@@ -101,14 +101,9 @@ The test window has three buttons A, B and C (top to bottom) with focus on, in f
 - There are no phone results yet. The "Focus" entry of the `touch-probes` add-on opens the same versions on a phone.
 - `focus_reset_input_panel` (a string found only in the executable), `use_last_focus` and `focus_navigation_mode_*` were not measured.
 
-## 7. How to use
+## Implementation
 
-- Take number key shortcuts with `button.slot1` to `button.slot9`. A shortcut for slot 0 cannot be made with the keyboard. The held hotbar slot still changes when the key is taken, so the server should expect the slot change to happen too.
-- Take tab switching with `button.menu_tab_left/right` (`[`, `]`).
-- Back and Esc are both `button.menu_cancel`. A global mapping for it leaves no way to close the screen, so add a separate close button or let the server close it. A chest screen closes when its entity is removed.
-- In InvUI, global mappings for `button.menu_select`, `button.menu_secondary_select` and `button.menu_auto_place` block slot clicks too, so items cannot be moved. On a screen that uses its slots, map only the keys you need (number keys, E, Q and so on). In turn, mapping only E, Q and the number keys should stop the chest screen from closing, dropping items or moving items with those keys (a version that maps only a few keys was not measured). The hotbar switch by number keys cannot be blocked.
-- On mobile, the only input you can take is `menu_select` (tap) and `menu_cancel` (back), so use keyboard shortcuts only as a supplement to on-screen buttons.
-- To remove the initial hover and keep arrow key movement, leave the buttons as they are and give a small invisible button (no `button_mappings`) a `default_focus_precedence` larger than the buttons (section 6, measured on PC). Giving the buttons a negative value blocked movement in the server form and did not remove the hover in the chest screen.
+- <RuleAnchor id="7-how-to-use" />[Intercepting inventory input](../../json-ui/input-buttons-toggles.mdx#intercepting-inventory-input)
 
 ## 8. Measurement add-on
 

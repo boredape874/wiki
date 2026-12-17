@@ -69,6 +69,10 @@ const handler = world.afterEvents.playerSpawn.subscribe((e) => { /* ... */ });
 world.afterEvents.playerSpawn.unsubscribe(handler);  // the same reference is needed
 ```
 
+### Long jobs and tick time
+
+Count completed units of work when reporting progress for `system.runJob`. On Windows 1.26.65 an idle tick allowed roughly 18 ms, but a tick interval above 50 ms left only one step per tick. A fixed estimate of iterations per tick would drift under load. `{measured}` [Trial conditions](../design/addon-technique-ideas.mdx#12-performance-and-more-rendering)
+
 ## Handling player join
 
 `playerJoin` has no Player object, only an id and a name. For first-join handling, use `playerSpawn` and `initialSpawn`.

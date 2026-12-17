@@ -12,6 +12,8 @@ sources:
   - maos
 ---
 
+import PlayerCounterExample from '@site/src/examples/PlayerCounter.mdx';
+
 ## 동적 속성(dynamic property)
 
 동적 속성은 월드, 엔티티, 플레이어, (스택 불가) ItemStack에 붙이는 영속 키-값 저장소이다. 값은 `boolean`, `number`, `string`, `Vector3` 중 하나이고, 선언 없이 바로 `setDynamicProperty(id, value)`로 쓴다. 값을 `undefined`로 주면 삭제된다. 조회·관리 메서드는 `getDynamicProperty`, `getDynamicPropertyIds`, `getDynamicPropertyTotalByteCount`(총 사용량 점검용), `clearDynamicProperties`, `setDynamicProperties`다(출처: ms-learn, `creator/ScriptAPI/minecraft/server/World.md`).
@@ -73,33 +75,7 @@ manifest의 `dependencies`에는 두 모듈이 필요하다. 나머지 항목은
 ]
 ```
 
-```javascript
-import { world } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
-
-const USES_KEY = "wiki:compass_uses";
-
-world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
-  if (itemStack.typeId !== "minecraft:compass") return;
-
-  const uses = (source.getDynamicProperty(USES_KEY) ?? 0) + 1;
-  source.setDynamicProperty(USES_KEY, uses);
-
-  new ActionFormData()
-    .title("Compass counter")
-    .body(`You have used the compass ${uses} times.`)
-    .button("Close")
-    .button("Reset count")
-    .show(source)
-    .then((r) => {
-      if (r.canceled) return;
-      if (r.selection === 1) source.setDynamicProperty(USES_KEY, undefined);
-    })
-    .catch((e) => {
-      console.error(e, e.stack);
-    });
-});
-```
+<PlayerCounterExample />
 
 횟수는 폼을 열기 전에 올린다. 그래서 다른 UI가 열려 있어 폼이 `UserBusy`로 취소돼도 횟수는 올라간다. 모달 폼 페이지가 적은 재시도(업적 애드온은 10틱 간격으로 최대 20번)는 넣지 않았다.
 

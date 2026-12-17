@@ -21,6 +21,15 @@ The common premises are as follows.
 - Most vanilla content is hardcoded. The range you can fix by overriding vanilla JSON with the same identifier is narrow.
 - The evidence is community research (2025-10~2026-12), Bedrock Wiki (0930b39), MS Learn (a9fd1c0) and bedrock-samples (15701fa9).
 
+## Implementation choices and evidence
+
+| Task | Decision and limits | Implementation and results |
+| --- | --- | --- |
+| Block boundaries | Use `same_block_permutation` to cull faces only between matching states. Change the color state of one glass block and check the boundary. | [Making a custom block with an add-on](../guides/custom-block-addon.mdx) · [Block rendering](../rendering/block-rendering.mdx) · [1.26.65 §9](./blocks.mdx#connected-glass-that-joins-only-matching-states) |
+| Hotbar icons | An animated hotbar icon used a terrain atlas flipbook on a flat block `minecraft:item_visual`. Held attachables apply in a different display context. | [Custom items and 3D item display](../guides/custom-items-3d.mdx) · [1.26.65 §4](../rendering/textures-and-atlases.mdx#animated-item-icons) |
+| Entity state | Store the event sequence filter result with `set_property` and read it with `getProperty` next tick. Check synchronization for client rendering. | [Making a custom entity](../guides/custom-entity.mdx) · [1.26.65 §3](../design/addon-technique-ideas.mdx#3-script-api-and-entity-events) · [Comparing definitions across 43 Bedrock archives](../design/pack-definition-survey.mdx) |
+| World generation | Distinguish feature placement from structure generation. Check placement rules alongside dimension and biome conditions. | [Adding worldgen features and structures](../guides/worldgen-features.mdx) · [Worldgen - features, structures, jigsaw](./worldgen-and-features.mdx) · [Biomes and custom dimensions](./biomes-and-dimensions.mdx) |
+
 ## Page map
 
 | Page | Contents |

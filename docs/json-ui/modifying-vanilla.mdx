@@ -11,6 +11,8 @@ sources:
   - bedrock-samples
 ---
 
+import HoverSlotExample from '@site/src/examples/HoverSlot.mdx';
+
 ## 개념: 바닐라를 고치는 세 가지 길
 
 바닐라 화면은 리소스팩이 통째로 교체하지 않는다. 게임은 바닐라 `ui/` 파일 위에 팩들의 같은 경로 파일을 팩 순서대로 쌓아 병합한다. 그래서 "무엇을 어떻게 적느냐"에 따라 다른 팩과 공존하는지가 갈린다.
@@ -185,16 +187,7 @@ Swap the position of the existing `#example_binding_1` and `#example_binding_2` 
 - **[MOD-09]** 바닐라 정의를 직접 고치지 않고 **감싼다.** `"래퍼": { "controls": [ { "long_form@server_form.long_form": {} } ] }`는 다른 UI 팩이 `long_form`을 통째로 바꿔도 최종 병합 결과를 참조하므로, 래퍼에 건 가시성 조건이 살아남는다. 엔진은 모든 팩 사본을 합친 뒤에 `@` 상속을 펼치기 때문이다. Windows 1.26.70.3 실측에서 HUD에 둔 `w@server_form.long_form_panel`은 같은 팩의 `server_form.json` 사본이 바꾼 `controls`를 그대로 받았다. 팩 둘로 나눈 실측에서는 위 팩의 래퍼가 아래 팩이 바꾼 정의를 받았고, 아래 팩의 래퍼도 위 팩이 바꾼 정의를 받았으며, 래퍼의 `visible: false`도 그대로 남았다. `{작동팩, 코드(바이너리), 실측}` ([출처](../reference/source-abbreviations.mdx): NB-204, NB-894 (Windows 1.26.70.3), 실측: jui70-kc3-2, jui70-kc4-3 (Windows 1.26.70.3, 2026-12-12))
 - **[MOD-10]** 바닐라 템플릿에 기능을 더할 때는 **기본값이 꺼진 슬롯**으로 넣는다. 예: `common_buttons.focus_border`에 `"$show_hover_content|default": false`와 `ignored`로 감싼 자식을 추가하면, 그 변수를 켠 버튼에만 영향이 간다. 엔진은 `$show_hover_content`를 어느 범위에서도 못 찾을 때만 `|default` 값을 쓰고, `ignored`가 참인 자식은 만들지 않는다. `{작동팩, 코드(바이너리), 실측}` ([출처](../reference/source-abbreviations.mdx): NB-231, NB-260, NB-261 (Windows 1.26.70.3), 실측: jui70-kc-3 (Windows 1.26.70.3, 2026-12-12))
 
-```jsonc
-// ui/ui_template_buttons.json (바닐라 경로)
-"focus_border": {
-  "$show_hover_content|default": false,
-  "$hover_content|default": "common.empty_panel",
-  "controls": [ { "hover_slot@common.empty_panel": {
-    "ignored": "(not $show_hover_content)",
-    "controls": [ { "content@$hover_content": { "visible": "($hover_state or $pressed_state)" } } ] } } ]
-}
-```
+<HoverSlotExample />
 
 - **[MOD-15]** 바닐라 화면에 붙는 지점(진입점)은 **한 곳**으로 모은다. 여러 하위 컨트롤에 각각 `insert`하면 그중 하나의 이름만 바뀌어도 깨지고, 디버깅할 곳이 늘어난다. `control_name`으로 찾은 대상이 하나라도 없으면 팩 오류가 나서 그 파일의 다른 연산과 정의 덮기까지 모두 적용되지 않는다(content log 없음). 객체 `where`가 아무것도 못 찾은 연산만 조용히 빠진다(문자열 `where`는 MOD-18). 내 컨트롤은 진입점 하나에 넣은 래퍼 패널 안에 둔다. `{추론, 코드(바이너리), 실측}` ([출처](../reference/source-abbreviations.mdx): NB-883, NB-884, NB-888 (Windows 1.26.70.3), 실측: jui70-kc3-1 (Windows 1.26.70.3, 2026-12-12))
 

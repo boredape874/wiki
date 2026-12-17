@@ -47,6 +47,32 @@ playsound random.glass @a ~ ~ ~
 { "values": [ "wiki/main_loop" ] }
 ```
 
+## Showing the end credits from an add-on
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#6-showing-the-end-credits-from-an-add-on)
+
+**Principle.** There is no command or script API that shows the credits. The server sends the credits packet (`ShowCredits`, 75) when a player who has not seen the credits enters an `end_portal` block in the End. That block can be placed with a command, so sending a player to the End and into that block shows the credits without killing the dragon.
+
+**Minimal repro** `{measured}` (Windows 1.26.65):
+
+```
+/execute in the_end run tp @s 100.5 75 100.5
+/fill 98 69 98 102 69 102 obsidian
+/setblock 100 70 100 end_portal
+/tp @s 100.5 70.3 100.5
+```
+
+On entering, `ShowCredits` `{"StatusType":0}` arrives and the credits screen opens. Pressing skip makes the client send `StatusType 1`, and the server respawns the player in the Overworld.
+
+**Limits.**
+
+- It shows once per player. Entering again returns the player to the Overworld with no credits. No way to show it again was found.
+- The content is the vanilla credits. Changing it with a resource pack was not tested.
+- While the credits screen was open, a chat command from that player disconnected them from the world (`Disconnect` reason 50). On rejoining, the credits opened again.
+- The buttons appear only after one tap on the screen, and Escape does not close it.
+
+**Use.** Ending sequences for map and adventure add-ons.
+
 ## 2. How to call
 
 - In game: `/function wiki/ability/ice_blast`.

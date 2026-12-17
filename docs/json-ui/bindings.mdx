@@ -187,7 +187,7 @@ Windows 1.26.65.1 코드에서 컨트롤 속성을 바인딩으로 바꾸는 공
 
 ### 렌더러와 HUD 제목 팩토리로 값 넘기기
 
-이 절의 규칙과 BND-41은 Windows 1.26.65.1에서 2026-11-19~2026-11-20에 실측했다. HUD 제목 팩토리 시험은 [actor_portrait_renderer 4절](../design/hidden-elements/actor-portrait-renderer.mdx#4-엔티티-id와-사용의-한계)에 기록이 있고, 나머지는 측정 애드온 `json-ui-claims`의 시험 창 `juc_tester.json`([측정 애드온](../design/json-ui-claims.mdx#8-측정-애드온))에서 쟀다. 코드 근거는 Android 1.26.52.3과 Windows 1.26.65.1 역컴파일이다.
+이 절의 규칙과 BND-41은 Windows 1.26.65.1에서 2026-11-19~2026-11-20에 실측했다. HUD 제목 팩토리 시험은 [actor_portrait_renderer 4절](./renderers/player-and-entity.mdx#엔티티-id와-사용의-한계)에 기록이 있고, 나머지는 측정 애드온 `json-ui-claims`의 시험 창 `juc_tester.json`([측정 애드온](../design/json-ui-claims.mdx#8-측정-애드온))에서 쟀다. 코드 근거는 Android 1.26.52.3과 Windows 1.26.65.1 역컴파일이다.
 
 - **[BND-38]** **바인딩은 정수를 32비트로 자른다.** 바인딩 식이 정수를 읽으면 아래 32비트만 남는다: `property_bag`의 `-8589934591`은 `1`로, `2147483648`은 `-2147483648`로 읽혔다. 식 없이 값을 옮기는 view 바인딩(`"source_property_name": "#src"`, 또는 `source_control_name`으로 다른 컨트롤에서)도 64비트 정수는 잘려 도착해 `actor_portrait_renderer`가 그 엔티티를 그리지 않았고, 같은 방법으로 옮긴 `90`은 동작했다. 엔티티 ID 같은 64비트 정수는 바인딩으로 옮기지 않고 `property_bag`에 JSON 정수로 적는다(FILE-47). `{실측, 코드(바이너리)}` ([출처](../reference/source-abbreviations.mdx): 2026-11-20 Windows 1.26.65.1, 2026-11-20 역컴파일, NB-143, NB-618 (Windows 1.26.70.3))
 - **[BND-39]** view 바인딩의 대상을 `#` 없이 쓰면(`"target_property_name": "rotate_y"`, `"scale_x"`, `"translate_x"`) 그 컨트롤의 `property_bag` 키에 쓰이고, 커스텀 렌더러가 그 값을 읽는다. `actor_portrait_renderer`에 `"#rotate_y"`로 쓰면 효과가 없었다. 렌더러 키는 `property_bag`에 적는 이름 그대로 대상으로 둔다. `{실측, 코드(바이너리)}` ([출처](../reference/source-abbreviations.mdx): 2026-11-20 Windows 1.26.65.1, NB-143, NB-145 (Windows 1.26.70.3))
@@ -278,6 +278,74 @@ HUD에서 잰 값이다(Windows 1.26.65.1, 2026-11-24, `#is_not_riding`과 `#des
 ## 반복 계산하는 view 바인딩
 
 - **[BND-30]** 같은 대상에 "초기화"와 "자기 자신 + 증가" 두 view 바인딩을 걸면 반복 계산(문자열 길이 세기 등)을 할 수 있다. view 바인딩은 원본이 바뀔 때만 다시 쓰고, 값이 바뀌는 동안 사슬이 이어지기 때문이다. Windows 1.26.70.3에서 자기 참조가 둘 이상인 반복은 20번을 넘어도 끝 값에 닿았다: 타이틀 길이를 세는 식이 3, 4, 5, 17, 19, 40, 100글자를 모두 맞게 셌고 `(#c + (#c < 100))`은 100이 되었다. 자기 참조가 하나인 식은 20에서 멈췄다. 대신 길이가 17 이상이면 값이 맞아도 콘텐츠 로그에 `binding loop detected` 오류가 남는다(17글자 2줄, 40글자 14줄, 100글자 44줄. 16글자 이하는 없음). 그래서 짧은 글에만 쓴다. 제곱근은 재지 않았다. 자기 참조 자체는 Windows 1.26.65.1에서 동작했다. HUD 크기 0 패널에서 `((#st * (1 - (#on + #off))) + #on)`를 다시 `#st`에 쓰는 view 바인딩이 타이틀 `XON a`, `other`, `plain`, `XOFF b`, `other2`, `XON c`, `other3` 순서에 상태 1, 1, 1, 0, 0, 1, 1을 유지했고 멈춤이나 로그 오류가 없었다([기록](../design/json-ui-claims.mdx#63-상태-유지-지연-루트-팩-순서-렌더링)). 코드에서 view 바인딩 전파는 대상 값이 바뀔 때만 이어지고 모두 같은 업데이트 안에서 끝난다. 전파 깊이가 19에 이르면 값만 쓰고 그 가지를 더 전파하지 않으며 `JSON UI binding loop detected` 오류를 남긴다. 이 제한은 전체 횟수가 아니라 가지마다 걸린다. 식은 `#속성`이 나온 자리마다 따로 구독하므로, 자기 참조가 하나인 `(#n + 1)`은 20번쯤에서 멈추지만 자기 참조가 둘 이상인 식(문자열 길이, 제곱근)은 남은 구독이 지금 값에서 계산을 이어 가 20번을 넘어도 값이 멈출 때까지 간다. 값이 멈추지 않는 식에 자기 참조를 둘 이상 쓰면 계산 횟수가 기하급수로 늘 수 있으므로 만들지 않는다. `{코드(바이너리), 실측}` ([출처](../reference/source-abbreviations.mdx): 2026-11-19 Windows 1.26.65.1, NB-150, NB-643, NB-645 (Windows 1.26.70.3), 실측: jui70-ka6-1, jui70-kn-2 (Windows 1.26.70.3, 2026-12-12))
+
+### 자기 참조 카운터의 중단
+
+자신의 값을 올리는 view 바인딩은 프레임 시계로 사용할 수 없었다. Windows 1.26.65.1의 시험에서 `always`와 `once` 모두 월드 진입 때 20회, `ui_reload` 직후 60~120회 실행한 뒤 멈췄다. 생성 직후의 값 증가만 보고 계속 실행된다고 판단하지 않는다. `{실측}` [시험 조건](../design/addon-technique-ideas.mdx#13-json-ui-추가)
+
+## 반복되는 식을 템플릿으로 공유하기
+
+변수로 칸 위치를 넘겨 같은 식을 공유한다. 측정한 64칸 이하에서는 차이가 보이지 않았다. [시험 기록](../design/json-ui-performance/binding-expression-caching.mdx#6-실측)
+
+### 변수가 식 안에 들어가는 규칙
+
+| 쓰는 곳 | 예 | 결과(실측, 모바일, 2026-11-16) |
+| --- | --- | --- |
+| 변수 블록 식 안의 글자 변수 | `($skip_item * $subtitle_text)`, `"$skip_item": "%.20s"` | 치환되어 칸을 잘랐다 |
+| 변수 블록 식 안에서 숫자로 형식 만들기 | `(('%.' + $skip_item + 's') * $subtitle_text)`, `"$skip_item": 20` | 치환되어 칸을 잘랐다 |
+| 바인딩 식(`source_property_name`) 안의 변수 | `('%.11s' * (#hud_subtitle_text_string - ($skip_item * #hud_subtitle_text_string)))` | 치환되어 아이콘과 개수를 그렸다 |
+| 바인딩 이름을 변수로 만들기 | `('#' + $v)`, `"$v": "hover_text"` | `#hover_text`를 읽었다(상자 화면) |
+| `#` 속성이 하나도 없는 바인딩 식 | `('§r' + $v)` | 콘텐츠 로그에 "Must define a source property name in the binding!", 그 컨트롤의 바인딩이 모두 동작하지 않았다 |
+
+- 변수 값은 **글자 하나**로 들어간다. 정의에 직접 적은 `$` 속성의 식은 먼저 계산되어 결과가 들어가고, `variables` 블록에 적은 식은 계산되지 않은 글자로 들어간다(FILE-11). 라벨 `text`에서 `variables` 블록의 식 변수를 `('§r' + $변수)`로 이었을 때 식이 글자 그대로 붙은 것이 이 경우다([HUD 아이템 아이콘](../design/hud-item-icons.mdx) 4절).
+- 그래서 변수에는 따옴표 없는 값을 넣는다. 서버 폼에서 `"$df_marker": "'§0§3§r'"`처럼 따옴표까지 넣은 값으로 `(#form_button_text - $df_marker)`를 쓰자 표식 버튼이 보이지 않았다(BND-33). 따옴표까지 글자로 들어가 버튼 글과 맞지 않았기 때문으로 보인다(*추론*). 따옴표가 있는 값과 없는 값을 나란히 놓고 시험하지는 않았다.
+- 바인딩 식 안의 변수는 커뮤니티의 preserved title 패턴(`(#preserved_text - $update_string)`, 값 `"overlay:"`)에서도 오래 써 온 형태다(BW-title, 커뮤니티 보고).
+
+### 구성
+
+칸 정의에는 식을 하나만 둔다. `requires`에는 늘 참인 조건을 준다.
+
+```json
+"slot_shared": {
+  "type": "panel",
+  "size": [ 18, 18 ],
+  "$aux|default": "0",
+  "variables": [
+    { "requires": "($cost_on)", "$aux": "((((('%.11s' * ($subtitle_text - ($skip_item * $subtitle_text))) - 'xxxxxxxx') - 'xxxx') - 'xx') - 'x')" }
+  ],
+  "controls": [
+    {
+      "icon": {
+        "type": "custom",
+        "renderer": "inventory_item_renderer",
+        "size": [ 16, 16 ],
+        "property_bag": { "#item_id_aux": "$aux" }
+      }
+    }
+  ]
+}
+```
+
+칸 인스턴스는 위치만 넘긴다. `$cost_on`은 부모 패널에 `true`로 둔다.
+
+```json
+{ "slot0@ns.slot_shared": { "$skip_item": "%.1s" } },
+{ "slot1@ns.slot_shared": { "$skip_item": "%.20s" } },
+{ "slot2@ns.slot_shared": { "$skip_item": "%.39s" } }
+```
+
+- 칸 정의의 블록은 칸 수와 상관없이 하나다. 칸이 N개면 화면 전체에 N개다.
+- 인스턴스 목록은 지금도 생성기로 만드는 것이 편하다. 다만 생성기가 만드는 것은 칸 위치 숫자뿐이고, 식은 사람이 읽을 수 있는 한 곳에 있다.
+- 개수 라벨은 라벨 자신의 `variables`에 같은 방식으로 `$count`를 둔다(HUD 아이템 아이콘 4절의 "개수 식은 라벨 자신의 변수 블록에").
+- 바인딩으로 읽는 칸도 같은 방식으로 줄어든다. 아이콘에 `property_bag`의 `#item_id_aux: 0`과 `binding_condition: "always"`를 두고, 위 식의 `$subtitle_text`를 전역 바인딩 `#hud_subtitle_text_string`으로 바꾼 view 바인딩을 `#item_id_aux`에 걸면 그려졌다(실측). 비용은 변수 블록 쪽만 쟀다.
+
+### 적용 지침
+
+- 칸마다 모양이 같고 값만 다른 식은 정의에 하나만 두고, 칸 인스턴스는 위치 같은 값만 변수로 넘긴다.
+- 변수에는 따옴표 없는 글자나 숫자를 넣는다. 식을 변수에 담아 다른 식에 끼우지 않는다.
+- 바인딩 식 안에 변수를 쓸 때도 식에 `#` 속성이 하나는 있어야 한다.
+- 칸 수가 적으면(64칸 이하) 두 방식의 차이는 보이지 않았다. 이미 고정 식으로 만든 화면을 서둘러 바꿀 필요는 없다.
+- 제목을 매 틱 바꾸는 구성은 이 측정을 위한 극단적인 조건이다. 실제 HUD는 내용이 바뀔 때만 보낸다(HUD 아이템 아이콘 3.5절).
 
 ## 커뮤니티 보고로 더한 사실 (커뮤니티)
 

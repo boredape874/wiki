@@ -69,6 +69,10 @@ const handler = world.afterEvents.playerSpawn.subscribe((e) => { /* ... */ });
 world.afterEvents.playerSpawn.unsubscribe(handler);  // 같은 참조가 필요하다
 ```
 
+### 긴 작업과 틱 예산
+
+`system.runJob`의 반복 횟수를 고정값으로 가정하면 부하가 걸릴 때 완료 시각이 달라진다. Windows 1.26.65에서는 유휴 틱에서 약 18ms를 받았지만 틱 간격이 50ms를 넘자 한 틱에 한 단계만 진행했다. 진행률은 완료한 작업 수로 계산한다. `{실측}` [시험 조건](../design/addon-technique-ideas.mdx#12-성능과-렌더링-추가)
+
 ## 플레이어 입장 처리
 
 `playerJoin`에는 Player 객체가 없고 id와 이름뿐이다. 첫 입장 처리는 `playerSpawn`과 `initialSpawn`을 쓴다.

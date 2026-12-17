@@ -11,6 +11,14 @@ sources: [private-research, bedrock-wiki, ms-learn, bedrock-samples, particle-je
 
 검증 수준 표기는 [위키 첫 페이지의 범례](../index.mdx#검증-수준-표기)를 따른다. 버전 번호는 게임 버전이며, 2026년 이후 번호(26.30 등)는 새 번호 체계다.
 
+## 구현 선택과 실측 근거
+
+| 작업 | 선택 기준과 한계 | 구현과 검증 기록 |
+| --- | --- | --- |
+| 파티클 크기와 거리 | 로케이터의 `ignore_inherited_scale: true`로 크기 상속을 끈다. 카메라 거리로 옅어지는 효과는 알파에 `query.camera_distance_range_lerp`를 적용한다. | [파티클](./particles.mdx) · [1.26.65 §8](./models-and-geometry.mdx#커지는-몸에-붙인-파티클-크기-고정) · [1.26.65 §5](./particles.mdx#카메라-거리로-옅어지는-파티클) |
+| 플레이어별 조명 | `@minecraft/server-graphics`로 플레이어별 화면 색과 조명을 바꾼 사례는 Vibrant Visuals에서 확인했다. 다른 렌더링 모드는 따로 시험한다. | [Vibrant Visuals와 RTX](./vibrant-visuals-and-rtx.mdx) · [1.26.65 §3](./vibrant-visuals-and-rtx.mdx#플레이어별-화면-색과-조명) · [실측 §22](../design/content-rendering-claims.mdx#22-vibrant-visuals의-하늘-로컬-조명-머티리얼) |
+| 모델과 텍스처 | 렌더 컨트롤러가 고른 텍스처와 어태처블의 표시 조건을 나눠 확인한다. UI에 엔티티를 그릴 때는 별도의 초상 렌더러가 읽는 ID도 확인한다. | [실측 §3](../design/content-rendering-claims.mdx#3-렌더-컨트롤러와-텍스처) · [실측 §8](../design/content-rendering-claims.mdx#8-어태처블) · [actor_portrait_renderer로 엔티티 초상 그리기](../design/hidden-elements/actor-portrait-renderer.mdx) |
+
 ## 페이지 지도
 
 | 페이지 | 내용 |
@@ -19,6 +27,7 @@ sources: [private-research, bedrock-wiki, ms-learn, bedrock-samples, particle-je
 | [어태처블과 아이템 렌더링](./attachables-and-items.mdx) | 어태처블 바인딩, 위치 맞추기, 활·석궁, 갑옷, 3D 아이템 |
 | [블록 렌더링](./block-rendering.mdx) | `material_instances`, render method, 발광, AO 버그, 균열과 파티클 |
 | [애니메이션과 컨트롤러](./animations-and-controllers.mdx) | 클라이언트 엔티티 연결, 상태 기계, 전환, 키프레임, Molang 수식 |
+| [Molang](./molang.mdx) | [같은 결과를 내는 식](./molang.mdx#같은-결과를-내는-식) · [멈춤과 크래시 판별표](./molang.mdx#멈춤과-크래시-판별표) |
 | [렌더 컨트롤러](./render-controllers.mdx) | `geometry`·`textures`·`materials`, 배열, `part_visibility`, 틴트, 팀별 가시성 |
 | [머티리얼과 셰이더](./materials-and-shaders.mdx) | `.material` 문법과 상속, 발광·반투명·스텐실·깊이, `material.bin` |
 | [파티클](./particles.mdx) | 파티클 JSON, 엔티티 연결, Molang, 스크립트 생성, Particle Jester |

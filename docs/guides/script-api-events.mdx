@@ -9,6 +9,8 @@ sources:
   - bedrock-samples
 ---
 
+import PlayerCounterExample from '@site/src/examples/PlayerCounter.mdx';
+
 행동 팩(BP)에 JavaScript를 넣어 이벤트에 반응하고 월드, 엔티티, 플레이어를 바꾸는 작업이다. 스크립트는 manifest의 `script` 모듈 하나가 가리키는 entry 파일에서 시작하고, 게임은 매 틱(1/20초)마다 스크립트 틱을 한 번 돌린다. 이 위키의 규칙 ID는 JSON UI만 다루므로 이 가이드의 항목에는 규칙 ID가 없고, 신뢰도는 항목 끝의 [검증 수준 표기](../index.mdx#검증-수준-표기)로 판단한다.
 
 ## 언제 쓰나
@@ -66,33 +68,7 @@ my_script_pack/
 
 `scripts/main.js`:
 
-```javascript
-import { world } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
-
-const USES_KEY = "wiki:compass_uses";
-
-world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
-  if (itemStack.typeId !== "minecraft:compass") return;
-
-  const uses = (source.getDynamicProperty(USES_KEY) ?? 0) + 1;
-  source.setDynamicProperty(USES_KEY, uses);
-
-  new ActionFormData()
-    .title("Compass counter")
-    .body(`You have used the compass ${uses} times.`)
-    .button("Close")
-    .button("Reset count")
-    .show(source)
-    .then((r) => {
-      if (r.canceled) return;
-      if (r.selection === 1) source.setDynamicProperty(USES_KEY, undefined);
-    })
-    .catch((e) => {
-      console.error(e, e.stack);
-    });
-});
-```
+<PlayerCounterExample />
 
 - 구독은 모듈 최상위에서 해도 된다. 폼 `show`는 월드를 바꾸는 호출이라 after 이벤트인 `itemUse`에서 연다.
 - 동적 속성은 선언 없이 쓰고, 없는 키는 `undefined`라 `?? 0`으로 읽는다. 값을 `undefined`로 주면 지워진다.

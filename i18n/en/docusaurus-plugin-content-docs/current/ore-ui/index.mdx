@@ -12,6 +12,13 @@ sources:
 
 Ore UI is the new game UI Mojang built to replace JSON UI. It is written in HTML, JS and CSS and rendered by Coherent Labs' Gameface engine. This section summarizes how far Ore UI can be changed with resource packs and servers, based on results verified on a real client and on what was read from the binary.
 
+## Implementation choices and evidence
+
+| Task | Decision and limits | Implementation and results |
+| --- | --- | --- |
+| Numeric precision | A 540px slider spanning 0–999 missed 543. Splitting it into 0–99 and 0–9 made 543 selectable as 54 × 10 + 3. | [Changing Ore UI pages and server-driven DDUI](../guides/ore-ui-ddui.mdx) · [1.26.71.1 §6](./ddui-server-guide.mdx#slider-precision-and-selection-state) |
+| Scrolling and selection | A toggle can stay on the same row after scrolling. Store the item ID when selected and retain the latest input when delaying redraws. | [Server-driven DDUI guide](./ddui-server-guide.mdx) · [1.26.71.1 §6](./ddui-server-guide.mdx#slider-precision-and-selection-state) · [Imitating DDUI with InvUI](../design/invui/ddui/index.mdx) |
+
 ## Conclusion in one line
 
 Up to 26.63, if a server sent a resource pack encrypted with a content key (or a pack had an empty `content.zipe`), that pack could replace the HTML, JS and CSS of Ore UI wholesale. In 26.64 Mojang blocked resource pack access to Ore UI for a security reason, and this route is now closed (Source: private research). The only routes a plaintext pack reaches are the button style bridge, `pack://` textures and the DDUI layout (currently blocked). The table below gives the current state of each route.

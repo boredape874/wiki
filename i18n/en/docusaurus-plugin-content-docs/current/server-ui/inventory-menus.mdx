@@ -2,7 +2,7 @@
 title: Inventory-style menus and slot decoration
 description: The pictures and values of vanilla inventory, chest and furnace screens, how to edit the slot template to draw badges and tiers with markers in item names, block workstation window layout, client behavior when a server sends items, blocks, translations and recipes
 sidebar_position: 6
-sources: [private-research, bedrock-samples, bedrock-wiki]
+sources: [private-research, bedrock-samples, bedrock-wiki, repo-jsonui-tester, repo-guide]
 ---
 
 This page collects what a server needs to build a screen that looks like an inventory. It covers the pieces and values of vanilla screens (pictures, colors, sizes), slot decoration that draws badges and tier borders over item slots, how to turn a chest window into a block workstation window like a furnace, and the client behavior that shows up when such screens have the server send items, blocks, names and recipes. How to open a chest window is in [Chest UI](./chest-ui.mdx).
@@ -95,6 +95,111 @@ Insert the controls into both with `insert_front`. The layers are slot backgroun
 - Provide a setting to turn the pack on and off. It changes the vanilla slot template, so turn it off if the screen looks wrong (the markers remain in the names but are invisible).
 - To add a new badge, extend the number, `front_N.png` and the pack's two expressions together. For the texture, you can keep the 9-slice `.json` and swap the PNG.
 
+## Visual slots without extra storage
+
+Use independent toggles for selection and display while preserving real slots and items. [Trial record](../design/invui/slot-dock.mdx#building-the-controls)
+
+1. Run `/scriptevent bwiki:dock watch` or use the item from `/give @s bwiki:slot_dock_test`. Observation lasts 600 ticks. End early with `/scriptevent bwiki:dock stop`.
+2. Confirm a physical jump outside the UI registers first. Record idle, B, P and J separately with fresh runs. Avoid physical jump input during J. Separate controllers sharing jump and confirm.
+3. Check for consistent press and release only on J with the window still open. [PlayerButtonInputAfterEvent](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/playerbuttoninputafterevent?view=minecraft-bedrock-stable) reports player input. Even a Jump [InputButton](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/inputbutton?view=minecraft-bedrock-stable) carries no virtual slot ID. Never authorize purchases or rewards from this alone.
+4. Run `/scriptevent bwiki:dock bridge` or sneak and use the item. Open the target before tick 100 and hold through tick 150. The first attempt occurs at tick 100. Only [UserBusy](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-ui/formcancelationreason?view=minecraft-bedrock-stable) triggers another attempt after ten ticks, up to 30 attempts. Close with X and choose in the separate [ActionFormData](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-ui/actionformdata?view=minecraft-bedrock-stable). Repeat with normal close.
+5. Early replacement or `busy=0` cannot establish close detection. Busy does not identify the screen. Both close methods may yield the same prompt. **Only the second form supplies the selection.** Responses after expiry are ignored. Close any remaining prompt manually.
+
+`playerDiff` and `chestDiff` count changes to type or amount between snapshots. The first regular or trapped chest interaction supplies the chest baseline. Exclude `n/a` and `unknown`. Record the cursor, transient movement, durability and names separately.
+
+## Sending button indices from personal inventory
+
+Windows 1.26.71.1 exposed the recipe tab selection. Sending the same index again requires a state change. The receiving method depends on the server. [Trial record](../design/invui/inventory-buttons.mdx#measurements)
+
+### How it works
+
+The vanilla recipe tabs are toggles in the `navigation_tab` group, and the client sends `SetPlayerInventoryOptions` (307) when the tab changes. The engine copies the forced index into `LeftInventoryTab` without a range check. Vanilla tabs are 1 to 5, so numbers from 101 up never collide with a real tab press. The tested values were 1, 2, 4, 10, 100 to 106, 200 and 9000, and each packet that went out carried its value unchanged. `{measured}`
+
+```json
+{
+  "type": "toggle",
+  "toggle_name": "navigation_tab",
+  "radio_toggle_group": true,
+  "toggle_group_forced_index": 101,
+  "toggle_on_button": "toggle.toggle_on",
+  "toggle_off_button": "toggle.toggle_off",
+  "button_mappings": [
+    { "from_button_id": "button.menu_select", "to_button_id": "button.menu_select", "mapping_type": "pressed" },
+    { "from_button_id": "button.menu_ok", "to_button_id": "button.menu_ok", "mapping_type": "focused" }
+  ],
+  "bindings": [
+    { "binding_type": "global", "binding_name": "#is_creative_layout" },
+    { "binding_type": "global", "binding_name": "#is_survival_layout" },
+    {
+      "binding_type": "view",
+      "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+      "target_property_name": "#toggle_state"
+    }
+  ]
+}
+```
+
+The last binding is always false, so the button never stays checked. An expression without a property, such as `(1 = 0)`, fails with `Must define a source property name in the binding!`. `{measured}`
+
+### Pressing the same button again
+
+The client sends the packet only when the tab value changes, so the value has to go back between two presses of one button. The add-on has a 1x1 panel that is visible only while no valid tab is selected. It holds a toggle for the search tab (5) with a `global` mapping. On the next press 5 goes out first, then the button number.
+
+- The panel must sit on a higher layer than the buttons. Below them it received no press.
+- Stretched over the whole screen on a high layer, it made the first press after a pointer move lose the button number. The results at 1x1 are in the measurement table below.
+- The recipe panel looks empty from the press until the next click. Clicking an empty spot or a vanilla tab brings it back.
+
+### Receiving it on the server
+
+The body is a zigzag varint left tab, varint right tab, byte filter, varint layout and varint crafting layout. `addons/inventory-buttons/server/inventory-options.mjs` decodes the body and maps the number to a button.
+
+| Left tab | Body |
+|---|---|
+| 102 | `cc 01 04 00 02 00` |
+| 9000 | `d0 8c 01 04 00 02 00` |
+
+| Environment | Telling buttons apart | Basis and conditions |
+|---|---|---|
+| Behavior pack in a local world or on Realms | Not possible | We found no stable Script API event that receives this packet, and `@minecraft/server-net` works only on BDS `{docs}`. A script only learns that the survival inventory opened or closed, through `entityContainerOpened` and `entityContainerClosed` `{measured}` |
+| Behavior pack on BDS | Up to 4 when one press is identified by packet size | Needs the Beta APIs experiment and permission for `@minecraft/server-net` `{measured}` |
+| Server that handles packets itself | Reads the number directly, so the limit of 4 does not apply | The client sent values up to 200000000 unchanged `{measured}`. Receiving them in a custom server was not tested `{unverified}` |
+
+- The limit of 4 comes from the length of the varint that holds the number. A 32-bit value takes 1 to 5 bytes, and vanilla tabs use 1 byte, which leaves the four lengths from 2 to 5. Using the order of several packets or mixing in layout values to get more was not tested. `{unverified}`
+- All three environments need the same resource pack UI. The measurements cover the player inventory. In a small chest, a large chest and a chest minecart this packet was not sent.
+- A modified client can send any number. Treat it as a request, like a form response, and check balance, permission, distance and cooldown on the server.
+
+#### Telling buttons apart by size in a BDS script
+
+`packetReceive` in the `@minecraft/server-net` beta gives the packet type, size and sender, but not the body. Larger numbers need a longer varint, so one number of each length per button separates up to four buttons. `{measured}` (BDS 1.26.70.3, Windows client 1.26.71.1)
+
+| Number | `packetSize` | Presses | Size matched |
+|---|---|---|---|
+| 3, 5 (vanilla tabs) | 7 | 36 | all 31 that sent a packet |
+| 101 | 8 | 9 | 9 |
+| 9000 | 9 | 14 | 14 |
+| 2000000 | 10 | 12 | 12 |
+| 200000000 | 11 | 19 | 19 |
+
+```js
+import { system } from '@minecraft/server';
+import { PacketId, beforeEvents } from '@minecraft/server-net';
+
+const BUTTONS = new Map([[8, 'shop'], [9, 'warp'], [10, 'quest'], [11, 'mail']]);
+
+beforeEvents.packetReceive.subscribe(
+  ({ packetSize, sender }) => {
+    const button = BUTTONS.get(packetSize);
+    if (button && sender) system.run(() => sender.sendMessage(button));
+  },
+  { monitoredPacketIds: [PacketId.SetPlayerInventoryOptionsPacket] },
+);
+```
+
+- The world needs the Beta APIs experiment, and `config/default/permissions.json` must allow `@minecraft/server-net`.
+- The repeat-press handling can put one 7-byte packet in front. Ignore size 7.
+- A longer right tab or layout value also changes the size. Another pack that uses those values can break the mapping. `{inferred}`
+- The raw rows are in `addons/inventory-buttons/results/bds-sizes-1-26-70-3.csv`. The numbers 101 to 106 in the published pack all have the same size, so change the numbers in `tools/build.mjs` for BDS.
+
 ## 3. Block workstation window `{record}`
 
 A custom block window with input, progress and output slots like a furnace. It uses the entity chest window (27 slots) as it is, chooses a per-block layout with a title marker, and shows only the input, progress, output and withdraw slots.
@@ -107,6 +212,107 @@ A custom block window with input, progress and output slots like a furnace. It u
 - `collection_index` takes effect only on the direct children of an element that has `collection_name`. Using it on a `stack_panel` child inside a `collection_panel` gives an "Unknown property [collection_index]" error, so give `"collection_name": "container_items"` to the `stack_panel` itself.
 - Using a variable in a factory's `control_ids` gives a "UI control reference not found" error. For places like `grid_item_template` and an inherited `$scrolling_content`, also define a control separately instead of a variable.
 
+## Reading stonecutter and crafter input
+
+On Windows 1.26.71.1 the stonecutter sent a selection index and the crafter exposed a disabled-slot count through a comparator. Each requires its own screen. [Trial record](../design/invui/block-buttons.mdx#measurements)
+
+### Stonecutter
+
+Choosing a recipe makes the client send `ServerboundStonecutterSetRecipe` (354). The number comes from the `#collection_index` of the button, and the engine does not compare it with the real number of recipes. It goes out even when the input slot is empty. `{measured}`
+
+```json
+{
+  "type": "button",
+  "property_bag": { "#collection_name": "stones", "#collection_index": 1000 },
+  "button_mappings": [
+    { "from_button_id": "button.menu_select", "to_button_id": "button.stone_select", "mapping_type": "pressed" }
+  ]
+}
+```
+
+Add the button to the end of `controls` in `stonecutter.stonecutter_panel` and `stonecutter_pocket.stonecutter_panel`. Numbers from 1000 up do not collide with a real recipe choice.
+
+The body is one byte of container ID and the number as a zigzag varint. `addons/block-buttons/server/stonecutter-recipe.mjs` decodes it.
+
+| Number | Body |
+|---|---|
+| 0 | `04 00` |
+| 70000 | `04 e0 c5 08` |
+
+A larger number makes a longer body, so `packetReceive` on BDS could probably tell a few buttons apart by size. This was not tested. `{inferred}` Whether the packet goes out in a fake block screen opened by a server was not tested either. `{unverified}`
+
+### Crafter
+
+Toggling a crafter slot sends `PlayerToggleCrafterSlotRequest` (306), and the comparator output equals the number of disabled slots. The behavior pack reads that number with `getRedstonePower()` on the redstone wire behind the comparator. `{measured}`
+
+Button n disables slots 1 to n and enables the rest. The result is n whatever the state was before, so the signal strength is the button number.
+
+- Disable a slot: `button.container_take_all_place_all` with a `property_bag` whose `#collection_name` is `container_items`
+- Enable a slot: `disabled_button0` to `disabled_button8`
+
+When one control has several mappings, only the first one runs. Stack nine transparent buttons in the same place and set `consume_event: false` on all of them, and one press reaches all nine. `{measured}`
+
+```json
+{
+  "type": "button",
+  "consume_event": false,
+  "property_bag": { "#collection_name": "container_items", "#collection_index": 0 },
+  "button_mappings": [
+    { "from_button_id": "button.menu_select", "to_button_id": "button.container_take_all_place_all", "mapping_type": "pressed" }
+  ]
+}
+```
+
+Leave `default_control`, `hover_control` and `pressed_control` out of a button that has no images. Without children of those names, an error is logged each time the screen opens. `{measured}`
+
+#### Why the item slots are removed
+
+The button ID that disables a slot is the one that places an item. In a test that kept the vanilla slots, pressing button 3 with diamonds on the cursor put them into a crafter slot and the script read 4. Items in the crafter add to the comparator output as well. `{measured}`
+
+The trial pack replaces the `controls` of `redstone.panel_crafter` and `crafter_pocket.panel` with the button bar and a close button, so there is no way to pick an item up on the cursor. Pressing 1, 3, Q, Enter and Tab with the menu open sent no item packet (1 try each). While this pack is active, every crafter opens as this menu.
+
+#### Remaining limits
+
+- Pressing the same button twice in a row changes no slot, so there is no second signal.
+- The chat line of the script came back a median of 0.39 s and at most 0.45 s after the slot packet went out (207 presses), because the script accepts a value only after it has stayed the same for 3 ticks. A faster next press can hide the previous number.
+- The signal does not say who pressed. Several players with the same crafter open cannot be told apart, so give each player a crafter.
+- A hopper or another player that puts an item into the crafter shifts the number.
+- A modified client can toggle slots too. The server checks balance and permission again before a purchase or a reward.
+
+## Rapid button changes and missed signals
+
+Windows 1.26.71.1, three runs per condition. The tests distinguished repeated crafter output from stonecutter presses immediately after pointer movement. [Trial record](../design/boundary-condition-measurements.mdx#8-crafter-and-stonecutter-buttons)
+
+Buttons that work the same way as in [Independent buttons in the stonecutter and crafter screens](../design/invui/block-buttons.mdx) were built in a separate test pack.
+
+### 8.1 Crafter
+
+Button n turns off the first n slots and 0 turns on every slot. A script read the power of the redstone dust behind the comparator every tick.
+
+| Item | Setup | Result |
+|---|---|---|
+| The same button again | 4, 4, 4, 1 second apart | the power changes only on the first press. The other two presses send slot change packets but cannot be told apart from the signal |
+| 0 in between | 4, 0, 4, 0, 4, 1 second apart | all three presses of 4 are seen |
+| A short 0 | 0 after 4, then 4 after 0.17 seconds | power 0 lasts 4 ticks. Accepting only values held for 3 ticks or more sees the second 4, and 5 ticks or more does not |
+| Fast switching | 1 and 9, or 4 and 5, alternating 6 times, 0.32 seconds apart | no power in between ever appeared. A value usually lasted 6 to 8 ticks, but in 1 run of 1 and 9 it lasted only 2, and the 3 tick condition missed two presses |
+| The inventory of the crafter | `block.getComponent('minecraft:inventory')` | `undefined`. This cannot be used to check whether the crafter is empty |
+
+### 8.2 Stonecutter
+
+Buttons 1 to 12 were pressed 12 times per run, and the selection number sent by the client was read from packets. Each condition has 36 presses.
+
+| Order | Interval | Match | No signal | Another number |
+|---|---|---|---|---|
+| Only 6 | 0.32 s | 35 | 1 | 0 |
+| 6 and 7 alternating, pressed right after moving | 0.32 s | 33 | 3 | 0 |
+| 1 and 12 alternating, pressed right after moving | 0.32 s | 35 | 1 | 0 |
+| 1 and 12 alternating, pressed 0.15 s after moving | 0.33 s | 36 | 0 | 0 |
+| 1 and 12 alternating, pressed right after moving | 0.82 s | 36 | 0 | 0 |
+
+- Pressing the same number again sends a packet every time.
+- All 3 missing signals with 6 and 7 were the first press after opening the screen. Whether the input tool dropped the press or the screen did not take it could not be told apart.
+- None of the 180 presses sent the number of the previous button. The 0.3 second test in the block button page had 3 in 90, so this does not show that the rare wrong input never happens.
+
 ## 4. Inventory viewing and entity chest applications
 
 - **Inventory viewing** (another player's inventory in a chest window, 72 slots, 8 rows, scrolling): inventory 27 + hotbar 9 / armor 4 + off-hand 1 / ender chest 27. If the target is in the same world, it stays in sync in real time (synchronize every 1 second + right before a move; if the screen and the target differ, that move is canceled). For a target who is not online, lock and edit the saved state, and if it cannot be locked, open it read-only.
@@ -118,29 +324,13 @@ These behaviors were collected during server development. The notation is `{meas
 
 ### 5.1 Names and translation
 
-- **Translation key in an item name** `{measured}`: When a translation key was put in an item's custom name and description, the tooltip showed it literally. This was the same for `item.diamond.name`, `%item.diamond.name` and `%item.diamond.name%`, whether the key was the whole line or in the middle of text (1.26.50). If translation is needed, use a rawtext translation (`{ translate: ... }`).
-- **Legacy translation keys** `{record}`: Many blocks do not find their name through `tile.<modern ID>.name`. The names are under legacy keys (`oak_planks` is `tile.planks.oak.name`, `oak_sapling` is `tile.sapling.oak.name`). If sent as is, the key text or the identifier shows. You can build a table by converting the ID to title form ("Oak Planks") and pairing it with the English value in `bedrock-samples`' `en_US.lang`, and about 190 (Education Edition, test blocks, `element_*` and so on) have no match.
-- **Language fallback** `{record}`: On the client, `en_US.lang` is the fallback for every other language. Put the pack's block and item names in `en_US.lang` too.
 - **Going through translation removes `%`** `{measured}`: When a scoreboard line label went through translation, the `%` disappeared. Use `localize: false`.
+
+Custom names and lore showed translation keys literally in 1.26.50. Use a rawtext translation for localized text. [Legacy keys and language fallback](../server/custom-items-and-blocks.mdx#what-was-confirmed-about-client-display-server-development-notes)
 
 ### 5.2 Pictures of items and blocks
 
-- **Held pose** `{record}`: Sticks and bones are drawn in a tool-like grip in the third-person hand, but vanilla data has no `minecraft:hand_equipped`. It is hard-coded in client code. In the data, only `breeze_rod` and spears (`*_spear`) have this component set to true. Bamboo was also drawn slanted in the hand like a stick `{measured}` (2026-11-10). The blaze rod was also held at the same angle as a stick and an iron sword in third person `{measured}` (2026-12-07 Windows 1.26.65).
-- **Showing an item in front of a block** `{record}`: Item entities always spin and bob on the client, merge with nearby identical items, and get sucked into a hopper below. Use a custom entity that holds the item in its hand (`MobEquipment`, `enable_attachables`) instead.
-  - The bone structure is `root > body > rightarm > rightitem_pose > rightitem_handheld > rightitem` and `body > leftarm > leftitem`. The values that cancel the third-person hand pose are `rightitem_pose` pivot [-1, -6, -6], rotation [-75, -12, -16], and `leftitem` pivot [5.5, 1, -3], rotation [-20, 45, 0].
-  - An entity can look at the main hand item with `query.is_item_name_any('slot.weapon.mainhand', 0, ...)` and rotate only the held-pose items separately to correct them. The third-person item transform values are not in public material, and scale 0.65 fit for sticks.
-  - A client entity texture cannot be chosen per item (the render controller array and variant values would be needed for as many items as there are).
-  - Full cube blocks are drawn in 3D in the hand, so the angle differs. Cube blocks were fitted in the off hand and everything else in the main hand.
-  - A correction bone for held-pose items placed under the base pose bone (`rightitem_pose`) makes the animation rotation multiply separately instead of adding to the base rotation. Reversing the Java edition rotation difference ([0, -90, 55]) hid the stick flat downward and did not fit.
-  - Place the holder entity in front of the block face. At depth 0 from the face the held item hides inside the block. Values that fit were 0.05 for the main hand and 0.025 for the off hand, from the block centre toward the face. The entity yaw that faces the front is north 180, east -90, west 90, south 0.
-  - To tune the pose without resending the pack, the server packs three rotation values (5 degree steps, -180 to 180) into the entity's `variant` and scale (1 to 255%) and offset (-16 to 15 px) into `mark_variant`, and the animation decodes them (`query.variant > 0 ? ... : default`). Changes show at once. Molang numbers are 32-bit floats, so each packed value stays below 2^24 to stay exact.
-- **Break cracks and particles** `{record}`: The client draws break cracks and particles on the block geometry cube. If the cube is small or transparent they are not visible, and the particles take their color from texture pixels.
-- **Block item picture** `{record}`: A block item is drawn in the shape of the block in inventories and forms, and scaled up to fill the slot. To make it appear at 9/16 size, put it inside a transparent 16-pixel frame cube. In inventories the south face is visible, so put the front on the south. The item icon texture is not required.
-- **Block state order** `{record}`: The client matches block runtime IDs in block state order. If you merge the state into one number, the order cannot drift from the server.
-- **Entity model orientation** `{record}`: Entity models are drawn half a turn from the world (the model's front faces north). When converting world coordinates to model coordinates, flip only the sign of z and leave x as it is.
-- **Block texture animation** `{record}`: One entry in `textures/flipbook_textures.json` animates one tile of `terrain_texture.json`. The image is a vertical strip (width 16, height 16 x frame count) and takes `ticks_per_frame`, `frames` (an ordered array) and `blend_frames` (on by default). A custom block animates with no other component if the texture in `material_instances` is that tile. The two files are merged across packs. All blocks animate at the same tempo, and switching it on and off is done by changing the texture through block state permutations. In item icons it does not animate depending on the version (Source: the bedrock-wiki flipbook document).
-- **Interactive blocks** `{record}`: On top of a block the server sent as an interactive block (Dragonfly `Activatable`), the client does not predict placing the block it holds.
-- **Debug shape text direction** `{record}`: `Rotation` is [pitch, yaw, roll] in degrees, and yaw 0 reads from north. The reference differs from entity yaw (south 0, north 180), so using it as is flips north and south. A value in radians is effectively 0 degrees.
+For a block item facing the player in a slot, orient its front to the south. A transparent 16-pixel frame around a 9-pixel model keeps the visible size at 9/16. [Held poses, display entities and block state order](../server/custom-items-and-blocks.mdx#what-was-confirmed-about-client-display-server-development-notes)
 
 ### 5.3 Recipes and performance
 

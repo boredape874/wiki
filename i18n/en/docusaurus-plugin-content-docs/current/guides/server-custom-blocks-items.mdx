@@ -15,6 +15,8 @@ sources:
   - repo-guide
 ---
 
+import ShelfBlockExample from '@site/src/examples/ShelfBlock.mdx';
+
 A Dragonfly (Go) server has no behavior pack (BP) or Script API runner. Go types define blocks and items, and the server sends those definitions to the client as NBT at join. Block definitions go in the block entries (name and compound) of the StartGame packet, and item definitions in the ItemRegistry packet. Textures, models and names come from the resource pack the server sends. The server side has no rule IDs like JSON UI, so this guide points to topic page sections as evidence.
 
 ## When to use it
@@ -44,38 +46,7 @@ Server-side steps:
 
 The code for steps 3 and 4. `probeBlock` is the block type of step 1, and `hookConn` is a connection that wraps the `session.Conn` returned by the Dragonfly listener. `shelfArchName` is the identifier picked in step 2.
 
-```go
-type shelfNBTBlock struct {
-	probeBlock
-	data map[string]any
-}
-
-func (b shelfNBTBlock) EncodeNBT() map[string]any { return maps.Clone(b.data) }
-func (b shelfNBTBlock) DecodeNBT(data map[string]any) any {
-	b.data = data
-	return b
-}
-
-func patchShelf(e *protocol.BlockEntry) {
-	if e.Name != shelfArchName {
-		return
-	}
-	data, _ := e.Properties["vanilla_block_data"].(map[string]any)
-	if data == nil {
-		data = map[string]any{}
-		e.Properties["vanilla_block_data"] = data
-	}
-	data["block_archetype"] = map[string]any{"type": "shelf_block"}
-	delete(e.Properties, "properties")
-}
-
-func (c *hookConn) StartGameContext(ctx context.Context, data minecraft.GameData) error {
-	for i := range data.CustomBlocks {
-		patchShelf(&data.CustomBlocks[i])
-	}
-	return c.Conn.StartGameContext(ctx, data)
-}
-```
+<ShelfBlockExample />
 
 The part of the block entry to edit (definition NBT written as JSON; keep every other key as Dragonfly built it):
 

@@ -1,0 +1,27 @@
+```javascript
+import { world } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
+
+const USES_KEY = "wiki:compass_uses";
+
+world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
+  if (itemStack.typeId !== "minecraft:compass") return;
+
+  const uses = (source.getDynamicProperty(USES_KEY) ?? 0) + 1;
+  source.setDynamicProperty(USES_KEY, uses);
+
+  new ActionFormData()
+    .title("Compass counter")
+    .body(`You have used the compass ${uses} times.`)
+    .button("Close")
+    .button("Reset count")
+    .show(source)
+    .then((r) => {
+      if (r.canceled) return;
+      if (r.selection === 1) source.setDynamicProperty(USES_KEY, undefined);
+    })
+    .catch((e) => {
+      console.error(e, e.stack);
+    });
+});
+```

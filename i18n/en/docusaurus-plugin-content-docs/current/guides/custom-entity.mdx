@@ -10,6 +10,10 @@ sources:
   - repo-guide
 ---
 
+import SkinBehaviorExample from '@site/src/examples/SkinBehavior.mdx';
+import SkinClientExample from '@site/src/examples/SkinClient.mdx';
+import SkinControllerExample from '@site/src/examples/SkinController.mdx';
+
 A custom entity is two files joined by the same `identifier`. The behavior pack (BP) `entities/*.json` sets the behavior the server uses (health, collision, interaction, events, properties), and the resource pack (RP) `entity/*.json` (the client entity) sets the look. The client entity imports materials, textures, geometry and animations under **short names**, and a render controller picks those short names to draw. This page has no rule IDs (rule IDs exist only for JSON UI). Judge confidence by the mark at the end of each item.
 
 ## When to use it
@@ -84,83 +88,15 @@ RP/
 
 `BP/entities/skin_mob.json`: the identifier and properties go in `description`, always-on components in `components`, and events in `events`.
 
-```json
-{
-  "format_version": "1.26.40",
-  "minecraft:entity": {
-    "description": {
-      "identifier": "wiki:skin_mob",
-      "is_spawnable": true,
-      "is_summonable": true,
-      "properties": {
-        "wiki:skin": { "type": "int", "range": [0, 2], "default": 0, "client_sync": true }
-      }
-    },
-    "components": {
-      "minecraft:type_family": { "family": ["wiki_mob"] },
-      "minecraft:collision_box": { "width": 0.6, "height": 1.8 },
-      "minecraft:health": { "value": 20, "max": 20 },
-      "minecraft:interact": {
-        "interactions": [
-          {
-            "on_interact": {
-              "filters": { "test": "is_family", "subject": "other", "value": "player" },
-              "target": "self",
-              "event": "wiki:next_skin"
-            }
-          }
-        ]
-      }
-    },
-    "events": {
-      "wiki:next_skin": {
-        "set_property": { "wiki:skin": "math.mod(query.property('wiki:skin') + 1, 3)" }
-      }
-    }
-  }
-}
-```
+<SkinBehaviorExample />
 
 `RP/entity/skin_mob.entity.json`: imports assets under short names and calls the render controller.
 
-```json
-{
-  "format_version": "1.10.0",
-  "minecraft:client_entity": {
-    "description": {
-      "identifier": "wiki:skin_mob",
-      "materials": { "default": "entity_alphatest" },
-      "textures": {
-        "skin_0": "textures/entity/skin_mob_0",
-        "skin_1": "textures/entity/skin_mob_1",
-        "skin_2": "textures/entity/skin_mob_2"
-      },
-      "geometry": { "default": "geometry.skin_mob" },
-      "render_controllers": ["controller.render.skin_mob"]
-    }
-  }
-}
-```
+<SkinClientExample />
 
 `RP/render_controllers/skin_mob.render_controllers.json`:
 
-```json
-{
-  "format_version": "1.10.0",
-  "render_controllers": {
-    "controller.render.skin_mob": {
-      "arrays": {
-        "textures": {
-          "Array.skins": ["Texture.skin_0", "Texture.skin_1", "Texture.skin_2"]
-        }
-      },
-      "geometry": "Geometry.default",
-      "materials": [ { "*": "Material.default" } ],
-      "textures": [ "Array.skins[query.property('wiki:skin')]" ]
-    }
-  }
-}
-```
+<SkinControllerExample />
 
 `RP/models/entity/skin_mob.geo.json`: one bone, one cube.
 

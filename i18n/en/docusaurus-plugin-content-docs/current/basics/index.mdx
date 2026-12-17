@@ -13,6 +13,13 @@ This section collects the basics that every area of Bedrock add-on work runs int
 
 The baseline date is 2026-11-17, and the 26.70 release changelog (2026-12-08) was added on 2026-12-09. The game is covered up to the 26.60 stable release (2026-10-28), the 26.61 ~ 26.65 hotfixes, and the 26.70 Preview and release. Most measurements are from Windows 1.26.65. The evidence is community records from 2025-10-22 ~ 2026-12-16 (Source: private research), Bedrock Wiki (Source: bedrock-wiki) and Microsoft Learn (Source: ms-learn).
 
+## Implementation choices and evidence
+
+| Task | Decision and limits | Implementation and results |
+| --- | --- | --- |
+| Load failure | Check manifest modules and dependencies against the packs and subpacks selected by the world. A different active path can supply a different resource. | [Making, delivering and debugging packs](../guides/pack-delivery-debugging.mdx) · [Subpacks, pack settings, capabilities](./subpacks-and-capabilities.mdx) · [Tracing scripts and resource packs together](../design/pack-runtime-traces.mdx) |
+| Duplicate keys | Across packs, `item_texture.json` and `terrain_texture.json` merged by key. The upper pack won collisions. Within one pack, check ordering for each definition type. | [Diagnosing load failures: reload, cache, Content Log](./loading-and-debugging.mdx) · [1.26.65 §5](../design/addon-technique-ideas.mdx#5-pack-setup) |
+
 ## Page map
 
 | Page | Contents |

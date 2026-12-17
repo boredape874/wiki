@@ -10,6 +10,8 @@ sources:
   - repo-damage-indicator
 ---
 
+import OreFeatureRuleExample from '@site/src/examples/OreFeatureRule.mdx';
+
 Add-on worldgen splits into two systems. A feature decides "what to place and how", a feature rule decides "where and how often", and the pair runs per chunk. Jigsaw is a system separate from features: it joins structure file pieces into large structures and generates before features. Every file goes in the behavior pack (BP). The terrain shape itself cannot be changed by an add-on.
 
 ## When to use it
@@ -88,28 +90,7 @@ my_worldgen_bp/
 
 `feature_rules/my_ore_feature_rule.json`: the file name equals the name part of the identifier (MCPE-242144).
 
-```json
-{
-  "format_version": "1.13.0",
-  "minecraft:feature_rules": {
-    "description": {
-      "identifier": "wiki:my_ore_feature_rule",
-      "places_feature": "wiki:my_ore_feature"
-    },
-    "conditions": {
-      "placement_pass": "underground_pass",
-      "minecraft:biome_filter": [ { "test": "has_biome_tag", "operator": "==", "value": "overworld" } ]
-    },
-    "distribution": {
-      "iterations": 8,
-      "coordinate_eval_order": "zyx",
-      "x": { "distribution": "uniform", "extent": [ 0, 16 ] },
-      "y": { "distribution": "uniform", "extent": [ -32, 64 ] },
-      "z": { "distribution": "uniform", "extent": [ 0, 16 ] }
-    }
-  }
-}
-```
+<OreFeatureRuleExample />
 
 `structures/wiki/hut.mcstructure`: build the hut in game and export it with a structure block on Windows. Its identifier becomes `wiki:hut`. Fill the empty cells with structure void instead of air (`/give @s structure_void`, `/fill ~~~ ~~~ structure_void replace air`) before saving, so the terrain shows through and trees do not overwrite it.
 

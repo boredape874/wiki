@@ -93,6 +93,10 @@ TXT-26~TXT-29는 네이티브 클라이언트(Windows 1.26.65.1, 일부는 Andro
 
 중국어와 한글이 섞인 한 줄(`Ag1 中文测试 한글`)을 `font_type`별로 그리면 `font_type`이 없거나 `default`, `rune`, `MinecraftTen`이면 줄 전체가 unicode 글꼴로 바뀌고, `smooth`는 줄 전체를 자기 글꼴로 유지하며, `unicode`는 그대로 unicode다. 영문만 있는 줄은 모두 자기 글꼴이다. 중국어가 들어가도 무조건 unicode 글꼴로 바뀌는 것은 아니다. 글꼴에 그 글자가 있는지로 갈린다는 TXT-03과 맞는다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
 
+### 색 코드의 적용 범위
+
+Windows 1.26.65.1에서 `_global_variables.json`의 `$c_color_format`, `$a_color_format`을 바꾸면 HUD 라벨뿐 아니라 채팅, `/title`, 월드 이름표의 `§c`, `§a`도 바뀌었다. 한 라벨의 색만 바꾸려면 해당 컨트롤에서 지정한다. 표지판과 아이템 이름은 시험하지 않았다. `{실측}` [시험 조건](../design/addon-technique-ideas.mdx#13-json-ui-추가)
+
 ## 글자 폭과 줄 배치
 
 - **[TXT-32]** 기본 글꼴(`normal`)의 ASCII 글자 진행 폭: `! ' , . : ; i |` 2, `` ` ``와 `l` 3, 공백과 `" ( ) * I [ ] t { }` 4, `< > f k` 5, `@ ~` 7, 나머지 출력 가능한 ASCII 6. label의 측정 폭은 진행 폭의 합 그대로다(`AAAA` 24, `iiii` 8, `WWWW` 24). 굵게(TXT-29의 `l` 형식 코드)는 유니코드 글자를 포함해 글자마다 1을 더한다(굵게 `AAAA` 28). 진행 폭에는 글자 뒤 1 px 사이 칸이 들어 있다. `{실측, 코드(바이너리)}` ([출처](../reference/source-abbreviations.mdx): 2026-12-11 Windows 1.26.70.3 실측 r2, jui70-txtuni, NB-525, NB-529 (Windows 1.26.70.3))
@@ -116,6 +120,10 @@ TXT-26~TXT-29는 네이티브 클라이언트(Windows 1.26.65.1, 일부는 Andro
 - **[TXT-15]** 바닐라 `common.hover_text`에 `property_bag`의 `#hover_text`로 넣은 문자열은 현지화되지 않는다. lang 키를 넣으면 키 문자열이 그대로 보였다(같은 키를 쓴 일반 라벨은 번역됨). 번역이 필요하면 툴팁 라벨을 직접 만든다. `{실측, 코드(바이너리)}` ([출처](../reference/source-abbreviations.mdx): 2026-12-07 Windows 1.26.65, NB-937 (Windows 1.26.70.3))
 - **[TXT-17]** 현지화 라벨의 텍스트에 `%`가 있으면 글 전체를 키로 찾지 않고 `%토큰`(영문·숫자·`-`·`.`·`_`)마다 따로 번역한다. 없는 토큰은 `%`를 뺀 토큰 글자만 남는다(`%abc`는 `abc`). 그래서 `"50%"` 같은 글자의 `%`는 사라지고, `%%`는 `%` 하나가 된다. `%`를 보여야 하면 `localize: false`. `{코드(바이너리), 실측}` ([출처](../reference/source-abbreviations.mdx): NB-547 (Windows 1.26.70.3), 실측: jui70-exp txt17 (2026-12-11), jui70-kb3 kb3-3 (Windows 1.26.70.3, 2026-12-12))
 - **[TXT-23]** 스코어보드 줄 라벨이 번역을 거치면 `%`가 사라졌다(TXT-17을 게임에서 확인). `localize: false`. `{실측, 코드(바이너리)}` ([출처](../reference/source-abbreviations.mdx): DF, NB-547 (Windows 1.26.70.3))
+
+### 언어 키 충돌과 포맷 인자
+
+Windows 1.26.65에서 팩끼리는 `.lang` 키별로 병합되고 겹치는 키는 위 팩이 이겼다. 같은 파일 안에서는 마지막 줄이 남았다. `%2$s`와 `%1$s`는 순서를 바꾸거나 같은 인자를 반복할 수 있었다. 인자가 부족하면 `%s`가 남고 초과분은 버렸다. `%.1f`와 `%%`는 그대로 표시됐으므로 소수점 자릿수는 전송 전에 정한다. `{실측}` [시험 조건](../design/addon-technique-ideas.mdx#10-팩-파일-형식)
 
 ## 근거 표기와 출처 약어
 

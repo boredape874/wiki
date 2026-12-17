@@ -2,8 +2,10 @@
 title: Reskinning server forms
 description: How to redraw one server-sent action form as many screens with a resource pack. Title markers, wrapping-style factory replacement, fixed-width records, and measurements and rules for layout, performance and factory gates
 sidebar_position: 4
-sources: [private-research, chest-ui, repo-chest-ui, bedrock-samples, bedrock-wiki, npm-bedrock-core-ui, shawtymarco-mcbe-ui]
+sources: [private-research, chest-ui, repo-chest-ui, bedrock-samples, bedrock-wiki, npm-bedrock-core-ui, shawtymarco-mcbe-ui, repo-guide, dont-stop-serverform]
 ---
+
+import FormRouterExample from '@site/src/examples/FormRouter.mdx';
 
 The text and buttons of a server form are decided by the server, but the shape is decided by the client's `server_form.json`. If the server sends a resource pack along and edits this file, the same form data can draw completely different screens (chest, table, advancement tree, shop). This page organizes the method in the order of concept, structure example, rules and measurements. The vanilla form structure is in section 8 of [Server form API and form types](./modal-forms.mdx).
 
@@ -89,6 +91,12 @@ Make markers long and unique so they do not collide with other packs and servers
 
 For a single small menu, comparing the whole human-readable title instead of a prefix marker is another option. Put a vanilla-compatible fallback panel (`#visible`: `(not (#title_text = 'Title'))`) and the custom panel (`(#title_text = 'Title')`) side by side in place of `long_form`; if routing goes wrong, no marker text shows in the title and the vanilla look remains. On repeated buttons add `collection_details` alongside the `form_buttons` collection binding so the inner label and the transparent click area get the same button index. PMMP action forms (including wrappers such as `MenuForm`) are also drawn through this `server_form.long_form` path, so a separate `ui/form.json` or `namespace: "form"` file is never used (Source: shawtymarco-mcbe-ui). `{docs}`
 
+### Shared form entry point
+
+The grid example inserts its router into `main_screen_content`. Replace that router when reusing the file for another form.
+
+<FormRouterExample />
+
 ## 3. One form, many screens: layout gates `{measured}`
 
 One server pack has 13 layouts under `long_form` in `server_form.json`, and only one shows by the title marker (Source: private research).
@@ -129,6 +137,98 @@ This is a method where a `stack_panel` holds layout candidate values in `propert
 - **Buttons in the grid that are not slots**: A wrapping grid lets hidden buttons take up slots too. Counting the tab, back and page buttons in the slot count created one more empty row and the screen scrolled a few pixels. It was solved by sending only the slot button count. Put marker buttons **after** the slots (if placed before, the slots start shifted to the right).
 - **Lengths computed by expression**: When factory and grid lengths were made with expressions of `#form_button_contents` and `#form_button_length` (`* 1`, `* (marker match)`), the factory did not build buttons and the grid became the expression itself. A re-measurement in another structure on Windows 1.26.65.1 found that expression lengths such as `(#form_button_length - 1)` worked, and that an empty factory came from the length binding condition (`visible`) (COL-36, [measurement record](../design/json-ui-claims.mdx#6-additional-items)).
 
+## Implementing a two-column form list
+
+This example selects the window by title and reads the corresponding button data in each cell. [Trial record](../design/json-ui-performance/grid-button-list.mdx#5-example-add-on)
+
+### Screen structure
+
+| Level | Control | What it does |
+| --- | --- | --- |
+| 1 | `main_screen_content` of `server_form.json` | Inserts the router next to `server_form_factory` with `modifications`. Hides vanilla `long_form` when the title starts with `§b§w` |
+| 2 | Router `screen_router` (`collection_panel`) | Looks up `#§b§wjp:J` in `property_bag` with the first 10 bytes of the title and puts the result in `#collection_length`. It builds one window for this title and none otherwise (HOST-06, COL-22, COL-23) |
+| 3 | Window `list_window` | Background, title line, close button (`jup.close_button`) and scroll area. The scroll area stays inside the window. Kept outside the window at all times, it took touches from other forms (LAY-57) |
+| 4 | Scroll area `common.scrolling_panel` | Takes the panel around the grid through `$scrolling_content` |
+| 5 | Grid `list_grid` | `collection_name: "form_buttons"`, builds cells from `grid_item_template`. The cell count comes from putting `#form_button_length` into `#maximum_grid_items` |
+| 6 | Cell `list_cell` (`common.button`) | Gets its own button index through `collection_details`. Pressing it sends `button.form_button_click` with that index |
+| 7 | Cell face `list_face` | The default, hover and pressed states share one definition and differ only in the background color (`$bg_color`) |
+
+Inside a window built by a gate factory, action form button data reached only the cells of grid + `collection_name`. Fixed `collection_index` cells and inner factories stayed empty (COL-40). So the list is built as a grid. In a window built by a router at the top of the screen, fixed cells and stack factories filled too once their bindings were `always` (COL-47).
+
+- **One grid per slot** `{docs}`: To place only button i in a chosen slot, put a grid with `grid_dimensions` `[1, i+1]`, `(i+1)` times the slot height and an offset of `i` rows up inside a `clips_children` panel so the rows above are cut off. An invisible colour-code marker in front of the button text keeps the slot from showing the wrong button. The repository also independently reports the result above that collection bindings inside a gate reach only grid cells (COL-40). Summary in [Camera and input](../server/camera-and-input.mdx) (source: dont-stop-serverform).
+
+### Cell bindings
+
+```json title="rp/ui/jup.json (excerpt)"
+"name": {
+  "type": "label", "layer": 3, "size": [ 76, 10 ], "offset": [ 22, 3 ],
+  "anchor_from": "top_left", "anchor_to": "top_left",
+  "color": [ 1, 1, 1 ], "localize": false, "text": "#text",
+  "bindings": [
+    { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
+    { "binding_type": "view", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
+  ]
+},
+
+"list_cell@common.button": {
+  "size": [ 100, 30 ],
+  "$focus_enabled": false,
+  "$pressed_button_name": "button.form_button_click",
+  "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
+  "controls": [
+    { "default@jup.list_face": {} },
+    { "hover@jup.list_face": { "$bg_color": [ 0.184, 0.184, 0.184 ] } },
+    { "pressed@jup.list_face": { "$bg_color": [ 0.427, 0.427, 0.431 ] } }
+  ]
+},
+
+"list_grid": {
+  "type": "grid",
+  "size": [ 200, "100%c" ],
+  "grid_rescaling_type": "horizontal",
+  "grid_item_template": "jup.list_cell",
+  "collection_name": "form_buttons",
+  "bindings": [
+    { "binding_name": "#form_button_length", "binding_name_override": "#maximum_grid_items", "binding_condition": "always" }
+  ]
+}
+```
+
+| Binding | Condition | Reason |
+| --- | --- | --- |
+| Grid length `#maximum_grid_items` | `always` | Inside a router window, cell bindings and factory length bindings with the default condition were empty at first (COL-47, COL-48). A grid length with the default condition was not measured |
+| Cell `collection_details` | `always` | Same reason. A cell that loses its button index sends a different index when pressed |
+| Icon `#form_button_texture` | None | One collection binding puts it straight into `#texture` |
+| Name, description, progress bar | None | A collection binding takes `#form_button_text` first, and the view binding after it cuts that value. Up to v1.3.1 both had `always`. How to drop it and the comparison are in [Filling the first frame without always](../design/json-ui-performance/collection-view-order.mdx) |
+
+- Labels are on `layer: 3` and the icon on `layer: 2`, above the background. On the same layer as the background, text in a scroll area looked empty until something touched it (LAY-55).
+- `$focus_enabled: false` keeps cells from taking gamepad or keyboard focus.
+
+### Splitting the button text
+
+A server form button sends only one text and one icon. The script pads the parts to fixed widths and joins them, and the cell cuts them apart.
+
+| Part | What the script makes | Cell expression |
+| --- | --- | --- |
+| Name | Padded to 12 characters (`Item 7      `) | `('%.12s' * #form_button_text)` |
+| Description | Padded to 20 characters | `(('%.32s' * #form_button_text) - ('%.12s' * #form_button_text))` |
+| Progress value | A number text from 0 to 100 | `(#form_button_text - ('%.32s' * #form_button_text))` into `#done`, then `((100 - #done) * .01)` into `#clip_ratio` |
+
+- `'%.Ns' * #text` cuts the first N bytes, and string `-` string removes that part.
+- The progress value takes two bindings. The first puts the number text in `#done`, where it is read again as an integer (EXP-15). The second multiplies by `.01`, a real number that starts with a dot, to get the ratio to clip away. `/ 100` is integer division and gives only 0 or 1 (EXP-18, EXP-27). Dividing a string by a number directly froze the Windows 1.26.65 client (EXP-49).
+- Written as one expression, `(1 - (((#form_button_text - ('%.32s' * #form_button_text)) - 0) * .01))` filled the bar the wrong way around. With a second bar in the same cells that used the expression without `1 -`, both bars had the same length in every cell (measured, Windows 1.26.70.3, 2026-12-13). A `))` right after a value closes only one group (EXP-29), so the leading `1 -` seems to be dropped (*inference*).
+- The bar has `clip_pixelperfect: false` next to `clip_direction: "left"`. Without it, every bar was filled by only about 1 GUI pixel whatever the value (measured, same day).
+
+### Positioning individual buttons using overlapping grid cells
+
+A layout technique from the public repository dont-stop-please-serverform- (notes on reducing server form lag). Measurements of creation gates and `clips_children` are in [JSON UI performance](../design/json-ui-performance/index.mdx), and building a button list with a grid is in [Grid button list](../design/json-ui-performance/grid-button-list.mdx). (source: dont-stop-serverform)
+
+- **Why a grid** `{docs}`: Inside a gate panel, collection bindings such as button text, texture and `#visible` reportedly arrive only in grid cells and stay empty in stack panel or factory cells. This matches the wiki's measurement (COL-40).
+- **A grid collapsed to one point**: With the `form_buttons` grid cell size at `[0, 0]`, every button overlaps at one point. If the cell template shows itself only when the button text is its own button, anchoring one grid wherever you want places that specific button there, with no stack panel plus factory cost.
+- **Only button i in one slot**: The server form grid always fills from button 0. To place button i alone, set `grid_dimensions` to `[1, i+1]`, the size to `(i+1)` times the slot height (`400%` for button 3), the offset up by `i` rows (`-300%`), and turn on `clips_children` on the slot panel to cut off rows 0 to i-1 above. The clipped rows are still created, so higher numbers mean more cells, and it is better to keep the number of slots per screen small. The write-up suggests generating the JSON with a script when there are many slots.
+- **Markers to guard a slot**: The server prefixes the button text with an invisible combination of colour codes as a marker, and the slot panel shows itself only when removing its marker from `#form_button_text` changes the text (`(not ((#text - $prefix) = #text))`). Even when a button is left out and the order shifts, the wrong button is not drawn in that slot.
+- **Other items in the same write-up**: `visible` keeps rendering while hidden, and server form data arrives only through bindings, so `ignored` and `requires` cannot stop creation. Children are therefore removed with a factory gate that sets `#collection_length` to 0. `clip_children` in the repository README is a typo for the real property name `clips_children`.
+
 ## 5. Fixed indexes and performance `{measured}`
 
 - **A factory per row is slow**: When a grid + detail screen (48-slot grid + ingredient and reward rows) was built with stacks that walk all the buttons for every row, opening took 4~5 seconds. Switching to a fixed layout where each slot reads only one button through `collection_index` brought it to about 1 second.
@@ -136,6 +236,177 @@ This is a method where a `stack_panel` holds layout candidate values in `propert
 - **Buttons that cannot be pressed**: Server form buttons can be turned off. On Windows 1.26.65.1, a `common.button` in an action form custom screen was given `locked_control: "locked"` and a view binding to `#enabled`, with one button set to false. That button drew its locked control and pressing it twice did nothing. Pressing the enabled button closed the form with selection 1 ([measurement log](../design/json-ui-claims.mdx#6-additional-items)). Setting `$pressed_button_name` to a name the engine does not know (`button.noop`) also kept a press from answering the form, and in that case the hover tooltip still showed. Put only one button per slot. Putting both a pressable and a non-pressable button doubled the controls, and opening the screen took a few seconds.
 - **The `%` operator**: The item icon expression `(#t - (#t % 65536))` was in for a long time, and the icon was drawn with no `Invalid expression` in the content log. A user reported that the form became noticeably faster after changing to `(#t - 0)` (not measured).
 - BedrockAdvancements creates hundreds of controls per node, and "sending the nodes of every tab took a few seconds to open". So it sends only the nodes of the selected tab, and when a tab is pressed it submits the form and then reopens on that tab (Source: private research).
+
+## Tabs and detail selection in a single form
+
+The research example uses one action form for tabs, list and details. The order below belongs to that example. [Trial record](../design/server-form-research-screen.mdx#6-button-count-test)
+
+### Button order
+
+The server sends every value the screen needs as individual form buttons. The button count is fixed at 2022 no matter how many items there are.
+
+| Number | Contents |
+| --- | --- |
+| 0~47 | The 48 items of the first tab's current page (text `§r`, icon texture) |
+| 48~95 | The 48 items of the second tab's current page |
+| 96, 97 | The two tabs (count in the text, icon) |
+| 98, 99 | The previous and next page arrows of the first tab |
+| 100, 101 | The previous and next page arrows of the second tab |
+| 102 + 20k ~ 121 + 20k | The 20 detail cells of item cell k (0~95): name (icon), state, description, 8 materials, 8 rewards, proceed button |
+
+- The number of material kinds, description length and number of rewards differ per research, so the detail cells are fixed at the maximum. For unused material and reward cells, the invisible formatting code `§0§e§r` is sent as the text, and a cell hides itself if it contains that marker. The containment check compares the subtraction result with the original (EXP-07): `((#form_button_text - '§0§e§r') = #form_button_text)`.
+- Send material counts so that they start with a character, like `§f16`. A string containing only digits is converted to a number in expressions (EXP-15).
+- Do not put `*` or `@` in marker strings. Even a `*` inside quotes breaks the expression (EXP-36).
+- The server tells actions apart by the chosen button number. 98~101 are page moves, and `102 + 20k + 19` is the proceed action of item k.
+
+```js title="Server script (summary)"
+form.show(player).then((res) => {
+  if (res.canceled || res.selection === undefined) return;
+  const s = res.selection;
+  if (s >= 98 && s <= 101) movePage(s);
+  else if (s >= 102 && (s - 102) % 20 === 19) startResearch(itemAt(Math.floor((s - 102) / 20)));
+  reopen(player);
+});
+```
+
+The tabs are form buttons (96, 97) but are drawn as radio toggles, not pressable buttons, so they do not go to the server (section 3). The last character of the title (`a`, `b`) is the tab to open first. `toggle_group_default_selected` is a static value, so each tab gets its own layout and the router chooses by title.
+
+### Comparing tab switching methods
+
+Tab switching was built four ways and compared. In all of them the cells, tabs and details were drawn correctly as soon as the form opened (with all collection bindings `always`).
+
+| Method | Setup | Does the form close |
+| --- | --- | --- |
+| A | Tabs are form buttons. When pressed, the server resends the form with another tab | Closes |
+| B | Tabs are radio toggles, and the tab content is inside the toggle's `checked` state control (INP-13) | Does not close |
+| C | Tabs are radio toggles, both tab contents are created, and the `#toggle_state` read with `source_control_name` is attached to `#visible` | Does not close |
+| D | Same as C, but only the first opened tab is created in advance and the other tab is created by a factory when that tab is first pressed | Does not close |
+
+- In D, if even the first opened tab was made with a factory whose length is decided by `#toggle_state`, that tab was empty on first open. Create the first tab in advance.
+- Open time and tab switching time were not measured. The only differences among the four methods are "does the form close" and "is the hidden tab created in advance".
+
+The tab toggles are defined as a raw `toggle` instead of the vanilla template. All 8 state controls are filled in (INP-10), and `toggle_on_button` and `button_mappings` are given (INP-11).
+
+```json title="frs.tab_toggle (excerpt)"
+{
+  "type": "toggle",
+  "size": [96, 22],
+  "toggle_name": "frs_tabs",
+  "radio_toggle_group": true,
+  "toggle_group_forced_index": "$tab_index",
+  "toggle_group_default_selected": "$tab",
+  "toggle_on_button": "toggle.toggle_on",
+  "toggle_off_button": "toggle.toggle_off",
+  "button_mappings": [
+    { "from_button_id": "button.menu_select", "to_button_id": "button.menu_select", "mapping_type": "pressed" },
+    { "from_button_id": "button.menu_ok", "to_button_id": "button.menu_ok", "mapping_type": "focused" }
+  ],
+  "checked_control": "on", "checked_hover_control": "on",
+  "checked_locked_control": "on", "checked_locked_hover_control": "on",
+  "unchecked_control": "off", "unchecked_hover_control": "off_hover",
+  "unchecked_locked_control": "off", "unchecked_locked_hover_control": "off",
+  "controls": [ { "on@frs.tab_face_on": {} }, { "off@frs.tab_face": {} }, { "off_hover@frs.tab_face_hover": {} } ]
+}
+```
+
+The two tab toggles are placed as direct children of a horizontal `stack_panel` that has `collection_name: "form_buttons"` and are given `collection_index` 96 and 97. That is how the tab text and icon are read from the buttons (COL-38).
+
+### Item selection on the client too
+
+The 96 item cells are also radio toggles (group `frs_items`, `toggle_group_default_selected: -1` so that nothing is chosen at first). The `on` state control of a cell toggle holds both the selection border and that item's detail panel. The selection border is part of the chosen cell back (`frsl.slot_chosen`). The detail panel is moved from the cell position to the right panel position by computing `offset`, and is drawn above the other cells with a high `layer`. When nothing is chosen, the right panel has only the text "Choose a research."
+
+```json title="frs.item_chosen (the on state of a cell toggle)"
+{
+  "type": "panel",
+  "size": ["100%", "100%"],
+  "controls": [
+    { "face@frs.item_face": { "$slot_bg": "frsl.slot_chosen" } },
+    { "detail@$detail_def": { "layer": 20, "anchor_from": "top_left", "anchor_to": "top_left",
+                              "offset": "$detail_offset" } }
+  ]
+}
+```
+
+#### 4.1 Cell layout: row stacks
+
+For a cell to read its own button, it must be a direct child of a `stack_panel` that has `collection_name` (COL-38). So each tab has 6 horizontal stack rows inside a vertical stack, and each row has 8 cell toggles (COL-50).
+
+```json title="Cell grid of tab 0 (first row only)"
+{
+  "grid0": {
+    "type": "stack_panel", "orientation": "vertical", "size": [144, 108],
+    "bindings": [
+      { "binding_type": "view", "binding_condition": "always",
+        "source_control_name": "frs_t0", "source_property_name": "#toggle_state",
+        "target_property_name": "#visible" }
+    ],
+    "controls": [
+      { "r0": {
+          "type": "stack_panel", "orientation": "horizontal", "size": [144, 18],
+          "collection_name": "form_buttons",
+          "controls": [
+            { "i0@frs.item_toggle": { "collection_index": 0, "$k": 0,
+                "$detail_offset": [152, -4], "$detail_def": "frsi.detail_0" } },
+            { "i1@frs.item_toggle": { "collection_index": 1, "$k": 1,
+                "$detail_offset": [134, -4], "$detail_def": "frsi.detail_1" } }
+          ] } }
+    ]
+  }
+}
+```
+
+What got stuck before finding this layout:
+
+| Attempt | Result | Rule |
+| --- | --- | --- |
+| Make the cell parent a `panel` and place cells with `offset` | Even with a different index per cell, all showed the icon of button 0 | COL-38, COL-50 |
+| On top of that, a `collection_details` binding on the cells and `toggle_grid_collection_name` | Still button 0 | COL-50 |
+| Put 48 cells in one horizontal stack and fold per row with `offset` | The icons were right but they ran in one line out of the window | LAY-56 |
+| 6 horizontal stack rows inside a vertical stack | Works. Only one cell is selected even across different rows | INP-35 |
+
+#### 4.2 Create the details in advance, or when chosen
+
+| Method | Setup | Result |
+| --- | --- | --- |
+| E | Create the details of all 96 cells at the start | Works |
+| F | Wrap the details in a factory and create them when that cell is first chosen | Works |
+
+The factory in F sets the length with `#form_button_length > 0` and the binding condition to `visible`. The `on` state control is visible only when the cell is selected, so the length becomes 1 for the first time then and the details are created (BND-32).
+
+```json title="frs.lazy_detail"
+{
+  "type": "stack_panel",
+  "size": [158, 136],
+  "bindings": [
+    { "binding_name": "#form_button_length", "binding_condition": "visible" },
+    { "binding_type": "view", "binding_condition": "visible",
+      "source_property_name": "((#form_button_length > 0) * 1)",
+      "target_property_name": "#collection_length" }
+  ]
+}
+```
+
+It is used by attaching `factory: { "name": "frs_lazy_<k>", "control_name": "frsi.detail_<k>" }` to each item. The difference in open time between the two methods was not measured.
+
+#### 4.3 Detail panel
+
+The details read 20 fixed cells with `collection_index`. The description length differs, so it goes in a small scroll area inside the details, and the proceed button is fixed at the bottom of the panel. Text labels draw the button text as is without an expression (`text: "#form_button_text"`), and a label must be placed in a reference definition that receives `collection_index` (`name@frs.text_item`). An index given directly to a label is ignored (COL-02).
+
+The proceed button is a button that has `$pressed_button_name: "button.form_button_click"` and a `collection_details` binding (`always`) like a vanilla button. When pressed, that cell's button number goes to the server.
+
+### Pitfalls
+
+| Symptom | Cause | Fix | Rule |
+| --- | --- | --- | --- |
+| On first open, cell icons and text are empty and fill in after switching the tab once | The collection bindings of the cells in the window the router created have the default condition | Make the collection, `collection_details` and body bindings all `always` | COL-47 |
+| Text in a scroll list is empty until something touches it | The label is on the same layer as the background image | Icon `layer: 2`, label `layer: 3` | LAY-55 |
+| The buttons and the close button of menu forms cannot be pressed and only scroll | A whole-screen scroll area is always present in every form | Create the scroll area only in that form | LAY-57 |
+| The first opened tab was empty | That tab was made with a `#toggle_state` length factory | Create the first tab in advance | Section 3 D |
+| The research name and description were empty | A `'*'` inside an expression, a string converted to a number, a `collection_index` given directly to a label | A plain label, a character marker, an index in a reference definition | EXP-36, EXP-15, COL-02 |
+| All page number cells disappeared | Page numbers were sent as digits only (`"1"`), which broke the hiding expression that subtracts the empty marker | Start page numbers with a format code too, like `§r1` (`§f` makes white text that cannot be read on the light general button) | EXP-15 |
+| On first open the current page number had no selection mark, the look differed before and after a press, and a hidden empty number appeared after a press | A `#visible` binding on each state face of the toggle (`on`, `off`, the hover face) fought with the toggle turning its state faces on and off | Put the hiding binding on a slot panel around the toggle, and keep bindings off the state faces | Section 8 |
+| All item cells show the same icon | The cell parent is a `panel` | Row stacks | COL-38, COL-50 |
+| The research screen layout was drawn in other forms too | The title gate used an `or` expression or `always` | The router uses a `property_bag` dictionary lookup, and the top gate of the screen uses the default condition | COL-39 |
 
 ## 6. Layout `{measured}`
 

@@ -2,8 +2,11 @@
 title: HUD and title channels
 description: How to draw custom elements on the HUD using titles, subtitles, the action bar and scoreboards as data channels. Script API (ScreenDisplay), adding HUD elements, keyword-preserving components, toasts, a looked-at block info panel, sidebar HUD, touch pocket layout
 sidebar_position: 7
-sources: [ms-learn, bedrock-wiki, private-research]
+sources: [ms-learn, bedrock-wiki, private-research, repo-guide, waila-r4isen1920, bedrock-samples, repo-jsonui-tester, race-minimap]
 ---
+
+import HudManifestExample from '@site/src/examples/HudManifest.mdx';
+import HudTitleExample from '@site/src/examples/HudTitle.mdx';
 
 The HUD is the screen visible most of the time during play. Unlike server forms, the player does not respond, and the server only streams text to the screen. So to draw custom elements on the HUD (toasts, a looked-at block info panel, status lines), the server loads data into the existing text channels, **title, subtitle, action bar and scoreboard**, and the resource pack's `hud_screen.json` reads that text and turns it into pictures. This page covers the channels, how to add elements, the format for loading data, and real cases.
 
@@ -55,6 +58,65 @@ d.setHudVisibility(HudVisibility.Hide, [HudElement.PaperDoll, HudElement.Armor])
 ```
 
 Hiding HUD elements (`SetHud`) hides only the vanilla HUD. **Elements a resource pack added to the HUD remain** `{record}` (Source: private research).
+
+## Implementing a HUD send queue
+
+Values can change while waiting to send. The queue comparison replays a fixed input trace. [Trial record](../design/json-ui-performance/hud-queue.mdx#results-over-400-ticks)
+
+```js
+function createSender() {
+  const keys = ["hp", "mp", "armor", "food", "xp"]
+  const pending = new Map()
+  let next = 0
+  return {
+    update(key, payload) {
+      if (keys.includes(key)) pending.set(key, payload)
+    },
+    sendOne(display) {
+      for (let n = 0; n < keys.length; n++) {
+        const key = keys[next]
+        next = (next + 1) % keys.length
+        if (!pending.has(key)) continue
+        display.setTitle(pending.get(key))
+        pending.delete(key)
+        return
+      }
+    }
+  }
+}
+```
+
+Create one sender per player and discard on leave. Give `update` a string including the marker expected by the [receiver latch](../guides/hud-server-data.mdx). Skip `sendOne` on alert ticks. Resend full state after reconnect or HUD recreation. Adapt title durations and error handling to the pack.
+
+**Use replacement only for replaceable state.** Preserve damage events, rewards and confirmation requests separately when counts and order matter. If a low-health warning must survive a rapid heal, emit a separate warning event.
+
+```sh
+node --test scripts/hud-queue.test.mjs
+```
+
+In game, also test a single frequently changing channel. Record send tick, interval until the next send on that channel and the frame the receiver label actually changes. Separate this from [button list](../design/json-ui-performance/shared-grid.mdx) creation cost.
+
+## Staggering reads by player
+
+Schedule reads and sends separately and measure their combined delay. [Trial record](../design/json-ui-performance/hud-sampling.mdx#reproduce-the-comparison)
+
+`{inferred}` Rotating cuts the synchronized peak by 80% at the same total work. Phased saves more on sparse workloads. Instant can perform 150,500 reads for hot data. Reserve immediate handling for urgent changes with reliable signals. A lost signal just after a refresh can leave data stale for 99 ticks. Poll critical fields within their latency budget and recheck authoritative values on actions.
+
+Assign players to balanced stable slots. Use per-group sets of dirty fields in production to avoid scanning all pending entries each tick. Refresh on join or UI reopen and release state on leave. Use this only for replaceable snapshots. Keep ordered transaction events separate. Measure change-to-display latency including queue wait, not just the sampling delay. See `native-notes/catalog-lab-checks.md`.
+
+## Two rows and tick spacing
+
+Windows 1.26.71.1, three runs per condition. Only the last title in a tick appeared. Sending both rows together kept all 12 updates consistent. [Trial record](../design/boundary-condition-measurements.mdx#2-hud-title-signals)
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| Two titles in one tick | values for row A and row B sent one after the other in the same tick, 12 times | the first title was never drawn (0/12). In the reverse order, too, only the later title appeared | HUD |
+| Two titles 1 tick apart | as above, 1 tick apart | a screen with rows from different generations was visible for 1 to 91ms | HUD |
+| Two titles 4 ticks apart | as above, 4 ticks apart | the mismatched screen was visible for 186 to 217ms | HUD |
+| Two rows in one title | both values sent in one string, 12 times | all 12 generations appeared and no screen was mismatched | HUD |
+| Two bar widths in one tick | 1/4 width and 3/4 width sent in the same tick, 5 times | the first width was not visible (0/5) | HUD |
+| Two bar widths 2 ticks apart | as above, 2 ticks apart | the first width was visible every time (5/5), for 65 to 120ms | HUD |
+| Steps of 1 every 2 ticks | 0 to 100 and 100 to 0 | all 101 values were drawn in both directions, with the same width for the same value | HUD |
 
 ## 2. Adding elements to the HUD
 
@@ -205,6 +267,256 @@ This is a HUD panel that shows the name, icon and information of the block you l
 - A one-digit numeric flag becomes a number in the pack and text comparison fails. Write flags as letters (`a` to `k`) and choose with fixed letters in the variables block, not expressions.
 - If a binding expression uses no `#binding` at all, a "Must define a source property name" error appears.
 
+## Sending item icons and counts in titles
+
+Use this path with known numeric IDs. Check the Script API limitations first if only string identifiers are available. [Trial record](../design/hud-item-icons.mdx#2-three-methods)
+
+### How to carry a numeric ID in the title
+
+This is a setup built by measurement on a Dragonfly-based server (Source: private research). The server finds the block the player looks at with a ray check and sends the panel contents as title and subtitle. The pack hides the vanilla title and draws the panel in its place.
+
+#### 3.1 Data format
+
+The **title** carries a marker prefix for the panel and the name and info lines. The pack uses the prefix to tell whether it is a panel title, and hides the vanilla title label.
+
+The **subtitle** carries icons and cells at fixed widths.
+
+| Position (bytes) | Length | Contents | Example |
+| --- | --- | --- | --- |
+| 0 | 1 | String marker `i` | `i` |
+| 1 | 11 | Item of cell 0: runtime ID x 65536 padded with `x` on the left. An empty cell is `xxxxxxxxxx0` | `xxxxx327680` (runtime ID 5) |
+| 12 | 8 | Count of cell 0: `§f` + number padded with `~`. For 1 item, only `~` | `§f12~~~` |
+| 20 | 11 | Item of cell 1 | `xxxxxxxxxx0` |
+| 31 | 8 | Count of cell 1 | `~~~~~~~~` |
+
+- One cell is 19 bytes (item 11 + count 8). The item of cell `n` starts at byte `1 + 19n` and the count at byte `12 + 19n`.
+- The pack's truncation `'%.Ns'` is in **bytes**. `§` is 2 bytes, so `§f12` is 4 bytes. Keep the leading cells that are cut by position in ASCII, and put multibyte characters such as Hangul only at the very end.
+- Padding with 0 or sending a value with something added was not read as an item. Removing the padding characters (`x`, `~`) in the pack worked.
+- The leading `i` of the subtitle keeps the subtitle a string. Sending only a number broke the vanilla check that treats the subtitle as a string, giving gray cells and an "expected a string" warning.
+- A circular progress gauge in an info line is drawn with custom font glyphs: the second row of `glyph_E1` (U+E110 to U+E11A) holds 11 progress frames, and the server puts the frame for the current progress into the line. The glyph is drawn at about 10 px, about 60% of an item cell, so it fits next to the icon and count `{unverified}` (the setup is recorded without measurement conditions).
+
+An example of building cells on the server side (Go):
+
+```go
+func itemField(runtimeID int32) string {
+	if runtimeID == 0 {
+		return "xxxxxxxxxx0"
+	}
+	n := strconv.Itoa(int(runtimeID) * 65536)
+	return strings.Repeat("x", 11-len(n)) + n
+}
+
+func countField(count int) string {
+	s := ""
+	if count > 1 {
+		s = "§f" + strconv.Itoa(count)
+	}
+	return s + strings.Repeat("~", 8-len(s))
+}
+```
+
+The runtime ID is the number in the item list the server sent to the client. Dragonfly gets it with `world.ItemRuntimeID(item)`.
+
+#### 3.2 Attaching to the vanilla title (`ui/hud_screen.json`)
+
+The vanilla title label is hidden when it is a panel title, and the engine factory `hud_title_text_factory` of the same name is declared once more in `root_panel` (COL-14). The control this factory creates receives the title and subtitle as the **variables** `$title_text` and `$subtitle_text` (COL-17).
+
+```json
+{
+  "namespace": "hud",
+
+  "hud_title_text": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_front",
+        "value": [
+          { "binding_type": "global", "binding_name": "#hud_title_text_string", "binding_name_override": "#text" }
+        ]
+      },
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": [
+          { "binding_type": "view", "source_property_name": "(not ('%.6s' * #text = 'panel:'))", "target_property_name": "#visible" }
+        ]
+      }
+    ]
+  },
+
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "item_hud_host": {
+              "type": "panel",
+              "size": [ "100%", "100%" ],
+              "factory": {
+                "name": "hud_title_text_factory",
+                "control_ids": { "hud_title_text": "panel@item_hud.panel" }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+#### 3.3 Icon and count cells (`ui/item_hud.json`)
+
+The example below is a two-cell rewrite of the measured setup. The expressions and structure are the same as the measured setup, but this exact form was not tested in game.
+
+```json
+{
+  "namespace": "item_hud",
+
+  "panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%c", 18 ],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [ 0, 26 ],
+    "ignored": "(not ('%.6s' * $title_text = 'panel:'))",
+    "controls": [
+      { "slot0@item_hud.slot": { "$index": 0 } },
+      { "slot1@item_hud.slot": { "$index": 1 } }
+    ]
+  },
+
+  "slot": {
+    "type": "panel",
+    "size": [ 18, 18 ],
+    "$index|default": 0,
+    "$aux|default": "0",
+    "variables": [
+      {
+        "requires": "($index = 0)",
+        "$aux": "((((('%.11s' * ($subtitle_text - ('%.1s' * $subtitle_text))) - 'xxxxxxxx') - 'xxxx') - 'xx') - 'x')"
+      },
+      {
+        "requires": "($index = 1)",
+        "$aux": "((((('%.11s' * ($subtitle_text - ('%.20s' * $subtitle_text))) - 'xxxxxxxx') - 'xxxx') - 'xx') - 'x')"
+      }
+    ],
+    "controls": [
+      {
+        "icon": {
+          "type": "custom",
+          "renderer": "inventory_item_renderer",
+          "size": [ 16, 16 ],
+          "property_bag": { "#item_id_aux": "$aux" }
+        }
+      },
+      {
+        "count": {
+          "type": "label",
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "font_scale_factor": 0.75,
+          "shadow": true,
+          "localize": false,
+          "$count|default": "",
+          "variables": [
+            {
+              "requires": "($index = 0)",
+              "$count": "((((('%.8s' * ($subtitle_text - ('%.12s' * $subtitle_text))) - '~~~~~~~~') - '~~~~') - '~~') - '~')"
+            },
+            {
+              "requires": "($index = 1)",
+              "$count": "((((('%.8s' * ($subtitle_text - ('%.31s' * $subtitle_text))) - '~~~~~~~~') - '~~~~') - '~~') - '~')"
+            }
+          ],
+          "text": "$count"
+        }
+      }
+    ]
+  }
+}
+```
+
+Register `ui/item_hud.json` in `_ui_defs.json` (FILE-01).
+
+How to read the expressions:
+
+- `($subtitle_text - ('%.20s' * $subtitle_text))` is the remainder after removing the first 20 bytes. Cutting 11 bytes from it with `'%.11s' *` gives the item field of cell 1 (truncation in the EXP chapter).
+- `- 'xxxxxxxx' - 'xxxx' - 'xx' - 'x'` erases the padding characters. This expression, which subtracts groups of 8, 4, 2 and 1 in turn, worked in measurement.
+- If you put the remaining digit characters into `#item_id_aux` of `property_bag`, the renderer draws that item. An empty cell becomes `0` (air) and draws nothing.
+- The count starts with `§f`, so it is not converted to a number and shows as text.
+
+#### 3.4 When there are many cells
+
+- This setup makes **a fixed expression per cell number** in advance and picks it in with `requires` of `variables`. When it was built, it followed the record from a server form on the same server that variables inside a binding expression did not work (the quoted marker in BND-33), and a variable holding an expression was not computed when put inside another expression. With unquoted values, one expression that receives only the cell position works and is faster (right below, measured). With 28 cells that is 28 item expressions and 28 count expressions. Do not write them by hand: build them with a generator, and check with a test that the server's cell width constants and the pack's expressions are the same.
+- In a chest screen test, `$variable`s inside a binding expression were substituted. Using `('#' + $v)` (with `$v` set to `hover_text`) as `source_property_name` read `#hover_text`. An expression with no `#` property at all (`('§r' + $v)`, or a variable holding an expression used as is) left "Must define a source property name in the binding!" in the content log and that control's bindings did not work `{measured}` (mobile, 2026-11-16). How this differs from the expressions that failed in the HUD setup above was not checked `{unverified}`.
+- The HUD did not need a fixed expression per cell either. A 6-cell subtitle read through four cell definitions drew the same icons and counts in all four rows `{measured}` (mobile, 2026-11-16).
+
+| Cell definition | Passed per cell | Expression |
+| --- | --- | --- |
+| Section 3.3 method | `$index` | Per-cell fixed expressions picked with `requires` |
+| Format string variable | `"$skip_item": "%.20s"` | One expression that cuts with `($skip_item * $subtitle_text)` |
+| Number variable | `"$skip_item": 20` | One expression that cuts with `(('%.' + $skip_item + 's') * $subtitle_text)` |
+| Binding expression | `"$skip_item": "%.20s"` | Reads the global `#hud_subtitle_text_string` and binds the same single expression through view bindings to the icon's `#item_id_aux` and the count label's `#text` |
+
+- The single expression also goes in a variable block (`requires` is a condition that is always true). A cell instance passes only the cell position, as in `{ "slot3@ns.slot": { "$skip_item": "%.58s", "$skip_count": "%.69s" } }`. With N cells, the fixed expression method puts N `requires` blocks in each cell definition, while this method has one.
+- In the binding expression row, the icon had `#item_id_aux: 0` in `property_bag` and was bound with `binding_condition: "always"`. How this differs from the record in section 4 that icons were empty when taken out through a binding was not checked `{unverified}`.
+- With many cells the single expression is faster. In a HUD whose title changes every tick, 256 cells gave a screen frame rate of about 4 to 5 with fixed expressions and about 22 with one expression, and 512 cells about 1 to 2 and about 14. At 64 cells no difference could be seen `{measured}` (mobile, 2026-11-16). The setup and method are in [Binding expression caching](../design/json-ui-performance/binding-expression-caching.mdx).
+- When cells of a row are empty, do not make that whole row `ignored` (for example, not creating the second row when its first cell is empty). `ignored` is evaluated once at creation, but when the title changes the factory recreates the controls, so it is judged again for each new title (FILE-17, COL-17).
+
+#### 3.5 Rules for the sending side
+
+- Send the subtitle before the title. A subtitle that holds icons had to arrive paired with its title.
+- Send the fade-in and fade-out times as 0 and the stay time long (for example 60 seconds), and resend only when the content changed. Even if unchanged, resend before the stay time ends (for example every 30 seconds).
+- Only one title is visible at a time. When sending an ordinary title such as a level-up, do not send the panel until that title ends. Move text that must always be up to another channel such as a sidebar scoreboard (section 6 of [HUD and titles](./hud-and-titles.mdx)).
+- Do the gaze tracking when moving or turning (at most once per 0.1 s) and at a short interval (0.2 s), up to 6 blocks from the eyes, skipping air and liquids. A crop is judged as a box (stage+1)/8 of a block high, so a gaze passing over the empty space above a short crop reaches the block behind it. Other blocks without a collision box (flowers and so on) are judged as the whole cell. This judgment was taken to match the client crosshair but was not compared in game `{unverified}`.
+
+### Pitfalls
+
+| Symptom | Cause and fix |
+| --- | --- |
+| The icon is empty | The earlier `#hud_subtitle_text_string` binding setup left the icon empty in every form: truncation, fixed width, adding and subtracting, erasing padding characters. Taking the cell out of the title factory variable `$subtitle_text` and putting it into `property_bag` draws it. To read it through a binding, put `#item_id_aux: 0` in `property_bag` and bind with `binding_condition: "always"`. That setup drew the icon (section 3.4) |
+| Gray cells and "expected a string" | The subtitle was sent as only a number. Put a character (`i`) at the front |
+| Counts or digit characters do not show | Values converted to numbers did not show in the label (`" 219"`, `"1,532/4,096"`). Send them in a cell that starts with `§f`, and to make them text in an expression use `'§r' + value` |
+| The count expression is not computed | Put the count expression in the **label's own** `variables`. An expression put on the parent panel or `('§r' + $variable)` inside `text` was not computed |
+| A one-character flag comparison does not match | A single-digit character was converted to a number and the text comparison went wrong. Write flags as letters such as `a`~`k`, and in a variable block pick by a fixed character, not an expression |
+| "Must define a source property name" | There is a view binding expression that uses no `#binding` at all. Keep a calculation that uses only variables as a variable, not a binding |
+| Cell positions shift by one | Multibyte characters were mixed into the leading cells. Cells cut by position use only ASCII |
+
+### If you are a Script API add-on
+
+- There is no public API to get the numeric ID, so using the method of section 3 needs a table connecting item names to numeric IDs. There are reports that such tables (`typeIds`, etc.) shift vanilla IDs when custom items are added and go stale with every release (community report). There was also a proposal to build the table at runtime with `ItemTypes.getAll()`, but whether that order equals the client's numeric IDs was not confirmed `{unverified}`.
+- So Script API add-ons still find the inventory mirror (section 2.1) or the texture path (section 2.2) realistic. If you use the inventory mirror, design the backup and restore of the player's items first.
+
+## Course maps and terrain minimaps
+
+Radar Lab updates participant positions over a course image or samples nearby terrain in batches. Vanilla map textures have separate loading conditions. [Trial record](../design/json-ui-performance/radar-lab.mdx)
+
+### Live participants
+
+Use `scriptevent bwiki:course A 0 0` in the dedicated server console to lock the Overworld course at X=0, Z=0. Change it with `scriptevent bwiki:course B 32 0`. Only [Server events](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/scripteventsource?view=minecraft-bedrock-stable) are accepted. Sneak and use the item to join. Run `scriptevent bwiki:course unlock` to release the in-memory lock.
+
+1. In an unlocked world run `/scriptevent bwiki:radar race_a` at the center. The server script records a course and origin per dimension. `race_b` also resets the origin to the caller. Others run `/scriptevent bwiki:radar join`. Only the demos simulate four points.
+2. North is up. Your dot is cyan. Orange, pink and purple correspond to up to three peers per viewer. Off-map participants keep their slots while hidden. Leaving frees a slot. Rejoin after changing dimension.
+3. Move 32 blocks east, 32 north, 64 west and 65 east from the origin. Expect a quarter width right, a quarter up, the left boundary and a hidden dot. The viewer draws on top at overlaps.
+
+The square spans 128 blocks. The example creates no roads in the world. Edit normalized waypoints in `addons/radar-lab/bp/scripts/model.js` and run `node addons/radar-lab/tools/build.mjs` to rebuild grayscale translucent PNGs and JSON UI. Reject out-of-range coordinates before applying `round(90 × (0.5 + (position − origin) / span))` to each axis. Maximum rounding error per axis is 128/180 blocks. For production restrict course changes to operators and fix origins per race. Command users share one test configuration per dimension.
+
+### Surface samples
+
+[Dimension.getTopmostBlock](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable) supplies 9×9 surface samples four blocks apart. Snap to four-block centers, reuse overlaps and query nine columns every four ticks. At rest a full cycle takes nine batches, or 45 attempts per second per user at 20 TPS. Unknown samples are dark.
+
+Water and ice are blue, leaves dark green, grass and soil light green, sand ochre, snow white, lava orange and other blocks gray. Topmost block names can show canopies and roofs above caves. Vanilla exploration history, scale and colors differ. `held` gates the terrain HUD on the test item, compass or filled map in the main hand. Compare `off` while holding the same [native map](../rendering/attachables-and-items.mdx).
+
+### HUD transport
+
+The supplied Magnificent Minimap illustrates title and subtitle reception with texture selection. Here one [setTitle](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/screendisplay?view=minecraft-bedrock-stable) call carries `R7:`, a mode letter, four two-digit X/Z pairs and optionally 81 terrain characters. `9999` hides a pin. Payload length is 20 or 101 ASCII characters. Check every four ticks and refresh unchanged values every 20. This competes with other titles and clears the title on exit. The status frame counter tracks server calls.
+
+`{code}` Tester `5615b8d` with samples `v1.26.50.4` checked 12 transitions across Desktop and Pocket, 427×240 and 320×180, starting from terrain, A and B. Use `coordinate * .011111111` with `#anchored_offset_value_x/y`. This tester interpreted `0.011111111` as zero. Move a zero-size parent and center the pin inside. Checks cover the 81 terrain texture keys and point positions. Actual clipping, refresh and frame costs need game testing.
+
 ## 6. Sidebar scoreboard as a HUD channel `{measured}`
 
 The title holds only one at a time, so if you load a feature that uses the title, such as the block info panel, together with text that must always be shown, they overwrite each other. If you split one sidebar scoreboard into HUD parts and draw them, they do not overlap (Source: private research).
@@ -251,22 +563,7 @@ hud_label_example/
 
 `manifest.json` has a single resources module. The format follows the example in [manifest.json](../basics/manifest.mdx) and the UUIDs are newly made values.
 
-```json
-{
-  "format_version": 3,
-  "header": {
-    "name": "HUD label example",
-    "description": "Shows a HUD label while the title starts with a fixed prefix",
-    "uuid": "5d1c8b0e-3f42-4a6b-9c71-0e2a7b9d4f13",
-    "version": "1.0.0",
-    "min_engine_version": "1.26.40"
-  },
-  "modules": [
-    { "type": "resources", "uuid": "b7e94a21-6c3d-4f58-8a0b-1d5e2c7f9a64", "version": "1.0.0" }
-  ],
-  "metadata": { "authors": ["Example"] }
-}
-```
+<HudManifestExample />
 
 `ui/_ui_defs.json` registers only the new file `hudlabel.json`. `hud_screen.json` is at the same path as vanilla, so it is not registered (FILE-01).
 
@@ -338,46 +635,7 @@ The label is drawn in white inside an Ore UI card. The card is four images of `t
 
 `ui/hud_screen.json` is a copy at the same path as vanilla, so its `modifications` apply (MOD-02). It changes two places.
 
-```json
-{
-  "hud_title_text": {
-    "modifications": [
-      {
-        "array_name": "bindings",
-        "operation": "insert_back",
-        "value": [
-          { "binding_type": "global", "binding_name": "#hud_title_text_string" },
-          {
-            "binding_type": "view",
-            "source_property_name": "(not (('%.14s' * #hud_title_text_string) = 'hudlabel_demo:'))",
-            "target_property_name": "#visible"
-          }
-        ]
-      }
-    ]
-  },
-  "root_panel": {
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "insert_back",
-        "value": [
-          {
-            "hudlabel_factory": {
-              "type": "panel",
-              "size": [ "100%", "100%" ],
-              "factory": {
-                "name": "hud_title_text_factory",
-                "control_ids": { "hud_title_text": "hud_title_text@hudlabel.label_box" }
-              }
-            }
-          }
-        ]
-      }
-    ]
-  }
-}
-```
+<HudTitleExample />
 
 The server sends the text after the prefix, for example `player.onScreenDisplay.setTitle("hudlabel_demo:Welcome")`. The following is the result of the code before the card was added. `Welcome` showed at the top center of the screen and disappeared within about 4 seconds, and the factory-created control was gone after that. The vanilla title did not appear for this prefix. A title without the prefix appeared as in vanilla and the label stayed hidden `{measured}`. With the code above, which has the card, `Welcome` stayed in a dark gray card for 3 seconds and then slid up and faded together with the card, and no empty card showed without the prefix `{measured}` (Windows 1.26.70.3, 2026-12-13).
 

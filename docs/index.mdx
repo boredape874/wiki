@@ -19,6 +19,10 @@ sources:
 이 위키가 쓴 글과 코드는 MIT 라이선스다. 발췌 상자는 그 출처의 라이선스를 따른다. 재배포를 하기 전에 [라이선스 적용 방법](./reference/license.mdx)과 [출처 목록](./reference/sources.mdx)을 확인한다. GPL 자료의 발췌는 블록마다 라이선스를 표시하고 GPL 조건을 그대로 유지한다.
 :::
 
+**만들려는 기능부터 고른다.** 아래 링크는 각 주제에서 구현 방법과 실측 한계를 함께 비교하는 표로 이동한다. [작업 가이드 전체](./guides/index.mdx)와 [실험 애드온 목록](./design/index.mdx#예제-애드온)에서도 찾을 수 있다.
+
+[서버 화면 개요](./server-ui/index.mdx#구현-선택과-실측-근거) · [JSON UI 개요](./json-ui/index.mdx#구현-선택과-실측-근거) · [Ore UI·DDUI 개요와 페이지 지도](./ore-ui/index.mdx#구현-선택과-실측-근거) · [애드온 콘텐츠](./content/index.mdx#구현-선택과-실측-근거) · [렌더링 개요](./rendering/index.mdx#구현-선택과-실측-근거) · [기초: 팩과 manifest](./basics/index.mdx#구현-선택과-실측-근거) · [Script API 개요와 페이지 지도](./scripting/index.mdx#구현-선택과-실측-근거) · [서버와 프로토콜](./server/index.mdx#구현-선택과-실측-근거) · [도구](./tools/index.mdx#구현-선택과-실측-근거)
+
 ## 누가 어디서 시작하나
 
 | 독자나 목표 | 이 순서로 읽는다 |
@@ -40,7 +44,7 @@ JSON UI에서 막혔을 때는 [규칙 ID 전체표](./reference/rules.mdx)에�
 | [JSON UI](./json-ui/index.mdx) | 파일 등록, `modifications`, 레이아웃, 바인딩, 식, 컬렉션과 팩토리, 입력, 텍스트, 애니메이션, 호스트, 레시피, [규칙 ID 전체표](./reference/rules.mdx)와 충돌 판정 |
 | [Ore UI·DDUI](./ore-ui/index.mdx) | Ore UI 로딩 경로와 신뢰 판정, 페이지 바꾸기, 서버 주도 DDUI |
 | [서버 화면](./server-ui/index.mdx) | 서버 폼, 상자 UI, 인벤토리형 메뉴, HUD 채널, `multiselect` |
-| [기획 문서와 예제 애드온](./design/index.mdx) | 실제 화면을 만들며 규칙을 게임에서 확인한 기록과 내려받아 켜 볼 수 있는 예제 애드온 |
+| [실측 기록과 예제 애드온](./design/index.mdx) | 실제 화면을 만들며 규칙을 게임에서 확인한 기록과 내려받아 켜 볼 수 있는 예제 애드온 |
 | [Script API](./scripting/index.mdx) | `@minecraft/server` 실행 모델, 이벤트, 엔티티·월드 API, 커맨드, 저장, 제한 |
 | [애드온 콘텐츠](./content/index.mdx) | 블록, 아이템, 엔티티, 레시피, 루트, 함수, 월드젠, 바이옴과 차원, MS Learn 레퍼런스 발췌 |
 | [렌더링](./rendering/index.mdx) | 모델, 애니메이션, 렌더 컨트롤러, 머티리얼, 파티클, 텍스처, 사운드, Vibrant Visuals, RTX |
@@ -51,7 +55,7 @@ JSON UI에서 막혔을 때는 [규칙 ID 전체표](./reference/rules.mdx)에�
 
 ## 예제 애드온
 
-게임에서 바로 켜 볼 수 있는 예제 애드온은 기획 문서에 붙어 있다. 전체 목록은 [기획 문서와 예제 애드온](./design/index.mdx#예제-애드온)에 있다.
+게임에서 바로 켜 볼 수 있는 예제 애드온은 각 주제의 구현 사례에 붙어 있다. 전체 목록은 [실측 기록과 예제 애드온](./design/index.mdx#예제-애드온)에 있다.
 
 | 만들고 싶은 것 | 예제 애드온과 문서 |
 | --- | --- |

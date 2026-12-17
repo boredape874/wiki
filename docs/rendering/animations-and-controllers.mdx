@@ -119,7 +119,7 @@ BP 컨트롤러는 `on_entry`와 `on_exit`에 슬래시 명령(`/say hi`), 엔�
 - 숨쉬기 대기: `math.cos(query.life_time * 120) * 10`(속도 120, 진폭 10)을 별도 루프 애니메이션으로 두고 팔다리 애니메이션과 분리한다.
 - `q.time_stamp`는 플레이어마다 같지 않다. 한 클라이언트 안에서는 같은 값으로 애니메이션하는 엔티티끼리 맞지만 클라이언트마다 값이 다르므로, 여러 플레이어가 같은 위상을 봐야 하는 애니메이션에 쓰지 않는다 `{단일 보고}`.
 - 애니메이션 속도: `anim_time_update: "query.anim_time + query.delta_time * 1.05"`(상수 대신 `query.ground_speed`도 가능).
-- Molang에는 `%`가 없다("unrecognized token %"). `math.mod(a, b)`를 쓴다. 클라이언트 토크나이저의 토큰 표 109개에 `%`, `^`, 단일 `&`, 단일 `|`, `~`, `**`가 없고 `math.mod`는 있다. 표에 없는 토큰이 `unrecognized token: %s`로 거부된다 `{코드}`. 같은 표에 `loop`, `for_each`, `break`, `continue`, `return`, `this`, `->`, `array.`, `[]`가 있으므로 이들은 클라이언트가 읽는 토큰이다 `{코드}`.
+- 나머지는 `math.mod(a, b)`로 구한다. [Molang에서 거부되는 연산자](./molang.mdx#멈춤과-크래시-판별표)를 참고한다.
 - 끊김 없는 회전: Y 회전 키프레임 하나에 `math.mod(query.anim_time * 360, 360)`을 쓴다(빠르게 하려면 720). 0에서 360으로 가는 키프레임 루프는 끝과 시작 각도가 달라 튄다.
 - property 기반 부드러운 본 회전: pre-animation에서 `q.bone_orientation_trs(bone)`(`queryable_geometry` 필요, 특수 좌표계)로 `t.old_rotation`을 얻고 `v.rotation = math.lerprotate(t.old_rotation, q.property('pack:rotation_y'), q.delta_time)`로 한다. property 범위는 0~360이다. `q.bone_orientation_trs().r.y`는 -90~90(오일러)으로 제한되므로 완전한 360도 회전에는 z도 바꿔야 한다.
 - 랜덤 `loop_delay`: 랜덤 변수를 쓴 `loop_delay`는 업데이트 후 한 번만 무작위가 된다. 대안은 `override_previous_animation`과 더 긴 `animation_length`, 또는 비헤이비어의 랜덤 루프 타이머로 깜빡임을 일으키는 것이다.

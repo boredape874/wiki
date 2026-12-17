@@ -1,0 +1,26 @@
+```json
+{
+  "format_version": 2,
+  "header": {
+    "name": "Toggle Block BP",
+    "description": "Toggle block behavior pack",
+    "uuid": "00000000-0000-4000-8000-0000000000a1",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 30]
+  },
+  "modules": [
+    { "type": "data", "uuid": "00000000-0000-4000-8000-0000000000a2", "version": [1, 0, 0] },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "00000000-0000-4000-8000-0000000000a3",
+      "version": [1, 0, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    { "uuid": "00000000-0000-4000-8000-0000000000b1", "version": [1, 0, 0] },
+    { "module_name": "@minecraft/server", "version": "2.7.0" }
+  ]
+}
+```

@@ -43,6 +43,46 @@ sources: [private-research, bedrock-wiki, ms-learn]
 - **플립북이 멀리서 멈춤**: RTX나 VV를 켜면 밉맵이 애니메이션(플립북) 텍스처를 얼마나 멀리까지 재생할지 정한다. 밉맵을 켜면 약 6블록 너머에서 애니메이션이 멈추고 첫 프레임에 머무는 것은 오래된 Bedrock 전용 버그이며(RGB 바다 랜턴) 고해상도 텍스처에서 더 심하다. `num_mip_levels` 0이 블러와 원거리 애니메이션 손실을 막는다. VV의 "해상도 슬라이더가 발광 텍스처 렌더 거리를 바꾼다"는 문제도 같은 밉맵 원인으로 추정된다. RTX에서 밉맵은 애니메이션 텍스처를 깨뜨릴 수 있다. 카메라가 멀어지면 플립북 블록 애니메이션이 첫 프레임에 멈추는 컬링(다시마와 같음)은 해결책이 없다는 보고도 있다.
 - **트레이드오프**: 밉맵은 먼 물체에 도움이 되고 VV에는 AA가 없어서 밉맵이 없으면 앨리어싱이 심해진다는 의견이 있다. 16x를 넘으면 원거리 노이즈 감소 효과가 미미하다. 밉맵은 16x16 블록 텍스처의 얇은 줄무늬를 흐린다. 스크린숏의 먼 블러는 DLSS가 아니라 밉맵이다. 최대 밉 레벨은 가까운 텍스처를 흐리게 하지 않으므로 DOF나 모션 블러로 쓸 수 없다. VV의 밉맵 원거리 블러는 엔진 수준이라 팩으로 바꿀 수 없고 GPU 드라이버 텍스처 필터링, 커스텀 셰이더, TAAU 업스케일링만 영향을 준다. "Better Vibrant Visuals Color Grading" 애드온(catgamer693)은 Reinhard, 대비 1.572, 채도 1.31, 밉맵 끄기로 애니메이션 텍스처를 멀리서도 동작하게 했지만 먼 텍스처가 노이즈가 많고 색이 과포화라는 비판을 받았다.
 
+## 움직이는 아이템 아이콘
+
+Windows 1.26.65에서 확인했다. [시험 기록](../design/discovered-techniques.mdx#4-움직이는-아이템-아이콘)
+
+**원리.** 아이템 아틀라스(`item_texture.json`)는 애니메이션을 돌리지 않지만, 지형 아틀라스의 플립북(`flipbook_textures.json`)은 블록 아이템 아이콘에서도 돈다. 블록 아이템의 모양을 `minecraft:item_visual`로 평면 지오메트리로 바꾸면 보통 아이템처럼 보이는 움직이는 아이콘이 된다. JSON UI도 스크립트도 필요 없다.
+
+**관찰** `{실측}`:
+
+| 시도 | 결과 |
+| --- | --- |
+| `item_texture.json`에 세로 띠 PNG + `flipbook_textures.json`의 `atlas_tile`을 아이템 키로 | 첫 프레임만 보이고 멈춘다 |
+| `item_texture.json`의 `textures`에 4개 배열 | 0번만 보인다 |
+| 블록 지형 키에 플립북(`ticks_per_frame` 10) | 세계의 블록과 핫바의 블록 아이콘이 함께 돈다 |
+| 같은 블록 + `minecraft:item_visual` 평면 지오메트리 | 핫바에 평면 아이콘으로 보이며 돈다 |
+
+**최소 재현** `{실측}`. 블록 정의(`format_version` 1.21.90)의 컴포넌트:
+
+```json
+"minecraft:geometry": "minecraft:geometry.full_block",
+"minecraft:material_instances": { "*": { "texture": "rt_anim", "render_method": "opaque" } },
+"minecraft:item_visual": {
+  "geometry": "geometry.rt_icon",
+  "material_instances": { "*": { "texture": "rt_anim", "render_method": "alpha_test" } }
+}
+```
+
+`RP/flipbook_textures.json`: `[{ "flipbook_texture": "textures/blocks/rt_strip", "atlas_tile": "rt_anim", "ticks_per_frame": 10 }]`. `geometry.rt_icon`은 크기 `[16, 16, 0]` 큐브 하나이고, 본 회전 `[30, 45, 0]`으로 인벤토리 시점의 기울기를 상쇄해 정면처럼 보이게 했다.
+
+**한계.**
+
+- 블록이라 놓을 수 있다. 놓기를 막는 처리는 시험하지 않았다.
+- 손에 든 모습도 `item_visual` 지오메트리라 1인칭에서 기울어진 판으로 보인다.
+- 모든 아이콘이 지형 플립북 시간을 함께 따른다. 아이템 상태(충전량 등)에 따라 프레임을 고를 수는 없다.
+- 플립북 프레임 사이 섞기가 기본으로 켜져 있어 중간 프레임에서 색이 섞여 보인다.
+- **플립북은 지형 키가 아니라 텍스처 경로에 걸린다.** 여러 지형 키가 같은 PNG 경로를 가리키면 그 키들이 모두 마지막 플립북으로 함께 돈다. 키마다 다른 PNG 경로를 준다.
+- 배열 지형 키(`"textures": [a, b]`)에서는 플립북의 `atlas_index`가 바꿀 칸을 고른다. 블록은 0번 칸을 쓰므로 `atlas_index` 1을 주면 보이지 않는 칸이 돌아 멈춰 보인다. `replicate` 2는 `quad` 없이는 차이가 없었고, `variations` 지형 키에 플립북을 함께 쓰면 다른 키의 플립북 그림이 섞여 나왔다.
+- `format_version` 1.21.60에 `minecraft:geometry` 없이 쓴 블록은 텍스처 키를 무엇으로 바꿔도 갈색 기본 텍스처로 보였다(로그 없음). 1.21.90과 `minecraft:geometry.full_block`을 넣자 정상이었다.
+
+**쓰임.** 반짝이는 희귀 아이템, 깜빡이는 퀘스트 아이템 아이콘.
+
 ## 합성, 틴트, 컬러맵
 
 - **`terrain_texture.json` 합성**: `"textures": ["base", {"path": "overlay", "tint_color": "#RRGGBB"}], "additive": true`. 순서가 중요하다(위에서 아래로). VV(pbr/texture_set 파일)에서는 맨 위 레이어만 렌더링되고 texture_set 파일을 추가하면 합성 레이어가 합쳐지지 않는다. 손·떨어진 아이템은 `texture_0`만 렌더링한다(인벤토리는 정상). MCPE-237912(MCPE-223126 중복)로 보고됐고 블록은 2026-07-15까지 고쳐졌으나 아이템은 2026-10-14 기준 미수정이다. VV 아틀라스 합성 실패는 Fancy에서 게임 내 모드 전환을 끈 경우에만 나타나고 RTX는 여전히 실패한다. 한 팩에서는 되고 다른 팩에서는 안 되는 보고, 아이템의 오버레이 순서가 고정되지 않는다는 보고가 있다(Bedrock Wiki `concepts/texture-atlases`의 additive 절).
@@ -55,7 +95,7 @@ sources: [private-research, bedrock-wiki, ms-learn]
 
 ## 플립북과 애니메이션 텍스처
 
-> 아이템 아틀라스(`item_texture.json`)는 플립북도 텍스처 배열도 첫 프레임에서 멈춘다. 움직이는 아이템 아이콘은 지형 플립북 블록에 `minecraft:item_visual` 평면 지오메트리를 주어 만든다 `{실측}`: [새로 찾은 기법](../design/discovered-techniques.mdx#4-움직이는-아이템-아이콘).
+> 아이템 아틀라스(`item_texture.json`)는 플립북도 텍스처 배열도 첫 프레임에서 멈춘다. 움직이는 아이템 아이콘은 지형 플립북 블록에 `minecraft:item_visual` 평면 지오메트리를 주어 만든다 `{실측}`: [새로 찾은 기법](#움직이는-아이템-아이콘).
 
 **개념**: 플립북은 정사각형 프레임을 세로로 쌓은 한 장의 이미지를 시간에 따라 넘긴다.
 

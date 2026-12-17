@@ -13,6 +13,13 @@ sources:
 
 ---
 
+import ToggleLayoutExample from '@site/src/examples/ToggleLayout.mdx';
+import ToggleBehaviorManifestExample from '@site/src/examples/ToggleBehaviorManifest.mdx';
+import ToggleResourceManifestExample from '@site/src/examples/ToggleResourceManifest.mdx';
+import ToggleBlockExample from '@site/src/examples/ToggleBlock.mdx';
+import ToggleAtlasExample from '@site/src/examples/ToggleAtlas.mdx';
+import ToggleScriptExample from '@site/src/examples/ToggleScript.mdx';
+
 # Blocks
 
 This page collects how to make custom blocks and the known limits. The evidence is community research (2025-10~2026-12), the blocks docs of the Bedrock Wiki (0930b39) and the vanilla block JSON of bedrock-samples (15701fa9) (Source: private research). Verification level marks follow the [legend on the wiki home page](../index.mdx#verification-level-marks).
@@ -158,119 +165,23 @@ It relies on these facts from this page.
 
 The `@minecraft/server` version is fixed at 2.7.0. The registration section of this page names 2.7.0 when it covers custom component loading problems `{single report}`, and the [manifest](../basics/manifest.mdx) example also uses 2.7.0. The minimal example in [overview-and-modules](../scripting/overview-and-modules.mdx) uses 2.4.0. The registration requirement is 2.0.0 or higher, so both values meet it, but the wiki has no data on behavior differences between 2.4.0 and 2.7.0.
 
-```text
-BP/manifest.json
-BP/blocks/toggle_block.json
-BP/scripts/main.js
-RP/manifest.json
-RP/textures/terrain_texture.json
-RP/textures/blocks/toggle_off.png
-RP/textures/blocks/toggle_on.png
-RP/texts/en_US.lang
-```
+<ToggleLayoutExample />
 
 The UUIDs are placeholders, so generate new ones. Make the two PNGs yourself at 16x16.
 
-```json
-{
-  "format_version": 2,
-  "header": {
-    "name": "Toggle Block BP",
-    "description": "Toggle block behavior pack",
-    "uuid": "00000000-0000-4000-8000-0000000000a1",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 26, 30]
-  },
-  "modules": [
-    { "type": "data", "uuid": "00000000-0000-4000-8000-0000000000a2", "version": [1, 0, 0] },
-    {
-      "type": "script",
-      "language": "javascript",
-      "uuid": "00000000-0000-4000-8000-0000000000a3",
-      "version": [1, 0, 0],
-      "entry": "scripts/main.js"
-    }
-  ],
-  "dependencies": [
-    { "uuid": "00000000-0000-4000-8000-0000000000b1", "version": [1, 0, 0] },
-    { "module_name": "@minecraft/server", "version": "2.7.0" }
-  ]
-}
-```
+<ToggleBehaviorManifestExample />
 
-```json
-{
-  "format_version": 2,
-  "header": {
-    "name": "Toggle Block RP",
-    "description": "Toggle block resource pack",
-    "uuid": "00000000-0000-4000-8000-0000000000b1",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 26, 30]
-  },
-  "modules": [
-    { "type": "resources", "uuid": "00000000-0000-4000-8000-0000000000b2", "version": [1, 0, 0] }
-  ]
-}
-```
+<ToggleResourceManifestExample />
 
-```json
-{
-  "format_version": "1.26.30",
-  "minecraft:block": {
-    "description": {
-      "identifier": "wiki:toggle_block",
-      "menu_category": { "category": "construction" },
-      "states": { "wiki:on": [false, true] }
-    },
-    "components": {
-      "minecraft:geometry": { "identifier": "minecraft:geometry.full_block" },
-      "minecraft:material_instances": {
-        "*": { "texture": "toggle_off", "render_method": "opaque" }
-      },
-      "wiki:toggle": {}
-    },
-    "permutations": [
-      {
-        "condition": "q.block_state('wiki:on')",
-        "components": {
-          "minecraft:material_instances": {
-            "*": { "texture": "toggle_on", "render_method": "opaque" }
-          }
-        }
-      }
-    ]
-  }
-}
-```
+<ToggleBlockExample />
 
-```json
-{
-  "resource_pack_name": "wiki",
-  "texture_name": "atlas.terrain",
-  "texture_data": {
-    "toggle_off": { "textures": "textures/blocks/toggle_off" },
-    "toggle_on": { "textures": "textures/blocks/toggle_on" }
-  }
-}
-```
+<ToggleAtlasExample />
 
 ```lang
 tile.wiki:toggle_block.name=Toggle Block
 ```
 
-```javascript
-import { system } from "@minecraft/server";
-
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("wiki:toggle", {
-    onPlayerInteract({ block }) {
-      const isOn = block.permutation.getState("wiki:on");
-      block.setPermutation(block.permutation.withState("wiki:on", !isOn));
-    },
-  });
-});
-```
+<ToggleScriptExample />
 
 `blocks.json` is not used. For a block that uses geometry, `blocks.json` must not hold `textures`, and the texture is picked by `material_instances` with a key of `terrain_texture.json` (sections 1 and 8).
 
@@ -514,6 +425,35 @@ Tested on a format 1.26.20 block with `minecraft:geometry.full_block`, `minecraf
 - For blocks that use data-driven tessellation only `sound` is valid in blocks.json. Putting `textures` on a geometry block gives a `trying to override the Geometry component with blocks.json settings` error. blocks.json maps vanilla blocks to terrain names.
 - Hardcoded vanilla rendering: chests, beds and banners are rendered as block entities. The copper golem statue texture is hardcoded. Beds have no color state (stored in the block entity, all are `minecraft:bed`).
 
+## Connected glass that joins only matching states
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#9-connected-glass-that-joins-only-matching-states)
+
+**Principle.** Besides the documented `same_block` and `same_culling_layer`, the block culling rule `condition` also takes `same_block_permutation`. `same_block` removes boundary faces against the same block whatever its states, while `same_block_permutation` removes them only when the states match too. One glass block with a color state can join only same-colored neighbors and keep a boundary against other colors.
+
+**Observation** `{measured}`: translucent (`blend`) blocks with the same geometry and an `rt:color` state (0 red, 1 blue) were placed red, red, blue and viewed along the row.
+
+| Culling condition | Red-red boundary | Red-blue boundary |
+| --- | --- | --- |
+| `same_block` | Removed | Removed |
+| `same_block_permutation` | Removed | Kept |
+| No rule | Kept | Kept |
+
+**Minimal repro** `{measured}`. A rule in the block culling file (same form on all six faces):
+
+```json
+{ "direction": "north", "condition": "same_block_permutation", "geometry_part": { "bone": "body", "cube": 0, "face": "north" } }
+```
+
+The block attaches this rule file (`format_version` 1.21.80, identifier `rt:culling.same_permutation`) with `"minecraft:geometry": { "identifier": "geometry.rt_glass", "culling": "rt:culling.same_permutation" }`. The color is switched by `material_instances` in a permutation.
+
+**Limits.**
+
+- It compares the whole permutation, so a different state unrelated to color (direction and so on) would likely keep the boundary even for the same color (not tested).
+- The other culling rule limits (only one neighbor direction is checked, not usable on full_block geometry) are as in the [blocks](./blocks.mdx) page.
+
+**Use.** Per-color connected windows from one stained glass block with a selectable color.
+
 ## 9. Culling rules
 
 Put `minecraft:block_culling_rules` (format 1.21.80) in an RP `block_culling/` file and reference it from `minecraft:geometry`.
@@ -526,7 +466,7 @@ Put `minecraft:block_culling_rules` (format 1.21.80) in an RP `block_culling/` f
 }
 ```
 
-- The rule fields are `cull_against_full_and_opaque`, `condition` (`same_block`, `same_culling_layer`, and the undocumented `same_block_permutation`) and `geometry_part`. `same_block_permutation` removes faces only between blocks whose states also match (measured, [discovered techniques, section 9](../design/discovered-techniques.mdx#9-connected-glass-that-joins-only-matching-states)). `geometry_part.face` must be a single string, and an array gives `Failed to parse block culling file`.
+- The rule fields are `cull_against_full_and_opaque`, `condition` (`same_block`, `same_culling_layer`, and the undocumented `same_block_permutation`) and `geometry_part`. `same_block_permutation` removes faces only between blocks whose states also match (measured, [discovered techniques, section 9](#connected-glass-that-joins-only-matching-states)). `geometry_part.face` must be a single string, and an array gives `Failed to parse block culling file`.
 - A rule only removes parts of the model and cannot turn them on, and checks a neighbor in only one direction. There is one rule per face but also one per bone, so to remove top and bottom together, split the bone. A culling rule cannot be used on full_block geometry. `cull_against_full_and_opaque:false` is ignored (MCPE-240757). If permutations have different transformations, the culling layer breaks (MCPE-234754).
 - Connecting textures are possible only with glass-style model culling or a mod. A connection table can be made with per-bone culling `"condition": "same_block"` and `cull_against_full_and_opaque: false`, but it fails at T intersections. Otherwise set per-leg states with onPlace/onBreak scripts.
 - Voxel shapes in the BP `shapes` folder are a new feature and are currently used only for culling faces hidden by other blocks. Because of regex validation custom blocks cannot use vanilla voxel shapes (MCPE-240758). The only vanilla shapes that can be referenced directly are `minecraft:empty` and `minecraft:unit_cube`; for `minecraft:box_16x8x16` or the grindstone and anvil shapes, copy the vanilla file under your own namespace. Vanilla block shape IDs include sculk_sensor 125, azalea/flowering_azalea 132, glow_frame 133 and glow_lichen 134. If leaves become see-through, turn off the voxel shapes experiment.

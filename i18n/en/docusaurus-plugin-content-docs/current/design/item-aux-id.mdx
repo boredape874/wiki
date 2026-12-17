@@ -118,7 +118,7 @@ A practical setup:
 
 Computing numbers in a behavior pack script and sending them to the UI is **not recommended for distributed add-ons.** An add-on cannot know which game version or which other packs it runs with. The vanilla table goes stale with every game update, and custom numbers shift when another pack comes first. A wrong number draws a different item, not an empty cell.
 
-On a **private server it is the best method.** The operator fixes the game version, the pack list and the stack order, so a table that matches once keeps matching. It does not touch the player inventory, works in server forms and the HUD alike, and has no limit on the icon count. Rebuild the vanilla table when the server updates, and the custom number table when the pack setup changes. A custom server that sends the item list itself (Dragonfly and others) assigns the numbers, so it needs no inference at all ([HUD item icons section 3](./hud-item-icons.mdx#3-how-to-carry-a-numeric-id-in-the-title)).
+On a **private server it is the best method.** The operator fixes the game version, the pack list and the stack order, so a table that matches once keeps matching. It does not touch the player inventory, works in server forms and the HUD alike, and has no limit on the icon count. Rebuild the vanilla table when the server updates, and the custom number table when the pack setup changes. A custom server that sends the item list itself (Dragonfly and others) assigns the numbers, so it needs no inference at all ([HUD item icons section 3](../server-ui/hud-and-titles.mdx#how-to-carry-a-numeric-id-in-the-title)).
 
 ## 4. Drawing from inventory slots without numbers
 

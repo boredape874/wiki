@@ -31,40 +31,9 @@ A send is stale if a newer sample already exists for that channel. Maximum age c
 
 With enough free ticks both baseline policies agree. With alerts, replacement eliminated stale sends. Reinserting deleted keys in a fixed sequence repeatedly delayed some channels. A separate cursor divided 380 sends evenly into 76 per channel for this input. Even rotation skips intermediate values at a two-tick sample period. `{code}`
 
-## Example for one player
+## Implementation
 
-```js
-function createSender() {
-  const keys = ["hp", "mp", "armor", "food", "xp"]
-  const pending = new Map()
-  let next = 0
-  return {
-    update(key, payload) {
-      if (keys.includes(key)) pending.set(key, payload)
-    },
-    sendOne(display) {
-      for (let n = 0; n < keys.length; n++) {
-        const key = keys[next]
-        next = (next + 1) % keys.length
-        if (!pending.has(key)) continue
-        display.setTitle(pending.get(key))
-        pending.delete(key)
-        return
-      }
-    }
-  }
-}
-```
-
-Create one sender per player and discard on leave. Give `update` a string including the marker expected by the [receiver latch](../../guides/hud-server-data.mdx). Skip `sendOne` on alert ticks. Resend full state after reconnect or HUD recreation. Adapt title durations and error handling to the pack.
-
-**Use replacement only for replaceable state.** Preserve damage events, rewards and confirmation requests separately when counts and order matter. If a low-health warning must survive a rapid heal, emit a separate warning event.
-
-```sh
-node --test scripts/hud-queue.test.mjs
-```
-
-In game, also test a single frequently changing channel. Record send tick, interval until the next send on that channel and the frame the receiver label actually changes. Separate this from [button list](./shared-grid.mdx) creation cost.
+- <RuleAnchor id="example-for-one-player" />[Implementing a HUD send queue](../../server-ui/hud-and-titles.mdx#implementing-a-hud-send-queue)
 
 ## Replay the workload in game
 

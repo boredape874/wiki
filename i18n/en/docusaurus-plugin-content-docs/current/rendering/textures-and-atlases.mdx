@@ -43,6 +43,46 @@ The key of `texture_data` is the `texture` value of the block's `material_instan
 - **Flipbooks freeze at a distance**: With RTX or VV on, mipmaps decide how far animated (flipbook) textures play. With mipmaps on, animation stopping beyond about 6 blocks and staying on the first frame is an old Bedrock-only bug (RGB sea lantern) and is worse with high-resolution textures. `num_mip_levels` 0 prevents the blur and the loss of distant animation. The VV problem that "the resolution slider changes the render distance of emissive textures" is presumed to have the same mipmap cause. Under RTX, mipmaps can break animated textures. There is also a report that the culling where flipbook block animation freezes on the first frame when the camera moves away (same as kelp) has no solution.
 - **Trade-offs**: There is an opinion that mipmaps help distant objects and that VV has no AA, so without mipmaps aliasing gets bad. Beyond 16x, the distant noise reduction is marginal. Mipmaps blur thin stripes in 16x16 block textures. The distant blur in screenshots is mipmaps, not DLSS. The maximum mip level does not blur nearby textures, so it cannot be used as DOF or motion blur. VV's mipmap distance blur is engine level and cannot be changed by a pack, and only GPU driver texture filtering, custom shaders and TAAU upscaling affect it. The "Better Vibrant Visuals Color Grading" add-on (catgamer693) made animated textures work even at a distance with Reinhard, contrast 1.572, saturation 1.31 and mipmaps off, but was criticized for distant textures being noisy and oversaturated.
 
+## Animated item icons
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#4-animated-item-icons)
+
+**Principle.** The item atlas (`item_texture.json`) does not animate, but terrain atlas flipbooks (`flipbook_textures.json`) also animate in block item icons. Changing the block item's shape to flat geometry with `minecraft:item_visual` gives an animated icon that looks like an ordinary item. No JSON UI and no script are needed.
+
+**Observations** `{measured}`:
+
+| Attempt | Result |
+| --- | --- |
+| A vertical strip PNG in `item_texture.json` + an `atlas_tile` in `flipbook_textures.json` set to the item key | Only the first frame shows and it does not move |
+| An array of 4 in `textures` of `item_texture.json` | Only index 0 shows |
+| A flipbook on the block's terrain key (`ticks_per_frame` 10) | The block in the world and the block icon in the hotbar animate together |
+| Same block + flat `minecraft:item_visual` geometry | Shows as a flat icon in the hotbar and animates |
+
+**Minimal reproduction** `{measured}`. Components of the block definition (`format_version` 1.21.90):
+
+```json
+"minecraft:geometry": "minecraft:geometry.full_block",
+"minecraft:material_instances": { "*": { "texture": "rt_anim", "render_method": "opaque" } },
+"minecraft:item_visual": {
+  "geometry": "geometry.rt_icon",
+  "material_instances": { "*": { "texture": "rt_anim", "render_method": "alpha_test" } }
+}
+```
+
+`RP/flipbook_textures.json`: `[{ "flipbook_texture": "textures/blocks/rt_strip", "atlas_tile": "rt_anim", "ticks_per_frame": 10 }]`. `geometry.rt_icon` is one cube of size `[16, 16, 0]`, with bone rotation `[30, 45, 0]` to cancel the inventory view tilt so it faces front.
+
+**Limits.**
+
+- It is a block, so it can be placed. Preventing placement was not tested.
+- When held, it also uses the `item_visual` geometry, so it shows as a tilted plate in first person.
+- All icons follow the same terrain flipbook timing. A frame cannot be chosen by item state (charge and so on).
+- Blending between flipbook frames is on by default, so colors look mixed on in-between frames.
+- **A flipbook attaches to the texture path, not to the terrain key.** When several terrain keys point to the same PNG path, all of them animate with the last flipbook. Give each key its own PNG path.
+- For an array terrain key (`"textures": [a, b]`), the flipbook's `atlas_index` picks the slot it changes. Blocks use slot 0, so `atlas_index` 1 animates a slot that is not shown and the block looks frozen. `replicate` 2 made no difference without `quad`, and a `variations` terrain key with a flipbook showed another key's flipbook image.
+- A block with `format_version` 1.21.60 and no `minecraft:geometry` showed the brown default texture whatever texture key it had (no log). With 1.21.90 and `minecraft:geometry.full_block` it was normal.
+
+**Use.** Sparkling rare items, blinking quest item icons.
+
 ## Compositing, tint, color maps
 
 - **`terrain_texture.json` compositing**: `"textures": ["base", {"path": "overlay", "tint_color": "#RRGGBB"}], "additive": true`. Order matters (top to bottom). Under VV (pbr/texture_set files), only the top layer renders, and adding a texture_set file stops the composite layers from merging. Held and dropped items render only `texture_0` (the inventory is normal). It was reported as MCPE-237912 (a duplicate of MCPE-223126), and blocks were fixed by 2026-07-15 but items are unfixed as of 2026-10-14. The VV atlas compositing failure appears only on Fancy when in-game mode switching is turned off, and RTX still fails. There are reports that it works in one pack and not in another, and that the overlay order of items is not fixed (the additive section of Bedrock Wiki `concepts/texture-atlases`).
@@ -55,7 +95,7 @@ The key of `texture_data` is the `texture` value of the block's `material_instan
 
 ## Flipbooks and animated textures
 
-> The item atlas (`item_texture.json`) stops at the first frame for both flipbooks and texture arrays. An animated item icon is made from a terrain flipbook block with flat `minecraft:item_visual` geometry `{measured}`: [newly found techniques](../design/discovered-techniques.mdx#4-animated-item-icons).
+> The item atlas (`item_texture.json`) stops at the first frame for both flipbooks and texture arrays. An animated item icon is made from a terrain flipbook block with flat `minecraft:item_visual` geometry `{measured}`: [newly found techniques](#animated-item-icons).
 
 **Concept**: A flipbook flips through one image of square frames stacked vertically over time.
 

@@ -11,6 +11,8 @@ sources:
   - bedrock-samples
 ---
 
+import HoverSlotExample from '@site/src/examples/HoverSlot.en.mdx';
+
 ## Concept: three ways to modify vanilla
 
 A resource pack does not replace a vanilla screen wholesale. The game stacks the packs' same-path files on top of the vanilla `ui/` files in pack order and merges them. So whether you coexist with other packs depends on "what you write and how".
@@ -185,16 +187,7 @@ When coexistence matters, choose in order from top to bottom.
 - **[MOD-09]** Do not modify the vanilla definition directly; **wrap it.** `"wrapper": { "controls": [ { "long_form@server_form.long_form": {} } ] }` references the final merge result even if another UI pack replaces `long_form` wholesale, so the visibility condition put on the wrapper survives. This is because the engine expands `@` inheritance after all pack copies are merged. In a Windows 1.26.70.3 measurement, a `w@server_form.long_form_panel` placed in the HUD received the `controls` that the same pack's `server_form.json` copy had replaced. In a measurement with two packs, the upper pack's wrapper received a definition replaced by the lower pack, the lower pack's wrapper received a definition replaced by the upper pack, and `visible: false` on a wrapper stayed in effect. `{working pack, code (binary), measured}` ([Source](../reference/source-abbreviations.mdx): NB-204, NB-894 (Windows 1.26.70.3), measured: jui70-kc3-2, jui70-kc4-3 (Windows 1.26.70.3, 2026-12-12))
 - **[MOD-10]** When adding a feature to a vanilla template, put it in as a **slot that is off by default.** Example: if you add `"$show_hover_content|default": false` and a child wrapped with `ignored` to `common_buttons.focus_border`, only buttons that turn that variable on are affected. The engine uses the `|default` value only when `$show_hover_content` is found in no scope, and does not create a child whose `ignored` is true. `{working pack, code (binary), measured}` ([Source](../reference/source-abbreviations.mdx): NB-231, NB-260, NB-261 (Windows 1.26.70.3), measured: jui70-kc-3 (Windows 1.26.70.3, 2026-12-12))
 
-```jsonc
-// ui/ui_template_buttons.json (a vanilla path)
-"focus_border": {
-  "$show_hover_content|default": false,
-  "$hover_content|default": "common.empty_panel",
-  "controls": [ { "hover_slot@common.empty_panel": {
-    "ignored": "(not $show_hover_content)",
-    "controls": [ { "content@$hover_content": { "visible": "($hover_state or $pressed_state)" } } ] } } ]
-}
-```
+<HoverSlotExample />
 
 - **[MOD-15]** Gather the points that attach to a vanilla screen (entry points) into **one place.** If you `insert` into several child controls separately, even if the name of just one changes it breaks, and there are more places to debug. If even one target looked up with `control_name` is missing, a pack error discards every other operation and definition override of that file as well (no content log). Only an operation whose object `where` finds nothing drops out silently (string `where`: MOD-18). Put your controls inside a wrapper panel placed at a single entry point. `{inferred, code (binary), measured}` ([Source](../reference/source-abbreviations.mdx): NB-883, NB-884, NB-888 (Windows 1.26.70.3), measured: jui70-kc3-1 (Windows 1.26.70.3, 2026-12-12))
 

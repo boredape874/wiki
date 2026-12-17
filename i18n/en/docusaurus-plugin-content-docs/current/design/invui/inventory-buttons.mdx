@@ -9,94 +9,14 @@ Give a toggle in the player inventory the `toggle_name` `navigation_tab` and put
 
 <AddonDownload id="inventory-buttons" />
 
-## How it works
+## Implementation
 
-The vanilla recipe tabs are toggles in the `navigation_tab` group, and the client sends `SetPlayerInventoryOptions` (307) when the tab changes. The engine copies the forced index into `LeftInventoryTab` without a range check. Vanilla tabs are 1 to 5, so numbers from 101 up never collide with a real tab press. The tested values were 1, 2, 4, 10, 100 to 106, 200 and 9000, and each packet that went out carried its value unchanged. `{measured}`
+[Sending button indices from personal inventory](../../server-ui/inventory-menus.mdx#sending-button-indices-from-personal-inventory)
 
-```json
-{
-  "type": "toggle",
-  "toggle_name": "navigation_tab",
-  "radio_toggle_group": true,
-  "toggle_group_forced_index": 101,
-  "toggle_on_button": "toggle.toggle_on",
-  "toggle_off_button": "toggle.toggle_off",
-  "button_mappings": [
-    { "from_button_id": "button.menu_select", "to_button_id": "button.menu_select", "mapping_type": "pressed" },
-    { "from_button_id": "button.menu_ok", "to_button_id": "button.menu_ok", "mapping_type": "focused" }
-  ],
-  "bindings": [
-    { "binding_type": "global", "binding_name": "#is_creative_layout" },
-    { "binding_type": "global", "binding_name": "#is_survival_layout" },
-    {
-      "binding_type": "view",
-      "source_property_name": "(#is_creative_layout and #is_survival_layout)",
-      "target_property_name": "#toggle_state"
-    }
-  ]
-}
-```
-
-The last binding is always false, so the button never stays checked. An expression without a property, such as `(1 = 0)`, fails with `Must define a source property name in the binding!`. `{measured}`
-
-## Pressing the same button again
-
-The client sends the packet only when the tab value changes, so the value has to go back between two presses of one button. The add-on has a 1x1 panel that is visible only while no valid tab is selected. It holds a toggle for the search tab (5) with a `global` mapping. On the next press 5 goes out first, then the button number.
-
-- The panel must sit on a higher layer than the buttons. Below them it received no press.
-- Stretched over the whole screen on a high layer, it made the first press after a pointer move lose the button number. The results at 1x1 are in the measurement table below.
-- The recipe panel looks empty from the press until the next click. Clicking an empty spot or a vanilla tab brings it back.
-
-## Receiving it on the server
-
-The body is a zigzag varint left tab, varint right tab, byte filter, varint layout and varint crafting layout. `addons/inventory-buttons/server/inventory-options.mjs` decodes the body and maps the number to a button.
-
-| Left tab | Body |
-|---|---|
-| 102 | `cc 01 04 00 02 00` |
-| 9000 | `d0 8c 01 04 00 02 00` |
-
-| Environment | Telling buttons apart | Basis and conditions |
-|---|---|---|
-| Behavior pack in a local world or on Realms | Not possible | We found no stable Script API event that receives this packet, and `@minecraft/server-net` works only on BDS `{docs}`. A script only learns that the survival inventory opened or closed, through `entityContainerOpened` and `entityContainerClosed` `{measured}` |
-| Behavior pack on BDS | Up to 4 when one press is identified by packet size | Needs the Beta APIs experiment and permission for `@minecraft/server-net` `{measured}` |
-| Server that handles packets itself | Reads the number directly, so the limit of 4 does not apply | The client sent values up to 200000000 unchanged `{measured}`. Receiving them in a custom server was not tested `{unverified}` |
-
-- The limit of 4 comes from the length of the varint that holds the number. A 32-bit value takes 1 to 5 bytes, and vanilla tabs use 1 byte, which leaves the four lengths from 2 to 5. Using the order of several packets or mixing in layout values to get more was not tested. `{unverified}`
-- All three environments need the same resource pack UI. The measurements cover the player inventory. In a small chest, a large chest and a chest minecart this packet was not sent.
-- A modified client can send any number. Treat it as a request, like a form response, and check balance, permission, distance and cooldown on the server.
-
-### Telling buttons apart by size in a BDS script
-
-`packetReceive` in the `@minecraft/server-net` beta gives the packet type, size and sender, but not the body. Larger numbers need a longer varint, so one number of each length per button separates up to four buttons. `{measured}` (BDS 1.26.70.3, Windows client 1.26.71.1)
-
-| Number | `packetSize` | Presses | Size matched |
-|---|---|---|---|
-| 3, 5 (vanilla tabs) | 7 | 36 | all 31 that sent a packet |
-| 101 | 8 | 9 | 9 |
-| 9000 | 9 | 14 | 14 |
-| 2000000 | 10 | 12 | 12 |
-| 200000000 | 11 | 19 | 19 |
-
-```js
-import { system } from '@minecraft/server';
-import { PacketId, beforeEvents } from '@minecraft/server-net';
-
-const BUTTONS = new Map([[8, 'shop'], [9, 'warp'], [10, 'quest'], [11, 'mail']]);
-
-beforeEvents.packetReceive.subscribe(
-  ({ packetSize, sender }) => {
-    const button = BUTTONS.get(packetSize);
-    if (button && sender) system.run(() => sender.sendMessage(button));
-  },
-  { monitoredPacketIds: [PacketId.SetPlayerInventoryOptionsPacket] },
-);
-```
-
-- The world needs the Beta APIs experiment, and `config/default/permissions.json` must allow `@minecraft/server-net`.
-- The repeat-press handling can put one 7-byte packet in front. Ignore size 7.
-- A longer right tab or layout value also changes the size. Another pack that uses those values can break the mapping. `{inferred}`
-- The raw rows are in `addons/inventory-buttons/results/bds-sizes-1-26-70-3.csv`. The numbers 101 to 106 in the published pack all have the same size, so change the numbers in `tools/build.mjs` for BDS.
+- <RuleAnchor id="how-it-works" />[How it works](../../server-ui/inventory-menus.mdx#how-it-works)
+- <RuleAnchor id="pressing-the-same-button-again" />[Pressing the same button again](../../server-ui/inventory-menus.mdx#pressing-the-same-button-again)
+- <RuleAnchor id="receiving-it-on-the-server" />[Receiving it on the server](../../server-ui/inventory-menus.mdx#receiving-it-on-the-server)
+- <RuleAnchor id="telling-buttons-apart-by-size-in-a-bds-script" />[Telling buttons apart by size in a BDS script](../../server-ui/inventory-menus.mdx#telling-buttons-apart-by-size-in-a-bds-script)
 
 ## Measurements
 

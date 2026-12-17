@@ -12,6 +12,8 @@ sources:
   - repo-survey
 ---
 
+import HoverSlotExample from '@site/src/examples/HoverSlot.mdx';
+
 [패턴 레시피](./recipes.mdx)에서 이어진다. 앞 페이지의 레시피 1~6을 읽었다고 보고, 같은 공통 전제(이름은 예시이고 `ui/_ui_defs.json`에 등록해야 읽힌다)를 쓴다.
 
 ## 레시피 7. 스크립트 없는 탭 (라디오 토글)
@@ -147,7 +149,7 @@ export function toast(player, key) { player.onScreenDisplay.setTitle("myhud:t:" 
 system.runTimeout(() => { for (const p of world.getPlayers()) toast(p, "welcome"); }, 100);
 ```
 
-위의 `hud_screen.json`과 `toast.json`이 파일 두 개다(`toast.json`은 `_ui_defs.json`에 등록). 
+위의 `hud_screen.json`과 `toast.json`이 파일 두 개다(`toast.json`은 `_ui_defs.json`에 등록).
 
 단계 설명
 1. 스크립트가 `setTitle("myhud:t:welcome")`을 보낸다. 접두사 `myhud:t:`가 이 채널의 표식이다(HOST-15).
@@ -327,16 +329,7 @@ world.sendMessage("myhud:c:업적 달성");     // 채팅에 보내면 토스트
 
 근거: MOD-10
 
-```jsonc
-// ui/ui_template_buttons.json (바닐라 경로)
-"focus_border": {
-  "$show_hover_content|default": false,
-  "$hover_content|default": "common.empty_panel",
-  "controls": [ { "hover_slot@common.empty_panel": {
-    "ignored": "(not $show_hover_content)",
-    "controls": [ { "content@$hover_content": { "visible": "($hover_state or $pressed_state)" } } ] } } ]
-}
-```
+<HoverSlotExample />
 
 - 이 변수를 켠 버튼에만 영향이 간다. 호버 내용을 쓰려는 버튼에서 `"$show_hover_content": true`와 `"$hover_content": "내ns.툴팁"`을 준다.
 

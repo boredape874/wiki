@@ -7,10 +7,6 @@
     "message": "Task guides",
     "description": "The label for category '작업 가이드' in sidebar 'wiki'"
   },
-  "sidebar.wiki.category.기획 문서": {
-    "message": "Design docs",
-    "description": "The label for category '기획 문서' in sidebar 'wiki'"
-  },
   "sidebar.wiki.category.JSON UI 최적화": {
     "message": "JSON UI optimization",
     "description": "The label for category 'JSON UI 최적화' in sidebar 'wiki'"
@@ -82,5 +78,77 @@
   "sidebar.wiki.category.규칙 장별 표": {
     "message": "Rule tables by chapter",
     "description": "The label for category '규칙 장별 표' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.팩 구성과 배포": {
+    "message": "Pack setup and delivery",
+    "description": "The label for category '팩 구성과 배포' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.화면 수정과 입력": {
+    "message": "Screen changes and input",
+    "description": "The label for category '화면 수정과 입력' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.목록과 그리기 비용": {
+    "message": "Lists and rendering costs",
+    "description": "The label for category '목록과 그리기 비용' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.이미지와 화면 전환": {
+    "message": "Images and transitions",
+    "description": "The label for category '이미지와 화면 전환' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.검증과 회귀 검사": {
+    "message": "Validation and regression tests",
+    "description": "The label for category '검증과 회귀 검사' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.폼과 재스킨": {
+    "message": "Forms and reskinning",
+    "description": "The label for category '폼과 재스킨' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.상자와 인벤토리 입력": {
+    "message": "Chest and inventory input",
+    "description": "The label for category '상자와 인벤토리 입력' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.HUD와 미니맵": {
+    "message": "HUD and minimaps",
+    "description": "The label for category 'HUD와 미니맵' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.페이지 수정과 DDUI": {
+    "message": "Page changes and DDUI",
+    "description": "The label for category '페이지 수정과 DDUI' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.블록 정의와 표시": {
+    "message": "Block definitions and visuals",
+    "description": "The label for category '블록 정의와 표시' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.아이템과 3D 표시": {
+    "message": "Items and 3D visuals",
+    "description": "The label for category '아이템과 3D 표시' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.엔티티와 속성": {
+    "message": "Entities and properties",
+    "description": "The label for category '엔티티와 속성' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.월드 생성과 차원": {
+    "message": "World generation and dimensions",
+    "description": "The label for category '월드 생성과 차원' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.스크립트 실행과 진단": {
+    "message": "Script execution and diagnostics",
+    "description": "The label for category '스크립트 실행과 진단' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.커스텀 콘텐츠 전달": {
+    "message": "Custom content delivery",
+    "description": "The label for category '커스텀 콘텐츠 전달' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.AI 작업과 MCP 검증": {
+    "message": "AI workflows and MCP verification",
+    "description": "The label for category 'AI 작업과 MCP 검증' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.모델과 표시 조건": {
+    "message": "Models and visibility",
+    "description": "The label for category '모델과 표시 조건' in sidebar 'wiki'"
+  },
+  "sidebar.wiki.category.실측 기록과 예제 애드온": {
+    "message": "Measurements and example add-ons",
+    "description": "The label for category '실측 기록과 예제 애드온' in sidebar 'wiki'"
   }
 }

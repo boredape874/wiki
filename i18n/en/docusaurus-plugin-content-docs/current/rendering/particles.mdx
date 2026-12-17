@@ -183,6 +183,37 @@ A `variable.color` passed from script changes only vanilla particles that read t
 - Block particles: Blocks cannot emit particles beyond what vanilla already emits with a resource pack alone. To make barriers visible in survival mode, imitate it with a particle visible only inside barrier blocks.
 - `{measured}` `emitter_shape_entity_aabb` changes its emission range to follow the entity's collision box and `minecraft:scale` (checked on 0.3x0.3, 2x3, and scale-4 entities). A particle given `textureWrap: Repeat` through a material's `+samplerStates` looked the same as with the default material, so a UV-repeating beam does not work this way. Stationary particles spawned with `player.spawnParticle` last for `max_lifetime` but vanish on dimension change and rejoin ([record](../design/addon-technique-ideas.mdx#12-performance-and-more-rendering), Windows 1.26.65, 2026-12-07).
 
+## Particles that fade by camera distance
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#5-particles-that-fade-by-camera-distance)
+
+**Principle.** The client has a `minecraft:particle_appearance_camera_distance_fade` component that fades particles close to the camera, but it is left out of the pack schema, so JSON cannot use it. Putting the Molang `query.camera_distance_range_lerp(a, b)` in the alpha slot of `minecraft:particle_appearance_tinting` gives the same effect. The query returns 0 when the camera distance is `a` or less, 1 when it is `b` or more, and a linear value in between.
+
+**Observation** `{measured}` (Windows 1.26.65, default Fancy graphics, no experiment toggle):
+
+| Camera distance (blocks) | 3 or less | 4.5 | 6 | 7.5 | 9 | 10.5 | 12 or more |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Measured opacity | Invisible | 0.22 | 0.33 | 0.56 | 0.67 | 0.88 | Full |
+| Formula `(d-3)/9` | 0 | 0.17 | 0.33 | 0.50 | 0.67 | 0.83 | 1 |
+
+Storing it in a variable in `per_render_expression` and using that in the alpha gave the same result.
+
+**Minimal repro** `{measured}`. On a particle with material `particles_blend` and a white 16x16 texture:
+
+```json
+"minecraft:particle_appearance_tinting": {
+  "color": [1, 0.2, 0.2, "query.camera_distance_range_lerp(3, 12)"]
+}
+```
+
+**Limits.**
+
+- Whether the distance is measured from the emitter or from each particle was not distinguished (tested with one particle per emitter).
+- The reverse, `1 - query.camera_distance_range_lerp(a, b)` to show particles only up close, follows from the formula but was not checked on screen.
+- It uses alpha, so it needs a translucent material such as `particles_blend`. With `particles_alpha` (alpha test) it would likely cut off at a threshold. Not tested.
+
+**Use.** Fog or dust that clears as you approach, signal lights visible only from afar, removing particles that block the first person camera.
+
 ## Example: numbering each particle to set its position and size
 
 Keep one emitter variable as a counter, store its value as the index in an expression that is evaluated per particle, then raise it by 1. The file below is the same as `addons/json-ui-claims/rp/particles/juc_counter.particle.json` `{measured}` ([measurement record](../design/content-rendering-claims.mdx#4-particles), 2026-11-19 Windows 1.26.65.1).
@@ -382,6 +413,6 @@ Particle Jester consists of one skill that lets an AI (OpenAI Codex) create, fix
 | `preview`, `studio` | Browser rendering with Wintersky 1.3.3 and Three.js r134 | Cannot reproduce block collision, locators, entity queries, graphics modes or multiplayer |
 | `mcp` | 5 stdio MCP tools | Paths outside the specified folder are forbidden |
 
-The components the schema accepts are the 29 in the table above. The Windows 1.26.65.1 client registers 30: these plus `minecraft:particle_appearance_camera_distance_fade`, which reads no JSON keys `{code}`. The same effect can be made with `query.camera_distance_range_lerp` in the alpha ([discovered techniques, section 5](../design/discovered-techniques.mdx#5-particles-that-fade-by-camera-distance)). The example pack has the namespace `pm:`, 18 particles (`shockwave`, `portal_ring`, `portal_core`, `portal_motes`, `blizzard_snow`, `blizzard_gust`, `explosion_sparks`, `explosion_smoke`, `debris`, `cinematic`, `vortex`, `beam`, `lightning`, `trail`, `slash`, `flame`, `water`, `dust`) and 8 textures (`arc`, `flame`, `ring`, `rune`, `slash`, `snow`, `soft`, `streak`). Particle textures need no registration in the item or terrain atlas. The 4 sequences are portal (3 layers at once), blizzard (2 layers), explosion (4 layers in 0~0.15 seconds) and boss (7 stages in 0~1.85 seconds). `pm:cinematic` makes stages with timeline events of a root emitter that does not scatter particles itself. The beam, lightning and slash are only flat-picture examples and not arbitrary endpoint aiming or sword-attached effects. The analysis catalog of the user particle collection (856 definitions) was left out of the public version because its origin and license are unclear.
+The components the schema accepts are the 29 in the table above. The Windows 1.26.65.1 client registers 30: these plus `minecraft:particle_appearance_camera_distance_fade`, which reads no JSON keys `{code}`. The same effect can be made with `query.camera_distance_range_lerp` in the alpha ([discovered techniques, section 5](#particles-that-fade-by-camera-distance)). The example pack has the namespace `pm:`, 18 particles (`shockwave`, `portal_ring`, `portal_core`, `portal_motes`, `blizzard_snow`, `blizzard_gust`, `explosion_sparks`, `explosion_smoke`, `debris`, `cinematic`, `vortex`, `beam`, `lightning`, `trail`, `slash`, `flame`, `water`, `dust`) and 8 textures (`arc`, `flame`, `ring`, `rune`, `slash`, `snow`, `soft`, `streak`). Particle textures need no registration in the item or terrain atlas. The 4 sequences are portal (3 layers at once), blizzard (2 layers), explosion (4 layers in 0~0.15 seconds) and boss (7 stages in 0~1.85 seconds). `pm:cinematic` makes stages with timeline events of a root emitter that does not scatter particles itself. The beam, lightning and slash are only flat-picture examples and not arbitrary endpoint aiming or sword-attached effects. The analysis catalog of the user particle collection (856 definitions) was left out of the public version because its origin and license are unclear.
 
 Limit: Since the repository did not measure in the game, the particle facts and examples above are not verified in the game and are `{needs measurement}`. The preview is a browser reimplementation so there is no guarantee it matches the Bedrock renderer. Whether it was updated since is unknown.

@@ -17,25 +17,13 @@ sources:
 - 컬렉션 값을 `binding_name`으로 바로 넣으면 처음부터 보이지만, view 바인딩을 거쳐 계산하면 한 번 건너뛴다는 커뮤니티 보고가 있다. 그 보고에서 쓴 해결이 두 바인딩에 `always`를 거는 것이었다.
 - `always`는 값이 바뀌지 않아도 매 업데이트 다시 평가한다(BND-23). 칸이 많을 때 그 비용이 걱정된다.
 
-## 2. 방법
+## 구현 본문
 
-같은 컨트롤의 `bindings` 배열에서 **컬렉션 바인딩을 먼저, 그 값을 읽는 view 바인딩을 뒤에** 둔다. 둘 다 조건을 쓰지 않는다(기본 `none`, BND-35).
+[첫 화면부터 grid에 값을 채우기](../../json-ui/collections-and-factory.mdx#첫-화면부터-grid에-값을-채우기)
 
-```json title="always 판 (grid 예제 v1.3.1)"
-"bindings": [
-  { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text", "binding_condition": "always" },
-  { "binding_type": "view", "binding_condition": "always", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
-]
-```
-
-```json title="순서 판 (grid 예제 v1.4.0)"
-"bindings": [
-  { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
-  { "binding_type": "view", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
-]
-```
-
-바인딩이 배열 순서로 평가된다면 뒤의 view 바인딩이 읽을 때는 앞의 컬렉션 바인딩이 이미 `#form_button_text`를 넣어 두었고, 거꾸로 두면 view가 비어 있는 값을 먼저 읽는다. 이 설명은 추론이다. 잰 것은 컬렉션 다음 view 순서의 두 판뿐이고, 거꾸로 둔 판은 재지 않았다(BND-37).
+- <RuleAnchor id="2-방법" />[2. 방법](../../json-ui/collections-and-factory.mdx#방법)
+- <RuleAnchor id="4-옮기는-순서" />[4. 옮기는 순서](../../json-ui/collections-and-factory.mdx#옮기는-순서)
+- <RuleAnchor id="5-하지-말-것" />[5. 하지 말 것](../../json-ui/collections-and-factory.mdx#하지-말-것)
 
 ## 3. 비교 실측
 
@@ -85,23 +73,6 @@ sources:
 - 여는 순간 가장 긴 프레임은 버튼 수에 비례해 1000개당 약 13~14ms씩 늘었고 A와 V가 같았다. 여는 비용은 바인딩 조건과 상관이 없다.
 - 이 프레임에는 스크립트가 폼을 만드는 시간도 들어 있을 수 있다. A 20000개를 열 때 콘텐츠 로그에 스크립트 Watchdog 경고(Spike 404ms, Slowdown)가 났는데, 폼을 만드는 1~2초 동안에만 났고 그 30초 뒤의 fps 측정 중에는 없었다. 스크립트는 A와 V가 같다.
 - 5000개부터는 칸이 창 위쪽에 겹쳐 그려졌다. 2열 grid가 약 3000개부터 겹쳐 그린 현상(COL-49)과 같다. 5000개 이상의 값은 이 깨진 배치에서 잰 것이다.
-
-## 4. 옮기는 순서
-
-`always`로 첫 화면을 채운 칸을 순서 방식으로 옮기는 순서다.
-
-1. 칸 안에서 `always`가 걸린 바인딩을 찾는다. 칸의 `collection_details`, grid·팩토리 길이 바인딩, 칸 안 라벨·이미지 바인딩으로 나눈다.
-2. 라벨·이미지 바인딩마다 컬렉션 바인딩이 view 바인딩보다 **앞에** 있는지 본다. 뒤에 있으면 순서를 바꾼다.
-3. 그 두 바인딩에서 `binding_condition`을 지운다.
-4. view 식이 문자열을 숫자로 나누지 않는지 본다. 나누기 전에 `(#v - 0)`으로 바꾼다(EXP-16, EXP-49).
-5. 칸의 `collection_details`와 길이 바인딩의 `always`는 그대로 둔다. 이 둘을 뺀 구성은 이 비교에서 재지 않았다. 라우터 창 안에서 칸의 바인딩과 팩토리 길이 바인딩은 기본 조건이면 처음에 비었다(COL-47, COL-48).
-6. 목록을 열어 첫 화면, 스크롤한 아래 칸, 마우스를 올린 칸(hover 상태)을 본다.
-
-## 5. 하지 말 것
-
-- **컬렉션 바인딩의 `binding_name`에 식을 바로 쓰지 않는다.** `binding_name: "('%.12s' * #form_button_text)"`에 `binding_name_override: "#text"`처럼 쓴 판은 버튼 100개 목록을 열자 클라이언트가 멈췄다(Windows 1.26.65, 2026-11-18, 실측). 어느 식이 원인인지는 나누지 않았다. 바닐라 UI에는 이런 컬렉션 식 바인딩이 있다(예 `choose_realm_screen.json`의 `(not #realm_slot_is_filled)`).
-- **문자열을 숫자로 나누지 않는다.** `(#text / 100)`은 Windows 1.26.65 클라이언트를 멈췄다(EXP-49). `* 1`은 숫자로 바꾸지 않는다.
-- **view 바인딩을 컬렉션 바인딩 앞에 두지 않는다.** 순서가 이 방법의 전부다.
 
 ## 6. 비교 애드온
 

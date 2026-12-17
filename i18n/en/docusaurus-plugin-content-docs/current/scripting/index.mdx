@@ -11,6 +11,13 @@ sources:
 
 This section covers the Script API, centered on `@minecraft/server`. It runs from the execution model and module versions through events, entity and world APIs, custom commands, storage, server-only modules, debugging and known limits, based on community research from 2025-10 to 2026-12-16 and the official documentation.
 
+## Implementation choices and evidence
+
+| Task | Decision and limits | Implementation and results |
+| --- | --- | --- |
+| Surface sampling | `getTopmostBlock` includes the starting cell. A loaded empty column returned `undefined`. An unloaded column returned a block but reading `typeId` threw. Track these outcomes separately in terrain samples. | [World, blocks, dimensions and effects](./world-and-dimensions.mdx) · [1.26.71.1 §5](./world-and-dimensions.mdx#surface-search-height-and-unloaded-columns) · [Terrain and racing minimaps](../design/json-ui-performance/radar-lab.mdx) |
+| Events and diagnostics | The tested runtime exposed the definition site of a callback through `fileName` and `lineNumber`. Distinguish this from its call site. | [Starting with the Script API and handling events](../guides/script-api-events.mdx) · [Debugging, performance, tools](./debugging-and-tooling.mdx) · [1.26.65 §10](./debugging-and-tooling.mdx#reading-where-a-script-function-is-defined) |
+
 ## Page map
 
 | Page | Contents |

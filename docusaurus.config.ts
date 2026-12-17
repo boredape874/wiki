@@ -3,6 +3,7 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
+import topicSidebar from './src/plugins/topic-sidebar.mjs';
 import remarkDoubleTildeOnly from './src/plugins/remark-double-tilde-only.mjs';
 import remarkStaticVideo from './src/plugins/remark-static-video.mjs';
 import remarkRuleRefs from './src/plugins/remark-rule-refs.mjs';
@@ -74,6 +75,7 @@ const config: Config = {
           path: 'docs',
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
+          sidebarItemsGenerator: topicSidebar,
           remarkPlugins: [
             remarkDoubleTildeOnly,
             [remarkStaticVideo, { staticRoot: path.resolve(__dirname, 'static') }],

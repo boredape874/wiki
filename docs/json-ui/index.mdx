@@ -20,6 +20,15 @@ sources:
 
 기준 버전: Windows 1.26.70.3 클라이언트. 이 섹션의 규칙은 대부분 이 판의 실행 파일에서 코드 경로를 확인했고, 그중 약 절반은 이 판의 게임에서도 쟀다. 자료별 기준 판은 [위키 첫 페이지의 기준 버전](../index.mdx#기준-버전)에 있다(출처: repo-guide, private-research).
 
+## 구현 선택과 실측 근거
+
+| 작업 | 선택 기준과 한계 | 구현과 검증 기록 |
+| --- | --- | --- |
+| 화면에 값이 안 보일 때 | 화면에 실제로 들어온 바인딩 이름부터 확인한다. grid의 첫 화면이 비면 컬렉션 값을 먼저 읽고 다음에 view 식을 평가한다. | [바닐라 화면 수정하기](../guides/modify-vanilla-screen.mdx) · [팩에서 JSON UI 입력 경로 추적하기](../design/pack-ui-traces.mdx) · [always 없이 첫 화면 채우기](../design/json-ui-performance/collection-view-order.mdx) |
+| 긴 목록과 버튼 | 기본·호버·누름 상태에서 배경만 달라지면 내용은 한 번만 만든다. 다음으로 화면 밖의 행 생성과 각 칸의 반복 계산을 따로 비교한다. | [버튼 세 상태에서 내용 한 번만 그리기](../design/json-ui-performance/shared-grid.mdx) · [대형 목록의 비용을 줄이는 네 가지 방법](../design/json-ui-performance/catalog-lab.mdx) · [Optimizing: 바인딩 계산식 캐싱](../design/json-ui-performance/binding-expression-caching.mdx) |
+| 전환과 진행 막대 | 막대가 계단처럼 움직이면 `clip_pixelperfect: false`부터 비교한다. Windows 1.26.71.1에서 128×2 텍스처의 기본 잘림 단위는 전체 폭의 1/128이었다. 탭을 돌아왔을 때 스크롤도 확인한다. | [이미지와 애니메이션](./images-and-animation.mdx) · [화면 전환과 진행 막대, 탭별 스크롤 위치](../design/json-ui-performance/motion-lab.mdx) · [1.26.71.1 §3](./images-and-animation.mdx#진행-막대의-잘림-정밀도와-전송-시점) |
+| 재현과 회귀 | 테스터에서 컨트롤 수를 비교한 뒤 같은 입력을 게임에서 재생한다. 프레임 시간과 누름 누락은 따로 기록한다. | [UI 프레임워크 구성과 검증 상태](../design/ui-framework.mdx) · [실측 준비와 회귀 검사](../design/json-ui-performance/field-suite.mdx) · [미검증 JSON UI 주장 실측](../design/json-ui-claims.mdx) |
+
 ## JSON UI란
 
 JSON UI는 마인크래프트 배드락의 리소스팩 `ui/` 폴더에 있는 JSON 파일로 게임 화면(HUD, 인벤토리, 서버 폼, 상자, NPC 대화 등)을 기술하는 데이터 기반 UI다. 팩이 바닐라 파일과 같은 경로의 파일을 더하거나 새 파일을 등록하면 화면의 모양과 일부 동작을 바꿀 수 있다(출처: bedrock-wiki, ms-learn).
@@ -32,7 +41,7 @@ JSON UI는 마인크래프트 배드락의 리소스팩 `ui/` 폴더에 있는 J
 | 버전 | JSON UI에는 버전이 없다. Mojang이 바닐라를 바꾸면 팩이 깨질 수 있어 고친 부분을 최소화한다 |
 | 전망 | Bedrock Wiki는 JSON UI가 Ore UI로 대체되는 중이라 JSON UI를 쓰는 애드온이 앞으로 깨질 수 있다고 경고한다(출처: bedrock-wiki) |
 
-가장 짧은 시작: 새 파일을 만들고 `ui/_ui_defs.json`에 등록한 뒤(FILE-01), 바닐라 화면에는 `modifications`로 끼운다(MOD-01). 단계별 예제는 [파일과 정의](./files-and-definitions.mdx)와 [바닐라 화면 수정](./modifying-vanilla.mdx)에 있다. 게임에서 바로 켜 볼 수 있는 예제 애드온은 [기획 문서와 예제 애드온](../design/index.mdx#예제-애드온)에 있다.
+가장 짧은 시작: 새 파일을 만들고 `ui/_ui_defs.json`에 등록한 뒤(FILE-01), 바닐라 화면에는 `modifications`로 끼운다(MOD-01). 단계별 예제는 [파일과 정의](./files-and-definitions.mdx)와 [바닐라 화면 수정](./modifying-vanilla.mdx)에 있다. 게임에서 바로 켜 볼 수 있는 예제 애드온은 [실측 기록과 예제 애드온](../design/index.mdx#예제-애드온)에 있다.
 
 ## 페이지 지도
 
@@ -52,7 +61,7 @@ JSON UI는 마인크래프트 배드락의 리소스팩 `ui/` 폴더에 있는 J
 | [화면 호스트와 데이터 채널](./screen-hosts-and-data.mdx) | 서버 폼, 모달 폼, 상자, NPC 대화, HUD가 스크립트 데이터를 받는 규칙 | HOST |
 | [패턴 레시피](./recipes.mdx) | 서버 폼 최소 구성, 데이터 소스, 고정 폭 레코드 등 레시피 1~6 | PAT |
 | [패턴 레시피 (2)](./recipes-toast-and-widgets.mdx) | 탭, 토스트, 진행 막대, 아이콘, 호버 레시피 7~12와 상자형 서버 폼 | PAT |
-| [JSON UI 최적화 (기획 문서)](../design/json-ui-performance/index.mdx) | 생성 게이트(`ignored`, 계산 길이 팩토리, 사전 조회), 바인딩 비용, grid와 팩토리 선택, 화면 열기 속도, 점검 순서, 하위 기획(grid 버튼 목록, `always` 없이 첫 화면 채우기) | 종합 |
+| [JSON UI 최적화](../design/json-ui-performance/index.mdx) | 생성 게이트(`ignored`, 계산 길이 팩토리, 사전 조회), 바인딩 비용, grid와 팩토리 선택, 화면 열기 속도, 점검 순서, 하위 기획(grid 버튼 목록, `always` 없이 첫 화면 채우기) | 종합 |
 | [JSON UI가 맞지 않을 때](./alternatives.mdx) | UI 기술 네 가지 비교와 고르는 법, 파티클 글리프, Ore UI 등 JSON UI 밖의 선택지 | ALT |
 | [결과물 점검표](./checklist.mdx) | 근거의 무게, 지어내기 쉬운 것, 검증 체크리스트 12개, 보고 형식 | 종합 |
 | [디버깅, 검증, 버전 관리](./debugging-and-versions.mdx) | 로그 읽기, 증상표, 스키마의 함정, 바닐라 대조, 1.26.50 변경 | DBG |
@@ -109,7 +118,7 @@ JSON UI는 마인크래프트 배드락의 리소스팩 `ui/` 폴더에 있는 J
 
 ## 범위와 한계
 
-- `실측`은 원 출처의 측정 기록이거나 이 위키의 [기획 문서와 시험 애드온](../design/index.mdx)으로 잰 기록이다. 어느 환경에서 쟀는지는 [규칙 장별 표](../reference/rules.mdx)의 근거 환경 칸에 있다. `충돌`과 `미검증` 항목은 각 페이지 끝의 "실측이 필요한 항목"에 모았다.
+- `실측`은 원 출처의 측정 기록이거나 이 위키의 [실측 기록과 예제 애드온](../design/index.mdx)으로 잰 기록이다. 어느 환경에서 쟀는지는 [규칙 장별 표](../reference/rules.mdx)의 근거 환경 칸에 있다. `충돌`과 `미검증` 항목은 각 페이지 끝의 "실측이 필요한 항목"에 모았다.
 - Bedrock Wiki(`BW`) 문서는 바닐라와 대조해 넣었다. 위키 문장만 있는 규칙은 `미검증`이다.
 - 리소스팩은 Ore UI 화면을 고칠 수 없다. 26.63까지는 루트에 빈 `content.zipe`를 둔 팩(서버 없이 로컬)이나 서버가 암호화해 보낸 팩이 게임 중 Ore UI 페이지를 바꿨지만 26.64부터 보안 문제로 막혔다(ALT-11).
 - 버전이 바뀌면 코드 경로와 바닐라를 다시 대조한다(DBG 규칙). 규칙마다 확인한 판은 [규칙 장별 표](../reference/rules.mdx)의 근거 환경 칸에 있다.

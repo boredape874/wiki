@@ -15,6 +15,8 @@ sources:
   - repo-guide
 ---
 
+import ShelfBlockExample from '@site/src/examples/ShelfBlock.mdx';
+
 Dragonfly(Go) 서버에는 행동 팩(BP)과 Script API 실행기가 없다. 블록과 아이템은 Go 타입이 정의하고, 서버가 접속 때 그 정의를 NBT로 클라이언트에 보낸다. 블록 정의는 StartGame 패킷의 블록 항목(이름과 compound)으로, 아이템 정의는 ItemRegistry 패킷으로 간다. 텍스처, 모델, 이름은 서버가 보내는 리소스 팩이 맡는다. 서버 쪽에는 JSON UI 같은 규칙 ID가 없으므로 이 가이드는 주제 페이지의 절로 근거를 가리킨다.
 
 ## 언제 쓰나
@@ -44,38 +46,7 @@ Dragonfly(Go) 서버에는 행동 팩(BP)과 Script API 실행기가 없다. 블
 
 3번과 4번의 코드다. `probeBlock`은 1번의 블록 타입이고, `hookConn`은 Dragonfly 리스너가 돌려준 `session.Conn`을 감싼 연결이다. `shelfArchName`은 2번에서 고른 식별자다.
 
-```go
-type shelfNBTBlock struct {
-	probeBlock
-	data map[string]any
-}
-
-func (b shelfNBTBlock) EncodeNBT() map[string]any { return maps.Clone(b.data) }
-func (b shelfNBTBlock) DecodeNBT(data map[string]any) any {
-	b.data = data
-	return b
-}
-
-func patchShelf(e *protocol.BlockEntry) {
-	if e.Name != shelfArchName {
-		return
-	}
-	data, _ := e.Properties["vanilla_block_data"].(map[string]any)
-	if data == nil {
-		data = map[string]any{}
-		e.Properties["vanilla_block_data"] = data
-	}
-	data["block_archetype"] = map[string]any{"type": "shelf_block"}
-	delete(e.Properties, "properties")
-}
-
-func (c *hookConn) StartGameContext(ctx context.Context, data minecraft.GameData) error {
-	for i := range data.CustomBlocks {
-		patchShelf(&data.CustomBlocks[i])
-	}
-	return c.Conn.StartGameContext(ctx, data)
-}
-```
+<ShelfBlockExample />
 
 블록 항목에서 고치는 부분(정의 NBT를 JSON으로 적었다. 나머지 키는 Dragonfly가 만든 그대로 둔다):
 

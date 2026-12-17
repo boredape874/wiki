@@ -45,6 +45,20 @@ GitHub Pages 배포(`.github/workflows/pages.yml`, 사이트 https://wiki.mcbe.d
 
 본문에 적은 규칙 ID(`COL-04`, `C-31`, `D-13`, `NB-02` 등)는 빌드할 때 `src/plugins/remark-rule-refs.mjs`가 자동으로 링크로 바꾼다. 데스크탑에서는 마우스를 올리면, 모바일에서는 한 번 누르면 규칙 내용이 담긴 창이 뜬다. JSON UI 규칙(`FILE`, `MOD`, `LAY`, `BND`, `EXP`, `COL`, `INP`, `TXT`, `ANI`, `HOST`, `PAT`, `ALT`, `DBG`)의 원본은 `rules/*.json`이다. `npm run gen-rules`(시작과 빌드 전에 자동 실행)가 이 JSON에서 규칙 ID 전체표, 장별 규칙 페이지, 주제 페이지의 규칙 글머리(`- **[ID]**`)를 만든다. 규칙을 고칠 때는 JSON을 고치고 생성된 페이지는 직접 고치지 않는다. 그 밖의 ID(`C-`, `D-`, `NB-`, `RV-` 등)는 `scripts/rules.mjs`의 `CANONICAL` 페이지에 있는 표에서 읽는다. 표의 첫 칸이 ID, 둘째 칸이 창에 보일 내용이다. 코드, 링크, 제목 안의 ID는 바꾸지 않는다.
 
+## 주제별 문서 정리
+
+- 기존 문서의 파일명과 ID는 유지한다. `src/plugins/topic-sidebar.mjs`의 `topics`에서 가이드, 본문, 구현 사례를 읽을 순서대로 배치한다. 지정하지 않은 새 문서는 원래 폴더에 표시된다.
+- 새 묶음을 만들면 `i18n/en/docusaurus-plugin-content-docs/current.json`에 영어 제목을 등록한다. 한국어와 영어의 해당 분야 `index.mdx`에 선택 기준, 적용 조건, 근거 절 링크를 함께 적는다.
+- 여러 분야를 다룬 실측 원문은 한 곳에 둔다. 각 분야에는 결정을 바꾸는 결과만 요약한다. 새 작업 가이드는 `guides/index.mdx`, 실측 사례와 예제는 `design/index.mdx`에서도 찾을 수 있게 한다.
+- `npm test`로 목차 배치와 번역 키를, `npm run check`로 문서 링크를, `npm run build`로 실제 한영 탐색 경로를 확인한다.
+
+### 구현 본문과 시험 기록
+
+검증한 구현 순서와 코드, 버전별 제약은 기능을 설명하는 본문에 둔다. 실험 문서에는 재현 환경, 대조군, 관찰값, 실패 사례와 본문의 해당 절 링크를 남긴다. 테스터에서만 확인한 내용은 게임 실측과 구분한다.
+
+- 같은 예제를 가이드와 본문에 표시할 때는 `src/examples/`의 MDX 코드 블록을 공유한다. 예를 들어 `import ToggleBlockExample from '@site/src/examples/ToggleBlock.mdx';`를 frontmatter 다음에 쓰고 예제 위치에 `<ToggleBlockExample />`를 둔다. 주석까지 같으면 한국어와 영어가 파일을 공유한다.
+- 이전 절을 링크 목록으로 줄일 때는 `- <RuleAnchor id="기존-절-id" />[제목](../주제/문서.mdx#새-절-id)` 형식으로 원래 링크를 유지한다. 문서 간 링크는 새 본문으로 직접 보낸다.
+
 ## 예제 애드온
 
 페이지에서 내려받는 시험 애드온의 소스는 `addons/<id>/bp`, `addons/<id>/rp`에 있다. `npm run build-addons`(시작과 빌드 전에 자동으로 실행)가 `static/downloads/[mcbe-dev-wiki]<id>_v<버전>.mcaddon`을 만들고(안의 폴더는 `<id>_bp`, `<id>_rp`), 페이지에서는 `<AddonDownload id="<id>" />`로 내려받기 링크를 단다.

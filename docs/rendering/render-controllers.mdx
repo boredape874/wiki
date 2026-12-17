@@ -5,6 +5,10 @@ sidebar_position: 4
 sources: [private-research, bedrock-wiki, ms-learn, bedrock-dot-dev-docs, netease-bedrock-wiki]
 ---
 
+import SkinBehaviorExample from '@site/src/examples/SkinBehavior.mdx';
+import SkinClientExample from '@site/src/examples/SkinClient.mdx';
+import SkinControllerExample from '@site/src/examples/SkinController.mdx';
+
 # 렌더 컨트롤러
 
 게임에서 잰 기록(텍스처 배열, `textures` 항목 수, 렌더링 쿼리, `uv_anim`)은 [콘텐츠와 렌더링 주장 실측](../design/content-rendering-claims.mdx#3-렌더-컨트롤러와-텍스처)에 있다.
@@ -90,79 +94,11 @@ RP/texts/en_US.lang
 
 지오메트리 파일은 [모델과 지오메트리](./models-and-geometry.mdx)의 예에서 식별자만 `geometry.skin_mob`으로 바꿔 쓴다. 팩 manifest는 [manifest](../basics/manifest.mdx)를 따르고 이 예제에는 script 모듈이 필요 없다.
 
-```json
-{
-  "format_version": "1.26.40",
-  "minecraft:entity": {
-    "description": {
-      "identifier": "wiki:skin_mob",
-      "is_spawnable": true,
-      "is_summonable": true,
-      "properties": {
-        "wiki:skin": { "type": "int", "range": [0, 2], "default": 0, "client_sync": true }
-      }
-    },
-    "components": {
-      "minecraft:type_family": { "family": ["wiki_mob"] },
-      "minecraft:collision_box": { "width": 0.6, "height": 1.8 },
-      "minecraft:health": { "value": 20, "max": 20 },
-      "minecraft:interact": {
-        "interactions": [
-          {
-            "on_interact": {
-              "filters": { "test": "is_family", "subject": "other", "value": "player" },
-              "target": "self",
-              "event": "wiki:next_skin"
-            }
-          }
-        ]
-      }
-    },
-    "events": {
-      "wiki:next_skin": {
-        "set_property": { "wiki:skin": "math.mod(query.property('wiki:skin') + 1, 3)" }
-      }
-    }
-  }
-}
-```
+<SkinBehaviorExample />
 
-```json
-{
-  "format_version": "1.10.0",
-  "minecraft:client_entity": {
-    "description": {
-      "identifier": "wiki:skin_mob",
-      "materials": { "default": "entity_alphatest" },
-      "textures": {
-        "skin_0": "textures/entity/skin_mob_0",
-        "skin_1": "textures/entity/skin_mob_1",
-        "skin_2": "textures/entity/skin_mob_2"
-      },
-      "geometry": { "default": "geometry.skin_mob" },
-      "render_controllers": ["controller.render.skin_mob"]
-    }
-  }
-}
-```
+<SkinClientExample />
 
-```json
-{
-  "format_version": "1.10.0",
-  "render_controllers": {
-    "controller.render.skin_mob": {
-      "arrays": {
-        "textures": {
-          "Array.skins": ["Texture.skin_0", "Texture.skin_1", "Texture.skin_2"]
-        }
-      },
-      "geometry": "Geometry.default",
-      "materials": [ { "*": "Material.default" } ],
-      "textures": [ "Array.skins[query.property('wiki:skin')]" ]
-    }
-  }
-}
-```
+<SkinControllerExample />
 
 ```lang
 entity.wiki:skin_mob.name=Skin Mob

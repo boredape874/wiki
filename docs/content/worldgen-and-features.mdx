@@ -10,6 +10,8 @@ sources:
 
 ---
 
+import OreFeatureRuleExample from '@site/src/examples/OreFeatureRule.mdx';
+
 # 월드젠 - 피처, 구조물, 지그소
 
 애드온 월드젠의 중심은 피처(feature)와 피처 룰(feature rule), 구조물 파일, 지그소다. 바이옴과 커스텀 차원은 [바이옴과 차원](./biomes-and-dimensions.mdx)에 있다. 근거는 커뮤니티 조사(2025-10~2026-12)와 Bedrock Wiki(0930b39), MS Learn 피처 레퍼런스다(출처: 비공개 조사). 검증 수준 표기는 [위키 첫 페이지의 범례](../index.mdx#검증-수준-표기)를 따른다.
@@ -28,28 +30,7 @@ sources:
 
 피처는 "무엇을 어떻게 놓는가"를, 피처 룰은 "어디에 얼마나 자주 놓는가"를 정한다. 둘 다 BP에 둔다(`BP/features/`, `BP/feature_rules/`, RP에 넣으면 조용히 실패한다). 가장 작은 자연 생성 예는 광석이다. 피처가 하나의 돌을 다른 블록으로 바꾸는 광석 덩어리를 정의하고, 피처 룰이 청크당 횟수, y 분포, 바이옴 조건을 정한다. 바닐라 다이아몬드 피처 룰의 분포는 triangle `[-144, 16]`(`overworld_underground_diamond_ore_feature`, format 1.13.0, 배치 패스 `underground_pass`, `coordinate_eval_order` zyx)이다.
 
-```json
-{
-  "format_version": "1.13.0",
-  "minecraft:feature_rules": {
-    "description": {
-      "identifier": "wiki:my_ore_feature_rule",
-      "places_feature": "wiki:my_ore_feature"
-    },
-    "conditions": {
-      "placement_pass": "underground_pass",
-      "minecraft:biome_filter": [ { "test": "has_biome_tag", "operator": "==", "value": "overworld" } ]
-    },
-    "distribution": {
-      "iterations": 8,
-      "coordinate_eval_order": "zyx",
-      "x": { "distribution": "uniform", "extent": [ 0, 16 ] },
-      "y": { "distribution": "uniform", "extent": [ -32, 64 ] },
-      "z": { "distribution": "uniform", "extent": [ 0, 16 ] }
-    }
-  }
-}
-```
+<OreFeatureRuleExample />
 
 `iterations`는 청크당 시도 횟수, `scatter_chance`는 청크당 확률이다. 피처 룰 파일명은 식별자의 이름 부분과 같아야 한다(MCPE-242144). 다르면 Content Log에 `[FeatureRegistry] ... | not_matching | Feature rule identifier 'mismatch_rule' does not match filename 'not_matching'`가 나오고 "At least one of your resource or behavior packs failed to load."가 뜨지만 `/place featurerule`은 성공했다. 그런 룰이 자연 생성되는지는 재지 않았다 `{실측}`. 피처 파일명은 식별자와 달라도 된다. `features/some_other_name.json`의 `wiki:odd_ore`는 오류 없이 로드되고 `/place feature`로 놓였다 `{실측}`.
 

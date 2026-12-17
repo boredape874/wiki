@@ -16,6 +16,9 @@ sources:
   - race-minimap
 ---
 
+import HudManifestExample from '@site/src/examples/HudManifest.mdx';
+import HudTitleExample from '@site/src/examples/HudTitle.mdx';
+
 A server or script can send data to the HUD only through text channels (title, subtitle, action bar, sidebar scoreboard). The resource pack's `ui/hud_screen.json` reads that text with bindings and expressions, turns it into text, bars or icons, and hides the vanilla display when the data is its own. This page uses the title channel as the base and gives only the selection criteria for the other channels.
 
 ## When to use it
@@ -53,22 +56,7 @@ hud_label_example/
 
 `manifest.json` (make new UUIDs):
 
-```json
-{
-  "format_version": 3,
-  "header": {
-    "name": "HUD label example",
-    "description": "Shows a HUD label while the title starts with a fixed prefix",
-    "uuid": "5d1c8b0e-3f42-4a6b-9c71-0e2a7b9d4f13",
-    "version": "1.0.0",
-    "min_engine_version": "1.26.40"
-  },
-  "modules": [
-    { "type": "resources", "uuid": "b7e94a21-6c3d-4f58-8a0b-1d5e2c7f9a64", "version": "1.0.0" }
-  ],
-  "metadata": { "authors": ["Example"] }
-}
-```
+<HudManifestExample />
 
 `ui/_ui_defs.json` registers only the new file:
 
@@ -121,46 +109,7 @@ hud_label_example/
 
 `ui/hud_screen.json` (same path as vanilla):
 
-```json
-{
-  "hud_title_text": {
-    "modifications": [
-      {
-        "array_name": "bindings",
-        "operation": "insert_back",
-        "value": [
-          { "binding_type": "global", "binding_name": "#hud_title_text_string" },
-          {
-            "binding_type": "view",
-            "source_property_name": "(not (('%.14s' * #hud_title_text_string) = 'hudlabel_demo:'))",
-            "target_property_name": "#visible"
-          }
-        ]
-      }
-    ]
-  },
-  "root_panel": {
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "insert_back",
-        "value": [
-          {
-            "hudlabel_factory": {
-              "type": "panel",
-              "size": [ "100%", "100%" ],
-              "factory": {
-                "name": "hud_title_text_factory",
-                "control_ids": { "hud_title_text": "hud_title_text@hudlabel.label_box" }
-              }
-            }
-          }
-        ]
-      }
-    ]
-  }
-}
-```
+<HudTitleExample />
 
 The sending side calls `player.onScreenDisplay.setTitle("hudlabel_demo:Welcome")`. `Welcome` showed at the top center and disappeared within about 4 seconds, and the factory-created control was gone too. The vanilla title did not appear for this prefix, and a title without the prefix appeared as in vanilla `{measured}`. The label's position, size and animation times are example values.
 

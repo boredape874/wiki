@@ -17,25 +17,13 @@ The cells of the [grid button list](./grid-button-list.mdx) cut the button text 
 - There is a community report that a collection value shows from the start when put directly through `binding_name`, but is skipped once when calculated through a view binding. The fix used in that report was to put `always` on both bindings.
 - `always` re-evaluates on every update even when the value does not change (BND-23). With many cells, that cost is a worry.
 
-## 2. Method
+## Implementation
 
-In the `bindings` array of the same control, put **the collection binding first and the view binding that reads its value after it**. Neither has a condition (the default `none`, BND-35).
+[Populating a grid on first display](../../json-ui/collections-and-factory.mdx#populating-a-grid-on-first-display)
 
-```json title="always version (grid example v1.3.1)"
-"bindings": [
-  { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text", "binding_condition": "always" },
-  { "binding_type": "view", "binding_condition": "always", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
-]
-```
-
-```json title="order version (grid example v1.4.0)"
-"bindings": [
-  { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
-  { "binding_type": "view", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
-]
-```
-
-If bindings are evaluated in array order, the earlier collection binding has already put `#form_button_text` in place when the later view binding reads, and in the reverse order the view reads the empty value first. This explanation is inferred. Only the two versions with the collection binding first were measured; the reverse order was not (BND-37).
+- <RuleAnchor id="2-method" />[2. Method](../../json-ui/collections-and-factory.mdx#method)
+- <RuleAnchor id="4-steps-to-move-over" />[4. Steps to move over](../../json-ui/collections-and-factory.mdx#steps-to-move-over)
+- <RuleAnchor id="5-what-not-to-do" />[5. What not to do](../../json-ui/collections-and-factory.mdx#what-not-to-do)
 
 ## 3. Measured comparison
 
@@ -85,23 +73,6 @@ Later the same day the game was started again and the same method was used with 
 - The longest frame while opening grew with the button count, by about 13 to 14ms per 1000, and was the same for A and V. The opening cost does not depend on the binding condition.
 - That frame may also include the time the script takes to build the form. Opening A with 20000 buttons put script Watchdog warnings (Spike 404ms, Slowdown) in the content log, but only during the 1 to 2 seconds of building the form, and none during the fps runs 30 seconds later. The script is the same for A and V.
 - From 5000 buttons the cells were drawn overlapping at the top of the window. This is the same as the 2-column grid overlapping from about 3000 (COL-49). Values from 5000 up were measured on this broken layout.
-
-## 4. Steps to move over
-
-Steps to move cells that fill the first frame with `always` over to the order method.
-
-1. Find the bindings with `always` inside the cell. Split them into the cell's `collection_details`, grid or factory length bindings, and label or image bindings inside the cell.
-2. For each label or image binding, check that the collection binding comes **before** the view binding. If it comes after, swap them.
-3. Remove `binding_condition` from those two bindings.
-4. Check that the view expression does not divide a string by a number. Convert with `(#v - 0)` before dividing (EXP-16, EXP-49).
-5. Keep `always` on the cell's `collection_details` and the length binding. A setup without it on these two was not measured in this comparison. Inside a router window, cell bindings and factory length bindings with the default condition were empty at first (COL-47, COL-48).
-6. Open the list and look at the first frame, cells further down after scrolling, and a hovered cell (hover state).
-
-## 5. What not to do
-
-- **Do not write an expression straight into `binding_name` of a collection binding.** A version written as `binding_name: "('%.12s' * #form_button_text)"` with `binding_name_override: "#text"` froze the client as soon as the 100-button list opened (Windows 1.26.65, 2026-11-18, measured). Which expression causes it was not isolated. Vanilla UI does have such collection expression bindings (for example `(not #realm_slot_is_filled)` in `choose_realm_screen.json`).
-- **Do not divide a string by a number.** `(#text / 100)` froze the Windows 1.26.65 client (EXP-49). `* 1` does not turn it into a number.
-- **Do not put the view binding before the collection binding.** The order is the whole method.
 
 ## 6. Comparison add-on
 

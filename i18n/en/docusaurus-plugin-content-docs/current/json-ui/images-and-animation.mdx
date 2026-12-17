@@ -98,6 +98,27 @@ The keys and defaults the `flip_book` parser reads are `fps` (0), `frame_count` 
 
 ANI-48 and ANI-49 are code read by decompiling the native client (Windows 1.26.65.1, partly Android 1.26.52.3) and checked in the Windows 1.26.65.1 game (2026-11-20). The test window is `juc_tester.json` in the add-on `addons/json-ui-claims`. 1 GUI was 4 client pixels. ANI-50 is code read from a decompilation of the Windows 1.26.65.1 client and checked on the HUD in the same game version (2026-11-24). The probe pack is `addons/re9-probes`, and the measurement record is in section 6.8 of [claim measurements](../design/json-ui-claims.mdx).
 
+## Progress bar clipping and update timing
+
+Windows 1.26.71.1, three runs per condition. Disable pixel snapping and account for every dependent display. Checking just one bar delayed another display by 52 ticks. [Trial record](../design/boundary-condition-measurements.mdx#3-progress-bars)
+
+The ratio is `(1 - (#v * .01))` and `clip_direction` is `left`. Widths are for a 400px bar; the precision items use an 800px bar.
+
+| Item | Setup | Result | Related |
+|---|---|---|---|
+| `White` with default pixel snapping | `textures/ui/White`, no `clip_pixelperfect` | stays 4px wide from 1 to 99, and at 100 shows only a border with an empty middle | ANI-49 |
+| `White` without pixel snapping | `clip_pixelperfect: false` | grows in proportion to the value | ANI-49 |
+| 2x2 texture with default pixel snapping | no 9-slice; 1, 25, 50, 75, 99 | half width for 1 to 50, full width for 75 and 99 | ANI-49 |
+| 128x2 texture with default pixel snapping | as above | steps of 1/128 of the full width | ANI-49 |
+| No `keep_ratio`, 2x2 texture | 400x20px bar, 99 and 100 | 400px at 99; at 100 it shrinks to 20x20px in the middle | PAT-10, ANI-50 |
+| No `keep_ratio`, 128x2 texture | same bar, 100 | keeps the 400px width but the height drops from 20px to 7px | PAT-10, ANI-50 |
+| `keep_ratio: false` | both textures above, 100 | 400x20px | PAT-10, ANI-50 |
+| Integer division | `(#v / 100)` against `(#v * .01)` | the division stays at width 0 until 100. The multiplication gives 100px at 25 and 396px at 99 | ANI-03 |
+| Thirds | 1/3 as an integer percent and in 0.01% units | 264px and 267px | - |
+| Both ends of 255 steps | 1/255 and 254/255, same two bars | 1/255 gives 0px and 4px, 254/255 gives 800px and 797px. The integer percent looks full before it is full | - |
+
+Sending only when the width on screen changes, not on every value, cuts the number of titles, but a control that uses the same value in finer steps then changes late. Raising the value from 0 to 100 (in 0.01% units) every 2 ticks took 102 titles when everything was sent, 52 when equal titles were skipped, and 4 when only a change of 1 GUI unit was sent. With 4 titles the first change of the integer percent bar came 2.6 seconds (52 ticks) late. Sending when either of the two bars changes took 5 titles and was not late.
+
 ## Image texture keys
 
 - **[ANI-52]** On an `image` with `uv` or `uv_size`, a `"texture:<integer 1 or above>"` key wins over `texture`. With several numbers, the largest wins whatever the key order. `texture:0`, a non-numeric suffix such as `texture:x`, and `texture:N` on an image with neither `uv` nor `uv_size` are ignored. The value may use a variable, and a missing path draws the missing texture pattern. The key comes from pack merging. When a later pack overrides `texture` with an object that also has `uv` or `uv_size`, the engine stores the value in `texture:<pack index>` instead of `texture`. So `"texture:99"` on an image in a lower pack keeps its texture when a higher pack overrides `texture`, with or without `uv`. `"texture:1"` survived a higher pack that overrode only `texture`, and lost to a higher pack that overrode it together with `uv` and `uv_size`. In the code, when `uv` or `uv_size` is present, reading texture parses the part after `texture:` in each key as a base-10 integer and picks the key whose number is larger than the largest so far (starting at 0); with none, it reads `texture`. `{measured, code (binary)}` ([Source](../reference/source-abbreviations.mdx): 2026-12-03 Windows 1.26.65.1 measurement and decompilation, NB-212, NB-583 (Windows 1.26.70.3))

@@ -14,6 +14,10 @@ A server world advances one tick 20 times per second (every 50ms). **The tick va
 
 In MS Learn's `server.properties`, the keys that directly affect performance are `max-players` (a high value has an effect), `view-distance` (default 32, a high value has an effect), `tick-distance` (default 4, range 4~12), `max-threads` (default 8, 0 means as many as possible), `compression-threshold` and `compression-algorithm` (Source: ms-learn).
 
+### Separating subscriber and block tick costs
+
+On Windows 1.26.65, 256 entities emitting events each tick with 1,000 empty subscribers produced a 122 ms tick interval. No callback cost was observed without events. For 8,000 blocks, empty `onTick` callbacks took about 2.6 ms per tick and toggling with `setPermutation` took about 15 ms. Compare empty handlers and real state changes at the same block count. These timings depend on the test device. `{measured}` [Trial conditions](../design/addon-technique-ideas.mdx#12-performance-and-more-rendering)
+
 ## BDS performance and scaling (community)
 
 - **CPU**: The world tick is effectively single-threaded, so single-core performance is what matters (a consumer CPU beats a server CPU such as EPYC). Network and chunk work run on other threads, so with many people 5 or more threads are recommended. Use `max-threads` to leave a share for other processes (for example 2 on a 4-thread VPS). The script processing loop is also single-threaded. `{community confirmed}`

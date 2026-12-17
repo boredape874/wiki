@@ -12,6 +12,8 @@ sources:
   - repo-survey
 ---
 
+import HoverSlotExample from '@site/src/examples/HoverSlot.en.mdx';
+
 This continues from [Pattern recipes](./recipes.mdx). It assumes you have read recipes 1~6 of the previous page, and uses the same common premise (names are examples and files are read only if registered in `ui/_ui_defs.json`).
 
 ## Recipe 7. Tabs without a script (radio toggles)
@@ -147,7 +149,7 @@ export function toast(player, key) { player.onScreenDisplay.setTitle("myhud:t:" 
 system.runTimeout(() => { for (const p of world.getPlayers()) toast(p, "welcome"); }, 100);
 ```
 
-The `hud_screen.json` and `toast.json` above are the two files (`toast.json` is registered in `_ui_defs.json`). 
+The `hud_screen.json` and `toast.json` above are the two files (`toast.json` is registered in `_ui_defs.json`).
 
 Step explanation
 1. The script sends `setTitle("myhud:t:welcome")`. The prefix `myhud:t:` is this channel's marker (HOST-15).
@@ -327,16 +329,7 @@ Step explanation
 
 Basis: MOD-10
 
-```jsonc
-// ui/ui_template_buttons.json (a vanilla path)
-"focus_border": {
-  "$show_hover_content|default": false,
-  "$hover_content|default": "common.empty_panel",
-  "controls": [ { "hover_slot@common.empty_panel": {
-    "ignored": "(not $show_hover_content)",
-    "controls": [ { "content@$hover_content": { "visible": "($hover_state or $pressed_state)" } } ] } } ]
-}
-```
+<HoverSlotExample />
 
 - Only buttons that turn this variable on are affected. On a button that wants hover content, give `"$show_hover_content": true` and `"$hover_content": "my_ns.tooltip"`.
 

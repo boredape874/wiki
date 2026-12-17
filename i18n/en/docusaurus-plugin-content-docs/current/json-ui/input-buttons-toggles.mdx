@@ -284,6 +284,10 @@ The mapping between button IDs and keys is in INP-21. For the values of `input_m
 - **[INP-57]** Control-level input property defaults on controls that take input: `hover_enabled` and `consume_hover_events` are true; `always_handle_pointer`, `always_handle_controller_direction`, `always_listen_to_input`, `modal`, `inline_modal`, `prevent_touch_input` and `gamepad_deflection_mode` are false. A mapping's `scope` understands only `view` and `global`; any other value is the default (controller) scope. A `button_mappings` value that is not an array is ignored without a log, and non-object elements in the array are skipped. `{code (binary), measured}` ([Source](../reference/source-abbreviations.mdx): NB-416, NB-800 (Windows 1.26.70.3), measured: jui70-kb3 kb31-parse-logs (Windows 1.26.70.3, 2026-12-12))
 - **[INP-40]** `always_listen_to_input` is a boolean read by types that take an input component (`button`, `toggle`, `input_panel`, `screen`, `scroll_view` and others) and defaults to false. When true, the control goes into a separate list when it registers in the screen's input lists, and button input is delivered to the focused control, the normal list and then this list, in that order. The position check of a `pressed` mapping passes when the pointer is inside the control's rectangle even without hover. So even when another control takes the hover (`consume_hover_events`), this control gets clicks inside its rectangle. On Windows 1.26.70.3, with an `input_panel` whose `consume_hover_events` is true laid over two toggles, a click flipped only the toggle with this key on and left the other unchanged. `{code (binary), measured}` ([Source](../reference/source-abbreviations.mdx): 2026-11-24 Windows 1.26.65.1 decompilation, NB-800, NB-804, NB-806 (Windows 1.26.70.3), measured: jui70-kb-4 (Windows 1.26.70.3, 2026-12-12))
 
+### Silent buttons
+
+Both `ui` and `hostile` events from the resource pack played through `sound_name` on Windows 1.26.65.1. An unknown event and a `sound_volume` of zero were both silent. The unknown event produced no log entry. Check volume with a known event, then switch names at the same volume. `{measured}` [Trial conditions](../design/addon-technique-ideas.mdx#13-more-json-ui)
+
 ## Toggles
 
 The 8 toggle state controls (vanilla names):
@@ -338,6 +342,17 @@ Slot buttons that work for a player with a full inventory, and nine buttons on o
 - **Blocking only Q**: removing the two `button_mappings` entries that send `button.menu_inventory_drop` and `button.menu_inventory_drop_all` to `button.drop_one` and `button.drop_all` made Q ignored on that slot (count unchanged, no item entity). Take, put and shift-click still worked, and Q still worked on vanilla slots in the same screen `{measured}`(Windows 1.26.70.3, 2026-12-10).
 - **Form slider thumb press area**: setting only `$slider_box_size: [40, 40]` on the server form `custom_slider` is ignored, because the inner `settings_common.option_slider_control` sets `$slider_box_size: [10, 16]` again on `common.slider`. Giving `custom_slider` its own `$control_name` and making it 40x40 drew a 40x40 thumb, and pressing anywhere on it (center, top edge outside the track, top-left corner) and dragging moved the value, so the whole `slider_box` is the drag area. One press right after the form opened, with the cursor coming straight from outside the form to the corner, did not start a drag; with the cursor resting on the thumb first it did. If a drag ends off the thumb, it draws grey until the cursor returns, but the value is kept `{measured}`(Windows 1.26.70.3, 2026-12-10).
 - Measurement conditions for the four items above: `native-notes/client-1-26-70-findings.md` in the repository, section "상자 칸과 폼 슬라이더 입력".
+
+## Intercepting inventory input
+
+Test keyboard and touch separately for unintended default actions. [Trial record](../design/invui/input-interception.mdx#2-windows-keyboard-and-mouse)
+
+- Take number key shortcuts with `button.slot1` to `button.slot9`. A shortcut for slot 0 cannot be made with the keyboard. The held hotbar slot still changes when the key is taken, so the server should expect the slot change to happen too.
+- Take tab switching with `button.menu_tab_left/right` (`[`, `]`).
+- Back and Esc are both `button.menu_cancel`. A global mapping for it leaves no way to close the screen, so add a separate close button or let the server close it. A chest screen closes when its entity is removed.
+- In InvUI, global mappings for `button.menu_select`, `button.menu_secondary_select` and `button.menu_auto_place` block slot clicks too, so items cannot be moved. On a screen that uses its slots, map only the keys you need (number keys, E, Q and so on). In turn, mapping only E, Q and the number keys should stop the chest screen from closing, dropping items or moving items with those keys (a version that maps only a few keys was not measured). The hotbar switch by number keys cannot be blocked.
+- On mobile, the only input you can take is `menu_select` (tap) and `menu_cancel` (back), so use keyboard shortcuts only as a supplement to on-screen buttons.
+- To remove the initial hover and keep arrow key movement, leave the buttons as they are and give a small invisible button (no `button_mappings`) a `default_focus_precedence` larger than the buttons (section 6, measured on PC). Giving the buttons a negative value blocked movement in the server form and did not remove the hover in the chest screen.
 
 ## StarLibV2's client search filter (SLB)
 

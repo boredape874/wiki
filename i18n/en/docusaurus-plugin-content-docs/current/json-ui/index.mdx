@@ -20,6 +20,15 @@ sources:
 
 Baseline version: the Windows 1.26.70.3 client. The code path of most rules in this section was checked in the executable of this version, and about half of those were also measured in the game of this version. The version used for each kind of material is in [Baseline versions on the wiki home page](../index.mdx#baseline-versions) (Source: repo-guide, private-research).
 
+## Implementation choices and evidence
+
+| Task | Decision and limits | Implementation and results |
+| --- | --- | --- |
+| Missing values | Check the bindings supplied by the host. If grid cells start blank, read the collection value before evaluating the view expression. | [Modifying a vanilla screen](../guides/modify-vanilla-screen.mdx) · [Tracing JSON UI inputs in packs](../design/pack-ui-traces.mdx) · [Filling the first frame without always](../design/json-ui-performance/collection-view-order.mdx) |
+| Long lists and buttons | Share one content tree when only the background changes on hover and press. Compare offscreen row creation and repeated cell calculations separately. | [Sharing content across three button states](../design/json-ui-performance/shared-grid.mdx) · [Four ways to reduce large catalog costs](../design/json-ui-performance/catalog-lab.mdx) · [Optimizing: binding expression caching](../design/json-ui-performance/binding-expression-caching.mdx) |
+| Transitions and progress bars | Compare `clip_pixelperfect: false` before adjusting animation timing. On Windows 1.26.71.1 a 128×2 texture clipped in steps of 1/128 by default. Check scroll position on tab return. | [Images and animation](./images-and-animation.mdx) · [Screen transitions, progress bars and scroll position per tab](../design/json-ui-performance/motion-lab.mdx) · [1.26.71.1 §3](./images-and-animation.mdx#progress-bar-clipping-and-update-timing) |
+| Reproduction and regression | Compare control counts in the tester, then replay the same input in game. Record frame times and missed presses separately. | [UI framework parts and what is verified](../design/ui-framework.mdx) · [Field tests and regression checks](../design/json-ui-performance/field-suite.mdx) · [Measuring unverified JSON UI claims](../design/json-ui-claims.mdx) |
+
 ## What JSON UI is
 
 JSON UI is a data-driven UI that describes game screens (HUD, inventory, server forms, chests, NPC dialogue, and so on) with the JSON files in the `ui/` folder of a Minecraft Bedrock resource pack. If a pack adds a file at the same path as a vanilla file or registers a new file, it can change the look and some of the behavior of a screen (Source: bedrock-wiki, ms-learn).
@@ -32,7 +41,7 @@ JSON UI is a data-driven UI that describes game screens (HUD, inventory, server 
 | Versions | JSON UI has no versions. If Mojang changes vanilla, packs can break, so keep the modified parts minimal |
 | Outlook | The Bedrock Wiki warns that JSON UI is being replaced by Ore UI, so add-ons that use JSON UI may break in the future (Source: bedrock-wiki) |
 
-The shortest start: make a new file and register it in `ui/_ui_defs.json` (FILE-01), and splice into vanilla screens with `modifications` (MOD-01). Step-by-step examples are in [Files and definitions](./files-and-definitions.mdx) and [Modifying vanilla screens](./modifying-vanilla.mdx). Example add-ons you can turn on in game right away are in [Design docs and example add-ons](../design/index.mdx#example-add-ons).
+The shortest start: make a new file and register it in `ui/_ui_defs.json` (FILE-01), and splice into vanilla screens with `modifications` (MOD-01). Step-by-step examples are in [Files and definitions](./files-and-definitions.mdx) and [Modifying vanilla screens](./modifying-vanilla.mdx). Example add-ons you can turn on in game right away are in [Measurements and example add-ons](../design/index.mdx#example-add-ons).
 
 ## Page map
 
