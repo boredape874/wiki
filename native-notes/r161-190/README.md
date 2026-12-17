@@ -1,6 +1,6 @@
 # R161-R190 Vibrant Visuals 실측 키트의 네이티브 판독
 
-브랜치 `research/ui-runtime-trials`의 `trials/r161-190` 키트(README의 "네이티브 확인 순서")에 대한 정적 판독이다. 근거는 Windows 1.26.70.3 디컴파일, 1.26.71.1 설치본의 `renderer/materials/*.material.bin` 문자열(패스, 유니폼, 샘플러 이름), 바닐라 UI와 엔진 설정 JSON, `@minecraft/server-graphics` 공개 타이핑이다. 근거 함수는 rel32와 RIP 변위를 가린 바이트 패턴으로 1.26.71.1에서 대응 주소를 찾았다. 모바일 바이너리는 보지 않았다. 모두 게임에서 확인하기 전의 예측이며 사이트 문서에 규칙으로 옮기지 않는다.
+브랜치 `research/ui-runtime-trials`의 `trials/r161-190` 키트(README의 "네이티브 확인 순서")에 대한 정적 판독이다. 근거는 Windows 1.26.70.3 디컴파일, 1.26.71.1 설치본의 `renderer/materials/*.material.bin` 문자열(패스, 유니폼, 샘플러 이름), 바닐라 UI와 엔진 설정 JSON, `@minecraft/server-graphics` 공개 타이핑이다. 근거 함수는 rel32와 RIP 변위를 가린 바이트 패턴으로 1.26.71.1에서 대응 주소를 찾았다. 모바일 바이너리는 보지 않았다. 판정은 게임에서 확인하기 전의 예측이며 사이트 문서에 규칙으로 옮기지 않는다. 실측 대조는 각 문서의 "실측 후속" 단락에, PC 실측 결과는 [runtime-trials-1-26-71](../runtime-trials-1-26-71/r161-190-results.md)에 있다.
 
 판정 값은 [R101-R160 판독](../r101-160/README.md)의 네 가지에 `미지원 근거`(대상 빌드의 머티리얼 선언과 로더에 경로가 보이지 않음)를 더한 다섯 가지다.
 
