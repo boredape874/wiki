@@ -1,16 +1,85 @@
 ---
 title: Molang reference
-description: Molang syntax, operator precedence, math functions, the full query list and versioned changes as of the 1.26.70.3 in-game documentation
+description: Equivalent Molang expressions, numeric and string rules, parentheses, freezes and crashes, math functions, queries and version changes.
 sidebar_position: 3.5
 sources:
   - bedrock-dot-dev-docs
   - private-research
   - bedrock-notebook
+  - ms-learn
+  - bedrock-wiki
 ---
 
 # Molang reference
 
-This page summarizes and rewrites the Molang documentation that Minecraft Bedrock 1.26.70.3 generates in game. The source is `1.26.0.0/1.26.70.3/Molang.html` in the `bedrock-dot-dev/docs` repository that bedrock.dev mirrors. Every table and sentence here is a fact taken from that document, `{docs}`, and not measured in game. Usage tips and measurements are on other pages: [Animations and controllers](./animations-and-controllers.mdx), [Render controllers](./render-controllers.mdx), [Particles](./particles.mdx).
+The grammar, math functions and query list summarize the in-game Molang reference for Minecraft Bedrock 1.26.70.3, mirrored at `bedrock-dot-dev/docs` under `1.26.0.0/1.26.70.3/Molang.html`. The comparisons below distinguish predicted values, documented rules and measurements.
+
+[Syntax](#syntax-summary) · [Math functions](#math-functions) · [Query list](#query-list) · [Animations](./animations-and-controllers.mdx) · [Particles](./particles.mdx)
+
+## Equivalent expressions
+
+**Check the file first.** Variables such as `v.x` and queries such as `q.life_time` in animations and render controllers use Molang. For `#text` and `$variables` in `ui/*.json`, use [JSON UI expressions](../json-ui/expressions.mdx). The [freeze and crash table](#freezes-and-crashes) distinguishes the two environments.
+
+The expressions on each row agree mathematically under the stated conditions. Assume initialized, small finite inputs. The results are predictions. They have not been measured in game and may differ in the last floating-point digits. `{inferred}`
+
+| Goal and conditions | Expression A | Expression B | Input → expected result |
+| --- | --- | --- | --- |
+| Absolute value | `math.abs(v.x)` | `(v.x < 0) ? -v.x : v.x` | x = -3 → 3 |
+| Minimum | `math.min(v.x, v.y)` | `(v.x < v.y) ? v.x : v.y` | x = 4, y = 2 → 2 |
+| Clamp to 0–1 | `math.clamp(v.x, 0, 1)` | `math.min(1, math.max(0, v.x))` | x = 1.2 → 1 |
+| Progress, positive divisor | `v.done / v.total` | `v.done * (1 / v.total)` | done = 3, total = 4 → 0.75 |
+| Linear blend, t in 0–1 | `math.lerp(v.a, v.b, v.t)` | `v.a + (v.b - v.a) * v.t` | a = 20, b = 80, t = 0.25 → 35 |
+| Square | `v.x * v.x` | `math.pow(v.x, 2)` | x = 3 → 9 |
+| Truncate toward zero | `math.trunc(v.x)` | `(v.x < 0) ? math.ceil(v.x) : math.floor(v.x)` | x = -1.7 → -1 |
+| Cycle 4 slots, nonnegative integer i | `math.mod(v.i, 4)` | `v.i - 4 * math.floor(v.i / 4)` | i = 7 → 3 |
+| Read bit 3, counting from 0 | `math.mod(math.floor(v.bits / 8), 2)` | `math.mod(math.floor(v.bits / math.pow(2, 3)), 2)` | bits = 10 → 1 |
+| Inside a range | `(v.x >= 2) && (v.x < 5)` | `!((v.x < 2) \|\| (v.x >= 5))` | x = 5 → 0 |
+| String mismatch | `'oak' != 'birch'` | `!('oak' == 'birch')` | 1 |
+
+- **Possible zero divisor.** Branch first. `(v.total > 0) ? math.clamp(v.done / v.total, 0, 1) : 0` divides only for positive totals. `v.total ?? 1` preserves a stored zero.
+- **Negative inputs.** `math.floor(-1.7)` is -2, unlike truncation above. For a chunk origin use `math.floor(v.x / 16) * 16`. At -1 the origin is -16.
+- **Angles.** Linear interpolation from 350 to 10 degrees goes through 180. Use `math.lerprotate(350, 10, 0.5)` for the short path through zero.
+- **Strings.** Use equality and inequality only. Molang provides no concatenation with `'oak' + 'log'` or numeric conversion with `'12' - 0`. Supply numbers directly and select resources with [render controller arrays](./render-controllers.mdx#texture-arrays-and-variants).
+
+### When parentheses change the result
+
+| Expressions | Left | Right |
+| --- | --- | --- |
+| `2 + 3 * 4` versus `(2 + 3) * 4` | 14 | 20 |
+| `!(2 < 3)` versus `(!2) < 3` | 0 | 1 |
+| `1 ? 0 : (1 ? 2 : 3)` versus `(1 ? 0 : 1) ? 2 : 3` | 0 | 3 |
+| `(v.count ?? 0) + 1` versus `v.count ?? (0 + 1)`, count = 4 | 5 | 4 |
+
+Parentheses group values, braces group statements and brackets index arrays. Use `q.life_time` without arguments and `q.property('demo:level')` with an argument. Group nested conditionals explicitly. The [official syntax guide](https://learn.microsoft.com/en-us/minecraft/creator/documents/molang/syntax-guide?view=minecraft-bedrock-stable) names 1.18.20 in its discussion of ternaries and 1.18.10 in its version table. The [version table below](#versioned-changes) follows the in-game documentation and the official table. `{docs}`
+
+## Freezes and crashes
+
+**This wiki has no confirmed infinite loop caused by ordinary Molang arithmetic alone.** Distinguish errors in an expression, the number of evaluations and the component using the expression. A freeze alone does not establish an infinite loop.
+
+| Context and trigger | Observation or documented behavior | What to change |
+| --- | --- | --- |
+| Molang `'text' + 1` or `1+(2 3)` | Detected as content errors since 1.17.40. `{docs}` | Compare strings and supply the missing numeric operator. |
+| Zero divisor or missing variable | Often 0.0 with a content error. The value alone looks like a valid zero. `{docs}` | Check the divisor. Supply a default with `??` for an uninitialized variable. |
+| Nested `loop` or a large traversal | One `loop` has a documented limit of 1,024. Nested iteration counts multiply and can stall the game. `{docs}` | Reduce iterations and affected entities. `break` exits only the innermost loop. |
+| Invalid `q.heightmap` arguments in [world generation](../content/worldgen-and-features.mdx#3-worldgen-molang) | A world loading crash was reported. The exact invalid arguments are unknown. `{record}` | Use `q.heightmap(v.worldx, v.worldz)` in the world generation context. |
+| World generation queries in a render controller | In the [test pack](../design/addon-technique-ideas.mdx#14-more-rendering-items-and-packets), `heightmap` and `has_biome_tag` invalidated the entire file. `{measured}` | Check which queries the host accepts. |
+| [Render controller textures](./render-controllers.mdx#texture-arrays-and-variants) | On Windows 1.26.65.1, 12 entries in `textures` caused a freeze and 15 caused a crash. Defining 15 arrays and using one worked. `{measured}` | Count simultaneous entries separately from declared arrays. Split controllers. These thresholds describe the tested build. |
+| [JSON UI string division](../json-ui/expressions.mdx#expressions-that-kill-the-client) | Dividing a nonempty string by a number left the search position unchanged and the loop never finished. Windows 1.26.65 and 1.26.70.3. `{measured, code}` | Ensure numeric text before conversion. For division by 64, the control using `((#stack - 0) * .015625)` did not freeze. |
+| Digit-leading input in a JSON UI string repetition binding | Repeating `1a` three times on Windows 1.26.70.3 froze the client and filled the log with `binding loop detected`. Reinterpreting the type is the suspected cause. `{measured, inferred}` | Build the final string on the sending side. See [JSON UI repetition conditions](../json-ui/expressions.mdx#expressions-that-kill-the-client). |
+
+Molang has no `%` ("unrecognized token %"). Use `math.mod(a, b)`. The client tokenizer's token table of 109 entries has no `%`, `^`, single `&`, single `|`, `~` or `**`, and it has `math.mod`. A token not in the table is rejected with `unrecognized token: %s` `{code}`. The same table has `loop`, `for_each`, `break`, `continue`, `return`, `this`, `->`, `array.` and `[]`, so these are tokens the client reads `{code}`.
+
+**Replacing a loop.** Compare these sums from zero through n for integers from 0 to 10. Both predict 10 for n = 4. `{inferred}`
+
+```text
+t.sum = 0; t.i = 0; loop(v.n, { t.i = t.i + 1; t.sum = t.sum + t.i; }); return t.sum;
+```
+
+```text
+v.n * (v.n + 1) / 2
+```
+
+The second expression is independent of the loop limit. It cannot replace iteration when each step must read another entity or change state.
 
 ## Syntax summary
 

@@ -16,6 +16,8 @@ sources:
 
 Expressions are the **only means of computing values** in JSON UI. An expression is a string wrapped in parentheses and is used in two places. One is the creation-time expression that uses `$variables` as material (`ignored`, `requires`, variable values, size and position), and the other is the runtime expression that uses `#properties` as material (the `source_property_name` of a view binding). This chapter covers the operators you can use, how to cut and erase strings, how types change between number and string, expressions that kill the client, and tables of expression results computed from the client code.
 
+**Check the expression language.** This page covers JSON UI bindings. For `v.*`, `q.*` and `math.*`, see [Molang alternatives](../rendering/molang.mdx#equivalent-expressions). Compare [freeze and crash conditions](../rendering/molang.mdx#freezes-and-crashes) before reusing a formula.
+
 ## The concept of expressions and basic examples
 
 One expression has the form `(left operator right)`. A string value is wrapped in quotes, binding names start with `#` and variable names with `$`. The result goes into the property that `target_property_name` points to. If that property is `#visible`, the control shows and hides.
