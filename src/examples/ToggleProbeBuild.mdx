@@ -1,0 +1,44 @@
+```js
+import fs from 'node:fs';
+
+const config = JSON.parse(fs.readFileSync('addon.config.json', 'utf8'));
+const { name, version, minEngine, server, uuids } = config;
+const script = fs.readFileSync('src/main.js', 'utf8');
+const label = version.join('.');
+
+const errors = [];
+if (new Set(Object.values(uuids)).size !== Object.keys(uuids).length) {
+  errors.push('addon.config.json uuids: values repeat. Give each key its own UUID.');
+}
+if (/beta|rc/.test(server)) {
+  errors.push(`addon.config.json server: ${server} is not a stable version. Use a stable version.`);
+}
+if (!script.includes(`${name} ${label} loaded`)) {
+  errors.push(`src/main.js: log "${name} ${label} loaded" so the loaded version is visible.`);
+}
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+
+const header = (kind) => ({ name: `${name} ${kind} ${label}`, description: label, uuid: uuids[kind], version, min_engine_version: minEngine });
+const files = {
+  'bp/manifest.json': {
+    format_version: 2,
+    header: header('bp'),
+    modules: [{ type: 'script', language: 'javascript', uuid: uuids.script, entry: 'scripts/main.js', version }],
+    dependencies: [{ uuid: uuids.rp, version }, { module_name: '@minecraft/server', version: server }],
+  },
+  'rp/manifest.json': {
+    format_version: 2,
+    header: header('rp'),
+    modules: [{ type: 'resources', uuid: uuids.resources, version }],
+  },
+};
+
+fs.mkdirSync('build/bp/scripts', { recursive: true });
+fs.mkdirSync('build/rp', { recursive: true });
+for (const [path, value] of Object.entries(files)) fs.writeFileSync(`build/${path}`, JSON.stringify(value, null, 2) + '\n');
+fs.writeFileSync('build/bp/scripts/main.js', script);
+console.log(`built ${name} ${label}`);
+```
