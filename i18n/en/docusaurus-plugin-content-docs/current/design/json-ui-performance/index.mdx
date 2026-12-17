@@ -186,65 +186,9 @@ The two setups compared on the same grid (Windows 1.26.65, 2026-11-18, measured)
 
 ## 9. The shared `server_form.json` of the server form examples
 
-The five server form examples of this wiki (the example add-on of the [grid button list](./grid-button-list.mdx), the two versions of the [server form research screen](../server-form-research-screen.mdx), and Item Icon Slots and Item Aux Probe of [item numeric IDs](../item-aux-id.mdx)) do not redeclare `third_party_server_screen`. Their `server_form.json` is byte-identical across the five packs except for the one router line inserted into `main_screen_content`. Below is the file of the grid button list example.
+The five server form examples of this wiki (the example add-on of the [grid button list](./grid-button-list.mdx), the two versions of the [server form research screen](../server-form-research-screen.mdx), and Item Icon Slots and Item Aux Probe of [item numeric IDs](../item-aux-id.mdx)) do not redeclare `third_party_server_screen`. Their `server_form.json` is byte-identical across the five packs except for the one router line inserted into `main_screen_content`.
 
-```json title="rp/ui/server_form.json"
-{
-  "namespace": "server_form",
-
-  "main_screen_content": {
-    "size": [ "100%", "100%" ],
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "insert_back",
-        "value": [ { "jup_router@jup.screen_router": {} } ]
-      }
-    ]
-  },
-
-  "long_form": {
-    "modifications": [
-      {
-        "array_name": "bindings",
-        "operation": "insert_back",
-        "value": [
-          { "binding_name": "#title_text", "binding_condition": "always" },
-          {
-            "binding_type": "view",
-            "binding_condition": "always",
-            "source_property_name": "(not (('%.6s' * #title_text) = '§b§w'))",
-            "target_property_name": "#visible"
-          }
-        ]
-      }
-    ]
-  },
-
-  "long_form_scrolling_content/wrapping_panel": {
-    "visible": false,
-    "bindings": [
-      { "binding_name": "#title_text", "binding_condition": "always" },
-      {
-        "binding_type": "view",
-        "binding_condition": "always",
-        "source_property_name": "(not (('%.6s' * #title_text) = '§b§w'))",
-        "target_property_name": "#visible"
-      }
-    ]
-  },
-
-  "long_form_dynamic_buttons_panel": {
-    "bindings": [
-      {
-        "binding_name": "#form_button_contents",
-        "binding_name_override": "#collection_length",
-        "binding_condition": "visible"
-      }
-    ]
-  }
-}
-```
+[Shared form entry point](../../server-ui/reskinning-server-forms.mdx#shared-form-entry-point)
 
 - Vanilla `main_screen_content` has `size: [0, 0]` (VN server_form.json:22). Left as is, a router inserted into it gets no size either, so it is widened to `["100%", "100%"]` (*inferred*).
 - The router goes in next to `server_form_factory` through `modifications`. The routers of several packs stack in the same place.

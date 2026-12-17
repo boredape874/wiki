@@ -284,6 +284,10 @@ For example:
 - **[INP-57]** 입력을 받는 컨트롤의 컨트롤 단위 입력 속성 기본값: `hover_enabled`, `consume_hover_events`는 true, `always_handle_pointer`, `always_handle_controller_direction`, `always_listen_to_input`, `modal`, `inline_modal`, `prevent_touch_input`, `gamepad_deflection_mode`는 false다. 매핑의 `scope`는 `view`, `global`만 알아듣고 그 밖의 값은 기본(컨트롤러) 범위가 된다. `button_mappings`가 배열이 아니면 로그 없이 무시되고, 배열 안의 객체가 아닌 원소도 건너뛴다. `{코드(바이너리), 실측}` ([출처](../reference/source-abbreviations.mdx): NB-416, NB-800 (Windows 1.26.70.3), 실측: jui70-kb3 kb31-parse-logs (Windows 1.26.70.3, 2026-12-12))
 - **[INP-40]** `always_listen_to_input`은 입력 컴포넌트를 받는 타입(`button`, `toggle`, `input_panel`, `screen`, `scroll_view` 등)이 읽는 불리언이고 기본은 거짓이다. 참이면 화면의 입력 목록에 등록될 때 별도 목록에 들어가고, 버튼 입력은 포커스 컨트롤, 일반 목록, 이 목록 순서로 전달된다. `pressed` 매핑의 위치 검사는 hover가 없어도 포인터가 컨트롤 사각형 안이면 통과시킨다. 그래서 다른 컨트롤이 hover를 가져가도(`consume_hover_events`) 이 컨트롤은 사각형 안의 클릭을 받는다. Windows 1.26.70.3에서 `consume_hover_events`가 참인 `input_panel`을 토글 둘 위에 겹치고 누르면, 이 키를 켠 토글만 뒤집히고 끈 토글은 그대로였다. `{코드(바이너리), 실측}` ([출처](../reference/source-abbreviations.mdx): 2026-11-24 Windows 1.26.65.1 역컴파일, NB-800, NB-804, NB-806 (Windows 1.26.70.3), 실측: jui70-kb-4 (Windows 1.26.70.3, 2026-12-12))
 
+### 버튼 소리가 나지 않을 때
+
+Windows 1.26.65.1에서 `sound_name`에 리소스 팩의 `ui`와 `hostile` 이벤트를 지정하면 모두 재생됐다. 없는 이름과 `sound_volume` 0은 모두 무음이었고 없는 이름도 로그에 남지 않았다. 먼저 재생되는 이벤트로 음량을 비교하고 같은 음량에서 이름만 교체한다. `{실측}` [시험 조건](../design/addon-technique-ideas.mdx#13-json-ui-추가)
+
 ## 토글
 
 토글 상태 컨트롤 8개(바닐라 이름):
@@ -338,6 +342,17 @@ checked_locked_hover_control  unchecked_locked_hover_control
 - **Q만 막기**: 칸 버튼의 `button_mappings`에서 `button.menu_inventory_drop`과 `button.menu_inventory_drop_all`을 `button.drop_one`, `button.drop_all`로 보내는 두 항목을 빼면 그 칸에서 Q가 무시됐다(개수 그대로, 아이템 엔티티 없음). 꺼내기, 넣기, shift 클릭은 그대로 됐고 같은 화면의 바닐라 칸에서는 Q가 동작했다 `{실측}`(Windows 1.26.70.3, 2026-12-10).
 - **폼 슬라이더 손잡이 누름 영역**: 서버 폼 `custom_slider`에 `$slider_box_size: [40, 40]`만 주면 무시된다. 안쪽 `settings_common.option_slider_control`이 `common.slider`에 `$slider_box_size: [10, 16]`을 다시 넣어 덮기 때문이다. `custom_slider`에 별도 `$control_name`을 주고 40x40으로 키우자 손잡이가 40x40으로 그려졌고, 가운데, 위쪽 가장자리(트랙 밖), 왼쪽 위 모서리 어디를 눌러 끌어도 값이 움직였다. 즉 `slider_box` 전체가 끌기 영역이다. 폼이 열린 직후 커서가 폼 밖에서 바로 모서리로 들어와 누른 한 번은 끌리지 않았고, 커서를 손잡이에 먼저 올려 둔 뒤에는 됐다. 끌기가 손잡이 밖에서 끝나면 커서가 돌아올 때까지 회색으로 그려지지만 값은 유지된다 `{실측}`(Windows 1.26.70.3, 2026-12-10).
 - 위 네 항목의 측정 조건: 저장소의 `native-notes/client-1-26-70-findings.md` "상자 칸과 폼 슬라이더 입력".
+
+## 인벤토리 입력을 가로챌 때
+
+키보드와 터치에서 기본 동작이 함께 실행되는지 각각 확인한다. [시험 기록](../design/invui/input-interception.mdx#2-windows-키보드와-마우스)
+
+- 숫자 키 단축키는 `button.slot1`~`button.slot9`로 받는다. 0번 칸 단축키는 키보드로 만들 수 없다. 받아도 손에 든 핫바 칸은 그대로 바뀌므로, 서버는 칸 변경을 함께 겪는다고 보고 처리한다.
+- 탭 넘기기는 `button.menu_tab_left/right`(`[`, `]`)로 받는다.
+- 뒤로 가기와 Esc는 둘 다 `button.menu_cancel`이다. 이것을 전역 매핑하면 화면을 닫을 수 없게 되므로, 닫는 버튼을 따로 두거나 서버가 닫게 한다. 상자 화면은 엔티티를 지우면 닫힌다.
+- InvUI에서 `button.menu_select`, `button.menu_secondary_select`, `button.menu_auto_place`를 전역 매핑하면 칸 클릭까지 막혀 아이템을 옮길 수 없다. 칸을 쓰는 화면에서는 필요한 키(숫자 키, E, Q 등)만 매핑한다. 거꾸로 E, Q, 숫자 키만 매핑하면 상자 화면이 그 키로 닫히거나 아이템을 버리거나 옮기는 것을 막을 수 있을 것이다(키 몇 개만 매핑한 판은 재지 않음). 숫자 키의 핫바 전환은 막을 수 없다.
+- 모바일에서 받을 수 있는 입력은 `menu_select`(탭)와 `menu_cancel`(뒤로 가기)뿐이므로, 키보드 단축키는 화면 버튼의 보조로만 쓴다.
+- 처음 호버를 없애고 방향키 이동은 남기려면, 버튼은 그대로 두고 보이지 않는 작은 버튼(`button_mappings` 없음)에 버튼들보다 큰 `default_focus_precedence`를 준다(6절, PC 실측). 버튼에 음수를 주는 방법은 서버 폼에서 이동을 막고 상자 화면에서는 호버를 없애지 못했다.
 
 ## StarLibV2의 클라이언트 검색 필터(SLB)
 

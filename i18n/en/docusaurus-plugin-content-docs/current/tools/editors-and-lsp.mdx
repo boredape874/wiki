@@ -12,6 +12,8 @@ sources:
   - repo-tool-analyses
 ---
 
+import DebuggerLaunchExample from '@site/src/examples/DebuggerLaunch.en.mdx';
+
 This page covers editors, language servers and debuggers for writing add-on JSON and scripts. For each tool it records what it does, installation and use, limits and license. To state the conclusion first, for ordinary add-ons the combination of VS Code, the Blockception extension and npm type packages is the safest (Source: private research), and for JSON UI jsonui-lsp provides input assistance while the Mojang debugger handles script debugging.
 
 | Tool | What it does | License |
@@ -72,22 +74,7 @@ CheckNetIsolation.exe LoopbackExempt -a -p=S-1-15-2-1958404141-86561845-17529206
 
 Preview has a different SID (`S-1-15-2-424268864-5579737-879501358-346833251-474568803-887069379-4040235476`). In `.vscode/launch.json` at the pack root, write this.
 
-```json
-{
-  "version": "0.3.0",
-  "configurations": [
-    {
-      "type": "minecraft-js",
-      "request": "attach",
-      "name": "Debug with Minecraft",
-      "mode": "connect",
-      "targetModuleUuid": "<script module UUID>",
-      "localRoot": "${workspaceFolder}/",
-      "port": 19144
-    }
-  ]
-}
-```
+<DebuggerLaunchExample />
 
 Start with F5 in VS Code and then run `/script debugger connect` in the game. If you use a bundler, use `sourceMapRoot` and `generatedSourceRoot` instead of `localRoot`. The detailed flow and the profiler are on the [Debugging and tooling](../scripting/debugging-and-tooling.mdx) page.
 

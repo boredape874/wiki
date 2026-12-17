@@ -11,6 +11,13 @@ sources:
   - repo-guide
 ---
 
+import ToggleLayoutExample from '@site/src/examples/ToggleLayout.mdx';
+import ToggleBehaviorManifestExample from '@site/src/examples/ToggleBehaviorManifest.mdx';
+import ToggleResourceManifestExample from '@site/src/examples/ToggleResourceManifest.mdx';
+import ToggleBlockExample from '@site/src/examples/ToggleBlock.mdx';
+import ToggleAtlasExample from '@site/src/examples/ToggleAtlas.mdx';
+import ToggleScriptExample from '@site/src/examples/ToggleScript.mdx';
+
 행동 팩(BP)의 블록 JSON이 블록의 정체와 동작을 정하고, 리소스 팩(RP)이 텍스처, 모델, 이름을 준다. 블록 기능은 블록 파일의 `format_version`이 연다. manifest의 `min_engine_version`은 블록 기능을 정하지 않는다. 블록에는 JSON UI 같은 규칙 ID가 없으므로 이 가이드는 주제 페이지의 절과 MCPE 번호로 근거를 가리킨다.
 
 ## 언제 쓰나
@@ -30,110 +37,25 @@ sources:
 
 쓸 때마다 불리언 상태를 뒤집고 그 상태에 묶인 퍼뮤테이션이 텍스처를 바꾸는 블록이다. [블록 3절의 예제](../content/blocks.mdx#예제-불리언-상태로-텍스처를-바꾸는-블록)를 그대로 옮겼고, 블록을 쓸 때마다 상태가 `false`, `true`, `false`로 바뀌고 텍스처가 따라 바뀌었다 `{실측}`(2026-11-27 Windows 1.26.65).
 
-```text
-BP/manifest.json
-BP/blocks/toggle_block.json
-BP/scripts/main.js
-RP/manifest.json
-RP/textures/terrain_texture.json
-RP/textures/blocks/toggle_off.png
-RP/textures/blocks/toggle_on.png
-RP/texts/en_US.lang
-```
+<ToggleLayoutExample />
 
 UUID는 자리표시자이니 새로 만들어 넣는다. 두 PNG는 16x16으로 직접 만든다.
 
 `BP/manifest.json`: `data`와 `script` 모듈, RP UUID 의존성(RP 자동 추가), `@minecraft/server` 의존성을 둔다.
 
-```json
-{
-  "format_version": 2,
-  "header": {
-    "name": "Toggle Block BP",
-    "description": "Toggle block behavior pack",
-    "uuid": "00000000-0000-4000-8000-0000000000a1",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 26, 30]
-  },
-  "modules": [
-    { "type": "data", "uuid": "00000000-0000-4000-8000-0000000000a2", "version": [1, 0, 0] },
-    {
-      "type": "script",
-      "language": "javascript",
-      "uuid": "00000000-0000-4000-8000-0000000000a3",
-      "version": [1, 0, 0],
-      "entry": "scripts/main.js"
-    }
-  ],
-  "dependencies": [
-    { "uuid": "00000000-0000-4000-8000-0000000000b1", "version": [1, 0, 0] },
-    { "module_name": "@minecraft/server", "version": "2.7.0" }
-  ]
-}
-```
+<ToggleBehaviorManifestExample />
 
 `RP/manifest.json`:
 
-```json
-{
-  "format_version": 2,
-  "header": {
-    "name": "Toggle Block RP",
-    "description": "Toggle block resource pack",
-    "uuid": "00000000-0000-4000-8000-0000000000b1",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 26, 30]
-  },
-  "modules": [
-    { "type": "resources", "uuid": "00000000-0000-4000-8000-0000000000b2", "version": [1, 0, 0] }
-  ]
-}
-```
+<ToggleResourceManifestExample />
 
 `BP/blocks/toggle_block.json`: 상태 `wiki:on`, 바닐라 지오메트리 `full_block`, 커스텀 컴포넌트 `wiki:toggle`, 상태가 참일 때 텍스처를 바꾸는 퍼뮤테이션 하나.
 
-```json
-{
-  "format_version": "1.26.30",
-  "minecraft:block": {
-    "description": {
-      "identifier": "wiki:toggle_block",
-      "menu_category": { "category": "construction" },
-      "states": { "wiki:on": [false, true] }
-    },
-    "components": {
-      "minecraft:geometry": { "identifier": "minecraft:geometry.full_block" },
-      "minecraft:material_instances": {
-        "*": { "texture": "toggle_off", "render_method": "opaque" }
-      },
-      "wiki:toggle": {}
-    },
-    "permutations": [
-      {
-        "condition": "q.block_state('wiki:on')",
-        "components": {
-          "minecraft:material_instances": {
-            "*": { "texture": "toggle_on", "render_method": "opaque" }
-          }
-        }
-      }
-    ]
-  }
-}
-```
+<ToggleBlockExample />
 
 `RP/textures/terrain_texture.json`: 키가 `material_instances`의 `texture` 값이다. 경로에 확장자를 쓰지 않는다.
 
-```json
-{
-  "resource_pack_name": "wiki",
-  "texture_name": "atlas.terrain",
-  "texture_data": {
-    "toggle_off": { "textures": "textures/blocks/toggle_off" },
-    "toggle_on": { "textures": "textures/blocks/toggle_on" }
-  }
-}
-```
+<ToggleAtlasExample />
 
 `RP/texts/en_US.lang`:
 
@@ -143,18 +65,7 @@ tile.wiki:toggle_block.name=Toggle Block
 
 `BP/scripts/main.js`: 컴포넌트는 startup에서 등록한다. 상태는 `block.permutation.getState`로 읽는다(`Block`에는 `getState`가 없다).
 
-```javascript
-import { system } from "@minecraft/server";
-
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("wiki:toggle", {
-    onPlayerInteract({ block }) {
-      const isOn = block.permutation.getState("wiki:on");
-      block.setPermutation(block.permutation.withState("wiki:on", !isOn));
-    },
-  });
-});
-```
+<ToggleScriptExample />
 
 - `blocks.json`은 쓰지 않는다. 지오메트리를 쓰는 블록에서 `blocks.json`은 `sound`만 유효하고, `textures`를 두면 `trying to override the Geometry component with blocks.json settings` 오류가 난다.
 - `wiki:toggle`은 base `components`에만 두고 퍼뮤테이션에는 `material_instances`만 둔다(MCPE-234714, 아래 표).

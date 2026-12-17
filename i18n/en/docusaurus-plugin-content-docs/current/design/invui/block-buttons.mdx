@@ -18,68 +18,14 @@ Both screens send a signal to the server without moving an item. A button added 
 
 Either block screen has to be open. In the inventory use [inventory buttons](./inventory-buttons.mdx), and in chests use [slot presses](./menu-press-probes.mdx).
 
-## Stonecutter
+## Implementation
 
-Choosing a recipe makes the client send `ServerboundStonecutterSetRecipe` (354). The number comes from the `#collection_index` of the button, and the engine does not compare it with the real number of recipes. It goes out even when the input slot is empty. `{measured}`
+[Reading stonecutter and crafter input](../../server-ui/inventory-menus.mdx#reading-stonecutter-and-crafter-input)
 
-```json
-{
-  "type": "button",
-  "property_bag": { "#collection_name": "stones", "#collection_index": 1000 },
-  "button_mappings": [
-    { "from_button_id": "button.menu_select", "to_button_id": "button.stone_select", "mapping_type": "pressed" }
-  ]
-}
-```
-
-Add the button to the end of `controls` in `stonecutter.stonecutter_panel` and `stonecutter_pocket.stonecutter_panel`. Numbers from 1000 up do not collide with a real recipe choice.
-
-The body is one byte of container ID and the number as a zigzag varint. `addons/block-buttons/server/stonecutter-recipe.mjs` decodes it.
-
-| Number | Body |
-|---|---|
-| 0 | `04 00` |
-| 70000 | `04 e0 c5 08` |
-
-A larger number makes a longer body, so `packetReceive` on BDS could probably tell a few buttons apart by size. This was not tested. `{inferred}` Whether the packet goes out in a fake block screen opened by a server was not tested either. `{unverified}`
-
-## Crafter
-
-Toggling a crafter slot sends `PlayerToggleCrafterSlotRequest` (306), and the comparator output equals the number of disabled slots. The behavior pack reads that number with `getRedstonePower()` on the redstone wire behind the comparator. `{measured}`
-
-Button n disables slots 1 to n and enables the rest. The result is n whatever the state was before, so the signal strength is the button number.
-
-- Disable a slot: `button.container_take_all_place_all` with a `property_bag` whose `#collection_name` is `container_items`
-- Enable a slot: `disabled_button0` to `disabled_button8`
-
-When one control has several mappings, only the first one runs. Stack nine transparent buttons in the same place and set `consume_event: false` on all of them, and one press reaches all nine. `{measured}`
-
-```json
-{
-  "type": "button",
-  "consume_event": false,
-  "property_bag": { "#collection_name": "container_items", "#collection_index": 0 },
-  "button_mappings": [
-    { "from_button_id": "button.menu_select", "to_button_id": "button.container_take_all_place_all", "mapping_type": "pressed" }
-  ]
-}
-```
-
-Leave `default_control`, `hover_control` and `pressed_control` out of a button that has no images. Without children of those names, an error is logged each time the screen opens. `{measured}`
-
-### Why the item slots are removed
-
-The button ID that disables a slot is the one that places an item. In a test that kept the vanilla slots, pressing button 3 with diamonds on the cursor put them into a crafter slot and the script read 4. Items in the crafter add to the comparator output as well. `{measured}`
-
-The trial pack replaces the `controls` of `redstone.panel_crafter` and `crafter_pocket.panel` with the button bar and a close button, so there is no way to pick an item up on the cursor. Pressing 1, 3, Q, Enter and Tab with the menu open sent no item packet (1 try each). While this pack is active, every crafter opens as this menu.
-
-### Remaining limits
-
-- Pressing the same button twice in a row changes no slot, so there is no second signal.
-- The chat line of the script came back a median of 0.39 s and at most 0.45 s after the slot packet went out (207 presses), because the script accepts a value only after it has stayed the same for 3 ticks. A faster next press can hide the previous number.
-- The signal does not say who pressed. Several players with the same crafter open cannot be told apart, so give each player a crafter.
-- A hopper or another player that puts an item into the crafter shifts the number.
-- A modified client can toggle slots too. The server checks balance and permission again before a purchase or a reward.
+- <RuleAnchor id="stonecutter" />[Stonecutter](../../server-ui/inventory-menus.mdx#stonecutter)
+- <RuleAnchor id="crafter" />[Crafter](../../server-ui/inventory-menus.mdx#crafter)
+- <RuleAnchor id="why-the-item-slots-are-removed" />[Why the item slots are removed](../../server-ui/inventory-menus.mdx#why-the-item-slots-are-removed)
+- <RuleAnchor id="remaining-limits" />[Remaining limits](../../server-ui/inventory-menus.mdx#remaining-limits)
 
 ## Measurements
 
@@ -96,7 +42,7 @@ Windows 1.26.71.1, GUI 480x270, injected mouse input, random order. In the craft
 
 - All 3 other numbers in the stonecutter were the number of the button pressed just before. A press right after the pointer moved seems to have reached the previous button. `{inferred}`
 - In 120 more presses on the crafter menu with packets recorded, 119 matched and 1 gave no signal. The cause of the missing signals was not found.
-- How many ticks the comparator value lasts in short resets and fast switching is in [Boundary condition measurements](../boundary-condition-measurements.mdx#8-crafter-and-stonecutter-buttons).
+- How many ticks the comparator value lasts in short resets and fast switching is in [Boundary condition measurements](../../server-ui/inventory-menus.mdx#rapid-button-changes-and-missed-signals).
 - Touch and gamepad input were not measured. `{unverified}`
 
 The raw data is `addons/block-buttons/results/presses-1-26-71-1.csv`.

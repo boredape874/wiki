@@ -33,57 +33,13 @@ A cell definition with fixed expressions looks like this.
 - That is 8192 for 64 cells, 131,072 for 256 cells and 524,288 for 512 cells.
 - Controls made by the title factory are made again whenever the title changes (COL-17), so the HUD goes through these blocks again for every new title.
 
-## 2. Rules for variables inside expressions
+## Implementation
 
-| Where | Example | Result (measured, mobile, 2026-11-16) |
-| --- | --- | --- |
-| String variable inside a variable block expression | `($skip_item * $subtitle_text)`, `"$skip_item": "%.20s"` | Substituted and cut the cell |
-| Building the format from a number inside a variable block expression | `(('%.' + $skip_item + 's') * $subtitle_text)`, `"$skip_item": 20` | Substituted and cut the cell |
-| Variable inside a binding expression (`source_property_name`) | `('%.11s' * (#hud_subtitle_text_string - ($skip_item * #hud_subtitle_text_string)))` | Substituted and drew the icon and count |
-| Building a binding name from a variable | `('#' + $v)`, `"$v": "hover_text"` | Read `#hover_text` (chest screen) |
-| Binding expression with no `#` property at all | `('§r' + $v)` | "Must define a source property name in the binding!" in the content log, and none of that control's bindings worked |
+[Sharing repeated expressions through templates](../../json-ui/bindings.mdx#sharing-repeated-expressions-through-templates)
 
-- The variable's value goes in as **one string**. An expression in a `$` property written directly in a definition is evaluated first and its result goes in; an expression written in a `variables` block goes in as unevaluated text (FILE-11). Joining a variable from a `variables` block in a label `text` with `('§r' + $variable)`, which attached the expression as plain text, is this case ([HUD item icons](../hud-item-icons.mdx) section 4).
-- So put values without quotes in variables. In a server form, `(#form_button_text - $df_marker)` with a quoted value like `"$df_marker": "'§0§3§r'"` left the marker buttons hidden (BND-33). The quotes most likely went in as characters and did not match the button text (*inference*). Quoted and unquoted values were not tested side by side.
-- Variables inside binding expressions are also the long-used form of the community preserved title pattern (`(#preserved_text - $update_string)` with the value `"overlay:"`) (BW-title, community reports).
-
-## 3. Setup
-
-The cell definition holds a single expression. Its `requires` is a condition that is always true.
-
-```json
-"slot_shared": {
-  "type": "panel",
-  "size": [ 18, 18 ],
-  "$aux|default": "0",
-  "variables": [
-    { "requires": "($cost_on)", "$aux": "((((('%.11s' * ($subtitle_text - ($skip_item * $subtitle_text))) - 'xxxxxxxx') - 'xxxx') - 'xx') - 'x')" }
-  ],
-  "controls": [
-    {
-      "icon": {
-        "type": "custom",
-        "renderer": "inventory_item_renderer",
-        "size": [ 16, 16 ],
-        "property_bag": { "#item_id_aux": "$aux" }
-      }
-    }
-  ]
-}
-```
-
-Cell instances pass only the position. `$cost_on` is set to `true` on the parent panel.
-
-```json
-{ "slot0@ns.slot_shared": { "$skip_item": "%.1s" } },
-{ "slot1@ns.slot_shared": { "$skip_item": "%.20s" } },
-{ "slot2@ns.slot_shared": { "$skip_item": "%.39s" } }
-```
-
-- The cell definition has one block regardless of the cell count. With N cells the screen has N.
-- A generator is still handy for the instance list. It now only writes cell position numbers, and the expression lives in one readable place.
-- The count label keeps `$count` the same way in the label's own `variables` (HUD item icons section 4: "keep the count expression in the label's own variable block").
-- Cells read through bindings shrink the same way. With `#item_id_aux: 0` in the icon's `property_bag` and `binding_condition: "always"`, a view binding to `#item_id_aux` using the expression above with `$subtitle_text` replaced by the global binding `#hud_subtitle_text_string` drew the icon (measured). Only the variable block form was timed.
+- <RuleAnchor id="2-rules-for-variables-inside-expressions" />[2. Rules for variables inside expressions](../../json-ui/bindings.mdx#rules-for-variables-inside-expressions)
+- <RuleAnchor id="3-setup" />[3. Setup](../../json-ui/bindings.mdx#setup)
+- <RuleAnchor id="7-guidelines" />[7. Guidelines](../../json-ui/bindings.mdx#guidelines)
 
 ## 4. Checking the result is the same
 
@@ -119,14 +75,6 @@ Test pack recording (mobile, 2026-11-16). Fixed expressions at 64, 256 and 512 c
 - From 256 cells the whole screen with fixed expressions fell to a few frames a second. With one expression the screen frame rate was about 5 times higher at the same cell count.
 - One expression also slows down as cells grow: about 14 frames at 512 cells. Creating and laying out the cells and drawing the icons still cost ([JSON UI optimization](./index.mdx) section 1).
 - The figures were counted from recordings, on one device in one run. They differ between devices.
-
-## 7. Guidelines
-
-- Keep one expression in the definition for expressions that have the same shape in every cell and differ only in values, and pass only values such as the position to each cell instance.
-- Put plain strings or numbers without quotes in variables. Do not put an expression in a variable and splice it into another expression.
-- A binding expression with variables still needs at least one `#` property.
-- With few cells (64 or fewer) no difference between the two methods could be seen. There is no rush to rewrite screens already built with fixed expressions.
-- Changing the title every tick is an extreme condition for this measurement. A real HUD sends only when the content changes (HUD item icons section 3.5).
 
 ## 8. Example add-on
 

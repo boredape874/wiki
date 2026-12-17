@@ -19,83 +19,13 @@ This plan draws a server form (action form) button list with the rules of [JSON 
 - Draw an icon, a name, a description and a progress bar in every cell, and send that button to the server when pressed.
 - Stay out of the way of the other server form examples turned on in the same world (section 9 of [JSON UI optimization](./index.mdx)).
 
-## 2. Screen structure
+## Implementation
 
-| Level | Control | What it does |
-| --- | --- | --- |
-| 1 | `main_screen_content` of `server_form.json` | Inserts the router next to `server_form_factory` with `modifications`. Hides vanilla `long_form` when the title starts with `§b§w` |
-| 2 | Router `screen_router` (`collection_panel`) | Looks up `#§b§wjp:J` in `property_bag` with the first 10 bytes of the title and puts the result in `#collection_length`. It builds one window for this title and none otherwise (HOST-06, COL-22, COL-23) |
-| 3 | Window `list_window` | Background, title line, close button (`jup.close_button`) and scroll area. The scroll area stays inside the window. Kept outside the window at all times, it took touches from other forms (LAY-57) |
-| 4 | Scroll area `common.scrolling_panel` | Takes the panel around the grid through `$scrolling_content` |
-| 5 | Grid `list_grid` | `collection_name: "form_buttons"`, builds cells from `grid_item_template`. The cell count comes from putting `#form_button_length` into `#maximum_grid_items` |
-| 6 | Cell `list_cell` (`common.button`) | Gets its own button index through `collection_details`. Pressing it sends `button.form_button_click` with that index |
-| 7 | Cell face `list_face` | The default, hover and pressed states share one definition and differ only in the background color (`$bg_color`) |
+[Implementing a two-column form list](../../server-ui/reskinning-server-forms.mdx#implementing-a-two-column-form-list)
 
-Inside a window built by a gate factory, action form button data reached only the cells of grid + `collection_name`. Fixed `collection_index` cells and inner factories stayed empty (COL-40). So the list is built as a grid. In a window built by a router at the top of the screen, fixed cells and stack factories filled too once their bindings were `always` (COL-47).
-
-- **One grid per slot** `{docs}`: To place only button i in a chosen slot, put a grid with `grid_dimensions` `[1, i+1]`, `(i+1)` times the slot height and an offset of `i` rows up inside a `clips_children` panel so the rows above are cut off. An invisible colour-code marker in front of the button text keeps the slot from showing the wrong button. The repository also independently reports the result above that collection bindings inside a gate reach only grid cells (COL-40). Summary in [Camera and input](../../server/camera-and-input.mdx) (source: dont-stop-serverform).
-
-## 3. Cell bindings
-
-```json title="rp/ui/jup.json (excerpt)"
-"name": {
-  "type": "label", "layer": 3, "size": [ 76, 10 ], "offset": [ 22, 3 ],
-  "anchor_from": "top_left", "anchor_to": "top_left",
-  "color": [ 1, 1, 1 ], "localize": false, "text": "#text",
-  "bindings": [
-    { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
-    { "binding_type": "view", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
-  ]
-},
-
-"list_cell@common.button": {
-  "size": [ 100, 30 ],
-  "$focus_enabled": false,
-  "$pressed_button_name": "button.form_button_click",
-  "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
-  "controls": [
-    { "default@jup.list_face": {} },
-    { "hover@jup.list_face": { "$bg_color": [ 0.184, 0.184, 0.184 ] } },
-    { "pressed@jup.list_face": { "$bg_color": [ 0.427, 0.427, 0.431 ] } }
-  ]
-},
-
-"list_grid": {
-  "type": "grid",
-  "size": [ 200, "100%c" ],
-  "grid_rescaling_type": "horizontal",
-  "grid_item_template": "jup.list_cell",
-  "collection_name": "form_buttons",
-  "bindings": [
-    { "binding_name": "#form_button_length", "binding_name_override": "#maximum_grid_items", "binding_condition": "always" }
-  ]
-}
-```
-
-| Binding | Condition | Reason |
-| --- | --- | --- |
-| Grid length `#maximum_grid_items` | `always` | Inside a router window, cell bindings and factory length bindings with the default condition were empty at first (COL-47, COL-48). A grid length with the default condition was not measured |
-| Cell `collection_details` | `always` | Same reason. A cell that loses its button index sends a different index when pressed |
-| Icon `#form_button_texture` | None | One collection binding puts it straight into `#texture` |
-| Name, description, progress bar | None | A collection binding takes `#form_button_text` first, and the view binding after it cuts that value. Up to v1.3.1 both had `always`. How to drop it and the comparison are in [Filling the first frame without always](./collection-view-order.mdx) |
-
-- Labels are on `layer: 3` and the icon on `layer: 2`, above the background. On the same layer as the background, text in a scroll area looked empty until something touched it (LAY-55).
-- `$focus_enabled: false` keeps cells from taking gamepad or keyboard focus.
-
-## 4. Splitting the button text
-
-A server form button sends only one text and one icon. The script pads the parts to fixed widths and joins them, and the cell cuts them apart.
-
-| Part | What the script makes | Cell expression |
-| --- | --- | --- |
-| Name | Padded to 12 characters (`Item 7      `) | `('%.12s' * #form_button_text)` |
-| Description | Padded to 20 characters | `(('%.32s' * #form_button_text) - ('%.12s' * #form_button_text))` |
-| Progress value | A number text from 0 to 100 | `(#form_button_text - ('%.32s' * #form_button_text))` into `#done`, then `((100 - #done) * .01)` into `#clip_ratio` |
-
-- `'%.Ns' * #text` cuts the first N bytes, and string `-` string removes that part.
-- The progress value takes two bindings. The first puts the number text in `#done`, where it is read again as an integer (EXP-15). The second multiplies by `.01`, a real number that starts with a dot, to get the ratio to clip away. `/ 100` is integer division and gives only 0 or 1 (EXP-18, EXP-27). Dividing a string by a number directly froze the Windows 1.26.65 client (EXP-49).
-- Written as one expression, `(1 - (((#form_button_text - ('%.32s' * #form_button_text)) - 0) * .01))` filled the bar the wrong way around. With a second bar in the same cells that used the expression without `1 -`, both bars had the same length in every cell (measured, Windows 1.26.70.3, 2026-12-13). A `))` right after a value closes only one group (EXP-29), so the leading `1 -` seems to be dropped (*inference*).
-- The bar has `clip_pixelperfect: false` next to `clip_direction: "left"`. Without it, every bar was filled by only about 1 GUI pixel whatever the value (measured, same day).
+- <RuleAnchor id="2-screen-structure" />[2. Screen structure](../../server-ui/reskinning-server-forms.mdx#screen-structure)
+- <RuleAnchor id="3-cell-bindings" />[3. Cell bindings](../../server-ui/reskinning-server-forms.mdx#cell-bindings)
+- <RuleAnchor id="4-splitting-the-button-text" />[4. Splitting the button text](../../server-ui/reskinning-server-forms.mdx#splitting-the-button-text)
 
 ## 5. Example add-on
 

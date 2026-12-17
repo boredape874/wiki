@@ -23,21 +23,9 @@ sources: [private-research, repo-jsonui-tester, bedrock-samples]
 
 `{코드}` 샘플 `v1.26.50.4`의 개인 화면은 `crafting.recipe_inventory_screen_content`와 `crafting_pocket.recipe_inventory_screen_content_pocket`을 쓴다. 상자에서는 `chest`와 `pocket_containers`의 `small_chest_panel`, `large_chest_panel`에 붙인다. 네 파일에서 기존 controls 끝에 패널을 하나 추가하고 기존 그리드와 입력 매핑을 유지한다. 작업대가 같은 화면 내용을 사용하고 통, 엔더 상자 등도 패널을 상속할 수 있다. 해당 화면에 표시되는지도 확인한다.
 
-## 슬롯처럼 보이는 컨트롤 만들기
+## 구현 본문
 
-`addons/slot-dock/rp/ui/slot_dock.json`의 `slot`을 두 번 배치했다. 같은 `toggle_name`과 서로 다른 `toggle_group_forced_index`를 쓴다. 각 결과 라벨에는 아래와 같은 view 바인딩을 건다. B가 켜질 때 보일 도움말 패널에도 이 바인딩을 옮길 수 있다.
-
-```json
-{
-  "binding_type": "view",
-  "binding_condition": "always",
-  "source_control_name": "virtual_B",
-  "source_property_name": "#toggle_state",
-  "target_property_name": "#visible"
-}
-```
-
-실제 슬롯과 겹치는 투명 버튼을 피한다. 가상 컨트롤에는 `collection_details`를 연결하지 않는다. P는 `button.menu_select` 또는 포커스된 `button.menu_ok`를 `button.sdock_ping`으로 보내고 표시등은 `play_event`로 듣는다. 임의 ID가 서버에 같은 이름의 이벤트를 등록해 주지는 않는다. [입력 가로채기](./input-interception.mdx)와 [기존 슬롯 누름 비교](./menu-press-probes.mdx)도 참고한다.
+- <RuleAnchor id="슬롯처럼-보이는-컨트롤-만들기" />[저장 공간을 늘리지 않는 가상 슬롯](../../server-ui/inventory-menus.mdx#저장-공간을-늘리지-않는-가상-슬롯)
 
 ## 서버 입력 경로 판별
 

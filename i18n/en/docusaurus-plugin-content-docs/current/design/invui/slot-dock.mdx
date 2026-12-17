@@ -37,15 +37,9 @@ The two `slot` instances in `addons/slot-dock/rp/ui/slot_dock.json` share a `tog
 
 Keep controls clear of real slots and omit `collection_details`. P maps `button.menu_select` or focused `button.menu_ok` to `button.sdock_ping`. The lamp listens via `play_event`. A custom ID does not register a server event. See [input interception](./input-interception.mdx) and [slot probes](./menu-press-probes.mdx).
 
-## Testing the server boundary
+## Implementation
 
-1. Run `/scriptevent bwiki:dock watch` or use the item from `/give @s bwiki:slot_dock_test`. Observation lasts 600 ticks. End early with `/scriptevent bwiki:dock stop`.
-2. Confirm a physical jump outside the UI registers first. Record idle, B, P and J separately with fresh runs. Avoid physical jump input during J. Separate controllers sharing jump and confirm.
-3. Check for consistent press and release only on J with the window still open. [PlayerButtonInputAfterEvent](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/playerbuttoninputafterevent?view=minecraft-bedrock-stable) reports player input. Even a Jump [InputButton](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/inputbutton?view=minecraft-bedrock-stable) carries no virtual slot ID. Never authorize purchases or rewards from this alone.
-4. Run `/scriptevent bwiki:dock bridge` or sneak and use the item. Open the target before tick 100 and hold through tick 150. The first attempt occurs at tick 100. Only [UserBusy](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-ui/formcancelationreason?view=minecraft-bedrock-stable) triggers another attempt after ten ticks, up to 30 attempts. Close with X and choose in the separate [ActionFormData](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-ui/actionformdata?view=minecraft-bedrock-stable). Repeat with normal close.
-5. Early replacement or `busy=0` cannot establish close detection. Busy does not identify the screen. Both close methods may yield the same prompt. **Only the second form supplies the selection.** Responses after expiry are ignored. Close any remaining prompt manually.
-
-`playerDiff` and `chestDiff` count changes to type or amount between snapshots. The first regular or trapped chest interaction supplies the chest baseline. Exclude `n/a` and `unknown`. Record the cursor, transient movement, durability and names separately.
+- <RuleAnchor id="testing-the-server-boundary" />[Visual slots without extra storage](../../server-ui/inventory-menus.mdx#visual-slots-without-extra-storage)
 
 ## Layout checks
 

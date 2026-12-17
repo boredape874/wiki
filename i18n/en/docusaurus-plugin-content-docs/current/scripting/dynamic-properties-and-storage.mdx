@@ -12,6 +12,8 @@ sources:
   - maos
 ---
 
+import PlayerCounterExample from '@site/src/examples/PlayerCounter.mdx';
+
 ## Dynamic properties
 
 A dynamic property is a persistent key-value store attached to the world, entities, players and (non-stackable) ItemStacks. A value is one of `boolean`, `number`, `string` or `Vector3`, and you write it directly with `setDynamicProperty(id, value)` with no declaration. Giving the value `undefined` deletes it. The lookup and management methods are `getDynamicProperty`, `getDynamicPropertyIds`, `getDynamicPropertyTotalByteCount` (for checking total usage), `clearDynamicProperties` and `setDynamicProperties` (Source: ms-learn, `creator/ScriptAPI/minecraft/server/World.md`).
@@ -73,33 +75,7 @@ The manifest `dependencies` need two modules. The other entries are the same as 
 ]
 ```
 
-```javascript
-import { world } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
-
-const USES_KEY = "wiki:compass_uses";
-
-world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
-  if (itemStack.typeId !== "minecraft:compass") return;
-
-  const uses = (source.getDynamicProperty(USES_KEY) ?? 0) + 1;
-  source.setDynamicProperty(USES_KEY, uses);
-
-  new ActionFormData()
-    .title("Compass counter")
-    .body(`You have used the compass ${uses} times.`)
-    .button("Close")
-    .button("Reset count")
-    .show(source)
-    .then((r) => {
-      if (r.canceled) return;
-      if (r.selection === 1) source.setDynamicProperty(USES_KEY, undefined);
-    })
-    .catch((e) => {
-      console.error(e, e.stack);
-    });
-});
-```
+<PlayerCounterExample />
 
 The count is raised before the form opens. So even if the form is canceled with `UserBusy` because another UI is open, the count still goes up. The retry that the modal forms page describes (an achievement add-on retries every 10 ticks up to 20 times) is not included.
 

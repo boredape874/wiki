@@ -158,3 +158,8 @@ test('heading IDs are stable across Windows and Unix checkouts', () => {
   const md = '## 구현 선택과 실측 근거\n## Custom {#keep}\n';
   assert.deepEqual([...anchorsOf(md.replaceAll('\n', '\r\n'))], ['구현-선택과-실측-근거', 'keep']);
 });
+
+test("design index preserves former headings outside code fences", () => {
+  const entry = '- <RuleAnchor id="first" />[First](./topic.mdx#first)';
+  assert.deepEqual([...anchorsOf(entry + "\n~~~\n" + entry.replace("first", "sample") + "\n~~~")], ["first"]);
+});

@@ -101,14 +101,9 @@ InvUI(보이지 않는 컨테이너 엔티티의 상자 화면을 리소스 팩�
 - 휴대폰 결과는 아직 없다. `touch-probes` 애드온의 "Focus" 항목으로 같은 판을 휴대폰에서 연다.
 - `focus_reset_input_panel`(실행 파일에만 있는 문자열), `use_last_focus`, `focus_navigation_mode_*`는 재지 않았다.
 
-## 7. 쓰는 법
+## 구현 본문
 
-- 숫자 키 단축키는 `button.slot1`~`button.slot9`로 받는다. 0번 칸 단축키는 키보드로 만들 수 없다. 받아도 손에 든 핫바 칸은 그대로 바뀌므로, 서버는 칸 변경을 함께 겪는다고 보고 처리한다.
-- 탭 넘기기는 `button.menu_tab_left/right`(`[`, `]`)로 받는다.
-- 뒤로 가기와 Esc는 둘 다 `button.menu_cancel`이다. 이것을 전역 매핑하면 화면을 닫을 수 없게 되므로, 닫는 버튼을 따로 두거나 서버가 닫게 한다. 상자 화면은 엔티티를 지우면 닫힌다.
-- InvUI에서 `button.menu_select`, `button.menu_secondary_select`, `button.menu_auto_place`를 전역 매핑하면 칸 클릭까지 막혀 아이템을 옮길 수 없다. 칸을 쓰는 화면에서는 필요한 키(숫자 키, E, Q 등)만 매핑한다. 거꾸로 E, Q, 숫자 키만 매핑하면 상자 화면이 그 키로 닫히거나 아이템을 버리거나 옮기는 것을 막을 수 있을 것이다(키 몇 개만 매핑한 판은 재지 않음). 숫자 키의 핫바 전환은 막을 수 없다.
-- 모바일에서 받을 수 있는 입력은 `menu_select`(탭)와 `menu_cancel`(뒤로 가기)뿐이므로, 키보드 단축키는 화면 버튼의 보조로만 쓴다.
-- 처음 호버를 없애고 방향키 이동은 남기려면, 버튼은 그대로 두고 보이지 않는 작은 버튼(`button_mappings` 없음)에 버튼들보다 큰 `default_focus_precedence`를 준다(6절, PC 실측). 버튼에 음수를 주는 방법은 서버 폼에서 이동을 막고 상자 화면에서는 호버를 없애지 못했다.
+- <RuleAnchor id="7-쓰는-법" />[인벤토리 입력을 가로챌 때](../../json-ui/input-buttons-toggles.mdx#인벤토리-입력을-가로챌-때)
 
 ## 8. 측정 애드온
 

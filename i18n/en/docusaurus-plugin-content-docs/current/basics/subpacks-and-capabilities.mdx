@@ -75,6 +75,10 @@ The MS Learn example puts several `label` entries in `settings` to show the pack
 - **A 2026-01 comment said BP subpacks are not supported and BP settings are planned**, but later there were the BP subpack use cases above, and in 2026-08 an answer said both BP and RP accept `settings` and BP subpacks work.
 - **Non-Marketplace packs such as CurseForge ones** can be edited by swapping subpack folders in and out.
 
+### Replacing HUD files and translations together
+
+On Windows 1.26.65.1 a subpack overrode root `ui/hud_screen.json` and `texts/*.lang` files. The world’s `subpack` key was read only on the first load after launch. Restart the game and open the target world first when comparing variants. `{measured}` [Trial conditions](../design/addon-technique-ideas.mdx#13-more-json-ui)
+
 ## Pack settings (manifest v3 settings)
 
 ### Concept

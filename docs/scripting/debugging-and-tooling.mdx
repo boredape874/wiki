@@ -11,6 +11,8 @@ sources:
   - bl4z3-js-verifier
 ---
 
+import DebuggerLaunchExample from '@site/src/examples/DebuggerLaunch.mdx';
+
 ## 디버깅 방법 한눈에
 
 공식 문서가 정리한 접근은 다음과 같다(출처: ms-learn, `creator/Documents/scripting/debugging-scripts.md`).
@@ -23,6 +25,40 @@ sources:
 | 사용자 도구 | 시간에 따른 변수 변화 | 보통 |
 | 시각 디버그 도구 | 공간 문제, 엔티티 추적 | 어려움 |
 | 스크립트 프로파일러 | 성능 문제 | 어려움 |
+
+## 스크립트 함수의 정의 위치 읽기
+
+Windows 1.26.65에서 확인했다. [시험 기록](../design/discovered-techniques.mdx#10-스크립트-함수의-정의-위치-읽기)
+
+**원리.** 스크립트 런타임(QuickJS)의 `Function.prototype`에는 표준에 없는 `fileName`, `lineNumber`가 있다. 함수를 넘기면 그 함수가 정의된 파일 이름과 줄 번호를 돌려준다. 로그나 오류 보고에 호출한 쪽 위치를 붙일 수 있다.
+
+**관찰** `{실측}` (`@minecraft/server` 2.12.0-beta):
+
+| 대상 | fileName | lineNumber |
+| --- | --- | --- |
+| 일반·화살표·async·제너레이터 함수, 클래스 메서드, static 메서드 | `main.js` | 정의한 줄 |
+| 다른 파일에서 import한 함수 | `lib.js` | 그 파일의 정의 줄 |
+| 클래스 자체 | `main.js` | 클래스 본문이 **끝나는** 줄 |
+| `bind`로 만든 함수, 네이티브 API, 내장 함수 | undefined | undefined |
+
+- `fileName`은 경로 없이 `scripts/` 안의 파일 이름만 준다. 줄 번호는 1부터 센다. `columnNumber`는 없다.
+- `Object.__getClass(world)`는 `"World"`, `player`는 `"Player"`, `system`은 `"System"`을 돌려준다. 숫자 같은 원시값은 빈 문자열이다.
+- `'a"b\n'.__quote()`는 따옴표와 이스케이프를 붙인 문자열을 돌려준다.
+
+**최소 재현** `{실측}`:
+
+```js
+function log(fn, msg) {
+  console.warn(`[${fn.fileName}:${fn.lineNumber}] ${msg}`);
+}
+```
+
+**한계.**
+
+- 호출 위치가 아니라 **함수가 정의된** 위치다. 콜백이나 핸들러 함수를 넘겨야 쓸모가 있다.
+- 표준 API가 아니므로 다른 엔진이나 이후 버전에서 사라질 수 있다.
+
+**쓰임.** 어느 파일의 구독 콜백이 오류를 냈는지 찾기, 등록한 이벤트 핸들러의 출처 기록.
 
 ## 콘텐츠 로그와 console
 
@@ -49,22 +85,7 @@ function debugLog(category, msg) {
 
 Mojang의 확장 "Minecraft Bedrock Edition Debugger"(`mojang-studios.minecraft-debugger`)를 설치하고 `development_behavior_packs` 폴더 기준으로 VS Code를 연다. 프로젝트의 `.vscode/launch.json`은 다음과 같고, 기본 포트는 19144다. TypeScript라면 `localRoot` 대신 `sourceMapRoot`(소스맵 폴더)와 `generatedSourceRoot`(생성된 js 폴더)를 쓴다(출처: ms-learn, `creator/Documents/scripting/vscode-debugger.md`).
 
-```json
-{
-  "version": "0.3.0",
-  "configurations": [
-    {
-      "type": "minecraft-js",
-      "request": "attach",
-      "name": "Debug with Minecraft",
-      "mode": "connect",
-      "targetModuleUuid": "<스크립트 모듈 UUID>",
-      "localRoot": "${workspaceFolder}/",
-      "port": 19144
-    }
-  ]
-}
-```
+<DebuggerLaunchExample />
 
 F5로 디버깅을 시작해 VS Code를 대기 상태로 두고, 게임에서 `/script debugger connect`를 실행하면 "Debugger connected to host"가 나온다. Windows 클라이언트는 한 번 관리자 권한으로 루프백 예외(`CheckNetIsolation.exe LoopbackExempt -a -p=<패키지 SID>`)를 걸어야 한다. BDS는 반대로 서버가 디버그 연결을 기다리며 `server.properties`에서 스크립트 디버깅 허용 항목을 켠다. 중단점, 조건부 중단점, watch 식, 디버그 콘솔을 쓸 수 있고, 클라이언트 진단을 보려면 크리에이터 디버그 설정의 Enable Client Diagnostics를 켠다.
 

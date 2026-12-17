@@ -1,0 +1,32 @@
+```go
+type shelfNBTBlock struct {
+	probeBlock
+	data map[string]any
+}
+
+func (b shelfNBTBlock) EncodeNBT() map[string]any { return maps.Clone(b.data) }
+func (b shelfNBTBlock) DecodeNBT(data map[string]any) any {
+	b.data = data
+	return b
+}
+
+func patchShelf(e *protocol.BlockEntry) {
+	if e.Name != shelfArchName {
+		return
+	}
+	data, _ := e.Properties["vanilla_block_data"].(map[string]any)
+	if data == nil {
+		data = map[string]any{}
+		e.Properties["vanilla_block_data"] = data
+	}
+	data["block_archetype"] = map[string]any{"type": "shelf_block"}
+	delete(e.Properties, "properties")
+}
+
+func (c *hookConn) StartGameContext(ctx context.Context, data minecraft.GameData) error {
+	for i := range data.CustomBlocks {
+		patchShelf(&data.CustomBlocks[i])
+	}
+	return c.Conn.StartGameContext(ctx, data)
+}
+```

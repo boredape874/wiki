@@ -22,11 +22,9 @@ The [send queue](./hud-queue.mdx) can discard duplicate messages after the serve
 - Poll reads everyone every fifth tick. Rotate reads players whose slot modulo five matches the tick modulo five.
 - Instant coalesces notifications within a tick. Phased keeps dirty fields until the player's group runs. Both also refresh all fields of one player per tick in slot order. Overlapping reads count once.
 
-## Which one to try
+## Implementation
 
-`{inferred}` Rotating cuts the synchronized peak by 80% at the same total work. Phased saves more on sparse workloads. Instant can perform 150,500 reads for hot data. Reserve immediate handling for urgent changes with reliable signals. A lost signal just after a refresh can leave data stale for 99 ticks. Poll critical fields within their latency budget and recheck authoritative values on actions.
-
-Assign players to balanced stable slots. Use per-group sets of dirty fields in production to avoid scanning all pending entries each tick. Refresh on join or UI reopen and release state on leave. Use this only for replaceable snapshots. Keep ordered transaction events separate. Measure change-to-display latency including queue wait, not just the sampling delay. See `native-notes/catalog-lab-checks.md`.
+- <RuleAnchor id="which-one-to-try" />[Staggering reads by player](../../server-ui/hud-and-titles.mdx#staggering-reads-by-player)
 
 ## Replay the workload in game
 

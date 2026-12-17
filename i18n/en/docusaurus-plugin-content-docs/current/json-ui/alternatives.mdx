@@ -14,6 +14,8 @@ sources:
 
 ---
 
+import OrePageScriptExample from '@site/src/examples/OrePageScript.mdx';
+
 ## Concept: the limits of JSON UI and alternatives
 
 JSON UI is a tool for 2D displays fixed to screen coordinates and for menus. It cannot draw displays that follow a position in the world (a number above a head), it cannot read script state directly (it has to be carried as a string), and it conflicts with other add-ons because they share vanilla files and the title channel. So for display only, a method that does not touch UI files, such as particles, is better. Meanwhile, Mojang is moving screens to Ore UI, which is based on web technology, so it matters to know which screens are still JSON UI and what the narrow routes are by which a pack reaches Ore UI.
@@ -116,14 +118,7 @@ Below are the measured details of the Ore UI loading survey (OL) that ALT-11 rel
 - When you edit pack files, raise the pack version. With the same UUID and version, the client uses what it already received.
 - The in-game Ore UI (death, bed, inventory, DDUI, trade, block screens) is the single `gameplay.html`. To change it, copy the vanilla HTML and add two tags. The vanilla React app renders into `#root` as it is and the pack's JS attaches separately to `body`. The hashes in the bundle file names change at every game update, so look at the install folder `data/gui/dist/hbui/gameplay.html` and match them. If they are wrong, the whole in-game Ore UI does not appear.
 
-```html
-<script defer="defer" src="/hbui/gameplay-100751586307248a0527.js"></script>
-<link href="/hbui/gameplay-26927106c1834224ebc7.css" rel="stylesheet">
-<link href="/hbui/menus-theme-b1a483c329eea7188853.css" rel="stylesheet">
-<link href="/hbui/gameplay-theme-cb1e5471975ef2c1abb9.css" rel="stylesheet">
-<link href="/hbui/oui-ddui.css" rel="stylesheet">
-<script defer="defer" src="/hbui/oui-ddui.js"></script>
-```
+<OrePageScriptExample />
 
 - What works this way (measured): drawing screens from server data and real-time updates at 4Hz or more, getting buttons, toggles, sliders, text input and selections back at the server, a 200-item grid and tab switching, item and block icons drawn by the engine, and `pack://<path>.png` pack textures. What does not work: opening a real chest, furnace or inventory with Ore UI (the client developer option is needed), changing the vanilla DDUI layout (`ddui/root`) with a pack, and shift click, cursor item and drag on a screen imitating a container. The out-of-game menu was not tested.
 

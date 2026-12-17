@@ -8,6 +8,7 @@ sources:
   - ms-learn
   - gophertunnel
   - betteraltay
+  - repo-guide
 ---
 
 # Server-driven DDUI guide
@@ -111,6 +112,55 @@ Reports from community conversations in 2026-11. Not tested in this repository. 
 - **Fonts and color codes**: in Ore UI and DDUI, text drawn with the "blurry" font (buttons and so on) does not support `§` color codes. DDUI labels use a different, non-blurry font, so color codes work there.
 - **Pack selection for button images**: someone asked why giving a server-ui form image `imageDetails: {"imageSrc": ..., "imagePackId": ...}` did not work, and there was no answer. *single report*
 - **Textures from other packs**: per a 2026-11-16 report, referring to vanilla textures by giving another pack's UUID no longer works. Copy the images you need into your own pack. Another reported trick leaves src as an empty string and appends `.png?` to the end of the path. Whether base64 images are accepted is unknown.
+
+## Slider precision and selection state
+
+Windows 1.26.71.1, three runs per condition. A 540px track could not reach every value from 0 to 999. Store the selected item ID before rows move. [Trial record](../design/boundary-condition-measurements.mdx#6-ddui-customform)
+
+### 6.1 Input order and closing
+
+| Item | Result | Related |
+|---|---|---|
+| Dragging a slider from 0 to 100 over 2 seconds | 54 to 57 value changes arrive, and the last value is right even when each one is answered with `setData` | ore-ui-ddui |
+| Hiding a label above while dragging | the whole form moves 16px, but the slider can be dragged back without releasing | ore-ui-ddui |
+| Turning on a toggle, then moving the list with a slider | the toggle stays on, so it points to a different item on the same row. Storing the item on the server at the moment of the toggle keeps the first choice | ore-ui-ddui |
+| Pressing a button right after releasing the slider | the value read in the button callback is the last value | ore-ui-ddui |
+| Redrawing the list only after 3 ticks without a change | 2 redraws for about 27 slider changes. The value read in the button callback is the last value | ore-ui-ddui |
+| Turning on a toggle and pressing Esc at once | the toggle change arrives before the close in the same tick (4 valid runs). In 1 other run only the close arrived; whether the press was dropped or the value was lost could not be told apart | ore-ui-ddui |
+| Turning on a toggle and pressing E at once | the form closes, and the toggle change arrives first in the same tick | ore-ui-ddui |
+| E with the cursor in a text field | `e` is typed and the form stays open | ore-ui-ddui |
+| E after typing in the field and then clicking a toggle | no character is added and the form closes | ore-ui-ddui |
+
+### 6.2 Values a slider can reach
+
+The slider track was 540px wide. Choosing 0 to 999 with one slider has more steps than the track has pixels, so there are values where the mouse cannot stop. Aiming for 543 gave only 540, 542, 544 and 545. Two sliders, 0 to 99 and 0 to 9, reached 543, and neither end went past the range.
+
+### 6.3 Hidden labels and empty text
+
+The middle label was changed and the distance between the labels above and below it was measured.
+
+| Original text | Changed to | Distance |
+|---|---|---|
+| One line | `visible` set to `false` | 64px to 32px |
+| One line | a single space | stays 64px |
+| Two lines | a single space | 104px to 64px |
+| Two lines | `' \n '`, `'\n'`, U+00A0 on each line, U+200B on each line | stays 104px |
+| Three lines | only the middle line emptied, only the last line emptied | stays 144px |
+
+Showing the label again restored the original distance.
+
+## Updating item counts on an open form
+
+Windows 1.26.71.1, three runs per condition. Summing stack counts updated the open form. Item equality alone could not verify the amount. [Trial record](../design/boundary-condition-measurements.mdx#7-a-form-that-shows-an-item-count)
+
+While the form was open, a script counted the player's stone every 4 ticks and wrote it in a label.
+
+| Item | Result |
+|---|---|
+| Stone split into 6 and 5 | 11, adding both slots |
+| 10 stone and 1 renamed stone | 11 in total, 10 when counting only items without a `nameTag` or lore |
+| Opened with 10, then 1 received through `/give` | changes from 10 to 11 while open, and is 11 at closing |
+| `container.contains(new ItemStack('minecraft:stone', 11))` with only 10 stone | `true`. It does not compare the amount, so it cannot be used to check a quantity |
 
 ## 2. What a custom renderer can do
 

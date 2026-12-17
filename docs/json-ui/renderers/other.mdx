@@ -25,6 +25,120 @@ sources:
 
 게임에서 재 보면 `is_storage_bar: true`인 막대는 절반일 때는 일반 막대와 같은 `primary_color`이고 가득 차면 `full_storage_color`로 바뀐다. 일반 막대는 가득 차도 색이 그대로다 `{실측}`(Windows 1.26.70.3, 2026-12-13).
 
+## 구조물 렌더러로 월드 영역 표시하기
+
+서버 폼에 `3d_structure_renderer`를 놓은 시험이다. 영역 크기와 회전, 클리핑을 각각 조절한다. [시험 기록](../../design/structure-renderer.mdx#8-측정-애드온)
+
+### 구성
+
+```json title="최소 구성"
+"preview": {
+  "type": "custom",
+  "renderer": "3d_structure_renderer",
+  "size": [ 120, 120 ],
+  "property_bag": {
+    "#has_focus": false,
+    "#block_position": [ 0, 0, 0 ],
+    "#bottom_left_block": [ 3, -60, 3 ],
+    "#top_right_block": [ 6, -56, 6 ],
+    "#include_entities": false,
+    "#remove_blocks": false,
+    "#include_players": false
+  }
+}
+```
+
+- 구조물 편집기의 바인딩과 컨트롤러 없이 `property_bag` 값만으로 서버 폼 창 안에서 그려졌다.
+- 바닐라(`structure_editor_screen.json`)는 같은 키를 `binding_condition: "visible"` 바인딩으로도 받는다. 서버 폼에서는 그 데이터 출처가 없으므로 `property_bag`이나 `$변수`로 준다.
+
+### 속성 전체
+
+렌더러 코드가 읽는 속성 이름은 8개다. 실행 파일에서 렌더러 코드 영역이 참조하는 문자열을 모두 모은 결과이고, 바닐라 JSON이 쓰는 7개 키에 `#gesture_delta_source`가 더해진 것이 전부였다(`{코드}`, 세부는 저장소 `native-notes/structure-renderer.md`).
+
+| 속성 | 값 | 바닐라 기본값 | 동작 | 수준 |
+| --- | --- | --- | --- | --- |
+| `#bottom_left_block` | `[x, y, z]` | `[0, 0, 0]` | 그릴 영역의 아래쪽 모서리. 월드 절대 좌표이고 포함한다 | 실측 |
+| `#top_right_block` | `[x, y, z]` | `[1, 1, 1]` | 위쪽 모서리. 월드 절대 좌표이고 **포함하지 않는다**. `[3,-60,3]`..`[5,-57,5]`는 2x3x2를 그렸다 | 실측 |
+| `#block_position` | `[x, y, z]` | `[0, 0, 0]` | `[0,0,0]`과 `[40,0,40]`의 그림이 같았다. 모서리를 이 값의 상대 좌표로 읽지도 않았다 | 실측(효과 없음) |
+| `#include_entities` | 불리언 | `false` | 켜면 영역 안 엔티티(갑옷 거치대)를 그린다 | 실측 |
+| `#include_players` | 불리언 | `false` | `#include_entities`와 함께 켜면 영역 안 플레이어도 그린다 | 실측 |
+| `#remove_blocks` | 불리언 | `false` | 켜면 블록을 그리지 않고 엔티티와 플레이어만 그린다 | 실측 |
+| `#has_focus` | 불리언 | `false` | 켜도 멈춘 그림에는 달라진 점이 없었다 | 실측(효과 안 보임) |
+| `#gesture_delta_source` | 입력 패널 값 | 없음 | 회전 입력. 아래 4절 | 실측, 코드 |
+| `#gesture_mouse_delta_x`, `#gesture_mouse_delta_y` | 입력 패널 값 | 없음 | 회전 입력. 렌더러 코드 영역에서는 참조되지 않고 입력 패널 쪽에서 쓰인다(추론). 셋을 모두 넘겼을 때만 돌았다 | 실측 |
+
+- 그 밖의 속성은 일반 컨트롤 속성(`size`, `offset`, `anchor_from`, `layer`, `anims` 등)이다. 렌더러는 칸 크기에 맞춰 영역을 줄이거나 키워 그린다.
+- `#block_position`과 `#has_focus`는 렌더러 코드가 읽지만 이번 측정에서 보이는 효과를 찾지 못했다. 회전 중심이나 키보드 포커스 표시와 관련 있을 수 있으나 확인하지 않았다(추론).
+
+### 영역과 비용
+
+- 그리는 내용은 지금 월드다. 폼이 열린 채 스크립트가 1초마다 블록을 바꾸고 갑옷 거치대를 옮기자 그림도 따라 바뀌었다.
+- 로드되지 않은 곳(x, z 5000)은 아무것도 그리지 않았다. 플레이어에서 17블록 넘게 떨어진 영역은 그렸다. 서버는 미리보기 영역을 늘 로드되는 곳(플레이어 근처나 상시 로드 영역)에 둔다.
+- 64x6x64 영역도 칸에 맞춰 그렸고 F3 패널 60fps(수직 동기 상한)였다. 더 큰 영역의 비용은 재지 않았다.
+
+### 회전
+
+```json title="끌어서 돌리기"
+"turn": {
+  "type": "input_panel",
+  "size": [ 124, 124 ],
+  "focus_enabled": true,
+  "gesture_tracking_button": "button.turn_structure",
+  "button_mappings": [
+    { "from_button_id": "button.menu_select", "to_button_id": "button.turn_structure", "mapping_type": "pressed", "button_up_right_of_first_refusal": true }
+  ],
+  "controls": [
+    {
+      "preview@my.preview": {
+        "bindings": [
+          { "binding_type": "view", "source_control_name": "turn", "source_property_name": "#gesture_delta_source", "target_property_name": "#gesture_delta_source" },
+          { "binding_type": "view", "source_control_name": "turn", "source_property_name": "#gesture_mouse_delta_x", "target_property_name": "#gesture_mouse_delta_x" },
+          { "binding_type": "view", "source_control_name": "turn", "source_property_name": "#gesture_mouse_delta_y", "target_property_name": "#gesture_mouse_delta_y" }
+        ]
+      }
+    }
+  ]
+}
+```
+
+- 같은 감싸기에서 view 바인딩 셋을 빼면 돌지 않았다.
+- 처음 각도를 정하거나 각도를 고정하는 속성은 찾지 못했다(렌더러 코드가 읽는 이름은 2절의 8개뿐이다).
+
+### 오른쪽 위 좌표축 가리기(클리핑)
+
+렌더러는 칸 오른쪽 위에 좌표축(초록 Y, 파랑 X)을 그린다. 이것을 끄는 속성은 없다. 렌더러를 칸보다 크게 두고, 오른쪽 위가 `clips_children`인 부모 밖으로 나가게 하면 보이지 않는다.
+
+```json title="좌표축을 잘라 내는 감싸기"
+"preview_box": {
+  "type": "panel",
+  "size": [ 120, 120 ],
+  "clips_children": true,
+  "controls": [
+    {
+      "preview@my.preview": {
+        "size": [ 160, 160 ],
+        "offset": [ -20, -20 ],
+        "anchor_from": "bottom_left",
+        "anchor_to": "bottom_left"
+      }
+    }
+  ]
+}
+```
+
+- 위 그림 왼쪽 칸이 이 구성이다. 좌표축이 사라졌지만, 렌더러가 커진 만큼 구조물이 크게 그려지고 왼쪽 위로 치우친다.
+- 가운데에 두려면 렌더러를 네 방향으로 같이 키운다(예: 크기 `[160, 160]`, `anchor_from`과 `anchor_to`를 `center`, `offset` 없음). 그러면 네 모서리가 모두 부모 밖으로 나가므로 오른쪽 위 좌표축도 잘릴 것으로 본다. 이 배치는 재지 않았으므로 칸마다 확인한다.
+- 좌표축 크기는 렌더러 크기를 따라 커지는지 재지 않았다. 잘라 낼 여백은 넉넉히 둔다.
+
+### 서버 연동
+
+1. 서버가 늘 로드되는 예약 영역에 구조물을 붙여 넣는다.
+2. 그 영역의 두 모서리를 JSON에 적은 창을 서버 폼 제목으로 연다. 좌표는 창마다 `$변수`로 줄 수 있었다.
+3. 영역을 비우거나 바꾸면 열린 폼의 그림도 바로 바뀐다.
+
+- 서버 글(폼 본문, 버튼 글)로 좌표 배열을 만들어 넣는 방법은 재지 않았다. 커뮤니티는 식으로 배열을 만들 수 없다고 보고했다([커뮤니티 보고](../community-reports-screens.mdx)).
+- 예약 영역이 여러 개면 영역마다 창(제목)을 하나씩 둔다.
+
 ## `profile_image_renderer`와 아이템 트림 글로 URL 그림 그리기
 
 아이템의 갑옷 트림 재료에 주소 글을 넣고 칸마다 그 주소의 그림을 그리는 시험 팩(`UII`)을 Windows에서 실측한 것이다(2026-11-16, 게임 판은 기록하지 않았다). 칸 컨트롤은 `common.item_renderer`의 `controls`에 `modifications`로 넣어 인벤토리, 상자, HUD 핫바 칸이 모두 받는다.
@@ -40,4 +154,46 @@ sources:
 
 ## `vignette_renderer`
 
-바닐라는 제작진 화면에서 `property_bag`의 `opacity_override`를 `0.0`으로 한 번 쓴다. HUD에서 이 키를 뷰 바인딩으로 바꿔 비네트 세기를 조절할 수 있다(실측, [발견한 기법 7절](../../design/discovered-techniques.mdx#7-hud-비네트-세기-조절)). 상태는 [잘 알려지지 않은 요소 심층 조사](../../design/hidden-elements/index.mdx)의 표에 있다.
+바닐라는 제작진 화면에서 `property_bag`의 `opacity_override`를 `0.0`으로 한 번 쓴다. HUD에서 이 키를 뷰 바인딩으로 바꿔 비네트 세기를 조절할 수 있다(실측, [발견한 기법 7절](#hud-비네트-세기-조절)). 상태는 [잘 알려지지 않은 요소 심층 조사](../../design/hidden-elements/index.mdx)의 표에 있다.
+
+## HUD 비네트 세기 조절
+
+Windows 1.26.65에서 확인했다. [시험 기록](../../design/discovered-techniques.mdx#7-hud-비네트-세기-조절)
+
+**원리.** HUD의 `vignette_renderer`는 매 프레임 컨트롤의 `property_bag`에서 `opacity_override`를 읽는다. 키가 없으면 게임이 계산한 값을 쓰고, 숫자면 그 값을 그대로 쓴다. 이 키를 뷰 바인딩의 대상으로 삼으면 실행 중에 화면 가장자리 어둡기를 켜고 끌 수 있다.
+
+**최소 재현** `{실측}`. `RP/ui/hud_screen.json`:
+
+```json
+{
+  "namespace": "hud",
+  "vignette_renderer": {
+    "bindings": [
+      { "binding_name": "#hud_title_text_string" },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#hud_title_text_string = 'dark') * -1 + 1)",
+        "target_property_name": "opacity_override"
+      }
+    ]
+  }
+}
+```
+
+`/title @s title dark`면 가장자리가 짙어지고, 다른 타이틀이나 빈 타이틀이면 사라진다.
+
+**관찰** `{실측}` (낮, 지평선을 보는 같은 자리, 왼쪽 끝 픽셀 RGB):
+
+| `opacity_override` | 없음 | 5 | 1.0 | 0.5 | 0.0 | -5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 왼쪽 끝 (10, 200) | 47,59,77 | 47,59,77 | 47,59,77 | 27,35,45 | 8,11,14 | 4,5,6 |
+
+1 이상이면 비네트가 없고, 0.5에서 중간, 0에서 짙으며, 음수는 더 짙다.
+
+**한계.**
+
+- 숫자를 만드는 뷰 바인딩을 써야 한다. 문자열을 그대로 넣는 바인딩(`binding_name_override: "opacity_override"`)은 값과 상관없이 짙게 남았다.
+- `property_bag` 고정값은 세계에 들어갈 때 읽힌다. UI 다시 불러오기로는 바뀌지 않았다. 바인딩 값은 바로 반영된다.
+- 색은 바꿀 수 없고 세기만 바꾼다.
+
+**쓰임.** 피격·긴장 장면에서 화면 가장자리를 어둡게 하는 연출. 스크립트에서는 `setTitle`로 켜고 끈다.

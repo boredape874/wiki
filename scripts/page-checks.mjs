@@ -45,6 +45,9 @@ export function anchorsOf(text) {
     const f = line.match(/^(```|~~~)/);
     if (f) fence = fence === f[1] ? null : fence ?? f[1];
     if (fence) continue;
+    // Preserve deep links when a former design section becomes a compact index entry.
+    const legacy = line.match(/^- <RuleAnchor id="([^"]+)" \/>\[/);
+    if (legacy) ids.add(legacy[1]);
     const h = line.match(/^#{1,6}\s+(.*)$/);
     if (h) {
       const custom = h[1].match(/\{#([^}]+)\}\s*$/);

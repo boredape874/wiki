@@ -11,6 +11,8 @@ sources:
   - bl4z3-js-verifier
 ---
 
+import DebuggerLaunchExample from '@site/src/examples/DebuggerLaunch.en.mdx';
+
 ## Debugging methods at a glance
 
 The approaches summarized in the official documentation are as follows (Source: ms-learn, `creator/Documents/scripting/debugging-scripts.md`).
@@ -23,6 +25,40 @@ The approaches summarized in the official documentation are as follows (Source: 
 | User tools | Variable changes over time | Medium |
 | Visual debug tools | Spatial problems, entity tracking | Hard |
 | Script profiler | Performance problems | Hard |
+
+## Reading where a script function is defined
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#10-reading-where-a-script-function-is-defined)
+
+**Principle.** `Function.prototype` in the script runtime (QuickJS) has the non-standard `fileName` and `lineNumber`. For a function, they give the file name and line where it was defined, so logs and error reports can carry a source location.
+
+**Observation** `{measured}` (`@minecraft/server` 2.12.0-beta):
+
+| Target | fileName | lineNumber |
+| --- | --- | --- |
+| Plain, arrow, async and generator functions, class methods, static methods | `main.js` | The defining line |
+| A function imported from another file | `lib.js` | The defining line in that file |
+| A class itself | `main.js` | The line where the class body **ends** |
+| A `bind` result, native API, built-in function | undefined | undefined |
+
+- `fileName` is just the file name inside `scripts/`, with no path. Lines count from 1. There is no `columnNumber`.
+- `Object.__getClass(world)` returns `"World"`, `player` `"Player"` and `system` `"System"`. Primitives such as numbers give an empty string.
+- `'a"b\n'.__quote()` returns the string with quotes and escapes added.
+
+**Minimal repro** `{measured}`:
+
+```js
+function log(fn, msg) {
+  console.warn(`[${fn.fileName}:${fn.lineNumber}] ${msg}`);
+}
+```
+
+**Limits.**
+
+- It is where the function is **defined**, not where it is called. It helps when you pass a callback or handler.
+- It is not a standard API, so other engines or later versions may drop it.
+
+**Use.** Finding which file's subscription callback threw, recording where event handlers came from.
 
 ## Content log and console
 
@@ -49,22 +85,7 @@ function debugLog(category, msg) {
 
 Install Mojang's extension "Minecraft Bedrock Edition Debugger" (`mojang-studios.minecraft-debugger`) and open VS Code at the `development_behavior_packs` folder. The project's `.vscode/launch.json` is as follows, and the default port is 19144. For TypeScript, use `sourceMapRoot` (the source map folder) and `generatedSourceRoot` (the generated js folder) instead of `localRoot` (Source: ms-learn, `creator/Documents/scripting/vscode-debugger.md`).
 
-```json
-{
-  "version": "0.3.0",
-  "configurations": [
-    {
-      "type": "minecraft-js",
-      "request": "attach",
-      "name": "Debug with Minecraft",
-      "mode": "connect",
-      "targetModuleUuid": "<script module UUID>",
-      "localRoot": "${workspaceFolder}/",
-      "port": 19144
-    }
-  ]
-}
-```
+<DebuggerLaunchExample />
 
 Start debugging with F5 to leave VS Code waiting, and run `/script debugger connect` in the game to get "Debugger connected to host". The Windows client needs a loopback exemption (`CheckNetIsolation.exe LoopbackExempt -a -p=<package SID>`) set once with administrator rights. For BDS it is the reverse: the server waits for the debug connection, and you turn on the script debugging allowance in `server.properties`. You can use breakpoints, conditional breakpoints, watch expressions and the debug console, and to see client diagnostics, turn on Enable Client Diagnostics in the creator debug settings.
 

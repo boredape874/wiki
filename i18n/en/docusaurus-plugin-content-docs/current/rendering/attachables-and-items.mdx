@@ -158,7 +158,7 @@ Binding `map/<map ID>_0` to `#texture` of a JSON UI `image` shows the picture of
 - The map ID is a signed 64-bit number. The test maps had `-30064771071` and `-30064771066`, read from `ClientBoundMapItemData` packets. The ID of a newly created map can be [worked out in a behavior pack](#getting-the-map-id-with-a-behavior-pack-alone).
 - Map decorations (player arrow and face) are not part of the picture. Draw position dots in the UI.
 - A map in the offhand is also visible on the left side of the screen.
-- A picture that had appeared once did not go back to magenta after 60 seconds out of view, after switching to another texture and back, after hiding its parent, or after being clipped by `clips_children`. Looking at a shelf that holds the map does not make the picture appear ([record](../design/boundary-condition-measurements.mdx#4-map-pictures-on-the-hud)). `{measured}`
+- A picture that had appeared once did not go back to magenta after 60 seconds out of view, after switching to another texture and back, after hiding its parent, or after being clipped by `clips_children`. Looking at a shelf that holds the map does not make the picture appear ([record](#map-texture-loading-and-retention)). `{measured}`
 - Several players, Android and iOS were not measured.
 
 To reproduce it, run `/scriptevent bwiki:mapref <map ID>_0` with the [shared HUD bus](../design/json-ui-performance/field-suite.mdx) add-on.
@@ -245,6 +245,29 @@ So a map drawn beforehand can be shown without the player holding it.
 4. Then send the map ID in a title.
 
 Repeating steps 3 and 4 after leaving and joining the world showed the picture 3 out of 3 times. The frame was in place for 2 to 3 ticks. Putting the map in a frame for 1 tick with the beta `BlockItemFrameComponent.setFramedItem` also worked 3 out of 3 times. The pixels are about 64KB and come again each time the frame is filled. If the player turns away during that time the map may not be drawn, so fill all 6 frames or try again. Several players and other platforms are `{unverified}`.
+
+## Map texture loading and retention
+
+Windows 1.26.71.1, three runs per condition. Holding or viewing the matching map in a frame loaded its texture. A shelf or a different framed map did not. [Trial record](../design/boundary-condition-measurements.mdx#4-map-pictures-on-the-hud)
+
+Two maps (A and B) were drawn over floors of different colors and then put in item frames and shelves. Every run left and re-entered the world and started with an empty hand, with `map/<map ID>_0` bound to `#texture` of a HUD image. The starting view shows neither the frames nor the shelves.
+
+| Item | Result | Related |
+|---|---|---|
+| A map that has not been seen | magenta | attachables-and-items |
+| Holding the map from the inventory | the picture appears after about 0.2 seconds without sending the key again | attachables-and-items |
+| Looking at the map in a frame | appears after about 0.1 seconds without sending the key again, and stays after turning away | attachables-and-items |
+| Looking at a shelf that holds the map | still magenta after 5 seconds. The shelf draws the item icon, not the map picture | attachables-and-items |
+| Looking at a frame with the same map after the shelf | magenta at the shelf, appears at the frame | attachables-and-items |
+| Looking at a frame with another map, B | the key of A stays magenta. It appears after looking at the frame of A | attachables-and-items |
+| Alternating the keys of two maps seen before | A, B and A all appear without magenta | attachables-and-items |
+| 60 seconds out of view after being seen | the picture stays | attachables-and-items |
+| Opening and closing the inventory screen twice, 5 seconds each | the picture is there as soon as the screen closes | attachables-and-items |
+| `#texture` switched to a book icon for 30 seconds and back | appears without magenta | attachables-and-items |
+| After the chunk with the frame unloaded (`getBlock` fails) | the picture stays, and it also appears after switching to the book and back | attachables-and-items |
+| Half or all of it clipped by `clips_children` for 10 seconds | appears as soon as it moves back | attachables-and-items |
+| `#visible` of the parent off for 10 seconds | appears as soon as it is turned back on | attachables-and-items |
+| Only the frame seen, with the HUD image fully clipped, half clipped or hidden from the start and opened after 10 seconds | appears as soon as it opens, without magenta | attachables-and-items |
 
 ## Glint
 

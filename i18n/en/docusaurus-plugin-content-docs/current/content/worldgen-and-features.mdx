@@ -10,6 +10,8 @@ sources:
 
 ---
 
+import OreFeatureRuleExample from '@site/src/examples/OreFeatureRule.mdx';
+
 # Worldgen - features, structures, jigsaw
 
 The center of add-on worldgen is features, feature rules, structure files and jigsaw. Biomes and custom dimensions are in [Biomes and dimensions](./biomes-and-dimensions.mdx). The evidence is community research (2025-10~2026-12), the Bedrock Wiki (0930b39) and the MS Learn feature reference (Source: private research). Verification level marks follow the [legend on the wiki home page](../index.mdx#verification-level-marks).
@@ -28,28 +30,7 @@ The center of add-on worldgen is features, feature rules, structure files and ji
 
 A feature decides "what is placed and how", and a feature rule decides "where and how often". Both go in the BP (`BP/features/`, `BP/feature_rules/`; putting them in the RP fails silently). The smallest natural generation example is an ore. The feature defines an ore clump that turns one stone into another block, and the feature rule decides the count per chunk, the y distribution and the biome condition. The distribution of the vanilla diamond feature rule is triangle `[-144, 16]` (`overworld_underground_diamond_ore_feature`, format 1.13.0, placement pass `underground_pass`, `coordinate_eval_order` zyx).
 
-```json
-{
-  "format_version": "1.13.0",
-  "minecraft:feature_rules": {
-    "description": {
-      "identifier": "wiki:my_ore_feature_rule",
-      "places_feature": "wiki:my_ore_feature"
-    },
-    "conditions": {
-      "placement_pass": "underground_pass",
-      "minecraft:biome_filter": [ { "test": "has_biome_tag", "operator": "==", "value": "overworld" } ]
-    },
-    "distribution": {
-      "iterations": 8,
-      "coordinate_eval_order": "zyx",
-      "x": { "distribution": "uniform", "extent": [ 0, 16 ] },
-      "y": { "distribution": "uniform", "extent": [ -32, 64 ] },
-      "z": { "distribution": "uniform", "extent": [ 0, 16 ] }
-    }
-  }
-}
-```
+<OreFeatureRuleExample />
 
 `iterations` is the number of attempts per chunk, and `scatter_chance` is the probability per chunk. The feature rule file name must equal the name part of the identifier (MCPE-242144). When they differ, the Content Log shows `[FeatureRegistry] ... | not_matching | Feature rule identifier 'mismatch_rule' does not match filename 'not_matching'` and "At least one of your resource or behavior packs failed to load." appears, but `/place featurerule` still succeeded. Whether such a rule generates naturally was not measured `{measured}`. A feature file name may differ from the identifier. `wiki:odd_ore` in `features/some_other_name.json` loaded with no error and was placed with `/place feature` `{measured}`.
 

@@ -19,83 +19,13 @@ sources:
 - 칸마다 아이콘, 이름, 설명, 진행 막대를 그리고, 누르면 그 버튼이 서버로 간다.
 - 다른 서버 폼 예제와 한 월드에 함께 켜도 서로 건드리지 않는다([JSON UI 최적화](./index.mdx) 9절).
 
-## 2. 화면 구조
+## 구현 본문
 
-| 층 | 컨트롤 | 하는 일 |
-| --- | --- | --- |
-| 1 | `server_form.json`의 `main_screen_content` | `modifications`로 라우터를 `server_form_factory` 옆에 넣는다. 제목이 `§b§w`로 시작하면 바닐라 `long_form`을 숨긴다 |
-| 2 | 라우터 `screen_router` (`collection_panel`) | 제목 앞 10바이트로 `property_bag`의 `#§b§wjp:J`를 조회해 `#collection_length`에 넣는다. 이 제목이면 창 하나, 아니면 0개를 만든다(HOST-06, COL-22, COL-23) |
-| 3 | 창 `list_window` | 배경, 제목 줄, 닫기 버튼(`jup.close_button`), 스크롤 영역. 스크롤 영역은 창 안에 둔다. 창 밖에 늘 두면 다른 폼의 터치를 가져갔다(LAY-57) |
-| 4 | 스크롤 영역 `common.scrolling_panel` | `$scrolling_content`로 grid를 감싼 패널을 받는다 |
-| 5 | grid `list_grid` | `collection_name: "form_buttons"`, `grid_item_template`로 칸을 만든다. 칸 수는 `#form_button_length`를 `#maximum_grid_items`에 넣어 정한다 |
-| 6 | 칸 `list_cell` (`common.button`) | `collection_details`로 자기 버튼 번호를 받는다. 누르면 `button.form_button_click`이 그 번호로 나간다 |
-| 7 | 칸 모양 `list_face` | default, hover, pressed 세 상태가 같은 정의를 쓰고 배경 색(`$bg_color`)만 다르다 |
+[두 열로 된 서버 폼 목록 구현](../../server-ui/reskinning-server-forms.mdx#두-열로-된-서버-폼-목록-구현)
 
-게이트 팩토리가 만든 창 안에서 액션 폼 버튼 데이터는 grid + `collection_name`의 칸에만 닿았다. 고정 `collection_index` 칸과 안쪽 팩토리는 비었다(COL-40). 그래서 목록은 grid로 짠다. 화면 맨 위 라우터가 만든 창에서는 고정 칸과 스택 팩토리도 바인딩을 `always`로 두면 채워졌다(COL-47).
-
-- **자리마다 grid 하나** `{문서}`: i번 버튼 하나만 원하는 자리에 두려면 `grid_dimensions` `[1, i+1]`, 크기 `(i+1)`배, 위로 `i`줄 오프셋인 grid를 `clips_children` 패널에 넣어 위 줄을 잘라 낸다. 버튼 글 앞의 보이지 않는 색 코드 표식으로 자리를 지킨다. 이 저장소는 게이트 안 컬렉션 바인딩이 grid 칸에만 닿는다는 위 결과(COL-40)도 따로 보고한다. 정리는 [카메라와 입력](../../server/camera-and-input.mdx)에 있다 (출처: dont-stop-serverform).
-
-## 3. 칸의 바인딩
-
-```json title="rp/ui/jup.json (일부)"
-"name": {
-  "type": "label", "layer": 3, "size": [ 76, 10 ], "offset": [ 22, 3 ],
-  "anchor_from": "top_left", "anchor_to": "top_left",
-  "color": [ 1, 1, 1 ], "localize": false, "text": "#text",
-  "bindings": [
-    { "binding_type": "collection", "binding_collection_name": "form_buttons", "binding_name": "#form_button_text" },
-    { "binding_type": "view", "source_property_name": "('%.12s' * #form_button_text)", "target_property_name": "#text" }
-  ]
-},
-
-"list_cell@common.button": {
-  "size": [ 100, 30 ],
-  "$focus_enabled": false,
-  "$pressed_button_name": "button.form_button_click",
-  "bindings": [ { "binding_type": "collection_details", "binding_collection_name": "form_buttons", "binding_condition": "always" } ],
-  "controls": [
-    { "default@jup.list_face": {} },
-    { "hover@jup.list_face": { "$bg_color": [ 0.184, 0.184, 0.184 ] } },
-    { "pressed@jup.list_face": { "$bg_color": [ 0.427, 0.427, 0.431 ] } }
-  ]
-},
-
-"list_grid": {
-  "type": "grid",
-  "size": [ 200, "100%c" ],
-  "grid_rescaling_type": "horizontal",
-  "grid_item_template": "jup.list_cell",
-  "collection_name": "form_buttons",
-  "bindings": [
-    { "binding_name": "#form_button_length", "binding_name_override": "#maximum_grid_items", "binding_condition": "always" }
-  ]
-}
-```
-
-| 바인딩 | 조건 | 이유 |
-| --- | --- | --- |
-| grid 길이 `#maximum_grid_items` | `always` | 라우터 창 안에서 칸의 바인딩과 팩토리 길이 바인딩은 기본 조건이면 처음에 비었다(COL-47, COL-48). grid 길이를 기본 조건으로 둔 구성은 재지 않았다 |
-| 칸의 `collection_details` | `always` | 같은 이유. 칸이 자기 버튼 번호를 잃으면 누른 버튼이 다른 번호로 간다 |
-| 아이콘 `#form_button_texture` | 없음 | 컬렉션 바인딩 하나로 `#texture`에 바로 넣는다 |
-| 이름, 설명, 진행 막대 | 없음 | 컬렉션 바인딩으로 `#form_button_text`를 먼저 받고, 뒤의 view 바인딩이 그 값을 잘라 쓴다. v1.3.1까지는 둘 다 `always`였다. 빼는 방법과 비교는 [always 없이 첫 화면 채우기](./collection-view-order.mdx)에 있다 |
-
-- 라벨은 `layer: 3`, 아이콘은 `layer: 2`로 배경보다 위에 둔다. 배경과 같은 레이어면 스크롤 영역 안 글자가 무언가를 건드리기 전까지 비어 보였다(LAY-55).
-- `$focus_enabled: false`로 칸이 게임패드·키보드 포커스를 받지 않는다.
-
-## 4. 버튼 글 나누기
-
-서버 폼 버튼은 글 하나와 아이콘 하나만 보낸다. 스크립트가 글을 고정 폭으로 붙여 보내고, 칸이 잘라 쓴다.
-
-| 부분 | 스크립트가 만드는 것 | 칸의 식 |
-| --- | --- | --- |
-| 이름 | 12자로 채움 (`Item 7      `) | `('%.12s' * #form_button_text)` |
-| 설명 | 20자로 채움 | `(('%.32s' * #form_button_text) - ('%.12s' * #form_button_text))` |
-| 진행 값 | 0~100 숫자 글 | `(#form_button_text - ('%.32s' * #form_button_text))`를 `#done`에, `((100 - #done) * .01)`을 `#clip_ratio`에 넣음 |
-
-- `'%.Ns' * #text`는 앞 N바이트를 자르고, 문자열 `-` 문자열은 그 부분을 지운다.
-- 진행 값은 두 바인딩으로 나눈다. 첫 바인딩이 숫자 글을 `#done`에 담으면 정수로 다시 읽힌다(EXP-15). 둘째 바인딩은 점으로 시작하는 실수 `.01`을 곱해 잘라 낼 비율을 만든다. `/ 100`은 정수 나눗셈이라 0이나 1만 나온다(EXP-18, EXP-27). 문자열을 숫자로 바로 나누면 Windows 1.26.65 클라이언트가 멈췄다(EXP-49).
-- 한 식으로 쓴 `(1 - (((#form_button_text - ('%.32s' * #form_button_text)) - 0) * .01))`은 막대를 거꾸로 채웠다. 같은 칸에 `1 -`을 뺀 식의 막대를 함께 그리자 두 막대의 길이가 모든 칸에서 같았다(실측, Windows 1.26.70.3, 2026-12-13). 값 바로 뒤의 `))`는 묶음 하나만 닫으므로(EXP-29) 앞의 `1 -`이 버려진 것으로 보인다(*추론*).
-- 막대에는 `clip_direction: "left"`와 함께 `clip_pixelperfect: false`를 준다. 이 속성이 없을 때는 값과 상관없이 모든 막대가 GUI 1픽셀쯤만 채워졌다(실측, 같은 날).
+- <RuleAnchor id="2-화면-구조" />[2. 화면 구조](../../server-ui/reskinning-server-forms.mdx#화면-구조)
+- <RuleAnchor id="3-칸의-바인딩" />[3. 칸의 바인딩](../../server-ui/reskinning-server-forms.mdx#칸의-바인딩)
+- <RuleAnchor id="4-버튼-글-나누기" />[4. 버튼 글 나누기](../../server-ui/reskinning-server-forms.mdx#버튼-글-나누기)
 
 ## 5. 예제 애드온
 

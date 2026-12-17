@@ -223,6 +223,8 @@ Measured on Windows 1.26.65, 2026-12-07.
 | Texture paths | Partly works | Exact character match only. Including `.png` and Korean or space names work. Different case, `./`, `../`, `\`, and `//` give missing textures |
 | Combined BP and RP manifest | Does not work | The pack is dropped from the world pack list and neither functions nor lang are used. No error line |
 
+[Language key collisions and formatting arguments](../json-ui/text-and-localization.mdx#language-key-collisions-and-formatting-arguments)
+
 ## 11. Entities, items, and worldgen
 
 Measured on Windows 1.26.65, 2026-12-07.
@@ -256,6 +258,8 @@ Measured on Windows 1.26.65, 2026-12-07. Time was measured as the time the scrip
 | Particle Repeat sampler | Does not work (this setup) | Looks the same as the default material |
 | `dev_enable_texture_hot_reloader` | Does not work (observed) | Nothing changed after turning it on and overwriting a PNG, nor after restarting with it on |
 
+[Separating subscriber and block tick costs](../server/performance.mdx#separating-subscriber-and-block-tick-costs) · [Long jobs and tick time](../scripting/events.mdx#long-jobs-and-tick-time)
+
 ## 13. More JSON UI
 
 Measured on Windows 1.26.65.1, GUI 480x265, 2026-12-07. The HUD was swapped with `ui_reload` between runs.
@@ -270,6 +274,8 @@ Measured on Windows 1.26.65.1, GUI 480x265, 2026-12-07. The HUD was swapped with
 | Line breaking by real text width | Does not work | Cannot be built since the comparator above does not work |
 | Drawing files outside packs with `texture_file_system` | Does not work | Every measured value drew only paths inside packs. Install folder, absolute world folder paths, and URLs were missing. One row used the misspelled `InSettingsDir`, so `InSettingDir`, `InServerPackage`, and `InDataDir` were not measured |
 | Trees from factories inside factories | Does not work | A factory inside a created control makes 0 children. A self-recursive factory with no stop crashes the game. Cyclic inheritance passes with no error and each uses its own definition |
+
+[Scope of color codes](../json-ui/text-and-localization.mdx#scope-of-color-codes) · [Replacing HUD files and translations together](../basics/subpacks-and-capabilities.mdx#replacing-hud-files-and-translations-together) · [Silent buttons](../json-ui/input-buttons-toggles.mdx#silent-buttons) · [Self-referencing counters stop](../json-ui/bindings.mdx#self-referencing-counters-stop)
 
 ## 14. More rendering, items, and packets
 

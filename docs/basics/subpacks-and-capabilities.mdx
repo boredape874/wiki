@@ -75,6 +75,10 @@ MS Learn 예제는 `settings`에 `label`을 여러 개 넣어 팩과 서브팩 �
 - **BP 서브팩은 지원되지 않고 BP 설정 기능이 계획 중**이라는 2026-01 언급이 있으나, 이후 위 BP 서브팩 사용 사례들이 있고 2026-08에는 BP와 RP 모두 `settings`를 받으며 BP 서브팩도 된다는 답변이 나왔다.
 - **CurseForge 같은 비 Marketplace 팩**은 서브팩 폴더를 바꿔 끼우는 방식으로 편집 가능.
 
+### HUD와 번역을 함께 교체할 때
+
+Windows 1.26.65.1에서는 서브팩의 `ui/hud_screen.json`과 `texts/*.lang`이 루트 파일을 덮었다. 월드의 `subpack` 키는 게임 시작 후 첫 로드에서만 읽혔다. 변형이 바뀌지 않으면 게임을 종료한 뒤 대상 월드를 처음으로 열어 비교한다. `{실측}` [시험 조건](../design/addon-technique-ideas.mdx#13-json-ui-추가)
+
 ## 팩 설정 (manifest v3 settings)
 
 ### 개념

@@ -5,6 +5,8 @@ sidebar_position: 3
 sources: [private-research, repo-guide, bedrock-samples, bedrock-wiki, ms-learn, repo-multiselect, repo-chest-ui, repo-bedrock-core]
 ---
 
+import FormRouterExample from '@site/src/examples/FormRouter.mdx';
+
 The script decides the text and the number of buttons of a server form, and the client's vanilla `ui/server_form.json` decides how it looks. When a resource pack inserts one router into this file, it can draw only the forms whose title carries a marker as its own screen and leave every other form in the vanilla look.
 
 ## When to use it
@@ -54,63 +56,7 @@ This is the wiki example add-on `json-ui-performance` v1.4.0 ([Grid button list]
 
 `server_form.json` has the vanilla path, so it is not listed in `_ui_defs.json`. It differs from the other wiki server form examples only in the router line (HOST-51).
 
-```json title="rp/ui/server_form.json"
-{
-  "namespace": "server_form",
-
-  "main_screen_content": {
-    "size": [ "100%", "100%" ],
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "insert_back",
-        "value": [ { "jup_router@jup.screen_router": {} } ]
-      }
-    ]
-  },
-
-  "long_form": {
-    "modifications": [
-      {
-        "array_name": "bindings",
-        "operation": "insert_back",
-        "value": [
-          { "binding_name": "#title_text", "binding_condition": "always" },
-          {
-            "binding_type": "view",
-            "binding_condition": "always",
-            "source_property_name": "(not (('%.6s' * #title_text) = '§b§w'))",
-            "target_property_name": "#visible"
-          }
-        ]
-      }
-    ]
-  },
-
-  "long_form_scrolling_content/wrapping_panel": {
-    "visible": false,
-    "bindings": [
-      { "binding_name": "#title_text", "binding_condition": "always" },
-      {
-        "binding_type": "view",
-        "binding_condition": "always",
-        "source_property_name": "(not (('%.6s' * #title_text) = '§b§w'))",
-        "target_property_name": "#visible"
-      }
-    ]
-  },
-
-  "long_form_dynamic_buttons_panel": {
-    "bindings": [
-      {
-        "binding_name": "#form_button_contents",
-        "binding_name_override": "#collection_length",
-        "binding_condition": "visible"
-      }
-    ]
-  }
-}
-```
+<FormRouterExample />
 
 ```json title="rp/ui/jup.json"
 {

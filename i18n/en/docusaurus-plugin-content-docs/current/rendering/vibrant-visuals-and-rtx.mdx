@@ -9,7 +9,7 @@ sources: [private-research, ms-learn, bedrock-wiki, bedrock-samples, blockbench-
 
 ## Concept
 
-> The script module `@minecraft/server-graphics` (1.1.0-beta) changes color grading, lighting, atmosphere and water values for one player only (grayscale flashback, red sky). Only players with VV on see it `{measured}`: [newly found techniques](../design/discovered-techniques.mdx#3-per-player-screen-color-and-lighting).
+> The script module `@minecraft/server-graphics` (1.1.0-beta) changes color grading, lighting, atmosphere and water values for one player only (grayscale flashback, red sky). Only players with VV on see it `{measured}`: [newly found techniques](#per-player-screen-color-and-lighting).
 
 **Vibrant Visuals** (VV) is Bedrock's deferred rendering graphics mode. It provides directional lighting, volumetric fog and atmospheric effects, and it runs on a physically based rendering (PBR) pipeline. It runs purely locally and does not change gameplay, so it is backward compatible. Turn it on in the settings under Video, Graphics mode. All new lighting features are optional and use defaults if the pack gives no values. **Ray tracing (RTX)** is a separate graphics mode and shares part of the same PBR scheme (texture sets) (Source: ms-learn, the Vibrant Visuals introduction and PBR overview).
 
@@ -25,6 +25,39 @@ On top of the color texture, PBR gives maps with per-pixel metalness, emission, 
 ```
 
 `capabilities` must be at the top level, alongside `format_version`, `header` and `modules`, not inside `header`. MS Learn (Vibrant Visuals Resource Packs) says to set `min_engine_version` to `[1, 21, 120]` or higher, and since RTX assets are a subset of VV assets, a pack with the `"raytraced"` capability also activates VV, but it recommends using `"pbr"` for VV packs (VV is cross-platform). The new capability is not backward compatible with the RTX pipeline. The manifest `format_version` seems to work as both 1 (the example in that document) and 2 (community reports) `{needs measurement}`.
+
+## Per-player screen color and lighting
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#3-per-player-screen-color-and-lighting)
+
+**Principle.** The prerelease script module `@minecraft/server-graphics` gives graphics override objects per player and per biome. Changing a value makes the server send `GraphicsOverrideParameterPacket` to that player, and the Vibrant Visuals screen changes at once. Like `/fog` it is a screen effect for one person, but it changes color grading, lighting, atmosphere and water rather than fog.
+
+**Minimal reproduction** `{measured}`. Manifest dependency `{ "module_name": "@minecraft/server-graphics", "version": "1.1.0-beta" }` (pairs with npm `1.1.0-beta.1.26.65-stable`, needs the Beta APIs experiment). `1.0.0-beta`, `0.1.0-beta` and `1.0.0-alpha` did not load.
+
+```js
+import { getPlayerColorGrading, getPlayerLighting } from "@minecraft/server-graphics";
+
+// Grayscale flashback: only this player, in the current biome
+function grayscale(player) {
+  const g = getPlayerColorGrading(player.dimension.getBiome(player.location), player);
+  for (const band of ["Highlights", "Midtones", "Shadows"]) g[`set${band}Saturation`]({ x: 0, y: 0, z: 0 });
+}
+```
+
+- Saturation 0 in all three bands: the whole screen, hand and blocks included, turned grayscale.
+- `setSkyZenithColor({ red: 1, green: 0, blue: 0 })` and `setSkyHorizonColor({ red: 1, green: 0.3, blue: 0 })` on `getPlayerAtmospherics`: the sky turned red.
+- `setSunIlluminance(0.5)` and `setAmbientIlluminance(0.05)` on `getPlayerLighting`: shaded areas got darker.
+- Example packet: `{"BiomeIdentifier":"minecraft:plains","PlayerIdentifier":{...},"ParameterType":42,"Values":[{"Time":0,"Value":[0.1,0.1,0.1]}],"Reset":false}`.
+
+**Limits.**
+
+- **Only players with Vibrant Visuals on see it.** In Fancy mode the packet arrived but the screen did not change. On the test PC Vibrant Visuals turned on only after switching the graphics API to DirectX 12 and choosing it in settings.
+- The first argument is a biome (`BiomeType`). When the player moves to another biome, the values must be set again for that biome.
+- The values are gone after leaving and rejoining the world. Set them again on each join.
+- `setSkyIntensity(0)` gave `InvalidArgumentError` (out of range). The allowed range of each value was not checked.
+- Tested with one client. That other players' screens stay unchanged was checked only as far as the packet carrying a player identifier.
+
+**Use.** Grayscale flashbacks, screen color for poison or fear states, a red boss fight sky, for one player only.
 
 ## Activation and pack compatibility
 

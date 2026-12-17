@@ -12,6 +12,8 @@ sources:
   - repo-tool-analyses
 ---
 
+import DebuggerLaunchExample from '@site/src/examples/DebuggerLaunch.mdx';
+
 이 페이지는 애드온 JSON과 스크립트를 쓰는 편집기, 언어 서버, 디버거를 다룬다. 도구마다 하는 일, 설치와 사용법, 한계, 라이선스를 적는다. 결론부터 말하면 일반 애드온은 VS Code, Blockception 확장, npm 타입 패키지의 조합이 가장 무난하고(출처: 비공개 조사), JSON UI는 jsonui-lsp가 입력 보조를, Mojang 디버거가 스크립트 디버깅을 맡는다.
 
 | 도구 | 하는 일 | 라이선스 |
@@ -72,22 +74,7 @@ CheckNetIsolation.exe LoopbackExempt -a -p=S-1-15-2-1958404141-86561845-17529206
 
 프리뷰는 SID가 다르다(`S-1-15-2-424268864-5579737-879501358-346833251-474568803-887069379-4040235476`). 팩 루트의 `.vscode/launch.json`에는 이렇게 적는다.
 
-```json
-{
-  "version": "0.3.0",
-  "configurations": [
-    {
-      "type": "minecraft-js",
-      "request": "attach",
-      "name": "Debug with Minecraft",
-      "mode": "connect",
-      "targetModuleUuid": "<스크립트 모듈 UUID>",
-      "localRoot": "${workspaceFolder}/",
-      "port": 19144
-    }
-  ]
-}
-```
+<DebuggerLaunchExample />
 
 VS Code에서 F5로 시작한 뒤 게임에서 `/script debugger connect`를 실행한다. 번들러를 쓰면 `localRoot` 대신 `sourceMapRoot`와 `generatedSourceRoot`를 쓴다. 자세한 흐름과 프로파일러는 [디버깅과 도구](../scripting/debugging-and-tooling.mdx) 페이지에 있다.
 

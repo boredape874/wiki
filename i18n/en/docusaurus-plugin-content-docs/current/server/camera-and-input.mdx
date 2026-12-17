@@ -82,7 +82,7 @@ To follow a player from above with a camera, instead of resending `Set` every ti
 
 ## Camera spline (real client) `{measured}`
 
-> A path defined in behavior pack `cameras/splines/*.json` and played with `/camera @s play_spline <name>` **does follow the position curve** `{measured}` (Windows 1.26.65, no experiment toggle needed). The packet layout for server software (a `CameraSplinePacket` definition + an instruction carrying only the name, and where gophertunnel v1.63.0 misreads fields) is in [newly found techniques](../design/discovered-techniques.mdx#sending-it-as-packets-from-server-software). `target_entity` for looking at an entity and `attach_to_entity` for moving the orbit center are on the same page: [newly found techniques](../design/discovered-techniques.mdx#1-behavior-pack-camera-splines).
+> A path defined in behavior pack `cameras/splines/*.json` and played with `/camera @s play_spline <name>` **does follow the position curve** `{measured}` (Windows 1.26.65, no experiment toggle needed). The packet layout for server software (a `CameraSplinePacket` definition + an instruction carrying only the name, and where gophertunnel v1.63.0 misreads fields) is in [newly found techniques](#sending-it-as-packets-from-server-software). `target_entity` for looking at an entity and `attach_to_entity` for moving the orbit center are on the same page: [newly found techniques](#behavior-pack-camera-splines).
 
 Results of sending `CameraInstruction.Spline` from a server and testing it in a real client (gophertunnel v1.63.0 server, 2026-11-14, platform not recorded).
 
@@ -93,6 +93,124 @@ Results of sending `CameraInstruction.Spline` from a server and testing it in a 
 - **Protocol definition**: per Mojang `bedrock-protocol-docs`, control points are world coordinates, progress is 0 to 1 over the whole curve, and `SplineType` 0 is Catmull-Rom and 1 is linear. A working example (Mcblend) uses Catmull-Rom with at least four distinct points, removes consecutive duplicate points (they break the client), gives progress as the cumulative distance ratio, and uses linear below four points `{code}`.
 - **gophertunnel v1.63.0 field issue**: gophertunnel v1.63.0 writes the spline's `SplineType`, `SplineIdentifier` and `LoadFromJson` as optional fields, and the client reads the packet correctly only when all three are empty. Setting a value misaligns the packet. To change the type, write the spline packet yourself in the layout the client reads, and test that the default type is byte-identical to gophertunnel.
 - **What works instead**: chaining eased (sine in-out) `Set` moves, one per stop.
+
+## Behavior pack camera splines
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#1-behavior-pack-camera-splines)
+
+**Principle.** A path defined in `cameras/splines/*.json` in a behavior pack is sent to the client in `CameraSplinePacket` when a player joins. `/camera <target> play_spline <name>` plays that path. No script and no server software are needed, so one line in a function file becomes a cutscene camera. For splines a server sends directly in `CameraInstruction`, the client used only the rotation key frames and ignored the position curve ([camera spline measurement](./camera-and-input.mdx#camera-spline-real-client-measured)). This path **moves along the position curve** `{measured}`.
+
+**Minimal reproduction** `{measured}`. `BP/cameras/splines/s1.json`:
+
+```json
+{
+  "format_version": "1.26.0",
+  "minecraft:camera_custom_splines": {
+    "splines": [
+      {
+        "name": "rt:s1",
+        "total_time": 6.0,
+        "spline_type": "catmullrom",
+        "control_points": [
+          { "position": [0, -55, -12] }, { "position": [12, -52, 0] }, { "position": [0, -49, 12] },
+          { "position": [-12, -52, 0] }, { "position": [0, -55, -12] }
+        ],
+        "progress_key_frames": [ { "progress": 0.0, "time": 0.0 }, { "progress": 1.0, "time": 6.0 } ],
+        "rotation_key_frames": [ { "rotation": [20, 0, 0], "time": 0.0 } ]
+      }
+    ]
+  }
+}
+```
+
+```
+/camera @s set minecraft:free pos 0 -55 -12 rot 20 0
+/camera @s play_spline rt:s1
+```
+
+The camera goes once around the circle and, after `total_time`, returns to where the free camera was before playback.
+
+**Limits and cautions.**
+
+- **No experiment toggle is needed.** Playback worked the same in a world with "Experimental Creator Camera Features" (`experimental_creator_cameras`) off. With the toggle on, an unknown name gives `[Camera][error]-Spline with identifier: ... not found.`; with it off, the same case gives no error.
+- `play_spline` is accepted only while a free camera is active. Otherwise a red error appears in chat.
+- `rotation` is `[x, y, z]`, and x (up and down) has **the opposite sign** from `/camera ... rot`. `[20, 0, 0]` looks toward the sky and `[-30, 0, 0]` toward the ground. y is left and right.
+- A file whose root is an array, a file with control points written as bare `[x, y, z]`, and a file with the definition directly at the root are **dropped without any log line**. Check with the packet (`Splines` in `CameraSplinePacket`) or with the "not found" error on playback.
+- Interpolation between several rotation key frames and the list of `easing` values were not tested.
+
+**Use.** Boss room entry cutscenes, map introduction flights and ending cameras with function files only.
+
+### Sending it as packets from server software
+
+Why splines kept failing in custom servers was checked against the real bytes from BDS 1.26.65.1 `{measured, code}`. The server sends two packets.
+
+1. After join, `CameraPresetsPacket` with the preset list. In BDS's list `minecraft:free` is index 3.
+2. `CameraSplinePacket` (id 338) with the list of definitions.
+3. `CameraInstructionPacket` (id 300) with `Set` to the free camera preset index (3).
+4. A following `CameraInstructionPacket` whose `Spline` carries only the name and `loadFromJson` true to start playback.
+
+**Step 1 is the key cause.** `Set` points at a preset by its index in the step 1 list, not by name. On a fresh connection, sending only the three packets (definition, `Set`, playback instruction) did not play; after the client had received the `CameraPresetsPacket` list once, the same three packets played `{measured}`. Dragonfly does not send `CameraPresetsPacket`, so the server must send it itself on join. The gophertunnel struct problem is the next cause.
+
+Playback on screen from these four packets sent by a custom server (a Dragonfly-based test server) was confirmed on the Windows 1.26.65 client `{measured}`.
+
+Neither packet has hand-written serialization; both are written in cereal schema order (no field names in the bytes). Array and string lengths are varuint (all values were one byte here), floats are 4-byte little endian.
+
+`CameraSplinePacket` body:
+
+```
+varuint  definition count
+repeat:
+  string   name                  "ns:name"
+  float    total_time
+  string   spline_type           "catmullrom" or "linear". A string, not a number, with no presence byte
+  varuint  control point count, repeat: float x, y, z
+  varuint  progress key frame count, repeat: float progress, float time, bool present + (if present) string easing
+  varuint  rotation key frame count, repeat: float x, y, z, float time, bool present + (if present) string easing
+```
+
+Easing goes as the name string itself (`in_out_sine`, `out_bounce` and so on). A real byte example (one progress key frame of `rt:s5`): `00000000 00000000 01 0b "in_out_sine"` = progress 0, time 0, easing present, an 11-byte string.
+
+The `play_spline` instruction (`CameraInstructionPacket`, 24 bytes after the header):
+
+| Bytes | Meaning |
+| --- | --- |
+| `00` x 6 | No Set, Clear, Fade, Target, RemoveTarget, FieldOfView |
+| `01` | Spline present |
+| `00 00 00 00` | totalTime 0.0 |
+| `00` | type 0 |
+| `00` `00` `00` | curve, progress key frame and rotation key frame counts 0 |
+| `05 72 74 3a 73 31` | splineIdentifier "rt:s1". No presence byte |
+| `01` | loadFromJson true |
+| `00` `00` | No AttachToEntity, DetachFromEntity |
+
+- The curve and key frames inside the instruction are empty; the client looks the name up in the definitions it got on join. If the list is empty or the name differs, the client log shows "`Spline with identifier: %s not found.`".
+- **No experiment toggle is needed.** In a world with the toggle off, BDS sent the same bytes and the client played the path. The instruction packet has no preset or toggle field either.
+- **gophertunnel v1.63.0 reads and writes both packets differently from the real layout.** It treats the definition's `SplineType` as an optional field with a presence byte and the key frame easing as a string without one, and it treats the instruction's `type`, `splineIdentifier` and `loadFromJson` as optional fields too. The real bytes are the other way round. Using the library as is misaligns the packet so that even the definition name reads as empty. It is the same cause as "read correctly only when those three fields are left empty" in the [camera spline measurement](./camera-and-input.mdx#camera-spline-real-client-measured).
+- In that measurement, a curve put directly into the instruction made the client follow only the rotation and ignore the position curve. The definition packet + name instruction path followed the position. Why the inline curve is ignored was not found. Use the definition path to move the position.
+
+## Cameras that look at or orbit an entity
+
+Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#2-cameras-that-look-at-or-orbit-an-entity)
+
+**Principle.** The `/camera` registration function (`0x14857f040`) has subcommands that are only partly in Microsoft's command documentation and were missing from this wiki `{code}`: `target_entity <entity> [target_center_offset <x> <y> <z>]`, `remove_target`, `attach_to_entity <entity>`, `detach_from_entity`, and `view_offset <x> <y>` and `entity_offset <x> <y> <z>` for `set`.
+
+**Looking at an entity** `{measured}`:
+
+```
+/camera @s set minecraft:free pos 0 -57 -8 rot 15 0
+/camera @s target_entity @e[name=cam,c=1] target_center_offset 0 3 0
+/camera @s remove_target
+```
+
+- The free camera stays in place and keeps looking at the target. When the target is moved with `/tp`, the camera turns to follow it.
+- With `target_center_offset 0 3 0` the look point moves 3 blocks above the entity, so the target moves down on screen.
+- After `remove_target` the camera stops in its last direction.
+
+**Orbiting an entity** `{measured}`: after `/camera @s set minecraft:follow_orbit`, `/camera @s attach_to_entity <entity>` moves the orbit center from the player to that entity. Moving the target 12 blocks kept the target in the same place on screen while the player moved away. Attaching to `minecraft:free` or `minecraft:third_person` succeeds as a command but the camera does not change.
+
+**Limits.** A first person vehicle view with the camera fixed on an entity's head could not be made with these. `entity_offset 0 4 0` and `view_offset 3 0` on `follow_orbit` succeeded as commands but changed the screen too little to judge.
+
+**Use.** A fixed camera that keeps looking at a boss during its entrance, a spectator view that orbits a pet, vehicle or boss.
 
 ## Locator bar `{measured}`
 
@@ -132,13 +250,7 @@ Turning on the locator bar rule with `GameRulesChanged` and sending waypoints wi
 
 ## Placing server form buttons with one grid per slot `{docs}`
 
-A layout technique from the public repository dont-stop-please-serverform- (notes on reducing server form lag). Measurements of creation gates and `clips_children` are in [JSON UI performance](../design/json-ui-performance/index.mdx), and building a button list with a grid is in [Grid button list](../design/json-ui-performance/grid-button-list.mdx). (source: dont-stop-serverform)
-
-- **Why a grid** `{docs}`: Inside a gate panel, collection bindings such as button text, texture and `#visible` reportedly arrive only in grid cells and stay empty in stack panel or factory cells. This matches the wiki's measurement (COL-40).
-- **A grid collapsed to one point**: With the `form_buttons` grid cell size at `[0, 0]`, every button overlaps at one point. If the cell template shows itself only when the button text is its own button, anchoring one grid wherever you want places that specific button there, with no stack panel plus factory cost.
-- **Only button i in one slot**: The server form grid always fills from button 0. To place button i alone, set `grid_dimensions` to `[1, i+1]`, the size to `(i+1)` times the slot height (`400%` for button 3), the offset up by `i` rows (`-300%`), and turn on `clips_children` on the slot panel to cut off rows 0 to i-1 above. The clipped rows are still created, so higher numbers mean more cells, and it is better to keep the number of slots per screen small. The write-up suggests generating the JSON with a script when there are many slots.
-- **Markers to guard a slot**: The server prefixes the button text with an invisible combination of colour codes as a marker, and the slot panel shows itself only when removing its marker from `#form_button_text` changes the text (`(not ((#text - $prefix) = #text))`). Even when a button is left out and the order shifts, the wrong button is not drawn in that slot.
-- **Other items in the same write-up**: `visible` keeps rendering while hidden, and server form data arrives only through bindings, so `ignored` and `requires` cannot stop creation. Children are therefore removed with a factory gate that sets `#collection_length` to 0. `clip_children` in the repository README is a typo for the real property name `clips_children`.
+A zero-sized cell puts all buttons at the same point. Filter cells by the button marker to position one button per grid. [Positioning individual buttons using overlapping grid cells](../server-ui/reskinning-server-forms.mdx#positioning-individual-buttons-using-overlapping-grid-cells)
 
 ## Server-side checks for DDUI forms
 
@@ -147,4 +259,3 @@ Server-side rules that BetterAltay, a PocketMine 3 line fork, set when implement
 - **Names and screens**: Values live in Bool, String and Double variables at paths like `minecraft.custom_form_data_<id>.layout[i].<field>`, the `minecraft:custom_form` screen is opened, and the form ID is the same as the instance ID. Each player has one form at a time, and opening is deferred to a later tick. Closing sends the data-driven UI close packet together with a store removal packet.
 - **Filtering values the client sent**: Each session accepts at most 60 writes per second. A change is applied only when its update count is higher than the last one received, and changes to hidden or disabled controls, or to values the client may not write, are dropped.
 - **Limits**: At most 128 controls per form, dropdowns with 1-128 items sent as one JSON string, and a text field maximum byte count defaulting to 1024 within a range of 1-32768. These limits are BetterAltay's own choices, with no evidence that they are client limits.
-

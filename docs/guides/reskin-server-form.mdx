@@ -5,6 +5,8 @@ sidebar_position: 3
 sources: [private-research, repo-guide, bedrock-samples, bedrock-wiki, ms-learn, repo-multiselect, repo-chest-ui, repo-bedrock-core]
 ---
 
+import FormRouterExample from '@site/src/examples/FormRouter.mdx';
+
 서버 폼의 글과 버튼 수는 스크립트가 정하고, 모양은 클라이언트의 바닐라 `ui/server_form.json`이 그린다. 리소스 팩이 이 파일에 라우터 하나를 넣으면 제목에 표식이 있는 폼만 내 화면으로 그리고 나머지 폼은 바닐라 모양으로 둘 수 있다.
 
 ## 언제 쓰나
@@ -54,63 +56,7 @@ sources: [private-research, repo-guide, bedrock-samples, bedrock-wiki, ms-learn,
 
 `server_form.json`은 바닐라와 같은 경로라 `_ui_defs.json`에 넣지 않는다. 위키의 다른 서버 폼 예제와 라우터 한 줄만 다르다(HOST-51).
 
-```json title="rp/ui/server_form.json"
-{
-  "namespace": "server_form",
-
-  "main_screen_content": {
-    "size": [ "100%", "100%" ],
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "insert_back",
-        "value": [ { "jup_router@jup.screen_router": {} } ]
-      }
-    ]
-  },
-
-  "long_form": {
-    "modifications": [
-      {
-        "array_name": "bindings",
-        "operation": "insert_back",
-        "value": [
-          { "binding_name": "#title_text", "binding_condition": "always" },
-          {
-            "binding_type": "view",
-            "binding_condition": "always",
-            "source_property_name": "(not (('%.6s' * #title_text) = '§b§w'))",
-            "target_property_name": "#visible"
-          }
-        ]
-      }
-    ]
-  },
-
-  "long_form_scrolling_content/wrapping_panel": {
-    "visible": false,
-    "bindings": [
-      { "binding_name": "#title_text", "binding_condition": "always" },
-      {
-        "binding_type": "view",
-        "binding_condition": "always",
-        "source_property_name": "(not (('%.6s' * #title_text) = '§b§w'))",
-        "target_property_name": "#visible"
-      }
-    ]
-  },
-
-  "long_form_dynamic_buttons_panel": {
-    "bindings": [
-      {
-        "binding_name": "#form_button_contents",
-        "binding_name_override": "#collection_length",
-        "binding_condition": "visible"
-      }
-    ]
-  }
-}
-```
+<FormRouterExample />
 
 ```json title="rp/ui/jup.json"
 {

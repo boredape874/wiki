@@ -1,0 +1,36 @@
+```json
+{
+  "format_version": "1.26.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "wiki:skin_mob",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "wiki:skin": { "type": "int", "range": [0, 2], "default": 0, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["wiki_mob"] },
+      "minecraft:collision_box": { "width": 0.6, "height": 1.8 },
+      "minecraft:health": { "value": 20, "max": 20 },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": { "test": "is_family", "subject": "other", "value": "player" },
+              "target": "self",
+              "event": "wiki:next_skin"
+            }
+          }
+        ]
+      }
+    },
+    "events": {
+      "wiki:next_skin": {
+        "set_property": { "wiki:skin": "math.mod(query.property('wiki:skin') + 1, 3)" }
+      }
+    }
+  }
+}
+```
