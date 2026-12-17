@@ -10,7 +10,7 @@
 - R145B (입력 연쇄): 팩 수정 필요. 두 번째 매핑의 `mapping_type: "global"`은 `scope: "global"`과 다른 필드다(NB-802). 첫 매핑(menu_select에서 button.rt_intermediate)에 scope가 없으면 대상 ID를 화면 입력으로 다시 넣지 않으므로(NB-920) 지금 팩의 145B는 인벤토리를 열지 못한다. 연쇄를 시험하려면 145B의 첫 매핑에 `scope: "global"`을 더한다(예: 48행 앞에서 `b.button_mappings[0].scope='global'`). 그래도 포커스된 컨트롤이 있으면 재주입하지 않는다.
 - R140C, R147, R148, R153 (slot_N): 예상 보완. HUD는 `button.slot_1`부터 `button.slot_9`까지만 처리기를 등록한다. `button.slot_0`은 처리기가 없다. slot_8은 8번째 칸(인덱스 7)을 고른다.
 - R143B, R144B (forward, use): 예상 변경. 문자열 `button.forward`, `button.use`는 두 빌드 실행 파일 어디에도 없고, 해시 즉시값도 없다. 파란 판이 초록으로 바뀌는 것 말고 이동이나 사용은 일어나지 않을 것으로 예측한다. 이동이나 사용이 관찰되면 이 예측이 틀린 것이다.
-- R154B (Movement 제한 중 벡터): 예상 변경. 클라이언트는 RawMoveInput의 복사본에 입력 잠금을 적용한 뒤 MoveInput과 이동 벡터를 만들고, PlayerAuthInput은 그 MoveInput 값을 보낸다. 전체 이동 잠금이면 아날로그 벡터와 방향 플래그가 0이 되므로 `getMovementVector()`도 0으로 예측한다. "변위 0이면서 벡터 유지"는 성공 조건으로 쓰지 말고, 제한 직후 몇 틱의 잔류만 기록한다.
+- R154B (Movement 제한 중 벡터): 실측 후속으로 정정한다. 첫 판독의 "벡터 0" 예측은 틀렸다. 스크립트 `getMovementVector()`가 받는 PlayerAuthInput 필드는 잠금 필터가 건드리지 않는 MoveInput의 별도 입력 블록(+0x10부터)에서 채워진다. 그래서 "변위 0이면서 벡터 유지"는 코드와 맞는 결과다. 원래 성공 조건을 그대로 두면 된다.
 - R141B, R142B, R143C (jump, sneak, sprint): 예상 변경. HUD 컨트롤러에 이 ID의 처리기가 없고, 이 이름들을 쓰는 코드는 키와 터치 입력 이름표를 만드는 함수 하나뿐이다. UI 매핑이 게임 입력으로 넘어가는 경로를 찾지 못했으므로 색 변화만 있고 실제 점프, 웅크리기, 달리기는 없을 것으로 예측한다(확신도 중간).
 
 ## R139 인벤토리 복제
@@ -137,14 +137,21 @@
 
 ## R154 이동 제한 중 벡터
 
-- 판정: 예상 변경
-- 실측 영향: 클라이언트는 이동 벡터를 만들기 전에 입력 잠금을 적용하고, PlayerAuthInput에는 잠금이 적용된 뒤의 값이 들어간다. 그래서 Movement 제한 중 B에서는 변위 0과 함께 `getMovementVector()`도 0으로 예측한다. "변위 0이면서 벡터 유지"라는 성공 조건은 충족되지 않을 것으로 예상을 바꾼다. 벡터가 0이 아니게 기록되면 이 예측이 틀린 것이다.
+- 판정: 원인 분리 근거 (실측 후속으로 첫 판독의 "예상 변경"을 철회)
+- 실측 영향: 원래 성공 조건("변위 0과 벡터 유지")을 그대로 쓴다. 변위가 0인 것은 잠금 뒤의 MoveInput 앞부분 때문이고, 스크립트 벡터가 남는 것은 잠금을 거치지 않는 MoveInput 입력 블록에서 오기 때문이다. 아래 "실측 후속" 참고.
 - OS·빌드: Windows 1.26.70.3, 1.26.71.1 일치
 - 근거: 로컬 플레이어 입력 시스템 묶음 0x147b42da0 / 0x147b687d0 (len 0x3fb), 뷰 0x147b48360 / 0x147b6dd90 (len 0x1b5), 입력 처리 단계 0x147b43ca0 / 0x147b696d0 (len 0x3fe), 잠금 필터 0x147b6e7e0 / 0x147b94210 (len 0x3fc), 이동 벡터 계산 0x147b6e530 / 0x147b93f60 (len 0x225), PlayerAuthInput 작성 0x1435b2f60 / 0x1435d8420 (len 0x3ff), MoveInput를 패킷 필드로 옮김 0x147b3d000 / 0x147b62a30 (len 0x3fe). PlayerAuthInputPacket getId 0x143ac4ea0(0x90 반환, vtable 0x150429f80). 컴포넌트는 `[Type = X]` 이름의 FNV-1a 해시로 식별했다(ClientInputLockComponent 0x27770608, MoveInputComponent 0x018b1887, RawMoveInputComponent 0x3613e513).
-- 확인한 처리 단계: 0x147b43ca0은 AABB, 이동 능력, 회전, 이동 속성, 상태 벡터, ClientInputLockComponent, MoveInputComponent, RawMoveInputComponent, LocalPlayer, PlayerInputRequest를 함께 받는다. 이 함수는 RawMoveInputComponent의 입력(방향 플래그와 아날로그 벡터 2개)을 임시로 복사하고, 그 복사본을 잠금 컴포넌트와 함께 0x147b6e7e0에 넘긴 뒤, 결과를 MoveInputComponent에 쓴다. 그다음에 MoveInputComponent에서 0x147b6e530으로 이동 벡터를 계산해 MoveInput+0x24에 쓴다. 0x147b6e7e0은 잠금 값의 한 비트(+2 ushort의 0x2)가 켜져 있으면 방향 플래그 비트 9-16을 지우고 아날로그 벡터 두 축을 0으로 만든다. 다른 네 비트(0x80, 0x100, 0x200, 0x400)는 각각 한 축의 한쪽 부호만 0으로 자르고, 0x4, 0x8, 0x40은 다른 입력 플래그를 지운다. RawMoveInputComponent 자체는 바꾸지 않는다. PlayerAuthInput 작성 함수는 MoveInputComponent(위치 0x18b1887 저장소)를 0x147b3d000에 넘기고, 이 함수가 MoveInput의 플래그, +4 아날로그 벡터, +0x24 이동 벡터 등을 패킷 필드로 옮긴다. 그래서 확인한 두 벡터 쌍은 모두 잠금 뒤 값이다.
+- 확인한 처리 단계: 0x147b43ca0은 AABB, 이동 능력, 회전, 이동 속성, 상태 벡터, ClientInputLockComponent, MoveInputComponent, RawMoveInputComponent, LocalPlayer, PlayerInputRequest를 함께 받는다. 이 함수는 RawMoveInputComponent의 입력(방향 플래그와 아날로그 벡터 2개)을 임시로 복사하고, 그 복사본을 잠금 컴포넌트와 함께 0x147b6e7e0에 넘긴 뒤, 결과를 MoveInputComponent에 쓴다. 그다음에 MoveInputComponent에서 0x147b6e530으로 이동 벡터를 계산해 MoveInput+0x24에 쓴다. 0x147b6e7e0은 잠금 값의 한 비트(+2 ushort의 0x2)가 켜져 있으면 방향 플래그 비트 9-16을 지우고 아날로그 벡터 두 축을 0으로 만든다. 다른 네 비트(0x80, 0x100, 0x200, 0x400)는 각각 한 축의 한쪽 부호만 0으로 자르고, 0x4, 0x8, 0x40은 다른 입력 플래그를 지운다. RawMoveInputComponent 자체는 바꾸지 않는다. PlayerAuthInput 작성 함수는 MoveInputComponent(위치 0x18b1887 저장소)를 0x147b3d000에 넘기고, 이 함수가 MoveInput의 플래그, +4 아날로그 벡터, +0x24 이동 벡터 등을 패킷 필드로 옮긴다. 이 두 벡터 쌍은 잠금 뒤 값이다. 같은 함수는 MoveInput+0x14 벡터도 패킷에 넣는데, 이 값은 잠금을 거치지 않는다(실측 후속).
 - 다른 가설 / 반증할 실측 / 미확인 범위: inputpermission의 Movement 범주가 잠금 컴포넌트의 어느 비트로 바뀌는지(0x2가 맞는지)는 UpdateClientInputLocks 처리 코드를 따라가지 않아 미확인이다. 다른 비트로 가면 한 방향만 잘리거나 아무것도 잘리지 않을 수 있다. 패킷의 MoveInput+0x14와 +0x34 두 벡터 쌍이 어디서 채워지는지 읽지 않았다. 패킷 필드 오프셋과 mMove, mRawMoveVector, mAnalogMoveVector 이름의 대응도 확인하지 않았다. 서버의 `getMovementVector()`가 어느 패킷 필드를 읽는지는 클라이언트 코드 밖이다. 잠금은 서버가 보낸 잠금 상태가 클라이언트에 도착한 뒤에 적용되므로 제한 직후 몇 틱은 벡터가 남을 수 있다.
+- 실측 후속 (Windows 1.26.71.1 3회, Movement 제한 중 스크립트 벡터가 0이 아니고 위치는 고정): 첫 판독은 스크립트가 읽는 필드를 확인하지 않고 "패킷의 벡터는 모두 잠금 뒤 값"이라고 넓혀 말했다. 다시 따라간 경로는 다음과 같다.
+  - 팩: runtime/pad.js의 tick은 `p.inputInfo.getMovementVector()`를 `v`로 기록한다. 154B는 `p.inputPermissions.setPermissionCategory(movement,false)`로 제한한다.
+  - 스크립트 쪽: `getMovementVector` 바인딩 0x148cbb530 / 0x148ce0f60 (len 0x3fd)은 플레이어의 ScriptingInputInfoComponent(해시 0x62f39711, 원소 0x18바이트)의 +0x10 vec2를 돌려준다.
+  - 서버 쪽 채우기: 받은 PlayerAuthInput을 다루는 0x147662eb0 / 0x1476880e0 (len 0x3fc)이 0x144142610 / 0x144167ac0 (len 0x14b)으로 기록을 쌓는다. 기록에는 입력 모드(패킷+0x98, 0과 6이면 쌓지 않음), 플래그(+0x88, +0x90), 벡터(+0x80, +0x84)가 들어간다. 시스템 0x14f193ff0 / 0x14f1ba0a0 (len 0x352)은 ServerScriptInputPacketQueueComponent(0x83af99e9)의 기록을 ScriptingInputInfoComponent로 옮기고, 벡터를 +0x10, +0x14에 쓴다.
+  - 클라이언트 쪽 원천: 작성 함수에서 페이로드 +0x58의 플래그가 패킷 +0x88에 오므로 패킷 오프셋은 페이로드 +0x30이다. 그래서 패킷+0x80은 페이로드+0x50이고, 0x147b3d000은 여기에 MoveInput+0x14, +0x18을 넣는다. 두 값이 모두 0이면 MoveInput+0x10의 방향 플래그로 만든 벡터(0x147b6e3f0 / 0x147b93e20, len 0x3fc)를 넣는다.
+  - MoveInput+0x10부터 0x1e까지는 별도 입력 블록이다. 0x147b38030 / 0x147b5da60 (len 0x13d)이 이 블록을 RawMoveInputComponent로 복사하고, 그 RawMoveInput 복사본에만 잠금 필터가 적용되어 MoveInput+0..+0xe에 들어간다. 잠금 필터와 입력 처리 단계 어디에서도 MoveInput+0x14, +0x18 벡터를 0으로 만들지 않는다(입력 초기화 분기도 +4, +0x24, +0x2c는 지우지만 +0x14는 남긴다).
+  - 결론: 이동(변위와 MoveInput+0x24 이동 벡터)은 잠금 뒤 값이 쓰이고, 스크립트 `getMovementVector()`는 잠금 전 입력 블록의 벡터를 보여 준다. 실측과 맞는다. 위치 고정은 클라이언트 잠금만으로도 설명되며, 서버가 위치를 거부하는지는 이번에도 읽지 않았다.
+  - 남은 미확인: Movement 범주가 잠금 비트 0x2로 가는지(이번 실측은 위치 고정이므로 전체 잠금 비트로 가는 것과 모순되지 않는다), MoveInput+0x10 블록을 누가 채우는지, 서버 측 이동 검증. 매개변수와 컴포넌트의 대응(0x147b38030의 인자 순서)은 FUN_147b6e530 호출 인자 형태로 추론했으므로 확신도 중간이다.
 
 ## 부록: HUD 컨트롤러 등록 표 (0x146756990, 1.26.70.3)
 
 첫째 표(+0x820, 활성화 때): button.hide_gui_all, button.hide_tooltips_hud, button.hide_paperdoll_hud, button.hotbar_inventory_right, button.hotbar_inventory_left, button.slot_1..9(실행 중 해시), button.hotbar_select, button.hotbar_inventory_button, button.arrow_key, 0x9f9cfa59(이름 미해석). 둘째 표(+0x7e0, ID와 누름 여부): button.hotbar_select(누름, 뗌), button.slot_pressed(누름 2회), button.exit, button.confirm_close_without_saving, button.cancel_close_without_saving, 0x00fcf79d(미해석), button.reset, button.confirm_reset, button.cancel_reset, button.option_reset, button.opacity, button.size. 없음: button.jump, button.sneak, button.sneak_toggle, button.sprint, button.forward, button.use, button.slot_0, button.hotbar_ok, button.scoreboard(즉시값 없음).
-

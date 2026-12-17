@@ -175,3 +175,31 @@
   - 거칠기 비교용 기울인 판: geo 파일 board 본에 pivot을 판 아래 모서리로 두고 X축 45도 회전을 준 변형을 만든다(부호는 판 위쪽이 카메라에서 멀어지는 쪽). 판이 카메라를 뚫지 않게 거리 1.3 대신 3 이상에 둔다. 정오에 smooth, flat, rough를 비교한다.
 - 반증할 실측: Y 기울인 slope의 두 절반 밝기 차, metal과 glass의 색 차, 기울인 판의 하이라이트 크기. 셋 다 차이가 없으면 VV에서 이 엔티티에 texture_set이 붙지 않는다는 쪽으로 판정을 옮긴다.
 - 미확인 범위: 탄젠트 공간 축 방향과 Y 부호, 반사율 계산식, 반투명 판의 정반사가 알파에 곱해지는지.
+
+## 실측 후속 R172 2차
+
+입력: Y 기울인 slope(위 [128,204,230], 아래 [128,51,230])가 flat과 위아래 휘도 모두 같음(정오 A 145.5/134.0, B 145.6/134.0, time 0 99.8/87.1, 차이 0.3 미만). MER [255,0,0] metal slope도 time 0에서 flat glass와 RGB 0.4 안에서 같음. 노멀 층만이 아니라 texture_set 전체가 이 엔티티에 쓰이지 않는다고 본다.
+
+- 판정: 팩 수정 필요 (원인은 텍스처 쪽 PBR 데이터 결합 단계로 좁혀짐, 결합 코드 자체는 끝까지 읽지 못함)
+- 머티리얼 경로는 PBR 쪽으로 간다(가능성 높음):
+  - 엔티티 머티리얼 선택 0x144b74ab0 (1.26.71.1 0x144b99f60, 2792/2792바이트)은 표 0x1504a5290에서 이름을 고른다. 표는 셰이더 묶음별로 (Actor, ActorPrepass, ActorForwardPBR), (ActorGlint, ActorGlintPrepass, ActorGlintForwardPBR), (ActorMultiTexture...), (ActorTint...), (ActorBanner...) 세 개씩이다. 엔티티에 맞지 않는 셰이더면 "Material shader "%s" cannot be assigned to an entity"를 낸다. 세 개 중 어느 것을 쓸지는 호출자가 넘기는 모드 값(0 레거시, 1 Prepass, 2 ForwardPBR)이다.
+  - 호출자 0x1448d3c10은 렌더 경로 값이 1(지연, VV)일 때 머티리얼의 한 바이트 플래그(+0x185)가 참이면 2(ForwardPBR), 거짓이면 1(Prepass)을 고른다. 렌더 경로가 1이 아니면 0(레거시)이다. 다른 호출자 0x1448cbbf0에는 머티리얼 define 비트(0x5001)와 다른 조건에 따라 0을 고르는 분기가 있다. 플래그 +0x185와 비트 0x5001의 뜻은 확인하지 못했다. entity_alphablend가 Blending 상태라서 +0x185가 참이면 ForwardPBRTransparent로 간다.
+  - ForwardPBRTransparent 셰이더는 노멀, MERS, IBL, 태양광을 읽는다(1차 후속 근거). 텍스처가 없을 때 쓰는 PBRTextureFlags와 MetalnessUniform, RoughnessUniform, EmissiveUniform이 같은 머티리얼에 있다. 그래서 texture_set이 결합되지 않으면 같은 패스에서 고정값(바닐라 pbr_fallback 계열)으로 그려지고, 노멀과 금속성이 화면에 전혀 나타나지 않는다. 실측과 맞는다.
+- 텍스처 쪽 탐색 규칙(코드로 확인한 부분):
+  - 일반 텍스처 로더 0x1430a41c0 (1.26.71.1 0x1430c9680, 699/699)는 요청된 텍스처 경로 그대로 0x1470220c0 (1.26.71.1 0x147047420, 1378/1378)을 부른다. 0x1470220c0은 같은 경로의 이미지와 경로 + ".texture_set.json"의 위치를 리소스 스택에서 각각 찾고, 이미지가 texture_set보다 높은 우선순위 팩에 있으면 이미지를 쓴다. texture_set이 같거나 높으면 0x147022a60 (1.26.71.1 0x147047dc0)에서 texture_set을 읽는다. 오류 메시지는 "Failed to find either texture set or image file of name (%s)", "Failed to parse texture set JSON file (%s)", "Invalid 'format_version' in JSON file (%s)", "Unsupported version value in "format_version" field: %s (%s)"다. 지원 상한은 1.26.70(대조값 1.26.60/1.26.70)으로 보이고 하한 비교는 찾지 못했다.
+  - 경로 루트(textures/entity 등)를 제한하는 문자열 비교는 이 함수들에서 보이지 않았다. 따라서 탐색 키는 client entity textures에 적은 경로(textures/vv/flat)이고, 같은 폴더의 flat.texture_set.json이 맞는 이름이다. 팩의 파일 위치와 이름은 규칙에 맞다.
+  - 이 팩에서 이미지와 texture_set은 같은 팩에 있으므로 우선순위 조건에 걸리지 않는다.
+- 바닐라와 다른 점(가장 유력한 원인 후보):
+  - 1.26.71.1 설치본의 바닐라 texture_set을 모두 세면 블록 1254개, 엔티티 76개, 아이템 758개, 그림 22개, 파티클 35개, 장식 36개가 전부 format_version 1.21.30이고 키는 color와 metalness_emissive_roughness_subsurface(블록 4개만 normal 추가)다. MER만 쓰는 세트와 1.16.100 세트는 바닐라에 하나도 없다. 이 팩은 1.16.100과 metalness_emissive_roughness(3채널)를 쓴다.
+  - 액터 PBR 머티리얼에는 MERSTexture 샘플러 하나뿐이다. 블록은 아틀라스를 만들 때 층을 합성하지만, 액터 경로가 texture_set의 MERS 층만 결합하고 MER 층을 무시하는지는 결합 코드를 찾지 못해 확인하지 못했다. 하지만 바닐라 엔티티가 모두 MERS를 쓰고, 이 팩의 MER 세트가 통째로 무시되는 실측과 맞는다.
+- 가장 가능성이 높은 팩 수정 (art.mjs):
+  - 74행과 80행 texture_set을 바닐라 엔티티와 같은 형태로 바꾼다: format_version '1.21.30', 키 metalness_emissive_roughness를 metalness_emissive_roughness_subsurface로, 값은 key+'_mers'.
+  - MER PNG를 4채널 MERS로 다시 만든다: [R 금속성, G 발광, B 거칠기, A 0]. 알파 0은 SSS 0이다. 현재 png()는 알파 기본값 255를 넣으므로 A를 명시해 0으로 둔다(SSS 1이면 판이 산란처럼 밝아짐).
+  - normal 층은 그대로 둔다(바닐라 블록에 1.21.30 + MERS + normal 조합이 있음). heightmap과 같이 넣지 않는다.
+  - 두 번째 후보로 같은 파일을 textures/entity/vv/ 아래로 옮긴 변형을 만든다. 루트 제한 코드는 보지 못했지만 바닐라 엔티티 세트가 모두 이 루트에 있으므로 값싼 보험이다.
+- 가장 값싼 현장 확인:
+  1. 팩 변경 없이: 기존 lamp(entity_alphatest, MER G 255) 장면을 /time set 18000(밤)에서 찍는다. 중심이 테두리와 chart보다 확연히 밝으면 texture_set이 알파 테스트 엔티티에는 붙는 것이고 문제는 반투명 경로다. 중심도 어두우면 이 팩의 texture_set이 엔티티 전체에서 무시되는 것이다.
+  2. 팩 변경 하나: metal 판만 1.21.30 + MERS [255,0,0,0]로 바꾼 빌드에서 time 0 metal과 glass를 다시 비교한다. 색이 달라지면 원인은 형식(1.16.100 또는 MER 키)이다.
+  3. 1과 2가 모두 무변화면 metal 판의 머티리얼을 entity_alphatest로 바꾼 행을 추가한다. 이때만 바뀌면 원인은 ForwardPBRTransparent 쪽 결합이다.
+- 다른 가설: 콘텐츠 로그에 texture set 오류가 있으면 형식 문제다. 로그를 켜고 "texture set" 문자열을 찾는다. 바닐라 VV 팩 자체가 바뀌어 보이는지(바닐라 몹의 MERS 반사)는 VV 활성 확인용으로 함께 찍는다.
+- 미확인 범위: 액터 텍스처의 PBR 데이터 결합 함수(PBRTextureDataManager 계열), 플래그 +0x185와 비트 0x5001의 의미, 1.16.100의 하한 거부 여부.
