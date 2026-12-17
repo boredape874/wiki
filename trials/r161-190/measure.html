@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>VV Lab · PNG 측정</title>
+<style>body{background:#121921;color:#ecf5fe;font:16px system-ui;margin:2em}canvas{display:block;max-width:100%;touch-action:none;cursor:crosshair}output{display:block;padding:1em 0;color:#7ef3ca;white-space:pre-wrap}</style>
+<h1>VV Lab · PNG 측정</h1>
+<p>패치 안쪽 또는 수직 경계를 가로지르는 영역을 드래그하세요. 밝기는 SDR 8비트 RGB 가중합입니다. 경계 폭은 단일 경계에서만 해석하세요.</p>
+<input type=file accept="image/png"><output>로컬 파일을 선택하세요.</output><canvas></canvas>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),out=document.querySelector('output');
+let img,start;
+document.querySelector('input').onchange=async e=>{
+  if(!e.target.files.length)return;
+  img=await createImageBitmap(e.target.files[0]);
+  canvas.width=img.width;canvas.height=img.height;ctx.drawImage(img,0,0);out.value=img.width+' × '+img.height;
+};
+function pos(e){
+  const r=canvas.getBoundingClientRect();
+  return ['x','y'].map((k,i)=>Math.max(0,Math.min(img[i?'height':'width'],Math.round((e[i?'clientY':'clientX']-r[k])*img.width/r.width))));
+}
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function width(row){
+  const n=Math.floor(row.length/5);
+  if(n<2)return;
+  const a=mean(row.slice(0,n)),b=mean(row.slice(-n));
+  if(Math.abs(b-a)<20)return;
+  const q=row.map(v=>(v-a)/(b-a));
+  function cross(t){
+    const edges=[];
+    for(let i=1;i<q.length;i++)if(q[i-1]<t&&q[i]>=t)edges.push(i-1+(t-q[i-1])/(q[i]-q[i-1]));
+    if(edges.length===1)return edges[0];
+  }
+  const v=cross(.9)-cross(.1);
+  if(v>0)return v;
+}
+canvas.onpointerdown=e=>{if(img){canvas.setPointerCapture(e.pointerId);start=pos(e)}};
+canvas.onpointerup=e=>{
+  if(!start)return;
+  const [a,b]=pos(e),x=Math.min(a,start[0]),y=Math.min(b,start[1]),w=Math.abs(a-start[0]),h=Math.abs(b-start[1]);
+  start=null;
+  if(!w||!h)return;
+  ctx.drawImage(img,0,0);
+  const data=ctx.getImageData(x,y,w,h).data,rgb=[0,0,0],edges=[];
+  let sum=0,sq=0;
+  for(let j=0;j<h;j++){
+    const row=[];
+    for(let i=0;i<w;i++){
+      const k=4*(j*w+i);
+      for(let c=0;c<3;c++)rgb[c]+=data[k+c]/(w*h);
+      const l=.2126*data[k]+.7152*data[k+1]+.0722*data[k+2];
+      row.push(l);sum+=l;sq+=l*l;
+    }
+    const v=width(row);if(v)edges.push(v);
+  }
+  edges.sort((a,b)=>a-b);
+  const mid=edges.length/2,med=(edges[Math.floor(mid)]+edges[Math.ceil(mid)-1])/2;
+  const fmt=x=>x.toFixed(2);
+  out.value='x,y,w,h = '+[x,y,w,h]+'   RGB = '+rgb.map(fmt)+'   Δ채널 = '+fmt(Math.max(...rgb)-Math.min(...rgb))+
+    '   밝기 σ = '+fmt(Math.sqrt(Math.max(0,sq/(w*h)-(sum/(w*h))**2)))+'   10–90% = '+(edges.length>=Math.max(3,h/2)?fmt(med)+' px':'보류')+' ('+edges.length+'/'+h+'줄)';
+  ctx.strokeStyle='#ff40c0';ctx.strokeRect(x,y,w,h);
+};
+</script></html>
