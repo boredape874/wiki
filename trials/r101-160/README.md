@@ -1,6 +1,6 @@
 # Bedrock R101–R160 실측 키트
 
-**모든 항목은 게임 실측 전이다.** 기준은 Windows 1.26.71.1이며 모바일은 같은 버전의 실기에서 별도 기록한다. Windows의 Pocket 프로필과 터치 실기를 구분한다. 스크립트는 안정판 @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0을 요청한다. 게임이 이 조합을 로드하지 못하면 해당 회차를 보류한다.
+**Windows PC 실측 결과는 [native-notes/runtime-trials-1-26-71](../../native-notes/runtime-trials-1-26-71/r101-160-results.md)에, 네이티브 판독은 [native-notes/r101-160](../../native-notes/r101-160/README.md)에 있다. 터치·2인·지도 ID·별도 서버 항목은 아직 보류다.** 기준은 Windows 1.26.71.1이며 모바일은 같은 버전의 실기에서 별도 기록한다. Windows의 Pocket 프로필과 터치 실기를 구분한다. 스크립트는 안정판 @minecraft/server 2.12.0, @minecraft/server-ui 2.4.0을 요청한다. 게임이 이 조합을 로드하지 못하면 해당 회차를 보류한다.
 
 [다음 AI 시작점](START.md) · [60개 카드](CASES.md) · [네이티브 확인 순서](NATIVE.md)
 
