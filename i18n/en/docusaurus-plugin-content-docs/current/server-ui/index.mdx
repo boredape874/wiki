@@ -16,7 +16,17 @@ There are four main ways for a server to put something on a player's screen. Whi
 | Build screens that look like an inventory, slot badges, and block workstation windows | Vanilla screen values, slot decoration, client behavior | [Inventory-style menus](./inventory-menus.mdx) |
 | Draw HUD elements the player does not respond to | Title, subtitle, action bar and scoreboard channels | [HUD and title channels](./hud-and-titles.mdx) |
 
-Example add-ons for server forms and chest screens that you can turn on in game right away are in [Design docs and example add-ons](../design/index.mdx#example-add-ons).
+Example add-ons for server forms and chest screens that you can turn on in game right away are in [Measurements and example add-ons](../design/index.mdx#example-add-ons).
+
+## Implementation choices and evidence
+
+| Task | Decision and limits | Implementation and results |
+| --- | --- | --- |
+| HUD synchronization | Send both rows in one title. On Windows 1.26.71.1 the first of two same-tick titles appeared in 0/12 trials. A single title showed both rows in 12/12. | [Showing server data on the HUD](../guides/hud-server-data.mdx) · [Scheduling HUD updates when values lag](../design/json-ui-performance/hud-queue.mdx) · [1.26.71.1 §2](../design/boundary-condition-measurements.mdx#2-hud-title-signals) |
+| Maps and positions | Update markers over a course image for racing. Sample terrain in batches for exploration. A vanilla map texture loaded after holding or viewing the matching map in a frame. A shelf showed only the icon. | [Terrain and racing minimaps](../design/json-ui-performance/radar-lab.mdx) · [Attachables and item rendering](../rendering/attachables-and-items.mdx) · [1.26.71.1 §4](../design/boundary-condition-measurements.mdx#4-map-pictures-on-the-hud) |
+| Virtual slots and independent buttons | Use local toggles for tabs and filters. Visual slots add no storage. In personal inventory the selected `navigation_tab` index reached the server in `SetPlayerInventoryOptions`. Check chest input separately. | [Virtual slots in player inventory and chests](../design/invui/slot-dock.mdx) · [Independent inventory buttons that reach the server](../design/invui/inventory-buttons.mdx) · [Comparing chest slot press methods](../design/invui/menu-press-probes.mdx) |
+| Workstation input | For stonecutter choices 1 and 12, immediate presses registered 35/36 times and waiting 0.15 s registered 36/36. A three-tick stability filter on crafter comparator output missed fast inputs. | [Independent buttons in the stonecutter and crafter screens](../design/invui/block-buttons.mdx) · [1.26.71.1 §8](../design/boundary-condition-measurements.mdx#8-crafter-and-stonecutter-buttons) |
+| Forms and selection | Keep selection separate from display data when switching tabs and details within one form. Form responses and real chest transfers use distinct paths. | [Reskinning a server form](../guides/reskin-server-form.mdx) · [Building a research screen with tabs and selection in one server form](../design/server-form-research-screen.mdx) · [Building chest UIs and inventory menus](../guides/chest-and-inventory-menus.mdx) |
 
 ## Common principles
 

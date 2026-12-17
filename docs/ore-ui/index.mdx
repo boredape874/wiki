@@ -12,6 +12,13 @@ sources:
 
 Ore UI는 Mojang이 JSON UI를 대체하려고 새로 만든 게임 UI다. HTML·JS·CSS로 쓰이고 Coherent Labs의 Gameface 엔진이 그린다. 이 섹션은 Ore UI를 리소스팩과 서버로 어디까지 바꿀 수 있는지를, 실제 클라이언트에서 확인한 결과와 바이너리에서 읽은 내용으로 정리한다.
 
+## 구현 선택과 실측 근거
+
+| 작업 | 선택 기준과 한계 | 구현과 검증 기록 |
+| --- | --- | --- |
+| 숫자 정밀도 | 540px 슬라이더로 0~999 중 543에 멈출 수 없었다. 0~99와 0~9를 나눠 앞 값에 10을 곱하고 뒤 값을 더하면 543을 고를 수 있었다. | [Ore UI 페이지 바꾸기와 서버 DDUI](../guides/ore-ui-ddui.mdx) · [1.26.71.1 §6](../design/boundary-condition-measurements.mdx#6-ddui-customform) |
+| 스크롤과 선택 | 목록을 이동해도 토글은 같은 줄에 남을 수 있다. 켜는 시점의 항목 ID를 저장하고, 마지막 입력을 반영한 뒤 목록을 다시 그린다. | [서버 주도 DDUI 가이드](./ddui-server-guide.mdx) · [1.26.71.1 §6](../design/boundary-condition-measurements.mdx#6-ddui-customform) · [InvUI 기반 DDUI 모방 구현](../design/invui/ddui/index.mdx) |
+
 ## 한 줄 결론
 
 26.63까지는 서버가 리소스팩을 콘텐츠 키로 암호화해 보내면(또는 팩에 빈 `content.zipe`를 두면), 그 팩으로 Ore UI의 HTML·JS·CSS를 통째로 바꿀 수 있었다. 26.64에서 Mojang이 보안 문제로 리소스팩의 Ore UI 접근을 막아 지금은 이 길이 닫혔다(출처: 비공개 조사). 평문 팩으로 닿는 길은 버튼 스타일 다리, `pack://` 텍스처, DDUI 레이아웃(지금은 막힘)뿐이다. 길마다 지금 상태는 아래 표에 있다.

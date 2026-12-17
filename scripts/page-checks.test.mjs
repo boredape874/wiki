@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  parseLegend, markerLegendHits, bracketMarkerHits, inlineSourceHits, countClaimHits, jsonFenceHits, fencesOf, proseLines, anchorErrors, stripJsonComments,
+  parseLegend, markerLegendHits, bracketMarkerHits, inlineSourceHits, countClaimHits, jsonFenceHits, fencesOf, proseLines, anchorsOf, anchorErrors, stripJsonComments,
 } from './page-checks.mjs';
 
 const INDEX = `# 위키
@@ -152,4 +152,9 @@ test('anchors on prefix-less relative links are checked', () => {
   fs.writeFileSync(path.join(d, 'b.mdx'), '## 있는 제목\n');
   const f = path.join(d, 'a.mdx');
   assert.deepEqual(anchorErrors(f, '[x](b.mdx#있는-제목) [y](b.mdx#없음) [z](https://e.com/b.mdx#q)\n'), ['missing anchor b.mdx#없음']);
+});
+
+test('heading IDs are stable across Windows and Unix checkouts', () => {
+  const md = '## 구현 선택과 실측 근거\n## Custom {#keep}\n';
+  assert.deepEqual([...anchorsOf(md.replaceAll('\n', '\r\n'))], ['구현-선택과-실측-근거', 'keep']);
 });

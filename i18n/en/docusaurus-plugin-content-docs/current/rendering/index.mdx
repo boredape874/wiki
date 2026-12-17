@@ -11,6 +11,14 @@ This section covers how Bedrock resource packs produce the picture and the sound
 
 Verification level marks follow the [legend on the wiki home page](../index.mdx#verification-level-marks). Version numbers are game versions, and numbers from 2026 onward (26.30 and so on) use the new numbering scheme.
 
+## Implementation choices and evidence
+
+| Task | Decision and limits | Implementation and results |
+| --- | --- | --- |
+| Particle size and distance | Disable scale inheritance with `ignore_inherited_scale: true` on the locator. Drive alpha with `query.camera_distance_range_lerp` for distance fading. | [Particles](./particles.mdx) · [1.26.65 §8](../design/discovered-techniques.mdx#8-keeping-particle-size-on-a-growing-body) · [1.26.65 §5](../design/discovered-techniques.mdx#5-particles-that-fade-by-camera-distance) |
+| Per-player lighting | Player-specific color and lighting with `@minecraft/server-graphics` were confirmed in Vibrant Visuals. Test other rendering modes separately. | [Vibrant Visuals and RTX](./vibrant-visuals-and-rtx.mdx) · [1.26.65 §3](../design/discovered-techniques.mdx#3-per-player-screen-color-and-lighting) · [Trial §22](../design/content-rendering-claims.mdx#22-sky-local-lighting-and-materials-in-vibrant-visuals) |
+| Models and textures | Separate texture selection in the render controller from attachable visibility. Check the entity ID consumed by the portrait renderer for UI previews. | [Trial §3](../design/content-rendering-claims.mdx#3-render-controllers-and-textures) · [Trial §8](../design/content-rendering-claims.mdx#8-attachables) · [Drawing entity portraits with actor_portrait_renderer](../design/hidden-elements/actor-portrait-renderer.mdx) |
+
 ## Page map
 
 | Page | Contents |

@@ -1,32 +1,48 @@
 ---
-title: 기획 문서와 예제 애드온
-description: 실제 화면을 만들며 규칙을 게임에서 확인한 기획 문서의 목록과, 각 문서가 내려받게 하는 예제 애드온의 색인이다.
+title: 실측 기록과 예제 애드온
+description: 주제별 구현 사례와 여러 분야를 함께 다룬 실측 기록, 내려받을 수 있는 시험 애드온을 모았다.
 sidebar_position: 0
 sources:
   - repo-guide
 ---
 
-기획 문서는 한 가지 화면이나 기법을 실제로 만들며 JSON UI 규칙을 게임에서 확인한 기록이다. 문서마다 목표, 구성, 실측 결과, 남은 일을 적고, 대부분은 바로 가져와 켜 볼 수 있는 예제 애드온을 붙인다. 규칙의 근거 수준은 [규칙 ID 전체표](../reference/rules.mdx)의 범례를 따른다.
+작업별로 가이드와 구현 예제를 함께 읽는다. 주제 이름을 누르면 방법을 고르는 기준과 실측 한계를 볼 수 있다. 시험 조건, 실패 사례와 남은 질문은 아래 원기록에 보존했다. 근거 수준은 [규칙 ID 전체표](../reference/rules.mdx)를 따른다.
+
+| 주제 | 시작 문서 | 구현 예제와 검증 |
+| --- | --- | --- |
+| [팩 구성과 배포](../basics/index.mdx#구현-선택과-실측-근거) | [팩 만들기, 배포, 로드 실패 진단](../guides/pack-delivery-debugging.mdx) | [팩 구조와 개발 환경](../basics/pack-structure.mdx) |
+| [화면 수정과 입력](../json-ui/index.mdx#구현-선택과-실측-근거) | [바닐라 화면 수정하기](../guides/modify-vanilla-screen.mdx) | [팩에서 JSON UI 입력 경로 추적하기](../design/pack-ui-traces.mdx) · [UI 프레임워크 구성과 검증 상태](../design/ui-framework.mdx) |
+| [목록과 그리기 비용](../json-ui/index.mdx#구현-선택과-실측-근거) | [컬렉션과 팩토리](../json-ui/collections-and-factory.mdx) | [JSON UI 최적화](../design/json-ui-performance/index.mdx) · [grid 버튼](../design/json-ui-performance/grid-button-list.mdx) · [첫 화면 채우기](../design/json-ui-performance/collection-view-order.mdx) · [버튼 상태 공유](../design/json-ui-performance/shared-grid.mdx) · [계산식 캐싱](../design/json-ui-performance/binding-expression-caching.mdx) · [긴 목록](../design/json-ui-performance/catalog-lab.mdx) |
+| [이미지와 화면 전환](../json-ui/index.mdx#구현-선택과-실측-근거) | [이미지와 애니메이션](../json-ui/images-and-animation.mdx) | [화면 전환과 진행 막대, 탭별 스크롤 위치](../design/json-ui-performance/motion-lab.mdx) |
+| [검증과 회귀 검사](../json-ui/index.mdx#구현-선택과-실측-근거) | [디버깅, 검증, 버전 관리](../json-ui/debugging-and-versions.mdx) | [미검증 JSON UI 주장 실측](../design/json-ui-claims.mdx) · [실측 준비와 회귀 검사](../design/json-ui-performance/field-suite.mdx) |
+| [폼과 재스킨](../server-ui/index.mdx#구현-선택과-실측-근거) | [서버 폼 재스킨하기](../guides/reskin-server-form.mdx) | [서버 폼 하나로 탭과 선택이 있는 연구 화면 만들기](../design/server-form-research-screen.mdx) · [구조물 렌더러로 월드 일부를 3D로 보여 주기](../design/structure-renderer.mdx) |
+| [상자와 인벤토리 입력](../server-ui/index.mdx#구현-선택과-실측-근거) | [상자 UI와 인벤토리 메뉴 만들기](../guides/chest-and-inventory-menus.mdx) | [가상 슬롯](../design/invui/slot-dock.mdx) · [개인 인벤토리 버튼](../design/invui/inventory-buttons.mdx) · [블록 화면 버튼](../design/invui/block-buttons.mdx) · [엔티티 메뉴](../design/invui/entity-inventory-ui.mdx) · [입력 가로채기](../design/invui/input-interception.mdx) · [누름 비교](../design/invui/menu-press-probes.mdx) · [핫바 교환](../design/invui/hotbar-swap-buttons.mdx) · [DDUI 모방](../design/invui/ddui/index.mdx) |
+| [HUD와 미니맵](../server-ui/index.mdx#구현-선택과-실측-근거) | [HUD에 서버 데이터 표시하기](../guides/hud-server-data.mdx) | [아이템 아이콘](../design/hud-item-icons.mdx) · [전송 순서](../design/json-ui-performance/hud-queue.mdx) · [표본 분산](../design/json-ui-performance/hud-sampling.mdx) · [지형·레이싱 미니맵](../design/json-ui-performance/radar-lab.mdx) |
+| [페이지 수정과 DDUI](../ore-ui/index.mdx#구현-선택과-실측-근거) | [Ore UI 페이지 바꾸기와 서버 DDUI](../guides/ore-ui-ddui.mdx) | [Ore UI 페이지 바꾸기](../ore-ui/modifying-pages.mdx) |
+| [블록 정의와 표시](../content/index.mdx#구현-선택과-실측-근거) | [애드온으로 커스텀 블록 만들기](../guides/custom-block-addon.mdx) | [블록](../content/blocks.mdx) |
+| [아이템과 3D 표시](../content/index.mdx#구현-선택과-실측-근거) | [커스텀 아이템과 3D 아이템 표시](../guides/custom-items-3d.mdx) | [아이템](../content/items.mdx) · [숫자 ID 추론 실패](../design/item-aux-id.mdx) |
+| [엔티티와 속성](../content/index.mdx#구현-선택과-실측-근거) | [커스텀 엔티티 만들기](../guides/custom-entity.mdx) | [애드온 정의 43개 압축파일 대조](../design/pack-definition-survey.mdx) |
+| [월드 생성과 차원](../content/index.mdx#구현-선택과-실측-근거) | [월드젠 피처와 구조물 넣기](../guides/worldgen-features.mdx) | [월드젠 - 피처, 구조물, 지그소](../content/worldgen-and-features.mdx) |
+| [스크립트 실행과 진단](../scripting/index.mdx#구현-선택과-실측-근거) | [Script API 시작과 이벤트 처리](../guides/script-api-events.mdx) | [스크립트와 리소스 팩을 함께 추적하기](../design/pack-runtime-traces.mdx) |
+| [커스텀 콘텐츠 전달](../server/index.mdx#구현-선택과-실측-근거) | [서버로 커스텀 블록과 아이템 보내기](../guides/server-custom-blocks-items.mdx) | [커스텀 아이템·블록·엔티티와 이름 (Dragonfly 서버)](../server/custom-items-and-blocks.mdx) |
+| [AI 작업과 MCP 검증](../tools/index.mdx#구현-선택과-실측-근거) | [AI와 함께 만드는 애드온 검증 루프](../guides/ai-addon-workflow.mdx) | [AI 작업 지시와 재사용 프롬프트](../tools/ai-task-prompts.mdx) · [MCP로 문서와 팩 대조하기](../tools/mcp-evidence.mdx) |
+| [모델과 표시 조건](../rendering/index.mdx#구현-선택과-실측-근거) | [모델과 지오메트리](../rendering/models-and-geometry.mdx) | [콘텐츠와 렌더링 주장 실측](../design/content-rendering-claims.mdx) |
 
 ## 문서
 
+여러 작업에 걸친 원기록이다. 게임 버전과 시험 조건을 확인하고, 팩 파일을 대조한 결과와 게임에서 관찰한 결과를 구분한다.
+
 | 문서 | 다루는 것 |
 | --- | --- |
-| [UI 프레임워크 구성과 검증 상태](./ui-framework.mdx) | 시험 애드온의 재사용 모듈과 구성별로 고를 방법, 게임에서 확인한 범위 |
-| [JSON UI 최적화](./json-ui-performance/index.mdx) | 화면이 느려지는 원인과 줄이는 방법. 하위 문서: [grid 버튼 목록](./json-ui-performance/grid-button-list.mdx), [always 없이 첫 화면 채우기](./json-ui-performance/collection-view-order.mdx), [바인딩 계산식 캐싱](./json-ui-performance/binding-expression-caching.mdx) |
-| [서버 폼 하나로 탭과 선택이 있는 연구 화면 만들기](./server-form-research-screen.mdx) | 액션 폼 하나로 탭, 아이템 목록, 상세를 그린다 |
-| [HUD에 아이템 아이콘과 개수를 동적으로 그리기](./hud-item-icons.mdx) | 바라보는 블록의 아이템 아이콘과 개수를 HUD에 그린다 |
-| [InvUI 가지고 놀기](./invui/entity-inventory-ui.mdx) | 엔티티 인벤토리 화면을 메뉴로 쓴다. 하위 문서: [사용자 입력 가로채기](./invui/input-interception.mdx), [핫바 교환으로 상자 칸 버튼 만들기](./invui/hotbar-swap-buttons.mdx), [상자 칸 누름 방식 비교](./invui/menu-press-probes.mdx), [InvUI 기반 DDUI 모방 구현](./invui/ddui/index.mdx) |
-| [잘 알려지지 않은 요소 심층 조사](./hidden-elements/index.mdx) | 바닐라가 거의 쓰지 않는 JSON UI 요소를 실제로 쓸 수 있는지 확인한다 |
+| [잘 알려지지 않은 요소 심층 조사](./hidden-elements/index.mdx) · [엔티티 초상](./hidden-elements/actor-portrait-renderer.mdx) | 바닐라가 거의 쓰지 않는 JSON UI 요소를 실제로 쓸 수 있는지 확인한다 |
 | [미검증 JSON UI 주장 실측](./json-ui-claims.mdx) | 미검증, 추론, 충돌로 남은 주장을 한 애드온으로 잰 기록 |
 | [콘텐츠와 렌더링 주장 실측](./content-rendering-claims.mdx) | 같은 애드온으로 잰 엔티티, 렌더 컨트롤러, 파티클, 소리, 머티리얼, 바이옴, 어태처블, 블록, 언어 파일 기록 |
 | [경계 조건 실측](./boundary-condition-measurements.mdx) | HUD 타이틀, 진행 막대, 지도 그림, `getTopmostBlock`, DDUI 입력, 제작기와 석재 절단기 버튼의 경계 조건을 반복해서 잰 기록 |
 | [애드온 기술 아이디어 실측](./addon-technique-ideas.mdx) | "이것도 되나?" 싶은 조합·우회 아이디어를 실측과 리버싱으로 판정한 기록 |
-| [구조물 렌더러로 월드 일부를 3D로 보여 주기](./structure-renderer.mdx) | `3d_structure_renderer`를 서버 폼에 둔다 |
-| [[실패] Script API로 아이템 숫자 ID(aux) 추론하기](./item-aux-id.mdx) | 숫자 아이템 ID의 배치 규칙을 찾으려 한 기록 |
 | [팩에서 JSON UI 입력 경로 추적하기](./pack-ui-traces.mdx) | 바인딩 누락, HUD 전송, 폼과 대화의 진입점 |
 | [스크립트와 리소스 팩을 함께 추적하기](./pack-runtime-traces.mdx) | 설정, 저장, 좌표, 렌더링과 서브팩 사례 |
 | [애드온 정의 집계](./pack-definition-survey.mdx) | 43개 압축파일의 정의를 중복 제거해 비교한 결과 |
+| [Windows 1.26.65에서 확인한 기법](./discovered-techniques.mdx) | 카메라 경로, 움직이는 아이콘, 파티클 크기, 상태별 유리 컬링 |
 
 ## 예제 애드온
 

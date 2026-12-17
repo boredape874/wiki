@@ -30,7 +30,8 @@ const { sources, errors } = loadRegistry(path.resolve(here, '../sources'));
 const lines = errors.map((e) => `ERR sources: ${e}`);
 const warnings = [];
 const report = (check, where, msg) => (SEVERITY[check] === 'error' ? lines : warnings).push(`${SEVERITY[check] === 'error' ? 'ERR' : 'WARN'} ${where}: [${check}] ${msg}`);
-const legend = parseLegend(fs.readFileSync(path.join(docs, 'index.mdx'), 'utf8'));
+const readPage = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+const legend = parseLegend(readPage(path.join(docs, 'index.mdx')));
 if (!legend) lines.push('ERR docs/index.mdx: no 검증 수준 표기 legend table found');
 const args = process.argv.slice(2);
 const full = args.length === 0;
@@ -50,11 +51,11 @@ for (const a of args) {
   const lang = root === enDocs ? 'en' : 'ko';
   for (const f of walk(a)) {
     n++;
-    const text = fs.readFileSync(f, 'utf8');
+    const text = readPage(f);
     const errs = [...checkPage(f, sources), ...markerErrors(text, lang), ...anchorErrors(f, text, anchorCache), ...unknownIdErrors(text, knownIds[root])];
     if (lang === 'ko') {
       const en = path.join(enDocs, path.relative(docs, f));
-      if (fs.existsSync(en)) errs.push(...parityErrors(text, fs.readFileSync(en, 'utf8')));
+      if (fs.existsSync(en)) errs.push(...parityErrors(text, readPage(en)));
     }
     for (const e of errs) lines.push(`ERR ${f}: ${e}`);
     const rel = path.relative(REPO, f);

@@ -41,7 +41,7 @@ export function anchorsOf(text) {
   const slugger = new GithubSlugger();
   const ids = new Set();
   let fence = null;
-  for (const line of text.split('\n')) {
+  for (const line of text.split(/\r?\n/)) {
     const f = line.match(/^(```|~~~)/);
     if (f) fence = fence === f[1] ? null : fence ?? f[1];
     if (fence) continue;
@@ -61,7 +61,7 @@ export function anchorErrors(file, text, cache = new Map()) {
   for (const m of stripCode(text).matchAll(/\]\(\s*<?((?![a-z][a-z0-9+.-]*:|\/)[^)\s>#]*)#([^)\s>]+)>?\)/gi)) {
     const target = m[1] ? path.resolve(path.dirname(file), m[1]) : file;
     if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) continue;
-    if (!cache.has(target)) cache.set(target, anchorsOf(fs.readFileSync(target, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '')));
+    if (!cache.has(target)) cache.set(target, anchorsOf(fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '')));
     let anchor = m[2];
     try {
       anchor = decodeURIComponent(anchor);
