@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "[mcbe-dev-wiki]container-button-probes-rp_v1.0.0",
+    "description": "v1.0.0 - Adds the same tab, stonecutter, crafter and slot drop buttons to every container screen.",
+    "uuid": "1eb9c467-a733-407c-8282-34fe33221b29",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "16874b78-296f-4d0e-87f9-ba05f0fddf12",
+      "version": [1, 0, 0]
+    }
+  ]
+}

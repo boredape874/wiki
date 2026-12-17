@@ -1,0 +1,72 @@
+---
+title: Container screens where independent buttons work
+description: Buttons built on inventory tabs, the stonecutter and the crafter, added to 27 containers including chests and entity chests, with a record of which ones send a signal
+sidebar_position: 9
+sources: [bedrock-samples]
+---
+
+Independent buttons that send a number to the server without moving an item do not work in chests or entity chests. The stonecutter method works only in the stonecutter, and the crafter method only in the crafter. The inventory tab method works in the player inventory and the crafting table. In the three furnace types only the numbers 1 to 5 go out, in a different packet. `{measured}` (Windows 1.26.71.1, local world)
+
+<AddonDownload id="container-button-probes" />
+
+## Implementation
+
+[Screens where independent buttons work](../../server-ui/inventory-menus.mdx#screens-where-independent-buttons-work) has the choice for each screen, the JSON of a furnace tab button, and the combinations that close the game.
+
+## Tested buttons
+
+The same column of buttons was added to the top left of every container screen.
+
+| Name | Method | Content |
+|---|---|---|
+| T101, T102 | Inventory tab | The same `navigation_tab` toggle and bindings as the [inventory buttons](./inventory-buttons.mdx) |
+| L103, L104 | Inventory tab | The toggle without bindings. Its checked picture stays after a press |
+| S1000, S1001 | Stonecutter | `button.stone_select` and the `stones` collection |
+| X0, K0 | Crafter | `disabled_button0` enables one slot, `button.container_take_all_place_all` disables one slot |
+| C3, C5 | Crafter | The same nine stacked buttons as the [crafter buttons](./block-buttons.mdx) |
+| D0 | Control | A [slot press](./menu-press-probes.mdx) that drops one item from the real slot 0 |
+| F2, F4, F5 | Furnace tab | `navigation_tab` toggles with the numbers 2, 4 and 5 |
+
+## Results
+
+GUI 480x270, injected mouse input. Before each press the pointer was confirmed to be on the target button. The pressed picture was recorded too. It cannot confirm a T press, so the L buttons of the same method show whether the input arrived.
+
+| Method | Screens | Presses | Signal sent | Packet |
+|---|---|---|---|---|
+| Inventory tab | Player inventory, crafting table | 40 | 38 | `SetPlayerInventoryOptions` |
+| Inventory tab | The other 23, without the three furnace types | 316 | 0 | None |
+| Furnace tab numbers 2, 4, 5 | Furnace, blast furnace, smoker | 30 | 30 | `SetPlayerFurnaceOptions` |
+| Stonecutter | Stonecutter | 6 | 6 | `ServerboundStonecutterSetRecipe` |
+| Stonecutter | The other 27 | 188 | 0 | None |
+| Crafter C3, C5, K0 | Crafter | 9 | 9 | `PlayerToggleCrafterSlotRequest` |
+| Crafter C3, C5, K0, empty slots | 8 chest-like containers | 48 | 0 | None |
+| Crafter C3, C5, K0, items in the slots | 9 chest-like containers | 17 | 16 | `ItemStackRequest` (the item moved to the cursor) |
+| Control D0, items in the slots | 9 chest-like containers | 28 | 27 | `ItemStackRequest` (the item was dropped) |
+
+- The other screens are the chest, large chest, barrel, ender chest, shulker box, hopper, dispenser, dropper, brewing stand, anvil, enchanting table, grindstone, smithing table, loom, cartography table, beacon, chest minecart, hopper minecart, custom entity chests (27 and 54 slots) and the wandering trader.
+- The counts include presses without a pressed picture, which probably did not arrive: 2 L presses in the inventory and the crafting table, 2 stonecutter presses, 4 crafter presses on empty slots and 1 on a filled slot. The 1 D0 press showed it but sent no request, and the cause was not found.
+- The chest and the 27-slot entity chest were measured in Pocket UI as well, and none of the 24 tab and stonecutter presses sent a signal. The chest in survival mode sent none in 18 presses.
+- X0 sent its packet only in the crafter. One X0 press in the stonecutter sent 1000, the number of the button pressed just before, and X0 did not show its pressed picture.
+- Presses on filled slots were not measured in the ender chest, the shulker box and the hopper minecart. `{unverified}`
+- Horse screens, touch, gamepads and fake containers opened by a server were not measured. `{unverified}`
+
+The raw data is `addons/container-button-probes/results/presses-1-26-71-1.csv`.
+
+## Combinations that closed the game
+
+With these combinations the game closed at once or on the next press. `{measured}` The published test pack does not contain them.
+
+| Screen | Button | Runs |
+|---|---|---|
+| Stonecutter | K0, C3, D0 | 1 each |
+| Anvil, crafting table, player inventory | K0 | 1 each |
+| Furnace | Tab numbers 6, 7, 102, 103 | 1 for 6, 7 and 102, 2 for 103 |
+
+K0, C3 and D0 point at a slot of the `container_items` collection. The four screens that closed do not have that collection, and the chest-like screens that have it did not close. The game seems to close while looking up a slot that does not exist. `{inferred}` The number 101 in the furnace sent no packet in two presses, and the game closed when another tab button was pressed next. The number 102 was only pressed after 101 like this, while 103 also closed the game by itself. The raw data is `addons/container-button-probes/results/crashes-1-26-71-1.csv`.
+
+## How to test
+
+1. Add both packs to a test world and use the `Container Button Probes` item. The chat lists the container numbers.
+2. Pass a number, such as `/scriptevent bwiki:cbp go 3`, to move there and place one container. The block already there is lost.
+3. `/scriptevent bwiki:cbp fill 3` puts diamonds in the first 9 slots, and `empty 3` clears them.
+4. Open the container, press the buttons on the left and watch the outgoing packets with a recording tool.

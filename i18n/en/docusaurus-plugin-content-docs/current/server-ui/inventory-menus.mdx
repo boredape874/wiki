@@ -165,7 +165,7 @@ The body is a zigzag varint left tab, varint right tab, byte filter, varint layo
 | Server that handles packets itself | Reads the number directly, so the limit of 4 does not apply | The client sent values up to 200000000 unchanged `{measured}`. Receiving them in a custom server was not tested `{unverified}` |
 
 - The limit of 4 comes from the length of the varint that holds the number. A 32-bit value takes 1 to 5 bytes, and vanilla tabs use 1 byte, which leaves the four lengths from 2 to 5. Using the order of several packets or mixing in layout values to get more was not tested. `{unverified}`
-- All three environments need the same resource pack UI. The measurements cover the player inventory. In a small chest, a large chest and a chest minecart this packet was not sent.
+- All three environments need the same resource pack UI. This packet goes out in the player inventory and the crafting table, not in chests ([Screens where independent buttons work](#screens-where-independent-buttons-work)).
 - A modified client can send any number. Treat it as a request, like a form response, and check balance, permission, distance and cooldown on the server.
 
 #### Telling buttons apart by size in a BDS script
@@ -278,6 +278,46 @@ The trial pack replaces the `controls` of `redstone.panel_crafter` and `crafter_
 - The signal does not say who pressed. Several players with the same crafter open cannot be told apart, so give each player a crafter.
 - A hopper or another player that puts an item into the crafter shifts the number.
 - A modified client can toggle slots too. The server checks balance and permission again before a purchase or a reward.
+
+## Screens where independent buttons work
+
+The buttons for the [player inventory](#sending-button-indices-from-personal-inventory) and for the [stonecutter and crafter](#reading-stonecutter-and-crafter-input) depend on an action that belongs to that screen. In another container the same button shows its pressed picture, but nothing goes to the server. `{measured}` (Windows 1.26.71.1, 27 containers) [Test record](../design/invui/container-button-scope.mdx#results)
+
+| Screen | Independent button that works | Packet |
+|---|---|---|
+| Player inventory, crafting table | `navigation_tab` toggle, checked with 101 to 104 | `SetPlayerInventoryOptions` (307) |
+| Furnace, blast furnace, smoker | `navigation_tab` toggle, numbers 1 to 5 | `SetPlayerFurnaceOptions` |
+| Stonecutter | `button.stone_select` | `ServerboundStonecutterSetRecipe` (354) |
+| Crafter | Enabling and disabling slots | `PlayerToggleCrafterSlotRequest` (306) |
+| Chest, large chest, barrel, ender chest, shulker box, hopper, dispenser, dropper, minecarts, entity chests | None. Use a [slot press](../design/invui/menu-press-probes.mdx) on a slot that holds an item | `ItemStackRequest` |
+| Brewing stand, anvil, enchanting table, grindstone, smithing table, loom, cartography table, beacon, wandering trader | None of the three methods | None |
+
+A button in a chest menu needs an item that the server put in the slot. With an empty slot the press does not reach the server. Slot presses in the ender chest, the shulker box and the hopper minecart were not measured. `{unverified}` If a button must not move an item, use the player inventory or the crafting table screen instead of a chest.
+
+### Tab numbers in furnaces
+
+The three furnace types have their own recipe tabs. Choosing a tab sends the block type and the number in `SetPlayerFurnaceOptions`. The vanilla tabs send 1 to 4, so 5 is the only number that does not collide with them. The pressed number is in the `LeftFurnaceTab` field of the packet. `{measured}`
+
+```json
+{
+  "type": "toggle",
+  "toggle_name": "navigation_tab",
+  "radio_toggle_group": true,
+  "toggle_group_forced_index": 5,
+  "toggle_on_button": "toggle.toggle_on",
+  "toggle_off_button": "toggle.toggle_off",
+  "button_mappings": [
+    { "from_button_id": "button.menu_select", "to_button_id": "button.menu_select", "mapping_type": "pressed" }
+  ]
+}
+```
+
+### Combinations that close the game
+
+Both of these close the client when pressed. `{measured}` Give each screen its own buttons, and do not add one shared template to every screen.
+
+- `navigation_tab` numbers of 6 or more in a furnace (checked with 6, 7, 102 and 103). The inventory numbers 101 to 106 must not be reused there.
+- A button that points at a `container_items` slot in a screen without that collection. Checked in the stonecutter, the anvil, the crafting table and the player inventory.
 
 ## Rapid button changes and missed signals
 

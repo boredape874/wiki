@@ -1,0 +1,2569 @@
+{
+  "namespace": "cbp",
+  "column": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      30,
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      2,
+      2
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "cbp_T101": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 101,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#is_creative_layout"
+            },
+            {
+              "binding_type": "global",
+              "binding_name": "#is_survival_layout"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+              "target_property_name": "#toggle_state"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "T101",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_T101": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_T102": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 102,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#is_creative_layout"
+            },
+            {
+              "binding_type": "global",
+              "binding_name": "#is_survival_layout"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+              "target_property_name": "#toggle_state"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "T102",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_T102": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_L103": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 103,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "L103",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_L103": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_L104": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 104,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "L104",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_L104": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_S1000": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "property_bag": {
+            "#collection_name": "stones",
+            "#collection_index": 1000
+          },
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.stone_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "S1000",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_S1000": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_S1001": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "property_bag": {
+            "#collection_name": "stones",
+            "#collection_index": 1001
+          },
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.stone_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "S1001",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_S1001": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_X0": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "disabled_button0",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "X0",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_X0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "slot_column": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      30,
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      2,
+      2
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "cbp_T101": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 101,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#is_creative_layout"
+            },
+            {
+              "binding_type": "global",
+              "binding_name": "#is_survival_layout"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+              "target_property_name": "#toggle_state"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "T101",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_T101": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_T102": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 102,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_name": "#is_creative_layout"
+            },
+            {
+              "binding_type": "global",
+              "binding_name": "#is_survival_layout"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#is_creative_layout and #is_survival_layout)",
+              "target_property_name": "#toggle_state"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "T102",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_T102": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_L103": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 103,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "L103",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_L103": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_L104": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 104,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "L104",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_L104": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_S1000": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "property_bag": {
+            "#collection_name": "stones",
+            "#collection_index": 1000
+          },
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.stone_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "S1000",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_S1000": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_S1001": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "property_bag": {
+            "#collection_name": "stones",
+            "#collection_index": 1001
+          },
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.stone_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "S1001",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_S1001": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_X0": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "disabled_button0",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "X0",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_X0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_K0": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "property_bag": {
+            "#collection_name": "container_items",
+            "#collection_index": 0
+          },
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.container_take_all_place_all",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "K0",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_K0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_C3": {
+          "type": "panel",
+          "size": [
+            30,
+            14
+          ],
+          "controls": [
+            {
+              "slot_0": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 0,
+                "consume_event": false,
+                "property_bag": {
+                  "#collection_name": "container_items",
+                  "#collection_index": 0
+                },
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.container_take_all_place_all",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_1": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "consume_event": false,
+                "property_bag": {
+                  "#collection_name": "container_items",
+                  "#collection_index": 1
+                },
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.container_take_all_place_all",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_2": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 2,
+                "consume_event": false,
+                "property_bag": {
+                  "#collection_name": "container_items",
+                  "#collection_index": 2
+                },
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.container_take_all_place_all",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_3": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 3,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button3",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_4": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 4,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button4",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_5": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 5,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button5",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_6": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 6,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button6",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_7": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 7,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button7",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_8": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 8,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button8",
+                    "mapping_type": "pressed"
+                  }
+                ],
+                "default_control": "default",
+                "hover_control": "hover",
+                "pressed_control": "pressed",
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.13,
+                        0.2,
+                        0.28
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.2,
+                        0.45,
+                        0.6
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.1,
+                        0.6,
+                        0.4
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "caption": {
+                      "type": "label",
+                      "text": "C3",
+                      "localize": false,
+                      "layer": 3,
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_C3": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_C5": {
+          "type": "panel",
+          "size": [
+            30,
+            14
+          ],
+          "controls": [
+            {
+              "slot_0": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 0,
+                "consume_event": false,
+                "property_bag": {
+                  "#collection_name": "container_items",
+                  "#collection_index": 0
+                },
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.container_take_all_place_all",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_1": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "consume_event": false,
+                "property_bag": {
+                  "#collection_name": "container_items",
+                  "#collection_index": 1
+                },
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.container_take_all_place_all",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_2": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 2,
+                "consume_event": false,
+                "property_bag": {
+                  "#collection_name": "container_items",
+                  "#collection_index": 2
+                },
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.container_take_all_place_all",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_3": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 3,
+                "consume_event": false,
+                "property_bag": {
+                  "#collection_name": "container_items",
+                  "#collection_index": 3
+                },
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.container_take_all_place_all",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_4": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 4,
+                "consume_event": false,
+                "property_bag": {
+                  "#collection_name": "container_items",
+                  "#collection_index": 4
+                },
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.container_take_all_place_all",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_5": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 5,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button5",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_6": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 6,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button6",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_7": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 7,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button7",
+                    "mapping_type": "pressed"
+                  }
+                ]
+              }
+            },
+            {
+              "slot_8": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 8,
+                "consume_event": false,
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "disabled_button8",
+                    "mapping_type": "pressed"
+                  }
+                ],
+                "default_control": "default",
+                "hover_control": "hover",
+                "pressed_control": "pressed",
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.13,
+                        0.2,
+                        0.28
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.2,
+                        0.45,
+                        0.6
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.1,
+                        0.6,
+                        0.4
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "caption": {
+                      "type": "label",
+                      "text": "C5",
+                      "localize": false,
+                      "layer": 3,
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_C5": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_D0": {
+          "type": "collection_panel",
+          "collection_name": "container_items",
+          "size": [
+            30,
+            14
+          ],
+          "controls": [
+            {
+              "press": {
+                "type": "button",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "collection_index": 0,
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "container_items"
+                  }
+                ],
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.drop_one",
+                    "mapping_type": "pressed",
+                    "consume_event": false
+                  },
+                  {
+                    "to_button_id": "button.container_slot_hovered",
+                    "mapping_type": "pressed"
+                  }
+                ],
+                "default_control": "default",
+                "hover_control": "hover",
+                "pressed_control": "pressed",
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.13,
+                        0.2,
+                        0.28
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.2,
+                        0.45,
+                        0.6
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "texture": "textures/ui/White",
+                      "color": [
+                        0.1,
+                        0.6,
+                        0.4
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "caption": {
+                      "type": "label",
+                      "text": "D0",
+                      "localize": false,
+                      "layer": 3,
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_D0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "furnace_column": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      30,
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      2,
+      2
+    ],
+    "layer": 60,
+    "controls": [
+      {
+        "cbp_F2": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 2,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "F2",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_F2": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_F4": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 4,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "F4",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_F4": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_F5": {
+          "type": "toggle",
+          "size": [
+            30,
+            14
+          ],
+          "toggle_name": "navigation_tab",
+          "radio_toggle_group": true,
+          "toggle_group_forced_index": 5,
+          "toggle_on_button": "toggle.toggle_on",
+          "toggle_off_button": "toggle.toggle_off",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "checked_control": "lit",
+          "checked_hover_control": "lit",
+          "checked_locked_control": "lit",
+          "checked_locked_hover_control": "lit",
+          "unchecked_control": "dark",
+          "unchecked_hover_control": "dark",
+          "unchecked_locked_control": "dark",
+          "unchecked_locked_hover_control": "dark",
+          "controls": [
+            {
+              "dark": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.35,
+                  0.2,
+                  0.12
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "lit": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.75,
+                  0.45,
+                  0.1
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "F5",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_F5": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_S1000": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "property_bag": {
+            "#collection_name": "stones",
+            "#collection_index": 1000
+          },
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.stone_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "S1000",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_S1000": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_S1001": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "property_bag": {
+            "#collection_name": "stones",
+            "#collection_index": 1001
+          },
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.stone_select",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "S1001",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_S1001": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "cbp_X0": {
+          "type": "button",
+          "size": [
+            30,
+            14
+          ],
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "disabled_button0",
+              "mapping_type": "pressed"
+            }
+          ],
+          "default_control": "default",
+          "hover_control": "hover",
+          "pressed_control": "pressed",
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.13,
+                  0.2,
+                  0.28
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.2,
+                  0.45,
+                  0.6
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0.1,
+                  0.6,
+                  0.4
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "X0",
+                "localize": false,
+                "layer": 3,
+                "color": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_X0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      }
+    ]
+  }
+}
