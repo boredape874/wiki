@@ -158,6 +158,7 @@ BP 엔티티 파일(`BP/entities/*.json`)은 `minecraft:entity` 아래에 `descr
 - 이벤트 참조는 `{"event": "name"}` 객체여야 한다. `randomize`(`weight`)로 무작위로 고르고 `sequence` + `filters`(`has_property`/`enum_property`)로 분기한다. (출처: bedrock-wiki, entities/entity-events)
 - `set_property` 직후 같은 `sequence`의 필터는 새 값을 보지 못한다. 별도 이벤트로 나눈다.
 - `minecraft:entity_spawned`에서 여러 동작을 하려면 `sequence` 배열로 감싼다. `randomize` 항목에 `weight`를 주고 그 안에 `sequence`를 중첩할 수 있다. 크기와 색처럼 서로 무관한 특성 둘을 무작위로 정하려면 `sequence` 안에 `randomize`를 둘 둔다. 한 `randomize`에 섞으면 크기와 색이 서로 경쟁한다 `{단일 보고}`. bool 속성 필터 예: `{"test":"bool_property","domain":"ns:prop","operator":"==","value":true}`.
+- 이벤트의 `first_valid`는 필터가 맞는 첫 항목만 실행한다. 문서에는 없고 1.21.70 변경 기록에 있어 엔티티 format_version 1.21.70 이상이 필요하다는 답이 있다. 편집기 자동 완성은 1.21.60에서도 이 키를 제안한다 `{단일 보고}`.
 - 이벤트의 `queue_command`에는 `/`를 붙이지 않고, 애니메이션 컨트롤러 `on_entry`/`on_exit` 명령에는 `/`가 필요하다. 엔티티 이벤트의 명령은 이미 엔티티 위치에서 실행되므로 `execute as @e[...] at @s`는 명령 블록이나 함수에서만 쓴다. `@e[r=12,rm=4]` 같은 거리 범위 선택자는 유효하다.
 - 커스텀 이벤트는 `minecraft:entity_spawned`로 스폰 때 발동하므로 기본 그룹을 여기서 설정한다.
 - 디버깅: 이벤트에 `queue_command`로 `say`를 넣어 발동 여부를 본다. 생존 모드로 때려 `hurt_by_target`을 확인한다. Content Log 기록은 설정 > 크리에이터의 Content Log History다.
@@ -182,7 +183,7 @@ BP 엔티티 파일(`BP/entities/*.json`)은 `minecraft:entity` 아래에 `descr
 ### 센서
 
 - `minecraft:entity_sensor`는 주변 엔티티를 감지한다. 점수판 값을 검사하는 필터는 없으니 태그나 속성을 쓴다. `behavior.look_at_player`에 `has_component`를 쓰면 기대대로 동작하지 않았다. "주변에 플레이어 없음"은 `distance_to_player` 필터로 만든다.
-- `minecraft:environment_sensor`는 시간대나 빛 필터로 이벤트를 발동한다. 반복 발동은 `minecraft:breathable` 같은 것을 깨뜨리므로(거품 깜빡임) 한 번만 발동하도록 필터를 건다. 바이옴에 따른 이벤트도 environment_sensor에 `has_biome_tag` 필터를 걸어 만든다.
+- `minecraft:environment_sensor`는 시간대나 빛 필터로 이벤트를 발동한다. 반복 발동은 `minecraft:breathable` 같은 것을 깨뜨리므로(거품 깜빡임) 한 번만 발동하도록 필터를 건다. 바이옴에 따른 이벤트도 environment_sensor에 `has_biome_tag`나 `is_biome` 필터를 걸어 만든다.
 - "무언가를 들고 있는지"는 `any_slot_empty` 필터로 확인한다. 비만 맞는 상태는 `in_water_or_rain` AND NOT `in_water`다(비 오는 날 1블록 물에 서 있으면 틀린다).
 - 현재 format의 `entity_sensor`는 `subsensors` 배열(`event`, `event_filters`, `range`)이 필요하다. cooldown 1초는 실제로 약 1.05초다. `minimum_count: 0`과 `maximum_count: 0`을 함께 주면 "주변에 없음" 조건이 된다.
 - 센서는 컴포넌트마다 하나만 활성이라 environment_sensor 두 개를 동시에 둘 수 없다. 활성 센서는 매 틱 평가된다.
@@ -484,6 +485,7 @@ proj.shoot({ x: v.x * 1.5, y: v.y * 1.5, z: v.z * 1.5 });
 - `delay_filter`/`world_age_filter`는 틱이 아니라 초 단위다. `delay_filter`는 min/max 시간 후 `spawn_chance`에 따라서만 스폰을 보장한다.
 - 낮 스폰은 `population_control: monster`(와 `monster` family)가 막는다. 스포너 엔티티의 `minecraft:entity_spawned` sequence에서 `is_daytime`을 거르고 `queue_command` summon을 하는 트릭이 있다. 낮에 나오는 무리 동물에 `population_control: monster`를 쓰면 틀리니 `animal`을 쓰라는 답이 있지만, 반대로 animal을 monster로 바꿔 고친 사례도 있다(조건부).
 - 딱 한 번만 스폰하려면 스크립트 + 다이나믹 프로퍼티(점수판보다 낫다)를 쓴다.
+- 스폰 규칙만으로 아주 드문 몹을 만들려던 시도(무리 크기 1, 최소 `density_limit`, 이벤트 상한)는 실패했고, `density_limit` 1이 -1과 같이 스폰한다는 보고가 있다. 드문 몹은 스크립트로 스폰하라는 조언이 나왔다 `{단일 보고}`.
 - 커스텀 블록 위 스폰: `minecraft:geometry.full_block`과 `material_instances`가 있는 블록이면 render method가 기본값이든 `opaque`든 스폰 규칙 몹이 스폰한다. 컴포넌트가 없는 블록과 `alpha_test` 블록 위에는 스폰하지 않았다 `{실측}`(Windows 1.26.70.3, 2026-12-10). 평지 정오에 블록 띠를 깔고 약 5분 세니 잔디 16, full_block 기본 7, opaque 5, 컴포넌트 없음 0, alpha_test 0이었다. 커스텀 바이옴에서 커스텀 블록 위 스폰이 안 되는 것은 버그로 보고됐다(2026-03-17, 재지 않음). 측정 조건은 저장소의 `native-notes/client-1-26-70-findings.md`에 있다.
 - 커스텀 물 바이옴의 수중 몹은 수중 런타임 ID가 없으면 바닥에만 스폰한다(프록시 엔티티로 우회). 수면 위 스폰은 안 된다. 물속에서 앉은 상태로 두면 익사를 막을 수 있다.
 - 기타: 용암 스폰은 `"minecraft:spawns_lava": {}`(spawns_on_surface와 같이 쓰면 깨진다는 보고), 땅 위/지하는 `minecraft:spawns_on_surface`/`spawns_underground`다. 하늘이 보이는지는 스크립트(최상단 블록 y)로 확인한다. 천장 없는 공허 네더 팩에서는 네더 몹이 스폰하지 않는다(하드코딩으로 보임). 스폰 규칙의 `minecraft:spawn_event`는 발동하지 않는다는 보고가 있다. `brightness_filter`가 없는 monster 스폰 규칙은 정오 햇빛 아래 잔디에서도 스폰했다 `{실측}`(Windows 1.26.70.3, 2026-12-10). "제거해도 밝은 곳에서 스폰되지 않는다"는 보고는 재현되지 않았다.
@@ -597,11 +599,14 @@ proj.shoot({ x: v.x * 1.5, y: v.y * 1.5, z: v.z * 1.5 });
 - 렌더 거리: 커스텀 엔티티는 약 64~70블록 밖에서 렌더링되지 않고 늘릴 수 없다. 렌더링은 히트박스가 시야에 있느냐에 묶여 있다. 뒤에 있으면 사라지는 큰 모델은 geometry description의 `visible_bounds_width/height/offset`을 키운다. ticking area와 `should_update_bones_and_effects_offscreen`은 도움이 되지 않는다. 2026-11에도 같은 답이 나왔다. 아주 큰 엔티티는 `visible_bounds`를 키워도 사라진다. `{커뮤니티 확인}`
 - 먼 거리 장식 기법: 플레이어를 따라다니는 엔티티 하나가 여러 모델을 갖고, 애니메이션으로 각 모델을 월드 좌표에 놓되 플레이어 위치만큼 보정한다. 엔티티가 늘 플레이어 곁에 있으니 큰 장식이 엔티티 거리 컬링(약 4청크) 밖에서도 그려진다. 15주년 기념 맵이 쓴 방식으로 소개됐다. `{단일 보고}`
 - ender dragon 런타임 ID: `runtime_identifier`를 `minecraft:ender_dragon`으로 준 커스텀 엔티티도 멀리서 보이지 않는다 `{실측}`(Windows 1.26.70.3, 2026-12-10). 같은 모델(scale 6)의 일반 엔티티와 나란히 두고 20블록씩 멀어지자 둘 다 60블록까지 보이고 80블록부터 함께 사라졌다. 정식 클라이언트 1.26.70.03에서도 엔더 드래곤 액터 타입에 컬링이나 렌더 거리 예외가 없었다 `{코드}`. 반면 `minecraft:ender_dragon` 식별자 자체를 BP와 RP에서 다시 정의한 엔티티는 75블록과 약 115블록에서도 보였고, 같은 모델의 일반 엔티티는 75블록에서 보이지 않았다 `{실측}`(Windows 1.26.71.1, 2026-12-16). 다시 정의해도 주변 블록을 부수고 닿은 엔티티에 피해를 준다. 멀리 보이게 하는 대안은 바닐라 ender dragon 클라이언트 엔티티를 교체하고 float 속성과 렌더 컨트롤러로 모델을 바꾸거나, 플레이어 가까이에 프록시 엔티티를 두거나, 먼 행성은 파티클로 LOD를 바꾸는 것이다(파티클은 멀리 보임). 투명한 ender dragon을 함께 두는 트릭도 공유됐다. 다른 런타임 ID로 멀리 렌더링하려는 트릭은 엔티티를 깨뜨렸다.
+- 프록시 방식과 ender dragon 방식 비교 `{충돌}`: 프록시 엔티티 방식(마켓 맵의 열기구가 쓴 방식)을 권하는 쪽은 ender dragon 방식이 엔드의 실제 드래곤의 겉모습과 동작을 이상하게 만들고 드래곤이 가끔 사라진다고 한다. 반대쪽은 ender dragon 방식이 효과를 더 고르게 퍼뜨리고 수만 블록까지 닿는다고 한다. 결론은 나지 않았다.
 - 멀리 있는 텍스트 엔티티 `{충돌}`: `minecraft:tick_world` radius를 키워도 사라졌다는 보고와 늘 동작했다는 보고가 엇갈린다. 흔한 우회는 실제 엔티티를 플레이어 곁에 두고 모델만 애니메이션(뼈나 루트 오프셋)으로 멀리 옮기는 것이다. 멀리서 보는 납작한 텍스트 면의 z-fighting은 0.01 px가 아니라 0.1 px쯤 띄워 막는다(거리가 멀수록 간격이 더 필요하다).
 - 특정 엔티티 변형에만 인챈트 반짝임처럼 보이는 효과는 렌더 컨트롤러 텍스처 배열로 다시 칠한 텍스처를 바꿔 끼우는 방법이 동작했고 warden 런타임 ID 방법은 동작하지 않았다. 공유된 템플릿은 1인칭 주먹 애니메이션을 없앴다. `{단일 보고}`
 - 디더링(카메라 가까이에서 흐려짐)은 플레이어 접근성 설정 "mob dithering"에서 오며 팩으로 끌 수 없다. 히트박스 0으로 꺼진다는 보고가 있지만 다른 것이 깨질 수 있다.
 - 그림자 크기는 히트박스/scale 컴포넌트를 따른다. 투명화 그림자 제거에는 `minecraft:renders_when_invisible` + 무한 투명 `spell_effects`를 쓴다.
 - 충돌 박스는 width/height만 있고 x/z를 따로 줄 수 없으며 여러 개도 없다. 우회법은 투명 블록이나 블록 안으로 튀어나온 박스다. 피해 히트박스만 바꾸는 `custom_hit_test`가 있지만 고정이고 회전하지 않는다. 27.0.20 프리뷰의 beta `Entity.getHitboxes()`는 `custom_hit_test` 박스를 돌려준다([스크립팅 버전과 beta](../scripting/versions-and-beta.mdx)). 머리 히트박스는 본체에 탄 별도 머리 엔티티가 피해를 전달하게 한다(엔티티 두 개, 성능 비용).
+- Java식 머리 셋 위더는 양옆 머리를 별도 엔티티로 두고 가운데 머리를 주 조준으로 삼아, 스크립트 없이 틱 mcfunction으로 발사를 구동한 사례가 있다. 보스바와 체력은 가운데 머리에서 가져오고 가운데가 죽으면 옆 머리를 제거하라는 제안이 있었다 `{단일 보고}`.
+- 히트박스를 보여 주는 텍스처 팩은 대부분 플레이어만 표시하고 커스텀 엔티티에는 듣지 않는다. 커스텀 엔티티 히트박스는 텍스트 디스플레이로 박스를 그리는 스크립트 애드온이나 Blockbench 확장으로 본다 `{단일 보고}`.
 - collision_box 크기가 0인 엔티티는 스크립트 광선(`getEntitiesFromRay`)에 걸리지 않았다 `{실측}`(2026-12-07 Windows 1.26.65). 근접 공격으로 때릴 수 있다는 보고는 아직 재지 못했다 `{미검증}`.
 - 충돌 박스는 회전하지 않고, `custom_hit_test`는 `is_collidable`과 함께 쓸 수 없다. 아주 크게 스케일한 엔티티의 충돌 때문에 블록 설치가 빨라지는 현상도 있었다.
 - `minecraft:scale`은 히트박스도 키운다. 0.6 x 0.9 엔티티에 scale 2를 주자 발 위 1.4 높이의 광선에도 걸렸다 `{실측}`(2026-12-07 Windows 1.26.65, 스크립트 광선 기준).
