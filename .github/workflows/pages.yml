@@ -11,14 +11,30 @@ permissions:
 
 jobs:
   build:
+    concurrency:
+      group: wiki-build-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - id: runtime
+        run: echo "node=$(node -v)-npm$(npm -v)" >> "$GITHUB_OUTPUT"
+      # Exact matches only. Save before the build so compiler caches stay out.
+      - uses: actions/cache/restore@v4
+        id: modules
+        with:
+          path: node_modules
+          key: modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.node }}-${{ hashFiles('package.json', 'package-lock.json', '.npmrc') }}
+      - run: npm ci --include=dev --prefer-offline --no-audit --no-fund
+        if: steps.modules.outputs.cache-hit != 'true'
+      - uses: actions/cache/save@v4
+        if: steps.modules.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        with:
+          path: node_modules
+          key: ${{ steps.modules.outputs.cache-primary-key }}
       - run: npm test
       - run: npm run check
       - run: npm run build
@@ -26,6 +42,7 @@ jobs:
           # Served at the custom domain root (wiki.mcbe.dev), not under /<repo>/.
           BASE_URL: /
           SITE_URL: https://wiki.mcbe.dev
+      - run: node scripts/check-built-site.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
         with:
