@@ -3,9 +3,9 @@ const rgb=x=>[x,x,x];
 export const profiles={
   neutral:{}, gray:{saturation:rgb(0)}, gain:{gain:[1,1.6,1]}, offset:{offset:[0,.12,0]},
   contrast2:{contrast:rgb(2)}, contrast4:{contrast:rgb(4)},
-  shadow:{shadows:{enabled:true,gain:[.4,.75,1.6]}},
-  highlight:{highlights:{enabled:true,gain:[1.6,.65,.35]}},
-  split:{shadows:{enabled:true,gain:[.4,.75,1.6]},highlights:{enabled:true,gain:[1.6,.65,.35]}},
+  shadow:{shadows:{enabled:true,shadowsMax:.5,gain:[.4,.75,1.6]}},
+  highlight:{highlights:{enabled:true,highlightsMin:2,gain:[1.6,.65,.35]}},
+  split:{shadows:{enabled:true,shadowsMax:.5,gain:[.4,.75,1.6]},highlights:{enabled:true,highlightsMin:2,gain:[1.6,.65,.35]}},
   hable:{operator:'hable'},reinhard:{operator:'reinhard'},aces:{operator:'aces'},
   dark:{gamma:rgb(1.6)},light:{gamma:rgb(2.8)},border:{},hdr:{}
 };

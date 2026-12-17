@@ -88,7 +88,7 @@ function hud(def){
   for(const m of 'AB'){
     const anim={anims:['@rt.clock']};
     const dots=[0,1].map(i=>node('track'+i,panel([node('dot',art(i?red:mint,[9,9],[0,i*15]))],
-      {...(m==='A'?anim:{}),...(i?{bindings:when('('+num+' = 0)')}:{})})));
+      {...(m==='A'?anim:{}),...(i?{bindings:[...fields,view('('+num+' = 0)')]}:{})})));
     add('clock'+m,eq('118'+m),panel(dots,m==='B'?anim:{}));
   }
   for(const m of 'AB')add('digits'+m,eq('119'+m),{...label('#text'),bindings:[view("('N ' + "+num+")",'#text')]});
@@ -122,6 +122,7 @@ function forms(tag,group,put,base){
   if(group==='overlay'){
     if(tag!=='overlay')put('rp/ui/server_form.json',{
       namespace:'server_form',
+      main_screen_content:{size:['100%','100%']},
       long_form:{size:[108,84],anchor_from:'right_middle',anchor_to:'right_middle',offset:[-10,0]},
       third_party_server_screen:{
         is_showing_menu:false,absorbs_input:false,render_game_behind:true,always_accepts_input:true,always_listen_to_input:true
@@ -131,7 +132,7 @@ function forms(tag,group,put,base){
   if(group!=='list'&&!tag.startsWith('axes-'))return;
   const v=base('virtual-list','rp/ui/vlist.json');
   if(tag==='list-click'){
-    v['row_toggle@common.toggle'].button_mappings=[mapTo('button.menu_select'),mapTo('button.submit_custom_form')];
+    v['row_toggle@common.toggle'].button_mappings=[mapTo('button.submit_custom_form')];
   }
   if(tag==='axes-cross'){
     const bar=v.slider_bar.controls[0]['position@common.slider'];
