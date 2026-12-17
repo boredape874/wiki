@@ -1,16 +1,16 @@
 # R161–R190 · Vibrant Visuals 화면 필터 연구
 
-**기획 단계 · 게임 미실측 · 신규 네이티브 분석 미수행.** [R101–R160](../r101-160/START.md)과 같은 연구 브랜치에서 관리한다. 기존 실행기의 명령 번호나 배포용 팩에는 추가하지 않았다.
+**[실측 준비 안내](START.md) · 게임 미실측 · 신규 네이티브 분석 미수행.** [R101–R160](../r101-160/START.md)과 같은 연구 브랜치에서 관리한다. 기존 실행기의 명령 번호나 배포용 팩에는 추가하지 않았다.
 
 ## 다음 작업자가 먼저 확인할 것
 
 목표는 움직이는 월드에 색 보정, 배경 블러, 다각형 결정화를 적용하면서 글자와 버튼은 선명하게 유지할 수 있는지 확인하는 것이다. 특히 결정화는 각 다각형 안이 장면에서 뽑은 대표색으로 채워지고, 배경이 움직일 때 그 색도 바뀌어야 한다.
 
 1. [VV 설정](../../docs/rendering/vv-settings.mdx), [머티리얼과 셰이더](../../docs/rendering/materials-and-shaders.mdx), [JSON UI 한계](../../docs/json-ui/checklist.mdx), [커뮤니티 조사](../../docs/json-ui/community-reports-hud-and-expressions.mdx)를 읽는다. 공개 설정과 커뮤니티 제보를 분리한다.
-2. [공식 색 보정 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/colorgradingtonemappingcustomization?view=minecraft-bedrock-stable)와 [클라이언트 바이옴 구성](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/clientbiomesreference/examples/components/client_biome_components?view=minecraft-bedrock-stable)을 대상 빌드의 바닐라 샘플과 대조한다. 필드 철자와 허용 범위는 해당 버전에 맞춘다.
-3. 첫 제작물은 중립·흑백 대조팩과 독립적인 HUD 색상표다. R161 → R185 → R186 순서로 월드와 UI의 영향 범위를 정한다. R167 성공 후 R168로 넘어간다.
+2. [공식 색 보정 문서](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/colorgradingtonemappingcustomization?view=minecraft-bedrock-stable)와 [클라이언트 바이옴 구성](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/clientbiomesreference/examples/components/client_biome_components?view=minecraft-bedrock-stable)을 대상 빌드의 [바닐라 샘플](https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/resource_pack/color_grading/color_grading.json)과 대조한다. 필드 철자와 허용 범위는 해당 버전에 맞춘다.
+3. 첫 비교 대상은 중립·흑백 대조팩과 독립적인 HUD 색상표다. R161 → R185 → R186 순서로 월드와 UI의 영향 범위를 정한다. R167 성공 후 R168로 넘어간다.
 4. 동시에 R181과 R177에서 접근 경로를 조사한다. VV 색 보정만으로 인접 픽셀을 읽는 기능은 확인되지 않았다. 화면을 읽을 경로가 없으면 R184의 실시간 구현은 보류하고 고정 무늬 대조만 남긴다. R188·189도 런타임 전환 입력이 확인돼야 서버 제어 실험을 진행한다.
-5. 기록은 [runs.csv](runs.csv)를 복사해 작성한다. 기기·회차·변형별로 행을 추가하고 원본 영상과 로그를 보존한다. 검증된 결과만 한영 본문에 반영한다. 기존 R101–R160용 report.mjs는 이 양식을 읽지 않는다.
+5. 빌드 결과의 field.csv를 복사해 기록한다. runs.csv는 초기 A/B 양식으로만 보존한다. 기기·회차·변형별로 행을 추가하고 원본 영상과 로그를 보존한다. 검증된 결과만 한영 본문에 반영한다. 기존 R101–R160용 report.mjs는 이 양식을 읽지 않는다.
 
 ## 동일 장면에서 비교하는 법
 
@@ -55,7 +55,7 @@
 | R169 | 블룸 | 같은 발광체를 두고 기기에서 노출되는 블룸 설정만 변경 | 광원 가장자리 바깥의 명도 곡선 | 밝은 쪽만 퍼지면 빛 번짐으로 분류 |
 | R170 | HDR 발광 | 같은 모양의 일반 텍스처와 지원 형식의 HDR 텍스처를 블룸 유무와 교차 | 광원 중심 밝기와 주변 반경 | 블룸이 켜진 조건에서만 번지면 일반 블러와 분리 |
 | R171 | 전면 모델 | 모델 없음과 카메라 앞 균일 반투명 판을 비교하고 FOV 변경 | 화면 피복률·모서리 누락·경계 폭 | 감광만 발생할 수 있음. 시점에 따라 잘리면 실용성 낮음 |
-| R172 | 노멀 맵 | R171의 같은 재질에서 평탄 노멀과 경사 노멀 비교, 뒤쪽 체크무늬 이동 | 배경 교차점의 변위와 반사광 위치 | 광택만 움직이면 굴절 근거 없음 |
+| R172 | 노멀 맵 | R171의 같은 재질에서 평탄 노멀과 경사 노멀 비교, 뒤쪽 체크무늬와 이동 띠 관찰 | 배경 교차점의 변위와 반사광 위치 | 광택만 움직이면 굴절 근거 없음 |
 | R173 | 거칠기 | 투명도와 노멀을 고정한 뒤 거칠기만 최소·중간·최대로 변경 | 반사상과 투과 배경 각각의 경계 폭 | 반사만 퍼지면 배경 블러 실패 |
 | R174 | 거리 안개 | 근·중·원거리 동일 패턴에서 안개 기본값과 짧은 거리 비교 | 거리별 대비와 정규화 경계 폭 | 대비 감소만 확인되면 유사 심도 효과 |
 | R175 | 젖빛 유리 | 동일 평균 투과율로 단일 판과 2·4겹 판을 비교 | 경계 폭·색 혼합·프레임 시간 | 어두워지는 현상과 공간 혼합 분리 |
