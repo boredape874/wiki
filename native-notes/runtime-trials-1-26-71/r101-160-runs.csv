@@ -1,0 +1,418 @@
+id,kit,command,rep,build,device,input,gui,players,condition,status,metric,value,unit,evidence,notes
+R101,hud,/scriptevent rt:go 101 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R101,hud,/scriptevent rt:go 101 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R101,hud,/scriptevent rt:go 101 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R101,hud,/scriptevent rt:go 101 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R101,hud,/scriptevent rt:go 101 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R101,hud,/scriptevent rt:go 101 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R101,hud,/scriptevent rt:go 101 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R101,hud,/scriptevent rt:go 101 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R101,hud,/scriptevent rt:go 101 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·문자수·표시 오차,see results.md R101,,,
+R102,hud,/scriptevent rt:go 102 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R102,hud,/scriptevent rt:go 102 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R102,hud,/scriptevent rt:go 102 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R102,hud,/scriptevent rt:go 102 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R102,hud,/scriptevent rt:go 102 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R102,hud,/scriptevent rt:go 102 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R102,hud,/scriptevent rt:go 102 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R102,hud,/scriptevent rt:go 102 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R102,hud,/scriptevent rt:go 102 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역주행·종점 오차·중간 프레임 수,see results.md R102,,,
+R103,list,/scriptevent rt:go 103 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R103,list,/scriptevent rt:go 103 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R103,list,/scriptevent rt:go 103 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R103,list,/scriptevent rt:go 103 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R103,list,/scriptevent rt:go 103 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R103,list,/scriptevent rt:go 103 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R103,list,/scriptevent rt:go 103 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R103,list,/scriptevent rt:go 103 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R103,list,/scriptevent rt:go 103 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오선택·소요시간·송신량,see results.md R103,,,
+R104,list,/scriptevent rt:go 104 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R104,list,/scriptevent rt:go 104 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R104,list,/scriptevent rt:go 104 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R104,list-click,/scriptevent rt:go 104 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R104,list-click,/scriptevent rt:go 104 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R104,list-click,/scriptevent rt:go 104 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R104,list,/scriptevent rt:go 104 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R104,list,/scriptevent rt:go 104 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R104,list,/scriptevent rt:go 104 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,응답 횟수·반환 ID·폼 종료,see results.md R104,,,
+R105,map,/scriptevent rt:go 105 A,1,,,,,,,hold,첫 정상 프레임·유지율·재전송,,,,needs map item IDs from a filled map
+R105,map,/scriptevent rt:go 105 A,2,,,,,,,hold,첫 정상 프레임·유지율·재전송,,,,needs map item IDs from a filled map
+R105,map,/scriptevent rt:go 105 A,3,,,,,,,hold,첫 정상 프레임·유지율·재전송,,,,needs map item IDs from a filled map
+R105,map,/scriptevent rt:go 105 B,1,,,,,,,hold,첫 정상 프레임·유지율·재전송,,,,needs map item IDs from a filled map
+R105,map,/scriptevent rt:go 105 B,2,,,,,,,hold,첫 정상 프레임·유지율·재전송,,,,needs map item IDs from a filled map
+R105,map,/scriptevent rt:go 105 B,3,,,,,,,hold,첫 정상 프레임·유지율·재전송,,,,needs map item IDs from a filled map
+R106,map,/scriptevent rt:go 106 A,1,,,,,,,hold,변경 픽셀·프레임 지연·전송 바이트,,,,private server measurement postponed by the user
+R106,map,/scriptevent rt:go 106 A,2,,,,,,,hold,변경 픽셀·프레임 지연·전송 바이트,,,,private server measurement postponed by the user
+R106,map,/scriptevent rt:go 106 A,3,,,,,,,hold,변경 픽셀·프레임 지연·전송 바이트,,,,private server measurement postponed by the user
+R106,map,/scriptevent rt:go 106 B,1,,,,,,,hold,변경 픽셀·프레임 지연·전송 바이트,,,,private server measurement postponed by the user
+R106,map,/scriptevent rt:go 106 B,2,,,,,,,hold,변경 픽셀·프레임 지연·전송 바이트,,,,private server measurement postponed by the user
+R106,map,/scriptevent rt:go 106 B,3,,,,,,,hold,변경 픽셀·프레임 지연·전송 바이트,,,,private server measurement postponed by the user
+R107,hud,/scriptevent rt:go 107 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R107,hud,/scriptevent rt:go 107 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R107,hud,/scriptevent rt:go 107 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R107,hud,/scriptevent rt:go 107 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R107,hud,/scriptevent rt:go 107 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R107,hud,/scriptevent rt:go 107 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R107,hud,/scriptevent rt:go 107 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R107,hud,/scriptevent rt:go 107 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R107,hud,/scriptevent rt:go 107 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,역행·복구 틱,see results.md R107,,,
+R108,live,/scriptevent rt:go 108 A,1,,,,,,,hold,표시 지연·셀 ID·유효 콜백,,,,needs two players
+R108,live,/scriptevent rt:go 108 A,2,,,,,,,hold,표시 지연·셀 ID·유효 콜백,,,,needs two players
+R108,live,/scriptevent rt:go 108 A,3,,,,,,,hold,표시 지연·셀 ID·유효 콜백,,,,needs two players
+R108,live,/scriptevent rt:go 108 B,1,,,,,,,hold,표시 지연·셀 ID·유효 콜백,,,,needs two players
+R108,live,/scriptevent rt:go 108 B,2,,,,,,,hold,표시 지연·셀 ID·유효 콜백,,,,needs two players
+R108,live,/scriptevent rt:go 108 B,3,,,,,,,hold,표시 지연·셀 ID·유효 콜백,,,,needs two players
+R109,live,/scriptevent rt:go 109 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·응답수·왕복,see results.md R109,,,
+R109,live,/scriptevent rt:go 109 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·응답수·왕복,see results.md R109,,,
+R109,live,/scriptevent rt:go 109 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·응답수·왕복,see results.md R109,,,
+R109,live,/scriptevent rt:go 109 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·응답수·왕복,see results.md R109,,,
+R109,live,/scriptevent rt:go 109 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·응답수·왕복,see results.md R109,,,
+R109,live,/scriptevent rt:go 109 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·응답수·왕복,see results.md R109,,,
+R110,hud,/scriptevent rt:go 110 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R110,hud,/scriptevent rt:go 110 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R110,hud,/scriptevent rt:go 110 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R110,hud,/scriptevent rt:go 110 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R110,hud,/scriptevent rt:go 110 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R110,hud,/scriptevent rt:go 110 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R110,hud,/scriptevent rt:go 110 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R110,hud,/scriptevent rt:go 110 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R110,hud,/scriptevent rt:go 110 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,색 오류·번짐·프레임 시간,see results.md R110,,,
+R111,cost-111A-100,/scriptevent rt:go 111 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111A-100,/scriptevent rt:go 111 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111A-100,/scriptevent rt:go 111 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111B-100,/scriptevent rt:go 111 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111B-100,/scriptevent rt:go 111 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111B-100,/scriptevent rt:go 111 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111C-100,/scriptevent rt:go 111 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111C-100,/scriptevent rt:go 111 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111C-100,/scriptevent rt:go 111 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111D-100,/scriptevent rt:go 111 D,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111D-100,/scriptevent rt:go 111 D,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111D-100,/scriptevent rt:go 111 D,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111E-100,/scriptevent rt:go 111 E,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111E-100,/scriptevent rt:go 111 E,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R111,cost-111E-100,/scriptevent rt:go 111 E,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·메모리·트리 수,see results.md R111,,,
+R112,cost-112A-100,/scriptevent rt:go 112 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·누락·오표시,see results.md R112,,,
+R112,cost-112A-100,/scriptevent rt:go 112 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·누락·오표시,see results.md R112,,,
+R112,cost-112A-100,/scriptevent rt:go 112 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·누락·오표시,see results.md R112,,,
+R112,cost-112B-100,/scriptevent rt:go 112 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·누락·오표시,see results.md R112,,,
+R112,cost-112B-100,/scriptevent rt:go 112 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·누락·오표시,see results.md R112,,,
+R112,cost-112B-100,/scriptevent rt:go 112 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,p95 ms·누락·오표시,see results.md R112,,,
+R113,cost-113A-100,/scriptevent rt:go 113 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,틀린 ID·p95 ms,see results.md R113,,,
+R113,cost-113A-100,/scriptevent rt:go 113 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,틀린 ID·p95 ms,see results.md R113,,,
+R113,cost-113A-100,/scriptevent rt:go 113 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,틀린 ID·p95 ms,see results.md R113,,,
+R113,cost-113B-100,/scriptevent rt:go 113 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,틀린 ID·p95 ms,see results.md R113,,,
+R113,cost-113B-100,/scriptevent rt:go 113 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,틀린 ID·p95 ms,see results.md R113,,,
+R113,cost-113B-100,/scriptevent rt:go 113 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,틀린 ID·p95 ms,see results.md R113,,,
+R114,hud,/scriptevent rt:go 114 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R114,hud,/scriptevent rt:go 114 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R114,hud,/scriptevent rt:go 114 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R114,hud,/scriptevent rt:go 114 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R114,hud,/scriptevent rt:go 114 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R114,hud,/scriptevent rt:go 114 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R114,hud,/scriptevent rt:go 114 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R114,hud,/scriptevent rt:go 114 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R114,hud,/scriptevent rt:go 114 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,문자수·해석 오류,see results.md R114,,,
+R115,cost-115A-100,/scriptevent rt:go 115 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,잘린 행·판독 가능 열·p95 ms,see results.md R115,,,
+R115,cost-115A-100,/scriptevent rt:go 115 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,잘린 행·판독 가능 열·p95 ms,see results.md R115,,,
+R115,cost-115A-100,/scriptevent rt:go 115 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,잘린 행·판독 가능 열·p95 ms,see results.md R115,,,
+R115,cost-115B-100,/scriptevent rt:go 115 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,잘린 행·판독 가능 열·p95 ms,see results.md R115,,,
+R115,cost-115B-100,/scriptevent rt:go 115 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,잘린 행·판독 가능 열·p95 ms,see results.md R115,,,
+R115,cost-115B-100,/scriptevent rt:go 115 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,잘린 행·판독 가능 열·p95 ms,see results.md R115,,,
+R116,hud,/scriptevent rt:go 116 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,점프 px·잔류 시간,see results.md R116,,,
+R116,hud,/scriptevent rt:go 116 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,점프 px·잔류 시간,see results.md R116,,,
+R116,hud,/scriptevent rt:go 116 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,점프 px·잔류 시간,see results.md R116,,,
+R116,hud,/scriptevent rt:go 116 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,점프 px·잔류 시간,see results.md R116,,,
+R116,hud,/scriptevent rt:go 116 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,점프 px·잔류 시간,see results.md R116,,,
+R116,hud,/scriptevent rt:go 116 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,점프 px·잔류 시간,see results.md R116,,,
+R117,list,/scriptevent rt:go 117 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,ID 일치·복원 소요,see results.md R117,,,
+R117,list,/scriptevent rt:go 117 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,ID 일치·복원 소요,see results.md R117,,,
+R117,list,/scriptevent rt:go 117 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,ID 일치·복원 소요,see results.md R117,,,
+R117,list,/scriptevent rt:go 117 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,ID 일치·복원 소요,see results.md R117,,,
+R117,list,/scriptevent rt:go 117 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,ID 일치·복원 소요,see results.md R117,,,
+R117,list,/scriptevent rt:go 117 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,ID 일치·복원 소요,see results.md R117,,,
+R118,hud,/scriptevent rt:go 118 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,상대 오차 px·누적 드리프트,see results.md R118,,,
+R118,hud,/scriptevent rt:go 118 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,상대 오차 px·누적 드리프트,see results.md R118,,,
+R118,hud,/scriptevent rt:go 118 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,상대 오차 px·누적 드리프트,see results.md R118,,,
+R118,hud,/scriptevent rt:go 118 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,상대 오차 px·누적 드리프트,see results.md R118,,,
+R118,hud,/scriptevent rt:go 118 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,상대 오차 px·누적 드리프트,see results.md R118,,,
+R118,hud,/scriptevent rt:go 118 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,상대 오차 px·누적 드리프트,see results.md R118,,,
+R119,hud,/scriptevent rt:go 119 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R119,hud,/scriptevent rt:go 119 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R119,hud,/scriptevent rt:go 119 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R119,hud,/scriptevent rt:go 119 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R119,hud,/scriptevent rt:go 119 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R119,hud,/scriptevent rt:go 119 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R119,hud,/scriptevent rt:go 119 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R119,hud,/scriptevent rt:go 119 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R119,hud,/scriptevent rt:go 119 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 자리·종점 지연·호출수,see results.md R119,,,
+R120,hud,/scriptevent rt:go 120 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,불일치 프레임·경로 수,see results.md R120,,,
+R120,hud,/scriptevent rt:go 120 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,불일치 프레임·경로 수,see results.md R120,,,
+R120,hud,/scriptevent rt:go 120 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,불일치 프레임·경로 수,see results.md R120,,,
+R120,hud,/scriptevent rt:go 120 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,불일치 프레임·경로 수,see results.md R120,,,
+R120,hud,/scriptevent rt:go 120 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,불일치 프레임·경로 수,see results.md R120,,,
+R120,hud,/scriptevent rt:go 120 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,불일치 프레임·경로 수,see results.md R120,,,
+R121,hud,/scriptevent rt:go 121 A,1,,,,,,,hold,상대 표식 노출·영향 횟수,,,,needs two clients (Android emulator pending)
+R121,hud,/scriptevent rt:go 121 A,2,,,,,,,hold,상대 표식 노출·영향 횟수,,,,needs two clients (Android emulator pending)
+R121,hud,/scriptevent rt:go 121 A,3,,,,,,,hold,상대 표식 노출·영향 횟수,,,,needs two clients (Android emulator pending)
+R121,hud,/scriptevent rt:go 121 B,1,,,,,,,hold,상대 표식 노출·영향 횟수,,,,needs two clients (Android emulator pending)
+R121,hud,/scriptevent rt:go 121 B,2,,,,,,,hold,상대 표식 노출·영향 횟수,,,,needs two clients (Android emulator pending)
+R121,hud,/scriptevent rt:go 121 B,3,,,,,,,hold,상대 표식 노출·영향 횟수,,,,needs two clients (Android emulator pending)
+R122,live,/scriptevent rt:go 122 A,1,,,,,,,hold,성공·거부·최종값,,,,needs two clients (Android emulator pending)
+R122,live,/scriptevent rt:go 122 A,2,,,,,,,hold,성공·거부·최종값,,,,needs two clients (Android emulator pending)
+R122,live,/scriptevent rt:go 122 A,3,,,,,,,hold,성공·거부·최종값,,,,needs two clients (Android emulator pending)
+R122,live,/scriptevent rt:go 122 B,1,,,,,,,hold,성공·거부·최종값,,,,needs two clients (Android emulator pending)
+R122,live,/scriptevent rt:go 122 B,2,,,,,,,hold,성공·거부·최종값,,,,needs two clients (Android emulator pending)
+R122,live,/scriptevent rt:go 122 B,3,,,,,,,hold,성공·거부·최종값,,,,needs two clients (Android emulator pending)
+R123,map,/scriptevent rt:go 123 A,1,,,,,,,hold,조회·적중·오염,,,,needs two clients (Android emulator pending)
+R123,map,/scriptevent rt:go 123 A,2,,,,,,,hold,조회·적중·오염,,,,needs two clients (Android emulator pending)
+R123,map,/scriptevent rt:go 123 A,3,,,,,,,hold,조회·적중·오염,,,,needs two clients (Android emulator pending)
+R123,map,/scriptevent rt:go 123 B,1,,,,,,,hold,조회·적중·오염,,,,needs two clients (Android emulator pending)
+R123,map,/scriptevent rt:go 123 B,2,,,,,,,hold,조회·적중·오염,,,,needs two clients (Android emulator pending)
+R123,map,/scriptevent rt:go 123 B,3,,,,,,,hold,조회·적중·오염,,,,needs two clients (Android emulator pending)
+R124,map,/scriptevent rt:go 124 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오래된 틱·예외·최종 블록,see results.md R124,,,
+R124,map,/scriptevent rt:go 124 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오래된 틱·예외·최종 블록,see results.md R124,,,
+R124,map,/scriptevent rt:go 124 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오래된 틱·예외·최종 블록,see results.md R124,,,
+R124,map,/scriptevent rt:go 124 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오래된 틱·예외·최종 블록,see results.md R124,,,
+R124,map,/scriptevent rt:go 124 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오래된 틱·예외·최종 블록,see results.md R124,,,
+R124,map,/scriptevent rt:go 124 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,오래된 틱·예외·최종 블록,see results.md R124,,,
+R125,hud,/scriptevent rt:go 125 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,마지막 정상 표식·복구 틱,see results.md R125,,,
+R125,hud,/scriptevent rt:go 125 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,마지막 정상 표식·복구 틱,see results.md R125,,,
+R125,hud,/scriptevent rt:go 125 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,마지막 정상 표식·복구 틱,see results.md R125,,,
+R125,hud,/scriptevent rt:go 125 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,마지막 정상 표식·복구 틱,see results.md R125,,,
+R125,hud,/scriptevent rt:go 125 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,마지막 정상 표식·복구 틱,see results.md R125,,,
+R125,hud,/scriptevent rt:go 125 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,마지막 정상 표식·복구 틱,see results.md R125,,,
+R126,render,/scriptevent rt:go 126 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R126,render,/scriptevent rt:go 126 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R126,render,/scriptevent rt:go 126 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R126,render,/scriptevent rt:go 126 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R126,render,/scriptevent rt:go 126 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R126,render,/scriptevent rt:go 126 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R126,render,/scriptevent rt:go 126 C,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R126,render,/scriptevent rt:go 126 C,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R126,render,/scriptevent rt:go 126 C,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,객체 수·누락·p95 ms,see results.md R126,,,
+R127,render,/scriptevent rt:go 127 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,깜빡임·p95 ms·표시 거리,see results.md R127,,,
+R127,render,/scriptevent rt:go 127 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,깜빡임·p95 ms·표시 거리,see results.md R127,,,
+R127,render,/scriptevent rt:go 127 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,깜빡임·p95 ms·표시 거리,see results.md R127,,,
+R127,render,/scriptevent rt:go 127 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,깜빡임·p95 ms·표시 거리,see results.md R127,,,
+R127,render,/scriptevent rt:go 127 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,깜빡임·p95 ms·표시 거리,see results.md R127,,,
+R127,render,/scriptevent rt:go 127 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,깜빡임·p95 ms·표시 거리,see results.md R127,,,
+R128,render,/scriptevent rt:go 128 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,개수·잘림·p95 ms,see results.md R128,,,
+R128,render,/scriptevent rt:go 128 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,개수·잘림·p95 ms,see results.md R128,,,
+R128,render,/scriptevent rt:go 128 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,개수·잘림·p95 ms,see results.md R128,,,
+R128,render,/scriptevent rt:go 128 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,개수·잘림·p95 ms,see results.md R128,,,
+R128,render,/scriptevent rt:go 128 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,개수·잘림·p95 ms,see results.md R128,,,
+R128,render,/scriptevent rt:go 128 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,개수·잘림·p95 ms,see results.md R128,,,
+R129,render,/scriptevent rt:go 129 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,디코드 오류·패킷량·p95 ms,see results.md R129,,,
+R129,render,/scriptevent rt:go 129 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,디코드 오류·패킷량·p95 ms,see results.md R129,,,
+R129,render,/scriptevent rt:go 129 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,디코드 오류·패킷량·p95 ms,see results.md R129,,,
+R129,render,/scriptevent rt:go 129 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,디코드 오류·패킷량·p95 ms,see results.md R129,,,
+R129,render,/scriptevent rt:go 129 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,디코드 오류·패킷량·p95 ms,see results.md R129,,,
+R129,render,/scriptevent rt:go 129 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,디코드 오류·패킷량·p95 ms,see results.md R129,,,
+R130,render,/scriptevent rt:go 130 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·실제 전송·누락,see results.md R130,,,
+R130,render,/scriptevent rt:go 130 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·실제 전송·누락,see results.md R130,,,
+R130,render,/scriptevent rt:go 130 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·실제 전송·누락,see results.md R130,,,
+R130,render,/scriptevent rt:go 130 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·실제 전송·누락,see results.md R130,,,
+R130,render,/scriptevent rt:go 130 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·실제 전송·누락,see results.md R130,,,
+R130,render,/scriptevent rt:go 130 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,호출수·실제 전송·누락,see results.md R130,,,
+R131,pad,/scriptevent rt:go 131 A,1,,,,,,,hold,눌림색·게임 반응,,,,needs touch HUD buttons (mobile run)
+R131,pad,/scriptevent rt:go 131 A,2,,,,,,,hold,눌림색·게임 반응,,,,needs touch HUD buttons (mobile run)
+R131,pad,/scriptevent rt:go 131 A,3,,,,,,,hold,눌림색·게임 반응,,,,needs touch HUD buttons (mobile run)
+R131,pad,/scriptevent rt:go 131 B,1,,,,,,,hold,눌림색·게임 반응,,,,needs touch HUD buttons (mobile run)
+R131,pad,/scriptevent rt:go 131 B,2,,,,,,,hold,눌림색·게임 반응,,,,needs touch HUD buttons (mobile run)
+R131,pad,/scriptevent rt:go 131 B,3,,,,,,,hold,눌림색·게임 반응,,,,needs touch HUD buttons (mobile run)
+R132,pad,/scriptevent rt:go 132 A,1,,,,,,,hold,회전각·공격·눌림,,,,needs touch HUD buttons (mobile run)
+R132,pad,/scriptevent rt:go 132 A,2,,,,,,,hold,회전각·공격·눌림,,,,needs touch HUD buttons (mobile run)
+R132,pad,/scriptevent rt:go 132 A,3,,,,,,,hold,회전각·공격·눌림,,,,needs touch HUD buttons (mobile run)
+R132,pad,/scriptevent rt:go 132 B,1,,,,,,,hold,회전각·공격·눌림,,,,needs touch HUD buttons (mobile run)
+R132,pad,/scriptevent rt:go 132 B,2,,,,,,,hold,회전각·공격·눌림,,,,needs touch HUD buttons (mobile run)
+R132,pad,/scriptevent rt:go 132 B,3,,,,,,,hold,회전각·공격·눌림,,,,needs touch HUD buttons (mobile run)
+R133,pad,/scriptevent rt:go 133 A,1,,,,,,,hold,뒤쪽 활성·상단 입력,,,,needs touch HUD buttons (mobile run)
+R133,pad,/scriptevent rt:go 133 A,2,,,,,,,hold,뒤쪽 활성·상단 입력,,,,needs touch HUD buttons (mobile run)
+R133,pad,/scriptevent rt:go 133 A,3,,,,,,,hold,뒤쪽 활성·상단 입력,,,,needs touch HUD buttons (mobile run)
+R133,pad-stack,/scriptevent rt:go 133 B,1,,,,,,,hold,뒤쪽 활성·상단 입력,,,,needs touch HUD buttons (mobile run)
+R133,pad-stack,/scriptevent rt:go 133 B,2,,,,,,,hold,뒤쪽 활성·상단 입력,,,,needs touch HUD buttons (mobile run)
+R133,pad-stack,/scriptevent rt:go 133 B,3,,,,,,,hold,뒤쪽 활성·상단 입력,,,,needs touch HUD buttons (mobile run)
+R134,pad,/scriptevent rt:go 134 A,1,,,,,,,hold,체크 상태·초기화,,,,needs touch HUD buttons (mobile run)
+R134,pad,/scriptevent rt:go 134 A,2,,,,,,,hold,체크 상태·초기화,,,,needs touch HUD buttons (mobile run)
+R134,pad,/scriptevent rt:go 134 A,3,,,,,,,hold,체크 상태·초기화,,,,needs touch HUD buttons (mobile run)
+R134,pad,/scriptevent rt:go 134 B,1,,,,,,,hold,체크 상태·초기화,,,,needs touch HUD buttons (mobile run)
+R134,pad,/scriptevent rt:go 134 B,2,,,,,,,hold,체크 상태·초기화,,,,needs touch HUD buttons (mobile run)
+R134,pad,/scriptevent rt:go 134 B,3,,,,,,,hold,체크 상태·초기화,,,,needs touch HUD buttons (mobile run)
+R135,pad,/scriptevent rt:go 135 A,1,,,,,,,hold,벡터 끊김·동시 색,,,,needs touch HUD buttons (mobile run)
+R135,pad,/scriptevent rt:go 135 A,2,,,,,,,hold,벡터 끊김·동시 색,,,,needs touch HUD buttons (mobile run)
+R135,pad,/scriptevent rt:go 135 A,3,,,,,,,hold,벡터 끊김·동시 색,,,,needs touch HUD buttons (mobile run)
+R135,pad,/scriptevent rt:go 135 B,1,,,,,,,hold,벡터 끊김·동시 색,,,,needs touch HUD buttons (mobile run)
+R135,pad,/scriptevent rt:go 135 B,2,,,,,,,hold,벡터 끊김·동시 색,,,,needs touch HUD buttons (mobile run)
+R135,pad,/scriptevent rt:go 135 B,3,,,,,,,hold,벡터 끊김·동시 색,,,,needs touch HUD buttons (mobile run)
+R136,pad,/scriptevent rt:go 136 A,1,,,,,,,hold,첫 변화·반복수·잔류,,,,needs touch HUD buttons (mobile run)
+R136,pad,/scriptevent rt:go 136 A,2,,,,,,,hold,첫 변화·반복수·잔류,,,,needs touch HUD buttons (mobile run)
+R136,pad,/scriptevent rt:go 136 A,3,,,,,,,hold,첫 변화·반복수·잔류,,,,needs touch HUD buttons (mobile run)
+R136,pad,/scriptevent rt:go 136 B,1,,,,,,,hold,첫 변화·반복수·잔류,,,,needs touch HUD buttons (mobile run)
+R136,pad,/scriptevent rt:go 136 B,2,,,,,,,hold,첫 변화·반복수·잔류,,,,needs touch HUD buttons (mobile run)
+R136,pad,/scriptevent rt:go 136 B,3,,,,,,,hold,첫 변화·반복수·잔류,,,,needs touch HUD buttons (mobile run)
+R137,pad,/scriptevent rt:go 137 A,1,,,,,,,hold,진입·해제·고착,,,,needs touch HUD buttons (mobile run)
+R137,pad,/scriptevent rt:go 137 A,2,,,,,,,hold,진입·해제·고착,,,,needs touch HUD buttons (mobile run)
+R137,pad,/scriptevent rt:go 137 A,3,,,,,,,hold,진입·해제·고착,,,,needs touch HUD buttons (mobile run)
+R137,pad,/scriptevent rt:go 137 B,1,,,,,,,hold,진입·해제·고착,,,,needs touch HUD buttons (mobile run)
+R137,pad,/scriptevent rt:go 137 B,2,,,,,,,hold,진입·해제·고착,,,,needs touch HUD buttons (mobile run)
+R137,pad,/scriptevent rt:go 137 B,3,,,,,,,hold,진입·해제·고착,,,,needs touch HUD buttons (mobile run)
+R138,pad,/scriptevent rt:go 138 A,1,,,,,,,hold,실제 경계·오작동,,,,needs touch HUD buttons (mobile run)
+R138,pad,/scriptevent rt:go 138 A,2,,,,,,,hold,실제 경계·오작동,,,,needs touch HUD buttons (mobile run)
+R138,pad,/scriptevent rt:go 138 A,3,,,,,,,hold,실제 경계·오작동,,,,needs touch HUD buttons (mobile run)
+R138,pad,/scriptevent rt:go 138 B,1,,,,,,,hold,실제 경계·오작동,,,,needs touch HUD buttons (mobile run)
+R138,pad,/scriptevent rt:go 138 B,2,,,,,,,hold,실제 경계·오작동,,,,needs touch HUD buttons (mobile run)
+R138,pad,/scriptevent rt:go 138 B,3,,,,,,,hold,실제 경계·오작동,,,,needs touch HUD buttons (mobile run)
+R139,pad,/scriptevent rt:go 139 A,1,,,,,,,hold,창 열림·중복,,,,needs touch HUD buttons (mobile run)
+R139,pad,/scriptevent rt:go 139 A,2,,,,,,,hold,창 열림·중복,,,,needs touch HUD buttons (mobile run)
+R139,pad,/scriptevent rt:go 139 A,3,,,,,,,hold,창 열림·중복,,,,needs touch HUD buttons (mobile run)
+R139,pad,/scriptevent rt:go 139 B,1,,,,,,,hold,창 열림·중복,,,,needs touch HUD buttons (mobile run)
+R139,pad,/scriptevent rt:go 139 B,2,,,,,,,hold,창 열림·중복,,,,needs touch HUD buttons (mobile run)
+R139,pad,/scriptevent rt:go 139 B,3,,,,,,,hold,창 열림·중복,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 A,1,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 A,2,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 A,3,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 B,1,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 B,2,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 B,3,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 C,1,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 C,2,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 C,3,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 D,1,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 D,2,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 D,3,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 E,1,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 E,2,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R140,pad,/scriptevent rt:go 140 E,3,,,,,,,hold,선택·복원·원본 차이,,,,needs touch HUD buttons (mobile run)
+R141,pad,/scriptevent rt:go 141 A,1,,,,,,,hold,Jump 이벤트·높이,,,,needs touch HUD buttons (mobile run)
+R141,pad,/scriptevent rt:go 141 A,2,,,,,,,hold,Jump 이벤트·높이,,,,needs touch HUD buttons (mobile run)
+R141,pad,/scriptevent rt:go 141 A,3,,,,,,,hold,Jump 이벤트·높이,,,,needs touch HUD buttons (mobile run)
+R141,pad,/scriptevent rt:go 141 B,1,,,,,,,hold,Jump 이벤트·높이,,,,needs touch HUD buttons (mobile run)
+R141,pad,/scriptevent rt:go 141 B,2,,,,,,,hold,Jump 이벤트·높이,,,,needs touch HUD buttons (mobile run)
+R141,pad,/scriptevent rt:go 141 B,3,,,,,,,hold,Jump 이벤트·높이,,,,needs touch HUD buttons (mobile run)
+R142,pad,/scriptevent rt:go 142 A,1,,,,,,,hold,입력 틱·실제 자세,,,,needs touch HUD buttons (mobile run)
+R142,pad,/scriptevent rt:go 142 A,2,,,,,,,hold,입력 틱·실제 자세,,,,needs touch HUD buttons (mobile run)
+R142,pad,/scriptevent rt:go 142 A,3,,,,,,,hold,입력 틱·실제 자세,,,,needs touch HUD buttons (mobile run)
+R142,pad,/scriptevent rt:go 142 B,1,,,,,,,hold,입력 틱·실제 자세,,,,needs touch HUD buttons (mobile run)
+R142,pad,/scriptevent rt:go 142 B,2,,,,,,,hold,입력 틱·실제 자세,,,,needs touch HUD buttons (mobile run)
+R142,pad,/scriptevent rt:go 142 B,3,,,,,,,hold,입력 틱·실제 자세,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 A,1,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 A,2,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 A,3,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 B,1,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 B,2,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 B,3,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 C,1,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 C,2,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R143,pad,/scriptevent rt:go 143 C,3,,,,,,,hold,벡터·변위·잔류,,,,needs touch HUD buttons (mobile run)
+R144,pad,/scriptevent rt:go 144 A,1,,,,,,,hold,사용 시작·종료·화면 확대,,,,needs touch HUD buttons (mobile run)
+R144,pad,/scriptevent rt:go 144 A,2,,,,,,,hold,사용 시작·종료·화면 확대,,,,needs touch HUD buttons (mobile run)
+R144,pad,/scriptevent rt:go 144 A,3,,,,,,,hold,사용 시작·종료·화면 확대,,,,needs touch HUD buttons (mobile run)
+R144,pad,/scriptevent rt:go 144 B,1,,,,,,,hold,사용 시작·종료·화면 확대,,,,needs touch HUD buttons (mobile run)
+R144,pad,/scriptevent rt:go 144 B,2,,,,,,,hold,사용 시작·종료·화면 확대,,,,needs touch HUD buttons (mobile run)
+R144,pad,/scriptevent rt:go 144 B,3,,,,,,,hold,사용 시작·종료·화면 확대,,,,needs touch HUD buttons (mobile run)
+R145,pad,/scriptevent rt:go 145 A,1,,,,,,,hold,직접 대비 호출수,,,,needs touch HUD buttons (mobile run)
+R145,pad,/scriptevent rt:go 145 A,2,,,,,,,hold,직접 대비 호출수,,,,needs touch HUD buttons (mobile run)
+R145,pad,/scriptevent rt:go 145 A,3,,,,,,,hold,직접 대비 호출수,,,,needs touch HUD buttons (mobile run)
+R145,pad,/scriptevent rt:go 145 B,1,,,,,,,hold,직접 대비 호출수,,,,needs touch HUD buttons (mobile run)
+R145,pad,/scriptevent rt:go 145 B,2,,,,,,,hold,직접 대비 호출수,,,,needs touch HUD buttons (mobile run)
+R145,pad,/scriptevent rt:go 145 B,3,,,,,,,hold,직접 대비 호출수,,,,needs touch HUD buttons (mobile run)
+R146,pad,/scriptevent rt:go 146 A,1,,,,,,,hold,편집 가능·저장,,,,needs touch HUD buttons (mobile run)
+R146,pad,/scriptevent rt:go 146 A,2,,,,,,,hold,편집 가능·저장,,,,needs touch HUD buttons (mobile run)
+R146,pad,/scriptevent rt:go 146 A,3,,,,,,,hold,편집 가능·저장,,,,needs touch HUD buttons (mobile run)
+R146,pad,/scriptevent rt:go 146 B,1,,,,,,,hold,편집 가능·저장,,,,needs touch HUD buttons (mobile run)
+R146,pad,/scriptevent rt:go 146 B,2,,,,,,,hold,편집 가능·저장,,,,needs touch HUD buttons (mobile run)
+R146,pad,/scriptevent rt:go 146 B,3,,,,,,,hold,편집 가능·저장,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 A,1,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 A,2,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 A,3,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 B,1,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 B,2,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 B,3,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 C,1,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 C,2,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R147,pad,/scriptevent rt:go 147 C,3,,,,,,,hold,선택 이벤트·복원 지연·재진입,,,,needs touch HUD buttons (mobile run)
+R148,pad,/scriptevent rt:go 148 A,1,,,,,,,hold,이벤트수·실제 탭수,,,,needs touch HUD buttons (mobile run)
+R148,pad,/scriptevent rt:go 148 A,2,,,,,,,hold,이벤트수·실제 탭수,,,,needs touch HUD buttons (mobile run)
+R148,pad,/scriptevent rt:go 148 A,3,,,,,,,hold,이벤트수·실제 탭수,,,,needs touch HUD buttons (mobile run)
+R148,pad,/scriptevent rt:go 148 B,1,,,,,,,hold,이벤트수·실제 탭수,,,,needs touch HUD buttons (mobile run)
+R148,pad,/scriptevent rt:go 148 B,2,,,,,,,hold,이벤트수·실제 탭수,,,,needs touch HUD buttons (mobile run)
+R148,pad,/scriptevent rt:go 148 B,3,,,,,,,hold,이벤트수·실제 탭수,,,,needs touch HUD buttons (mobile run)
+R149,pad,/scriptevent rt:go 149 A,1,,,,,,,hold,문구·서버 태그,,,,needs touch HUD buttons (mobile run)
+R149,pad,/scriptevent rt:go 149 A,2,,,,,,,hold,문구·서버 태그,,,,needs touch HUD buttons (mobile run)
+R149,pad,/scriptevent rt:go 149 A,3,,,,,,,hold,문구·서버 태그,,,,needs touch HUD buttons (mobile run)
+R149,pad,/scriptevent rt:go 149 B,1,,,,,,,hold,문구·서버 태그,,,,needs touch HUD buttons (mobile run)
+R149,pad,/scriptevent rt:go 149 B,2,,,,,,,hold,문구·서버 태그,,,,needs touch HUD buttons (mobile run)
+R149,pad,/scriptevent rt:go 149 B,3,,,,,,,hold,문구·서버 태그,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 A,1,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 A,2,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 A,3,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 B,1,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 B,2,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 B,3,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 C,1,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 C,2,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R150,pad,/scriptevent rt:go 150 C,3,,,,,,,hold,표시 문구·실제 이벤트,,,,needs touch HUD buttons (mobile run)
+R151,overlay,/scriptevent rt:go 151 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·응답·시점·잠금,see results.md R151,,,
+R151,overlay,/scriptevent rt:go 151 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·응답·시점·잠금,see results.md R151,,,
+R151,overlay,/scriptevent rt:go 151 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·응답·시점·잠금,see results.md R151,,,
+R151,overlay-pass,/scriptevent rt:go 151 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·응답·시점·잠금,see results.md R151,,,
+R151,overlay-pass,/scriptevent rt:go 151 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·응답·시점·잠금,see results.md R151,,,
+R151,overlay-pass,/scriptevent rt:go 151 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·응답·시점·잠금,see results.md R151,,,
+R152,overlay,/scriptevent rt:go 152 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·취소 사유·응답수,see results.md R152,,,
+R152,overlay,/scriptevent rt:go 152 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·취소 사유·응답수,see results.md R152,,,
+R152,overlay,/scriptevent rt:go 152 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,빈 프레임·취소 사유·응답수,see results.md R152,,,
+R152,overlay-pass-repeat,/scriptevent rt:go 152 B,1,,,,,,,hold,빈 프레임·취소 사유·응답수,,,,B/C: form button not clickable with is_showing_menu false (native: input mapping)
+R152,overlay-pass-repeat,/scriptevent rt:go 152 B,2,,,,,,,hold,빈 프레임·취소 사유·응답수,,,,B/C: form button not clickable with is_showing_menu false (native: input mapping)
+R152,overlay-pass-repeat,/scriptevent rt:go 152 B,3,,,,,,,hold,빈 프레임·취소 사유·응답수,,,,B/C: form button not clickable with is_showing_menu false (native: input mapping)
+R152,overlay-pass-repeat,/scriptevent rt:go 152 C,1,,,,,,,hold,빈 프레임·취소 사유·응답수,,,,B/C: form button not clickable with is_showing_menu false (native: input mapping)
+R152,overlay-pass-repeat,/scriptevent rt:go 152 C,2,,,,,,,hold,빈 프레임·취소 사유·응답수,,,,B/C: form button not clickable with is_showing_menu false (native: input mapping)
+R152,overlay-pass-repeat,/scriptevent rt:go 152 C,3,,,,,,,hold,빈 프레임·취소 사유·응답수,,,,B/C: form button not clickable with is_showing_menu false (native: input mapping)
+R153,pad,/scriptevent rt:go 153 A,1,,,,,,,hold,구분 가능 필드·오분류,,,,needs touch HUD buttons (mobile run)
+R153,pad,/scriptevent rt:go 153 A,2,,,,,,,hold,구분 가능 필드·오분류,,,,needs touch HUD buttons (mobile run)
+R153,pad,/scriptevent rt:go 153 A,3,,,,,,,hold,구분 가능 필드·오분류,,,,needs touch HUD buttons (mobile run)
+R153,pad,/scriptevent rt:go 153 B,1,,,,,,,hold,구분 가능 필드·오분류,,,,needs touch HUD buttons (mobile run)
+R153,pad,/scriptevent rt:go 153 B,2,,,,,,,hold,구분 가능 필드·오분류,,,,needs touch HUD buttons (mobile run)
+R153,pad,/scriptevent rt:go 153 B,3,,,,,,,hold,구분 가능 필드·오분류,,,,needs touch HUD buttons (mobile run)
+R154,pad,/scriptevent rt:go 154 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·변위·복원,see results.md R154,,,
+R154,pad,/scriptevent rt:go 154 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·변위·복원,see results.md R154,,,
+R154,pad,/scriptevent rt:go 154 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·변위·복원,see results.md R154,,,
+R154,pad,/scriptevent rt:go 154 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·변위·복원,see results.md R154,,,
+R154,pad,/scriptevent rt:go 154 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·변위·복원,see results.md R154,,,
+R154,pad,/scriptevent rt:go 154 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,벡터·변위·복원,see results.md R154,,,
+R155,pad,/scriptevent rt:go 155 A,1,,,,,,,hold,정답 방향·미해제,,,,needs touch HUD buttons (mobile run)
+R155,pad,/scriptevent rt:go 155 A,2,,,,,,,hold,정답 방향·미해제,,,,needs touch HUD buttons (mobile run)
+R155,pad,/scriptevent rt:go 155 A,3,,,,,,,hold,정답 방향·미해제,,,,needs touch HUD buttons (mobile run)
+R155,pad,/scriptevent rt:go 155 B,1,,,,,,,hold,정답 방향·미해제,,,,needs touch HUD buttons (mobile run)
+R155,pad,/scriptevent rt:go 155 B,2,,,,,,,hold,정답 방향·미해제,,,,needs touch HUD buttons (mobile run)
+R155,pad,/scriptevent rt:go 155 B,3,,,,,,,hold,정답 방향·미해제,,,,needs touch HUD buttons (mobile run)
+R156,axes,/scriptevent rt:go 156 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,두 축 값·동시 갱신,see results.md R156,,,
+R156,axes,/scriptevent rt:go 156 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,두 축 값·동시 갱신,see results.md R156,,,
+R156,axes,/scriptevent rt:go 156 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,두 축 값·동시 갱신,see results.md R156,,,
+R156,axes-cross,/scriptevent rt:go 156 B,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,두 축 값·동시 갱신,see results.md R156,,,
+R156,axes-cross,/scriptevent rt:go 156 B,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,두 축 값·동시 갱신,see results.md R156,,,
+R156,axes-cross,/scriptevent rt:go 156 B,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,두 축 값·동시 갱신,see results.md R156,,,
+R157,axes,/scriptevent rt:go 157 A,1,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,표식 변위·관성·보고값,see results.md R157,,,
+R157,axes,/scriptevent rt:go 157 A,2,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,표식 변위·관성·보고값,see results.md R157,,,
+R157,axes,/scriptevent rt:go 157 A,3,1.26.71.1,Windows 11 PC,keyboard+mouse (MCP feed),480x270 (scale 4),1,,observed,표식 변위·관성·보고값,see results.md R157,,,
+R157,axes-scroll,/scriptevent rt:go 157 B,1,,,,,,,hold,표식 변위·관성·보고값,,,,B and scroll vector need touch
+R157,axes-scroll,/scriptevent rt:go 157 B,2,,,,,,,hold,표식 변위·관성·보고값,,,,B and scroll vector need touch
+R157,axes-scroll,/scriptevent rt:go 157 B,3,,,,,,,hold,표식 변위·관성·보고값,,,,B and scroll vector need touch
+R158,pad,/scriptevent rt:go 158 A,1,,,,,,,hold,잔류 프레임·고착,,,,needs touch HUD buttons (mobile run)
+R158,pad,/scriptevent rt:go 158 A,2,,,,,,,hold,잔류 프레임·고착,,,,needs touch HUD buttons (mobile run)
+R158,pad,/scriptevent rt:go 158 A,3,,,,,,,hold,잔류 프레임·고착,,,,needs touch HUD buttons (mobile run)
+R158,pad,/scriptevent rt:go 158 B,1,,,,,,,hold,잔류 프레임·고착,,,,needs touch HUD buttons (mobile run)
+R158,pad,/scriptevent rt:go 158 B,2,,,,,,,hold,잔류 프레임·고착,,,,needs touch HUD buttons (mobile run)
+R158,pad,/scriptevent rt:go 158 B,3,,,,,,,hold,잔류 프레임·고착,,,,needs touch HUD buttons (mobile run)
+R159,pad,/scriptevent rt:go 159 A,1,,,,,,,hold,이동 중단·색 전환,,,,needs touch HUD buttons (mobile run)
+R159,pad,/scriptevent rt:go 159 A,2,,,,,,,hold,이동 중단·색 전환,,,,needs touch HUD buttons (mobile run)
+R159,pad,/scriptevent rt:go 159 A,3,,,,,,,hold,이동 중단·색 전환,,,,needs touch HUD buttons (mobile run)
+R159,pad,/scriptevent rt:go 159 B,1,,,,,,,hold,이동 중단·색 전환,,,,needs touch HUD buttons (mobile run)
+R159,pad,/scriptevent rt:go 159 B,2,,,,,,,hold,이동 중단·색 전환,,,,needs touch HUD buttons (mobile run)
+R159,pad,/scriptevent rt:go 159 B,3,,,,,,,hold,이동 중단·색 전환,,,,needs touch HUD buttons (mobile run)
+R160,pad,/scriptevent rt:go 160 A,1,,,,,,,hold,입력 모드·포커스·유령 입력,,,,needs touch HUD buttons (mobile run)
+R160,pad,/scriptevent rt:go 160 A,2,,,,,,,hold,입력 모드·포커스·유령 입력,,,,needs touch HUD buttons (mobile run)
+R160,pad,/scriptevent rt:go 160 A,3,,,,,,,hold,입력 모드·포커스·유령 입력,,,,needs touch HUD buttons (mobile run)
+R160,pad,/scriptevent rt:go 160 B,1,,,,,,,hold,입력 모드·포커스·유령 입력,,,,needs touch HUD buttons (mobile run)
+R160,pad,/scriptevent rt:go 160 B,2,,,,,,,hold,입력 모드·포커스·유령 입력,,,,needs touch HUD buttons (mobile run)
+R160,pad,/scriptevent rt:go 160 B,3,,,,,,,hold,입력 모드·포커스·유령 입력,,,,needs touch HUD buttons (mobile run)

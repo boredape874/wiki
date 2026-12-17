@@ -1,0 +1,59 @@
+# R161-R190 field results (Windows 1.26.71.1, 1920x1080, GUI scale 4, graphics_mode 2 = Vibrant Visuals, quality preset 2, upscaling off, bloom 1)
+
+Method: one imported .mcworld per pack (flat, creative, flying at 0 100 0, noon, clear, sendcommandfeedback off), 3 reps per ID, full-res BitBlt capture 7 s after the command. Means of 13x13 px at the center of each patch. World chart: 8 colour patches (row 1) and 16 gray patches (row 2). HUD chart: same layout top left. wsat/hsat = mean over the 8 colour patches of (max channel - min channel). All 3 reps agree within 0.3 (wsat) and 1 level (gray).
+
+Reference neutral (161A-166A, 185A, 21 captures): wsat 103.9-104.0, gray ramp mean 74, 71, 76, 85, 96, 107, 116, 125, 133, 138, 146, 151, 157, 163, 166, 170. HUD hsat 157.5, HUD gray 9..247 in steps of 17. In VV the world chart is already hazed relative to the HUD chart.
+
+## R161 gray (saturation 0)
+- World wsat 0.0 in 3/3 (every colour patch has R = G = B). Gray ramp 74..183 (slightly brighter top end than neutral 170).
+- HUD hsat 157.5 and HUD gray unchanged. observed.
+
+## R162 channel tint
+- B gain green 1.6: green raised on every gray patch, proportional to brightness (+13 on the darkest patch, +38 on the brightest), wsat 110.2.
+- C offset green +0.12: green +8 on the darkest patches, +2 on the brightest; wsat 103.0. Gain acts on highlights, offset on shadows. observed (matches the expectation).
+
+## R163 contrast
+- B contrast 2: ramp spread 59..199 (neutral 74..170), wsat 146.6, still 16 distinct gray levels.
+- C contrast 4: ramp 42..249; patches 9-15 at 234-249 (5 patches within 2 levels of white), colour patches all near white (wsat 19.5). Saturation of both ends, not banding into new steps: not a posterize effect.
+
+## R164 luminance ranges (pack fixed per native reading: shadowsMax 0.5, highlightsMin 2)
+- B shadow (gain .4/.75/1.6): gray patches 0-3 turn blue (e.g. 56/63/92 vs 74/70/77), patches 5+ unchanged; transition at patch 4 (mean 96).
+- C highlight (gain 1.6/.65/.35): patches 6+ turn red-orange (131/100/100 ... 196/142/130), patches 0-4 unchanged; transition at patch 5-6 (mean 107-116).
+- D split: both, patch 4 stays near neutral (92/91/108). observed: brightness-based pseudo colour works.
+
+## R165 tone mapping (generic in A)
+- wsat: generic 103.9, hable 87.5, reinhard 88.9, aces 92.8. Gray ramp ends: generic 74-170, hable 70-179, reinhard 86-198, aces 63-217. ACES widest range, reinhard brightest blacks, hable least saturation.
+
+## R166 gamma
+- B 1.6: ramp 48-148 (darker), wsat 108.4. C 2.8: ramp 96-186 (lighter), wsat 97.6. Dark-end separation: B patches 0-3 = 48, 46, 50, 59; C = 96, 94, 99, 109.
+
+## R185 HUD compositing
+- 185A neutral and 185B gray: world wsat 104.0 -> 0.0, HUD hsat 157.5 -> 157.5 and HUD gray identical, 3/3. Colour grading changes the world only; the JSON UI HUD keeps its colours. observed (native prediction: UI drawn to a separate target after ColorPostProcessing).
+- In all 14 graded packs the HUD chart is identical to neutral.
+
+## Neutral scene batch (one world, 3 reps, capture 7 s after the command; animated IDs 2 s of frames)
+- R169 bloom: luminance of a ring 1-4 blocks outside the emitter 79.0-81.2 with bloom_strength 0, 133.7-134.5 with 1 (3/3). Glow spreads outward from the bright square only. observed (light spill, bloom option only).
+- R170A plain PNG: identical numbers to R169 (no difference between plain texture and the 169 emitter). 170B hdr pack not run yet.
+- R171 front plate: chart contrast (stddev) 48.8 without plate, 32.8 with plate (3/3): uniform veil, no blur visible. FOV change part not done.
+- R172 normal maps: A flat and B slope look the same at capture time; the moving band shows through the plate unshifted. No refraction seen (native: refraction unsupported).
+- R173 roughness 0 / 128 / 255: no visible difference in the background behind the plate.
+- R174 fog: B short fog (4-18 blocks) fades the near chart and hides the far chart; detail inside the near chart stays sharp (contrast loss, no blur).
+- R175 frosted layers: chart stddev 1 layer 32.8, 2 layers 33.2-36.7, 4 layers 37.4-37.5. No spatial mixing visible.
+- R176 noise: B static and C moving noise add a blocky pattern over the plate; the chart behind keeps its edges.
+- R177A baseline HUD captured; B (manual effects) not run.
+- R181A: world moving band and HUD chart side by side captured. R181B / R184C unsupported per native (no scene colour sampler for pack materials).
+- R182A: reflective surface not in view at the scripted camera; hold (needs a manual aim, reflection quality Medium+).
+- R183: B upscaling_percentage 50 makes the world chart edges much softer (edge mean 87 -> 8.6) while the HUD chart edge stays 21-27; gfx_upscaling 1 at 100 % shows no change (87). Plain lower resolution, no cell mosaic. HUD unaffected. observed.
+- R184: A moving band and B fixed polygon overlay captured; B draws a fixed cell pattern on top of the scene, it does not follow scene colours.
+- R190A cost, neutral VV scene, 60 s: 7939 frames, MsBetweenPresents p50 6.39 / p95 12.78 ms, GPU p50 6.42 / p95 12.79 ms. 190B gray not run yet.
+
+## Gray and hdr packs
+- R186 server form (A neutral, B gray, 3 reps each, before / open / after Escape): the form has no dim backdrop over the rest of the screen; HUD is hidden while it is open. In B the world turns gray but the form keeps its colours (green button, red / green / blue label text), same as R185. The panel body is dark and shows the world chart faintly through it. After closing, the scene returns to the pre-form capture. observed.
+- R190B gray, 60 s: 8248 frames, p50 6.32 / p95 12.45 ms (A neutral 6.39 / 12.78). Colour grading profile has no measurable frame cost.
+- R170B hdr pack: ring luminance 79.0-79.2 bloom off, 133.7-133.8 bloom on: identical to the plain PNG in 170A. No HDR-specific glow difference seen at this exposure.
+
+## Not run / hold
+- R167 / R168 biome-dependent grading (border pack): needs a walk across a biome border; not run yet.
+- R172 FOV part of R171B, R177B manual effects, R178 portal, R179 nausea (needs a consenting operator), R180 underwater, R182 reflection aim, R187B settings screen, R188 form cycle with runtime switch, R189 two devices: hold.
+- R181B / R184C: unsupported on the ordinary client (native).
+- Settings restored after the run: graphics_mode back to 1, bloom 1, upscaling 100 %, gfx_upscaling 0.
