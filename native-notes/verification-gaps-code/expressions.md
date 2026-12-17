@@ -1,4 +1,4 @@
-# 식 규칙의 코드 근거: EXP-60, EXP-63, EXP-64, DBG-22
+# 식 규칙의 코드 근거: EXP-60, EXP-63, EXP-64, DBG-22, 라디오 토글 첫 상태
 
 대상 빌드: Windows 1.26.70.3과 1.26.71.1 (바이트 패턴 대조). 게임은 실행하지 않았다. 아래 내용은 코드에서 읽은 예측이며 게임 동작으로 확인한 것이 아니다.
 
@@ -141,49 +141,104 @@ Windows 1.26.71.1 HUD 라벨 실측(3회)에서 `('#calc' + (#a * 1))`이 `#a`�
 
 ## Motion Lab 라디오 토글 초기 상태
 
-실측(Windows 1.26.71.1, 마우스, 3회): 처음 열면 Charge 탭이 선택된 것처럼 보이지만 밑줄과 요약이 없고, Reset 판에서는 Charge 목록이 아예 보이지 않는다. 둘 다 첫 탭 클릭 뒤에 나온다. 팩은 `addons/motion-lab/rp/ui/motion_lab.json`, `addons/motion-reset/rp/ui/motion_reset.json`이다. 아래는 코드 판독에 의한 예측이다.
+실측(Windows 1.26.71.1, 마우스, 3회): 처음 열면 Charge 탭만 켜짐 색(청록)이고 Damage 탭은 꺼짐 색이다. Lab 판에서는 Charge 목록만 보이고 Damage 목록은 겹치지 않는다. 밑줄과 요약은 없고, Reset 판에서는 Charge 목록이 아예 보이지 않는다. 밑줄, 요약, Reset 목록은 첫 탭 클릭 뒤에 나온다. 팩은 `addons/motion-lab/rp/ui/motion_lab.json`, `addons/motion-reset/rp/ui/motion_reset.json`이다. 아래는 코드 판독에 의한 예측이다.
 
 - 판정: 부분 근거
-- 규칙에 넣을 문장: Windows 1.26.70.3 코드에서 toggle의 처음 상태는 생성자나 파서가 아니라 따로 불리는 초기화 함수(0x145e33490 / 0x145e58940, 222바이트 일치)가 정하고, 그 함수는 켜짐 값을 자기 property bag의 `#toggle_state`에 쓰면서 값이 바뀌었으면 구독자에게 알린다(bag bool 쓰기 0x140e70e50 / 0x140e95dc0, 190바이트 일치). view 바인딩 구독은 만들 때 소스 bag에 그 키가 이미 있을 때 바로 한 번 계산하므로(0x145e2c930 / 0x145e51de0, 2761바이트 일치), 초기화가 구독 앞이든 뒤든 값은 전달되어야 하고, 첫 프레임에 값이 없다면 초기화가 첫 클릭 전에 돌지 않았을 가능성이 크다. 라디오 토글은 처음 상태에 `toggle_default_state`를 쓰지 않는다(NB-814).
-- 근거: NB-813, NB-814, NB-816, NB-817, NB-818, NB-643, NB-645, NB-145, NB-149, ANI-37, NB-606. 초기화 0x145e33490 / 0x145e58940, 초기화를 부르는 두 곳 0x145e99400 / 0x145ebe8b0 (298바이트 일치, vtable 0x1504f97a0 칸에서만 참조, 직접 호출 없음)와 0x145e33f80 (toggle vtable 0x1504f85f0의 +0x98 칸에서만 참조), 리셋 0x145e32b10 / 0x145e57fc0 (158바이트 일치, toggle vtable 13번 칸), 상태 쓰기 0x145e325f0 / 0x145e57aa0 (150바이트 일치), 표시 갱신 0x145e32bb0 / 0x145e58060 (1564바이트 일치), 구독 호출 0x145e77060 / 0x145e9c510.
+- 규칙에 넣을 문장: Windows 1.26.70.3 코드에서 바인딩 값을 `#collection_length`에 적용할 때 대상 컨트롤의 플래그 바이트(+0x18)에 비트 0x10이 없으면 개수를 0으로 바꿔 적용하고, 이전 개수와 같으면 아무것도 하지 않는다(바인딩 값 적용 0x145e9fd70 / 0x145ec5220, 10053바이트 일치). view 바인딩은 소스 값이 바뀔 때만 다시 적용되므로, 이 비트가 켜지기 전에 온 처음 값은 팩토리 개수로 남지 않고 다음 변경(첫 클릭)에서야 반영될 수 있다. `#visible` 적용에는 이 조건이 없어 같은 처음 값이 반영된다. 라디오 토글의 처음 상태는 초기화 함수(0x145e33490 / 0x145e58940, 222바이트 일치)가 정하고 `#toggle_state`를 알림과 함께 bag에 쓴다(0x140e70e50 / 0x140e95dc0, 190바이트 일치).
+- 근거: NB-813, NB-814, NB-816, NB-817, NB-818, NB-643, NB-645, NB-145, NB-149, ANI-37, NB-606. 바인딩 값 적용 0x145e9fd70 / 0x145ec5220 (10053바이트 일치, `#collection_length` 해시 0xd2db8f87 분기), view 리스너 0x145ec1c60 / 0x145ee7110. 초기화 0x145e33490 / 0x145e58940, 초기화를 부르는 두 곳 0x145e99400 / 0x145ebe8b0 (298바이트 일치, vtable 0x1504f97a0 칸에서만 참조, 직접 호출 없음)와 0x145e33f80 (toggle vtable 0x1504f85f0의 +0x98 칸에서만 참조), 리셋 0x145e32b10 / 0x145e57fc0 (158바이트 일치, toggle vtable 13번 칸), 상태 쓰기 0x145e325f0 / 0x145e57aa0 (150바이트 일치), 표시 갱신 0x145e32bb0 / 0x145e58060 (1564바이트 일치), bag bool 쓰기 0x140e70e50 / 0x140e95dc0, 구독 호출 0x145e77060 / 0x145e9c510, bag 키 구독 0x145e2c930 / 0x145e51de0.
 
 ### 팩의 정의
 
-- 탭 `mlab.tab`: `type: toggle`, `toggle_name: mlab_tabs`, `radio_toggle_group: true`, `toggle_group_forced_index: $tab_index`(Charge 0, Damage 1), `toggle_group_default_selected: 0`, `toggle_default_state`와 `toggle_on_hover` 없음. 상태 컨트롤은 `off`, `off_hover`, `on`, `caption` 순서의 자식이고 이미지 셋에는 `layer`가 없다.
-- 밑줄과 요약: `charge_gate`(stack_panel, `factory` `control_name: $charge_cue`)가 view 바인딩 `source_control_name: charge_tab`, `(#toggle_state * 1)`을 `#collection_length`로 받는다. Damage도 같은 꼴이다.
-- 목록: Lab 판은 `charge_history`(panel)가 `#toggle_state`를 `#visible`로 받는다. Reset 판은 같은 자리가 stack_panel 팩토리(`rebuild_charge`)이고 `(#toggle_state * 1)`을 `#collection_length`로 받는다. 두 판의 차이는 이것뿐이다.
-- 첫 프레임에 `#toggle_state`가 전달되지 않으면 `#collection_length`는 기본 0이라 밑줄, 요약, Reset 판 목록이 만들어지지 않고, Lab 판 목록은 `#visible`의 기본값(참)으로 보인다. 이 결과는 실측과 맞는다. 같은 이유로 Lab 판에서는 Damage 목록도 첫 프레임에 보이며 Charge 목록과 겹칠 것으로 예측한다.
+- 탭 `mlab.tab`: `type: toggle`, `toggle_name: mlab_tabs`, `radio_toggle_group: true`, `toggle_group_forced_index: $tab_index`(Charge 0, Damage 1), `toggle_group_default_selected: 0`, `toggle_on_button`/`toggle_off_button`, `toggle_default_state`와 `toggle_on_hover` 없음, `enabled` 없음(기본). 상태 컨트롤은 `off`, `off_hover`, `on`, `caption` 순서의 자식이고 이미지 셋에는 `layer`가 없다.
+- 밑줄과 요약: `charge_gate`(stack_panel, `factory` `control_name: $charge_cue`)가 view 바인딩 `source_control_name: charge_tab`, `(#toggle_state * 1)`을 `#collection_length`로 받는다. 밑줄 `underline`(`@mlab.mark`)과 요약 `metric`, 막대가 이 팩토리가 만드는 `charge_move`/`charge_still` 안에 있다. Damage도 같은 꼴이다. `binding_condition: always`는 view 바인딩에서 쓰이지 않는다(NB-145).
+- 목록: Lab 판은 `charge_history`(panel)가 `#toggle_state`를 `#visible`로 받고 목록을 자식으로 둔다. Reset 판은 같은 자리가 stack_panel 팩토리(`rebuild_charge`)이고 `(#toggle_state * 1)`을 `#collection_length`로 받는다. 두 판의 차이는 이것뿐이다(두 JSON을 구조로 비교함).
+- 실측의 첫 화면은 초기화와 표시 갱신이 돌았고(Charge 켜짐, Damage 꺼짐) `#toggle_state`가 view 바인딩으로 `#visible`에 전달되었음을 보여 준다(Lab 판 Damage 목록 숨음). 그래서 "첫 클릭 전에는 초기화가 돌지 않았다"는 설명은 반증되었다. 같은 `#toggle_state`가 `#collection_length`로 가는 팩토리 gate(밑줄, 요약, Reset 판 목록)만 반영되지 않았다.
 
 ### 처음 상태가 bag에 들어가는 때
 
-- 초기화(0x145e33490)는 라디오가 아니면 `toggle_default_state` 비트를, 라디오면 자기 인덱스가 `toggle_group_default_selected`와 같은지를 켜짐으로 정한 뒤 bag의 `#toggle_state`에 bool을 쓰고 표시 갱신(NB-816)을 한다.
-- bag bool 쓰기(0x140e70e50)는 지금 값이 같은 bool이면 아무것도 하지 않고, 그 밖(키 없음 포함)에는 값을 쓰고 그 키의 구독을 부른다. 클릭 때의 상태 쓰기(NB-817)와 같은 쓰기 함수다.
-- view 바인딩 구독(0x145e2c930)은 등록한 뒤 소스 bag에 키가 있으면 바로 한 번 콜백을 부르고, 없으면 다음 변경을 기다린다. 그래서 두 순서 모두 값이 전달되고, 코드로 남는 설명은 "첫 클릭 전에는 초기화가 돌지 않았다"이다. 초기화를 부르는 vtable 두 칸이 화면 생성 중 언제 불리는지는 따라가지 못했다.
-- 이 가설에서 Charge 탭이 선택된 것처럼 보이는 것은 표시 갱신이 한 번도 돌지 않아 `off`, `off_hover`, `on`이 모두 보이고 배열 뒤의 `on`이 위에 그려지기 때문이다. 이 설명이 맞으면 Damage 탭도 첫 프레임에 `on` 색으로 보이고, 마우스를 올린 탭만 hover 이벤트의 표시 갱신(NB-815)으로 바로 바뀐다.
-- 반대 가설(초기화는 돌았고 `source_control_name` 해석이 늦어 구독이 늦게 생김)은 구독할 때 키가 있으면 바로 계산되므로 코드와 맞지 않는다.
+- 초기화(0x145e33490)는 라디오가 아니면 `toggle_default_state` 비트를, 라디오면 자기 인덱스(`toggle_group_forced_index`가 0 이상이면 그 값, 아니면 컬렉션 인덱스)가 `toggle_group_default_selected`와 같은지를 켜짐으로 정한다. 그다음 bag의 `#toggle_state`에 bool을 쓰고 표시 갱신(NB-816)을 한다.
+- bag bool 쓰기(0x140e70e50)는 키의 지금 값이 bool이고 같으면 아무것도 하지 않고, 그 밖(키 없음 포함)에는 값을 쓰고 그 키의 구독을 깊이 0으로 부른다. 그래서 초기화는 생성 시 한 번 값을 "알림과 함께" 넣는다. 클릭 때의 상태 쓰기(0x145e325f0, NB-817)와 같은 쓰기 함수다.
+- view 바인딩 구독(0x145e2c930)은 구독을 등록한 뒤, 소스 bag이 객체이고 그 키가 있으면 바로 한 번 콜백을 부르고, 없으면 다음 변경을 기다린다.
+- 두 순서 모두 값이 view 리스너까지 전달된다: 초기화가 먼저면 구독할 때 키가 있어 바로 계산되고, 구독이 먼저면 초기화의 쓰기가 알린다. 초기화는 직접 호출이 없고 vtable 두 칸(0x145e99400의 칸, toggle vtable +0x98의 0x145e33f80)에서만 불리며, 이 칸들이 화면 생성 중 언제 불리는지는 따라가지 못했다.
+
+### `#collection_length`만 첫 값이 반영되지 않는 이유
+
+- view 리스너(0x145ec1c60)는 받은 값을 대상 bag에 쓴 뒤 바인딩 값 적용(0x145e9fd70)을 부른다. 적용 함수는 대상 이름의 FNV 해시로 갈래를 나눈다.
+- `#collection_length`(0xd2db8f87)이고 대상 컨트롤에 컬렉션 컴포넌트가 있으면, 먼저 그 컴포넌트의 지금 개수(+0x10)를 기억한다. 대상 컨트롤 플래그 바이트 +0x18의 비트 0x10이 꺼져 있으면 값과 상관없이 새 개수를 0으로 둔다. 켜져 있으면 값이 정수(int, uint)일 때 그 정수를, 아니면 배열이나 이름 목록 쪽 처리를 쓴다. 새 개수와 이름 목록이 이전과 같으면 아무것도 하지 않고, 다르면 개수를 쓰고 컬렉션 갱신(0x140dd2410)과 재배치 표시를 한다.
+- `(#toggle_state * 1)`은 bool과 정수의 곱이라 정수 1 또는 0이므로(NB-735, NB-738) 값 모양 문제는 아니다.
+- 그래서 처음 콜백이 비트 0x10이 꺼진 때에 오면 새 개수 0이 이전 개수 0과 같아 팩토리가 아무것도 만들지 않는다. view 바인딩은 소스 값이 바뀔 때만 다시 계산하므로(NB-643) 그 뒤 비트가 켜져도 다시 적용되지 않고, 첫 클릭으로 `#toggle_state`가 바뀔 때 비트가 켜진 상태에서 1이 적용되어 그때 만들어진다. 이 설명은 Lab 판 `#visible`(이 조건이 없는 갈래)이 처음 값을 받은 것과 맞는다.
+- 비트 0x10은 NB-149가 "계산된 보임 상태로 보이나 쓰는 코드를 찾지 못했다"고 적은 그 비트다(binding_condition visible 계열의 판정에도 쓰인다). 이 비트를 켜는 코드와 시점은 이번에도 찾지 못했다. 그래서 처음 콜백이 이 비트가 켜지기 전에 온다는 것은 실측과 맞춘 추론이다.
+- `#maximum_grid_items`(0xc1e6da12) 적용도 같은 비트를 본다(비트가 꺼져 있고 따로 저장된 플래그가 없으면 0). grid의 개수를 view 바인딩 처음 값으로만 정하는 팩도 같은 문제를 가질 것으로 예측한다.
 
 ### 라디오의 `toggle_default_state`
 
-- 라디오 토글의 초기화는 `toggle_default_state`를 보지 않는다(NB-814). Charge 탭에 `toggle_default_state: true`를 더해도 처음 전달은 바뀌지 않는다는 예측이다.
-- 리셋(toggle vtable 13번 칸)은 켜짐을 `toggle_default_state` 비트로 되돌리므로, 이 칸이 불렸다면 Charge는 꺼짐 모양이어야 해 이번 현상의 원인으로 보지 않는다.
+- 라디오 토글의 초기화는 `toggle_default_state`를 보지 않는다(NB-814). 그래서 Charge 탭에 `toggle_default_state: true`를 더해도 처음 상태와 `#toggle_state` 전달은 바뀌지 않는다는 예측이다.
+- 리셋(0x145e32b10, toggle vtable 13번 칸)은 라디오 여부와 상관없이 켜짐을 `toggle_default_state` 비트로 되돌리고 같은 쓰기로 `#toggle_state`를 알린다. Motion Lab 첫 화면은 Charge가 켜져 있으므로 이 칸이 불린 흔적은 없다. 이 칸을 부르는 곳은 확인하지 않았다(Slot Dock 항목 참고).
+- 라디오 그룹 갱신(NB-818)은 켜진 토글이 같은 `toggle_name`의 다른 인덱스 토글을 끄며 `#toggle_state`를 쓰는 것이다. 처음 상태에서는 이 갱신이 불리지 않는다(초기화는 자기 상태만 쓴다).
 
 ### 첫 프레임에 보이게 하는 팩 변경
 
-- 받는 쪽에 처음 값을 둔다: `charge_gate`와 Reset 판 `charge_history`에 `"property_bag": {"#collection_length": 1}`, Lab 판 `damage_history`에 `"visible": false`. 첫 클릭 뒤에는 view 바인딩이 값을 덮어쓴다. `control_name` 꼴 팩토리가 이 처음 값을 생성 때 읽는지는 코드로 확인하지 않았다.
-- `on` 이미지를 `visible: false`로 두면 첫 프레임에 두 탭 모두 꺼진 모양이 된다.
+- 첫 화면에 보여야 하는 내용은 view 바인딩의 `#visible`로만 켜고 끈다. 이 갈래는 처음 콜백도 반영된다(Lab 판 목록이 실측으로 보여 줌). 밑줄과 요약을 팩토리 대신 Charge용, Damage용 보통 패널 둘로 늘 만들어 두고, 각 패널에 `source_control_name: charge_tab` 또는 `damage_tab`, `#toggle_state`를 `#visible`로 받는 view 바인딩을 둔다. Reset 판 목록도 같은 꼴로 바꾸거나 Lab 판처럼 `#visible` 패널로 둔다.
+- 이 변경은 탭을 바꿀 때마다 애니메이션을 처음부터 다시 재생하는 성질(ANI-37, 팩토리 재생성)을 잃는다. 재생성이 필요하면 첫 화면용 `#visible` 패널과 클릭 뒤용 팩토리 gate를 함께 두되, 첫 클릭 뒤 두 쪽이 함께 보이지 않게 하는 조건이 따로 필요하다. 이 조합은 코드로 검증하지 않았다.
+- `charge_gate`의 `property_bag`에 `#collection_length: 1`을 두는 방법은 쓰지 않는다. 처음 콜백이 비트 0x10이 꺼진 때에 오면 새 개수 0이 처음 개수와 달라 0으로 덮어쓸 것이라는 예측이다.
 
 ### 6번 빠른 탭 뒤 600 ms 노란 잔상
 
-- 팩의 노랑 막대는 `clip_ratio: 0`에서 시작해 wait 0.15초 뒤 drain 0.4초로 사라진다(합계 0.55초). 요약은 Damage를 고를 때마다 팩토리가 새로 만들고 애니메이션은 처음부터 재생되므로(ANI-37, NB-606), 마지막 Damage 선택 뒤 약 0.55초의 노랑은 팩 설계대로다.
-- 반증할 관찰: 마지막 탭이 Charge였는데도 노랑이 보이거나, 0.55초를 프레임 몇 개 넘게 넘어서도 노랑이 남는 경우.
+- 팩의 `damage_move` 노랑 막대 `delta`는 `clip_ratio: 0`(전부 보임)에서 시작해 `@mlab.pause`(wait 0.15초)가 끝나면 `@mlab.drain`(clip 0에서 1, 0.4초)으로 사라진다. 합계 0.55초다.
+- 요약은 `#collection_length`가 0에서 1로 바뀔 때마다 팩토리가 새로 만들고, 애니메이션 시각은 `anims` 컴포넌트를 만들 때만 처음으로 돌아간다(ANI-37, NB-606의 `next`). 그래서 연타하면 Damage를 고를 때마다 새 요약이 처음부터 재생되고, 마지막 Damage 선택에서 약 0.55초 동안 노랑이 남는 것이 팩 설계대로의 동작이다. 실측의 약 600 ms는 이 값과 프레임 간격 안에서 맞는다. 이전 인스턴스의 잔상이 남은 것으로 볼 근거는 없다.
+- 반증할 관찰: 마지막 탭이 Charge였는데도 노랑이 보이거나, 마지막 Damage 선택에서 0.55초를 프레임 몇 개 넘게 넘어서도 노랑이 남으면 다른 원인이다.
 
 ### 실측으로 넘길 것
 
-- 처음 열었을 때 Damage 탭도 `on` 색인지, 마우스를 올린 탭만 색이 바로 바뀌는지.
-- Lab 판 첫 프레임에 Damage 목록이 Charge 목록 위에 겹쳐 보이는지.
-- 받는 쪽 처음 값을 넣은 판에서 첫 프레임에 밑줄, 요약, 목록이 보이는지.
+- 첫 화면에서 Charge 탭을 누르지 않고 Damage를 한 번 눌렀다가 Charge로 돌아오면 밑줄과 요약이 나오는지 본다(값 변경이 생기면 반영된다는 예측).
+- 같은 팩에 `charge_gate`와 나란히 `(#toggle_state * 1)`을 `#visible`로 받는 시험 패널을 두어 첫 화면에 보이는지 본다. 보이고 gate만 비면 위 판독(갈래 차이)과 맞는다.
+- 위 `#visible` 패널 변경을 넣은 판에서 첫 프레임에 밑줄, 요약, 목록이 보이는지 본다.
 
 ### 미확인 범위
 
-- 초기화를 부르는 vtable 칸(0x145e99400, 0x145e33f80)이 화면 생성, 레이아웃, 첫 입력 중 언제 불리는지. 이것이 정해져야 판정이 코드 근거 확보가 된다.
-- 팩토리가 만든 창 안 toggle에서만 초기화가 늦는지, 보통 화면 트리에서도 같은지.
+- 플래그 비트 0x10을 켜는 코드와 시점. 이것이 정해져야 판정이 코드 근거 확보가 된다.
+- 초기화를 부르는 vtable 칸(0x145e99400, 0x145e33f80)이 화면 생성, 레이아웃, 첫 입력 중 언제 불리는지.
+- 컨트롤이 갱신 대기열에 다시 오를 때 view 바인딩이 다시 구독하고 처음 콜백을 다시 부르는지(그렇다면 일부 화면에서는 뒤늦게 반영될 수 있다).
+
+## Slot Dock 라디오 초기 상태
+
+실측(Windows 1.26.71.1, 마우스, 생존): 참가 뒤 처음 연 인벤토리에서 A와 B 라디오 토글이 둘 다 꺼짐 모양이고 INFO, HELP 라벨이 없다. 첫 클릭 뒤에는 정상이다. 나중에 연 상자(27칸, 54칸)에서는 A가 켜져 있다. B/A, HELP/INFO 전환, P, X는 동작한다. 팩은 `addons/slot-dock/rp/ui/slot_dock.json`, 계획 문서는 `native-notes/slot-dock-checks.md`다. 아래는 코드 판독에 의한 예측이다.
+
+- 판정: 부분 근거
+- 규칙에 넣을 문장: 없음(원인이 코드로 하나로 정해지지 않았다).
+- 근거: NB-814, NB-816, NB-817, NB-818, NB-149. 초기화 0x145e33490 / 0x145e58940, 리셋 0x145e32b10 / 0x145e57fc0 (toggle vtable 13번 칸), 상태 쓰기 0x145e325f0 / 0x145e57aa0, 표시 갱신 0x145e32bb0 / 0x145e58060, 바인딩 값 적용 0x145e9fd70 / 0x145ec5220. 바닐라 `inventory_screen.json`과 `chest_screen.json`(ui.brarchive)에서 `cache_screen`, `load_screen_immediately` 문자열을 찾지 못했다.
+
+### 팩의 정의
+
+- 토글 `sdock.slot`: `toggle_name: sdock_tabs`, `radio_toggle_group: true`, `toggle_group_forced_index: $slot`(A 0, B 1), `toggle_group_default_selected: 0`, `toggle_default_state` 없음. 상태 컨트롤 구성은 Motion Lab 탭과 같다.
+- 라벨 `result_A`, `result_B`는 view 바인딩 `source_control_name: virtual_A`/`virtual_B`, `#toggle_state`를 `#visible`로 받는다. 팩토리 gate나 `#collection_length`는 없다.
+- 생존 인벤토리(`crafting.recipe_inventory_screen_content`)와 상자(`chest.small_chest_panel`, `large_chest_panel`)는 같은 `sdock.side`를 넣는다. 포켓 화면은 `sdock.dock`이다. 두 화면의 팩 정의는 같다.
+
+### (1) Motion Lab 판독과 같은가
+
+- 같지 않다. Motion Lab의 첫 화면은 토글 상태(Charge 켜짐)와 `#visible` 전달은 맞고 `#collection_length` gate만 비었다. Slot Dock 라벨은 `#visible` 갈래라 비트 0x10 조건(Motion Lab 항목)에 걸리지 않는다.
+- Slot Dock 첫 인벤토리는 토글 모양 자체가 둘 다 꺼짐이다. 표시 갱신(NB-816)이 돌았고 그때 A의 켜짐 비트가 꺼져 있었다는 뜻이다. 라벨이 둘 다 없는 것은 `#toggle_state`가 둘 다 거짓으로 전달된 것과 맞는다(라벨 `visible` 기본값은 참이므로, 값이 전혀 오지 않았다면 둘 다 보였을 것이다).
+- 표시 갱신이 돌지 않았다면 상태 이미지 `off`, `off_hover`, `on`이 모두 보이고 같은 layer에서 배열 뒤의 `on`이 위에 그려져 켜짐 모양이었을 것이므로 그 경우도 아니다.
+
+### (2) 첫 인벤토리에서 A가 꺼진 경로 후보
+
+라디오 토글의 켜짐 비트를 바꾸는 코드는 다음 넷이다.
+
+1. 초기화(0x145e33490): A는 강제 인덱스 0이 `toggle_group_default_selected` 0과 같아 켜짐이 된다. 상자에서 A가 켜진 것과 맞는다. 이 함수는 다른 화면이나 이전 선택을 기억하는 곳을 읽지 않는다. 컴포넌트 필드(강제 인덱스, 기본 선택, 컬렉션 인덱스)만 본다. 그래서 "toggle_name별 선택 기억"은 초기화 경로에 없다.
+2. 리셋(0x145e32b10, toggle vtable 13번 칸): 라디오 여부와 상관없이 켜짐을 `toggle_default_state`로 되돌린다. Slot Dock은 이 값이 없으므로 A, B가 모두 꺼지고 `#toggle_state` 거짓이 알림과 함께 쓰이며 표시도 꺼짐이 된다. 실측 첫 인벤토리의 모양(둘 다 꺼짐, 라벨 둘 다 없음)과 그대로 맞는 유일한 경로다. 이 칸을 부르는 곳은 찾지 못했다. NB-149는 DataBinding 컴포넌트의 같은 13번 칸이 once 완료 표시를 지운다고 적었으므로, 13번 칸은 컨트롤의 컴포넌트를 "처음 상태로 되돌리는" 공통 칸으로 보인다(추론).
+3. 클릭 상태 쓰기(0x145e325f0)와 이벤트 처리: 입력이 없으면 불리지 않는다.
+4. 라디오 그룹 갱신(NB-818): 켜진 토글이 같은 `toggle_name`의 다른 인덱스를 끈다. A와 B가 모두 꺼지려면 인덱스 0, 1이 아닌 다른 `sdock_tabs` 토글이 켜져야 한다. 팩에는 그런 토글이 없고, 같은 인벤토리에 `side`와 `dock`이 함께 들어가더라도 인덱스는 0과 1뿐이다. 그룹 갱신이 모으는 범위(0x145e789a0)는 읽지 않았다.
+
+- 상자에서 A가 켜진 이유: 상자 화면에서는 초기화 뒤 리셋 칸이 불리지 않았다고 보면 설명된다. 첫 인벤토리에서만 리셋 칸이 불리는 계기(참가 뒤 첫 생성, 인벤토리 화면의 조합법 영역 전환 등)는 코드로 정하지 못했다.
+- 초기화와 리셋 칸이 불리는 때(화면 푸시, 첫 레이아웃, 포커스, 첫 입력)는 이번에도 정하지 못했다. 두 칸 모두 직접 호출이 없고 vtable에서만 참조된다.
+
+### 싸게 가르는 실측
+
+- virtual_A에만 `"toggle_default_state": true`를 더한다(B는 그대로). 라디오 초기화는 이 값을 보지 않고 리셋만 이 값을 쓰므로, 첫 인벤토리에서 A가 켜지고 INFO가 보이면 리셋 칸이 불린 것이다. 여전히 둘 다 꺼짐이면 리셋이 아니고 다른 경로다. 상자 화면의 결과는 바뀌지 않아야 한다. 이 변경은 그대로 팩 수정으로도 쓸 수 있다.
+- 참가 뒤 인벤토리를 두 번 연다. 두 번째에도 둘 다 꺼짐이면 인벤토리 화면 쪽 계기이고, 두 번째에 A가 켜지면 참가 뒤 첫 생성에서만 생기는 계기다.
+- 같은 세션에서 상자를 먼저 열고 그다음 인벤토리를 연다. 인벤토리가 둘 다 꺼짐이면 화면 종류의 차이, A가 켜지면 "참가 뒤 첫 화면"의 차이다.
+
+### 미확인 범위
+
+- toggle vtable 13번 칸(리셋)과 초기화 칸(0x145e99400, 0x145e33f80)을 부르는 코드와 시점.
+- 라디오 그룹 갱신이 모으는 범위가 화면 하나인지 그보다 넓은지(0x145e789a0).
