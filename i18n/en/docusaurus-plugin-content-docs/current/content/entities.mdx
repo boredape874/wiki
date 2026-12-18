@@ -337,6 +337,7 @@ The responses an event can give are as follows (Source: bedrock-wiki, entity-eve
 
 - Vanilla pathfinding range is about 16 blocks. For far routes, put a target or checkpoints that move step by step. `follow_range` does not extend it.
 - To make it walk to a destination, spawn an invisible target entity at the destination and make the mob aim at it. Scripts have no pathfinding API. Instead, check obstacles with `if block ^ ^ ^0.25 air` and steer with facing teleports, or give `applyKnockback`/`applyImpulse` along the route.
+- Obstacles when writing your own pathfinder such as A* in a script: searching the Y axis too makes it much more expensive, the path breaks when the entity unloads outside the simulation distance, and a path kept only in memory is lost when the world is reopened. `{single report}`
 - `behavior.move_to_block` is the recommended route/waypoint tool. Place blocks as waypoints, change groups in `on_reach` to aim at the next block kind, and give it top priority to avoid jitter. The limits are as follows.
   - It detects only within about 20 blocks (64 is too large). It is very slow if the list is large or there are many blocks around (30~60 seconds in caves). A list of 21 failed.
   - If the collision box is larger than `goal_radius`, it stops right in front. Shrink the collision box and use `custom_hit_test`, or remove the component on arrival.
