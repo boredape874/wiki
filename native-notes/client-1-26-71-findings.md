@@ -43,4 +43,29 @@ Site page: `docs/design/invui/player-inventory-slot-count.mdx`.
 - The window 124 branch of the same handler accepts exactly 57 items.
 - The client `InventorySlot` handler is at `0x143F19F10`. Its window 0 branch at `0x143F1A331` skips the packet when the slot is not below the current size.
 
-A runtime hook on `0x143575FC0` recorded calls with 36, 45, 27 and 54 as packets of those lengths arrived, each returning to `0x143F1B61F`. A second packet of the same length caused no call. The check that keeps the inventory screen closed below 9 slots was not located.
+A runtime hook on `0x143575FC0` recorded calls with 36, 45, 27 and 54 as packets of those lengths arrived, each returning to `0x143F1B61F`. A second packet of the same length caused no call.
+
+### Minimum of 9 slots
+
+No explicit check keeps the inventory screen closed below 9 slots. Opening it fails on an unchecked subtraction.
+
+- The `ContainerOpen` handler at `0x143F194A0` reaches the container manager setup at `0x147E72580`, which calls the manager's initializer through vtable slot `+0xB0`.
+- The initializer for the inventory and the crafting table is at `0x147E75630`. It reads the player inventory size through slot `+0xA0` (return address `0x147E75887`) and builds container models with the constructor at `0x147E82840`, whose third argument is the slot count.
+- The hotbar model (container ID 28) gets the constant 9 at `0x147E7591A`. The inventory model (container ID 29) gets the size minus 9 at `0x147E75A03`. The combined model (container ID 12) gets the full size.
+- The constructor sign-extends the count to 64 bits at `0x147E82A4A` and passes it to the vector resize at `0x141E5C820`, which compares it as unsigned. A negative count takes the growth path through `0x141E8F230`, which throws `std::length_error` with the text `vector too long`.
+- The function at `0x142B91940`, which runs the packet handlers, catches the exception. The unwind target is `0x142B932ED`, the return address of the handler call.
+- The initializer at `0x147E745A0`, used by the chest, has the same constant 9 and the same subtraction at `0x147E7475A`. The initializers at `0x147E79730` and `0x147E7AEB0` contain the same pattern and were not run. Those at `0x147E7F700` and `0x147E809A0` use the constants 9, 27 and 36 instead.
+
+Runtime hooks on these functions recorded the following. The inventory was opened with 0, 8, 9 and 10 slots, the chest and the crafting table with 8 and 9. The hooks did not cover the crafting table at 9 slots, which opened.
+
+| Screen | Slots | Count for container 29 | Outcome |
+|---|---|---|---|
+| Inventory | 10 | 1 | Initializer returned, screen opened |
+| Inventory | 9 | 0 | Initializer returned, screen opened |
+| Inventory | 8 | -1 | `length_error`, screen stayed closed |
+| Inventory | 0 | -9 | `length_error`, screen stayed closed |
+| Chest | 9 | 0 | Initializer returned, screen opened |
+| Chest | 8 | -1 | `length_error`, screen stayed closed |
+| Crafting table | 8 | -1 | `length_error`, screen stayed closed |
+
+After a chest or crafting table failure, later `ContainerOpen` packets for either block entered and left the handler without reaching `0x147E72580`, also with 36 slots, until the client reconnected. A server `ContainerClose` for the chest's window did not clear this. The state that blocks them was not located. The inventory screen is not affected.

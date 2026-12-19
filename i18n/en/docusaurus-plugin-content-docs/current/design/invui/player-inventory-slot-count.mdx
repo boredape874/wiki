@@ -40,7 +40,22 @@ The grids on the left come from the test pack and the window on the right is van
 | 54, 100, 256 | Items display correctly in every slot at 54, and in the slots sampled at 100 and 256. With 54 slots, take, place, swap, drop and number key requests go out for slots 36 to 53 |
 | 300, 600 | Items display, but from slot 256 the slot number in requests is wrong |
 
-The reason 9 is the minimum for opening the window was not traced in the code.
+## Why 9 is the minimum
+
+When the inventory window opens, the client splits the player inventory into two lists: 9 hotbar slots and the rest. The hotbar list always has 9 slots, and the size of the other list is the total slot count minus 9. Nothing checks whether that value is negative. `{code (binary), measured}`
+
+| Total slots | Size of the other list | Result |
+|---|---|---|
+| 10 | 1 | Opens |
+| 9 | 0 | Opens |
+| 8 | -1 | Throws a `length_error` exception (`vector too long`) |
+| 0 | -9 | Throws the same exception |
+
+The negative value becomes a huge unsigned 64-bit size, and the exception is thrown when the list allocates its memory. The client catches it in the packet processing loop and abandons the `ContainerOpen` packet. The window stays closed, while the game and the connection keep running.
+
+Chests and crafting tables, which also show the player's slots, open with 9 slots and fail with the same exception at 8. After one failure on a chest or a crafting table, neither opened again on that connection, even with the count back at 36. Both opened after reconnecting. The inventory window does open again after a failure once the count is back to 9 or more. `{measured}` Why the block windows stay blocked was not traced in the code. `{unverified}`
+
+Do not shrink the inventory below 9 slots.
 
 ## Why 256 is the limit
 
