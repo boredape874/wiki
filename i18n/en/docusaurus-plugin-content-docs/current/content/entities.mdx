@@ -264,12 +264,68 @@ The responses an event can give are as follows (Source: bedrock-wiki, entity-eve
 - Max health is set only in entity JSON. There is a report that script setters do not update the UI. For players, set both `value` and `max` of `minecraft:health` in a `player.json` group (for example 22/22) and fire it with `player.triggerEvent('evt')`. This method is not compatible with other add-ons that modify `player.json`. Spawning with very high health kills it immediately, so halve damage with damage_sensor or use resistance.
 - Knockback: `knockback_resistance` value 1 means no knockback. A wind charge is also knockback so the same value blocks it, and `is_pushable:false` does not block it. There is a report that it does not work on players. Sprint knockback applies separately (no resolution). There is no component that turns off attack knockback, so cancel the `entityHurt` beforeEvent and use `applyDamage`, or clear the velocity on the next tick.
 - For damage during invulnerability frames, setting health with scripts is the only workaround. In the beforeEvent cancel a non-fatal hurt and set health directly, but let fatal hits through so that the death message appears. Hit/death sounds are not exposed to scripts.
-- Canceling the vanilla death animation: use damage_sensor `has_damage fatal`, `deals_damage: "no"` (booleans are ignored, see above) and an event, or cancel with scripts and then `entity.remove()`. The tilting effect when a mob dies cannot be removed easily.
+- Canceling the vanilla death animation: use damage_sensor `has_damage fatal`, `deals_damage: "no"` (booleans are ignored, see above) and an event, or cancel with scripts and then `entity.remove()`. The tilt when a mob dies is canceled with a counter-rotation (next section).
 - Experience drop: `"minecraft:experience_reward": {"on_death": "query.last_hit_by_player?5:0"}`. Rather than spawning many xp_orbs, it is easier to spawn and kill an entity that reads the experience from a property.
 - Effect immunity is done with `minecraft:mob_effect_immunity` `{"mob_effects":["poison"]}` (see nautilus). The amplifier of an effect applied by an attack cannot be set with JSON, so use scripts.
 - **Negative amplifier** `{docs}`: Giving an effect with a negative amplifier through `minecraft:projectile` or `minecraft:spell_effects` reverses some effects. Speed and slowness swap, as do mining fatigue and haste. Jump boost lowers jump height (usable to stop jumping), and levitation pushes down. Resistance increases damage, and health boost makes the target lose health instantly or die. Hunger stops hunger loss, and saturation drains hunger at the same rate. The rest are unchanged. After relogging the negative sign is dropped, leaving a positive effect of the same level (source: bedrock-notebook).
 - A mob that does not hurt players but is not passive still lands hits with damage 0, so use a strong Weakness or a reach multiplier of 0 like the creeper.
 - Combat notes: a critical hit is 1.5 times and Bane of Arthropods applies to the `arthropod` family. `minecraft:cannot_be_attacked` was added in 1.21.50.25. Daytime burning is blocked by the fire resistance effect or a glass helmet. There is a report that the hearts of a mount with health above 80 are cut off at 4 rows in multiplayer and absorption hearts are capped at 8 cells. `{single report}`
+
+### Death tilt, removal after death, hurt signal
+
+Values measured on Windows 1.26.71.1 and read from the client code `{measured}` `{code}`. The red tint is in [Color and tint](../rendering/render-controllers.mdx#color-and-tint) of render controllers.
+
+**Death tilt.** While an entity dies, the engine rotates the whole model around Z by `min(sqrt((death_ticks + frame_alpha - 1) / 20 * 1.6), 1) * 90` degrees. It reaches 90 degrees at about tick 13.5 and stays there. No JSON field or component that turns it off was found. The same formula with the opposite sign keeps the model upright for the whole death. Put it on a top bone with the pivot `[0, 0, 0]` and list it in `animate` without a condition. Bones below it can then run any death animation without the tilt.
+
+```json
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ns.no_death_tilt": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [0, 0, "math.min(math.sqrt(math.max(0, q.death_ticks + q.frame_alpha - 1) / 20 * 1.6), 1) * -90"]
+        }
+      }
+    }
+  }
+}
+```
+
+The runtime ID changes the angle. `minecraft:spider` turns up to 180 degrees and lands upside down, and `minecraft:ender_dragon` and `minecraft:wither` do not tilt. An entity with the ender dragon runtime ID was still there 324 ticks after dying and brings the dragon's attacks and smoke, so it is not a usable way to remove the tilt.
+
+**Removal after death.** The server removes the entity once its death ticks exceed 20. `entityRemove` came exactly 21 ticks after `entityDie`. No field that changes this number was found. Loot appeared 1 tick after death and experience orbs on the removal tick. Use one of these for a death longer than 1 second.
+
+| Method | Measured result | What is kept |
+| --- | --- | --- |
+| Script corpse: `spawnEntity(corpse, location, { initialRotation: yaw })` in `entityDie`, and hide the original with the render controller geometry `q.is_alive ? Geometry.default : Geometry.empty` | The corpse spawns on the death tick and faces the right way from the start. At most 1 tick was empty between hiding the original and seeing the corpse | Loot, experience, `entityDie` |
+| `minecraft:spawn_on_death` | The corpse spawns on the **removal tick (21 ticks later)**, not at death. It inherits position and yaw, and `"ns:corpse<ns:event>"` runs a spawn event. It fits a sequence that continues after the original's 1 second | Loot, experience, `entityDie` |
+| Fake death: `damage_sensor` with `has_damage fatal` and `deals_damage: "no"`, an event that sets a `client_sync` property and adds a `minecraft:timer` group, then `loot spawn ~ ~ ~ kill @s` and `minecraft:instant_despawn` | With a 3 second timer it was removed after 62 ticks and dropped loot. No tilt, red tint or smoke | No `entityDie` and no experience. `/kill` and `entity.kill()` are not stopped and give the vanilla death |
+
+Calling `setRotation` on a script corpse right after spawning turns the body slowly over more than 15 ticks, so use `initialRotation`.
+
+**`query.hurt_time`.** This query does not read the mob's hurt timer. It reads entity data 11 (`hurt_time`) sent by the server. Ordinary mobs keep the hurt timer elsewhere and never copy it there, so it is always 0 on custom entities. These runtime IDs gave a value.
+
+| `runtime_identifier` | `query.hurt_time` | Notes |
+| --- | --- | --- |
+| `minecraft:warden` | counts down from 10 when hit | Only the warden class copies its hurt timer there every tick |
+| `minecraft:minecart`, `minecraft:chest_minecart`, `minecraft:boat` | counts down from about 9 when hit | Not mobs, so there is no red tint, and vehicle behavior comes along |
+| none, zombie, villager, pig, spider, cave spider, iron golem, creaking, shulker, player | 0 | |
+
+No component that fills the value was found, including `minecraft:health`. The other side effects of the warden runtime ID were not measured.
+
+**Other hurt signals.** A resource pack alone can watch for a health drop. No property or script is needed.
+
+```json
+"pre_animation": [
+  "v.hit = (v.hp ?? q.health) > q.health;",
+  "v.hp = q.health;",
+  "v.hit_time = v.hit ? q.life_time : (v.hit_time ?? -9);"
+]
+```
+
+Turn the animation on with a condition like `q.life_time - v.hit_time < 0.5`. It reacted on the same tick as the red tint or 1 tick earlier. To send the damage or direction as well, set variables through `stopExpression` of `entity.playAnimation` (`"v.hurt_at = q.life_time; return 0;"`). Without scripts, run `playanimation @s ...` with `queue_command` in the `on_damage` event of `damage_sensor`. All three started within 1 tick of the red tint. `deals_damage: "no_but_side_effects_apply"` did not lower health and gave no red tint.
 
 ## 5. AI, targeting, combat
 
@@ -561,7 +617,7 @@ proj.shoot({ x: v.x * 1.5, y: v.y * 1.5, z: v.z * 1.5 });
 
 - The attack trigger is `v.attack_time > 0` (custom entities only, not attachables) and the exit is `!v.attack_time`. To let a long animation finish, also use `q.all_animations_finished`. `v.attack_time` lasts only about 0.2 seconds, so to hit a fixed moment of a long attack animation use `query.is_delayed_attacking` of `behavior.delayed_attack` (true throughout the windup). For an entity with no swing behavior, `attack_time` is 0 and `query.is_swinging` does not exist. There is a report that a delayed attack animation was off from the real hit by about 80%. Another report says that using `q.all_animations_finished` alone as the exit condition of an attack state can make the entity look frozen `{single report}`.
 - Random attack animation: controller `pre_animation: ["variable.attack_rand = math.die_roll_integer(1, 0, 2);"]`, an `attack_selector` state, a `query.is_delayed_attacking && variable.attack_rand == N` transition, and it returns to idle if `!query.is_delayed_attacking`. For walk variants, put an intermediate state that sets a variable with `math.random` on entry.
-- There is no native hit animation (the warden runtime ID + `query.hurt_time > 0` trick, which works only on some entities). Ranged charging is `query.is_charged`/`q.is_charging`, and in scripts `entity.hasComponent(EntityComponentTypes.IsCharged)`. Sneaking is `query.is_sneaking`.
+- There is no native hit animation. `query.hurt_time` has a value only with the warden runtime ID and on vehicles, so watch for a health drop or use `playAnimation` ([hurt signal](#death-tilt-removal-after-death-hurt-signal)). Ranged charging is `query.is_charged`/`q.is_charging`, and in scripts `entity.hasComponent(EntityComponentTypes.IsCharged)`. Sneaking is `query.is_sneaking`.
 - There is no "running" query. `query.ground_speed` is speed, not direction, and is hard to trust. Tell forward/backward apart with `query.movement_direction` or a combination of tags/properties/scripts. To turn off the movement animation during knockback, `query.is_moving` is better.
 - To make a walk animation stop at the last pose, update anim_time with `query.modified_distance_moved / <n>` and wrap it in a `query.modified_move_speed > 0.01` state. Stretch and shrink with the speed using `anim_time_update` (for example `q.modified_distance_moved * 0.08`).
 - A crawling motion changes the collision box with scripts, or uses an RP-only controller that detects the block one cell above and a 1-block-high collision box. For landing detection, have an animation controller fire fall/landing script events.

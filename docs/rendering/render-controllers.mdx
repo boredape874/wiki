@@ -174,7 +174,16 @@ entity.wiki:skin_mob.name=Skin Mob
 - `overlay_color`(rgba)는 위에 블렌드되며 알파에 영향을 주지 않는다. `color`는 알파를 포함한 곱셈이고, 특정 runtime-id 엔티티(warden, player 등)나 이를 지원하는 머티리얼에서만 동작한다(염색 파트는 `entity_alpha_color_change` 머티리얼).
 - 엔티티별 틴트: `overlay_color`를 `q.property('ct:r')` 등(r, g, b, a)으로 구동하고 엔티티 JSON에 property를 정의한 뒤 스크립트 `entity.setProperty("ct:r", 0.5)`로 설정한다(`player.json` 수정으로 플레이어에도 동작). `"overlay_color": {"r": "array.red[query.property('x')]", ...}`처럼 property 배열도 된다. `Math.sin`을 쓴 overlay 식은 깜빡이는 알파를 준다(`a`는 Molang 문자열).
 - 1.21.130 쇼케이스에서는 overlay가 아니라 텍스처 교체로 색을 바꿨다. 크리퍼 깜빡임도 렌더 컨트롤러 오버레이 색이다. 염색 목걸이 틴트가 낮은 불투명도 기본 텍스처로 번지는 문제는 미해결이다.
-- 피격 색 제거: `"is_hurt_color": {"r":"1.0","g":"1.0","b":"1.0","a":"0.0"}`. 죽을 때 기울어지는 것은 이 방법으로 없앨 수 없다. 불타는 오버레이 틴트는 `"on_fire_color": {"r": ..., "g": ..., "b": ..., "a": ...}`로 없애거나 바꾼다(불 텍스처 자체는 별개다).
+- 피격 색 제거: `"is_hurt_color": {"r":"1.0","g":"1.0","b":"1.0","a":"0.0"}`. 죽을 때 기울어지는 것은 이 방법으로 없앨 수 없고 [역회전](../content/entities.mdx#사망-기울기-사망-후-제거-피격-신호)으로 상쇄한다. 불타는 오버레이 틴트는 `"on_fire_color": {"r": ..., "g": ..., "b": ..., "a": ...}`로 없애거나 바꾼다(불 텍스처 자체는 별개다).
+- **피격과 사망의 붉은 색** `{실측}` `{코드}`(Windows 1.26.71.1): 엔진은 프레임마다 하나만 고른다. 피격 타이머가 남았거나 사망 중이면 `is_hurt_color`, 아니고 불타는 중이면 `on_fire_color`, 둘 다 아니면 `overlay_color`다. 섞이지 않으므로 피격 중에는 `overlay_color`가 보이지 않는다. 위더 런타임 ID는 사망 중 `is_hurt_color`를 쓰지 않는다(코드만). 피격 색은 약 10틱, 사망 색은 제거될 때까지 남는다. 길이는 바꿀 수 없지만 네 채널이 매 프레임 계산되는 Molang이라 그 안에서 색, 알파, 페이드를 정할 수 있다.
+- `is_hurt_color`의 `this`는 기본값이고, 기본 색은 빨강에 알파 0.25를 준 것과 픽셀이 같았다. `q.is_alive`로 피격과 사망을 가른다. 아래는 사망 때만 붉은 색을 끈다. `"a": "q.is_alive ? 0 : this"`는 반대다.
+
+  ```json
+  "is_hurt_color": { "r": "this", "g": "this", "b": "this", "a": "q.is_alive ? this : 0" }
+  ```
+
+- 엔진의 10틱보다 긴 플래시는 같은 식을 `is_hurt_color`와 `overlay_color`에 함께 넣고 [체력 감소 신호](../content/entities.mdx#사망-기울기-사망-후-제거-피격-신호)로 구동한다.
+- `entity`, `entity_alphatest`, `entity_alphablend`, `entity_emissive`, `entity_emissive_alpha`, `entity_nocull`, `entity_change_color`, `creeper`, `blaze_head`, `slime_outer` 머티리얼에서 모두 기본 붉은 색이 나왔다.
 - `overlay_color`를 페이드시키는 temp 변수는 `pre_animation`에서 설정한다.
 - 참고 문서: Microsoft Learn의 animation render controller 문서.
 
