@@ -87,6 +87,7 @@ const topics = [
   ['content/entities-group', '엔티티와 속성', 4, [
     'guides/custom-entity',
     'content/entities',
+    'content/entity-death-and-hurt',
     'content/entities-items-appendix',
     'design/pack-definition-survey',
   ]],

@@ -174,16 +174,9 @@ The first-person render controller is separate from the third-person one, so def
 - `overlay_color` (rgba) blends on top and does not affect alpha. `color` is a multiplication including alpha and works only on entities with certain runtime-ids (warden, player and so on) or with materials that support it (dyed parts use the `entity_alpha_color_change` material).
 - Per-entity tint: Drive `overlay_color` with `q.property('ct:r')` and so on (r, g, b, a), define the property in the entity JSON, and set it with script `entity.setProperty("ct:r", 0.5)` (it also works on players by editing `player.json`). A property array also works, as in `"overlay_color": {"r": "array.red[query.property('x')]", ...}`. An overlay expression using `Math.sin` gives a flickering alpha (`a` is a Molang string).
 - In the 1.21.130 showcase, color was changed by swapping textures, not by overlay. The creeper flash is also a render controller overlay color. The problem of the dyed collar tint bleeding onto a low-opacity base texture is unresolved.
-- Removing the hurt color: `"is_hurt_color": {"r":"1.0","g":"1.0","b":"1.0","a":"0.0"}`. The tilt on death cannot be removed this way; cancel it with a [counter-rotation](../content/entities.mdx#death-tilt-removal-after-death-hurt-signal). The burning overlay tint is removed or changed with `"on_fire_color": {"r": ..., "g": ..., "b": ..., "a": ...}` (the fire texture itself is separate).
-- **Red tint on hurt and death** `{measured}` `{code}` (Windows 1.26.71.1): the engine picks exactly one color per frame. It uses `is_hurt_color` while the hurt timer runs or the entity is dying, otherwise `on_fire_color` while burning, otherwise `overlay_color`. They are not mixed, so `overlay_color` is not visible during a hit. The wither runtime ID does not use `is_hurt_color` while dying (code only). The hurt color lasts about 10 ticks and the death color until removal. The length cannot be changed, but the four channels are Molang evaluated every frame, so color, alpha and fade are free within it.
-- `this` in `is_hurt_color` is the default value, and the default color matched red with alpha 0.25 pixel for pixel. Split hurt and death with `q.is_alive`. The following turns the red off only on death. `"a": "q.is_alive ? 0 : this"` is the opposite.
-
-  ```json
-  "is_hurt_color": { "r": "this", "g": "this", "b": "this", "a": "q.is_alive ? this : 0" }
-  ```
-
-- For a flash longer than the engine's 10 ticks, put the same expression in both `is_hurt_color` and `overlay_color` and drive it with the [health drop signal](../content/entities.mdx#death-tilt-removal-after-death-hurt-signal).
-- The default red appeared with all of these materials: `entity`, `entity_alphatest`, `entity_alphablend`, `entity_emissive`, `entity_emissive_alpha`, `entity_nocull`, `entity_change_color`, `creeper`, `blaze_head`, `slime_outer`.
+- **How the state color is picked** `{measured}` `{code}` (Windows 1.26.71.1): the engine picks exactly one color per frame. It uses `is_hurt_color` while the hurt timer runs or the entity is dying, otherwise `on_fire_color` while burning, otherwise `overlay_color`. They are not mixed, so `overlay_color` is not visible during a hit.
+- The red tint on hurt and death is turned off with `"is_hurt_color": {"r":"1.0","g":"1.0","b":"1.0","a":"0.0"}`. Expressions that treat hurt and death separately, the durations and the death tilt are in [Entity death and hurt presentation](../content/entity-death-and-hurt.mdx#red-tint).
+- The burning overlay tint is removed or changed with `"on_fire_color": {"r": ..., "g": ..., "b": ..., "a": ...}` (the fire texture itself is separate).
 - A temp variable that fades `overlay_color` is set in `pre_animation`.
 - Reference documentation: the Microsoft Learn animation render controller documentation.
 
