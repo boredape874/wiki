@@ -32,3 +32,15 @@ The comparison uses Windows client 1.26.70.3 SHA-256 `5c4e95001e6c63124f01c3dd0c
 - The stock child-list traversal at `0x14641A69D` in 1.26.70.3 and `0x14643FA4D` in 1.26.71.1 matches for 75 contiguous bytes. The traversal reads begin and end at control offsets `+0x98` and `+0xA0`, then walks 16-byte records with the child pointer first. The scene-to-root relationship and live layout metrics were outside this static comparison.
 
 In the stock legacy scene rendering path, slot `+0x98` of the 1.26.70.3 table at `0x150522330` points to render at `0x1464436D0`. Its 1.26.71.1 counterpart at `0x15054A560` points to `0x146468A80`. The first 24 slots, including the no-op pattern, and the distinctive view call corroborate the match. In 1.26.71.1, render loads the view from receiver offset `+0x40` at `0x146468B8F` through `0x146468B97` and calls stock view traversal. The view consumer at `0x14644E888` through `0x14644E917` reads the tree from view offset `+0x50`, the reference-count owner from tree offset `+0x10` and the root from tree offset `+0x8`. It passes that root into the child traversal described above. The consumer entry at `0x1464294D8` in 1.26.70.3 and `0x14644E888` in 1.26.71.1 matches for 55 contiguous bytes. Active scene selection, live UI and MCP output, and patch compatibility remain outside this static trace.
+
+## Player inventory slot count
+
+Site page: `docs/design/invui/player-inventory-slot-count.mdx`.
+
+- The player constructor at `0x143391DA0` creates the inventory container (vtable `0x150417060`) and sizes its item vector to 36 at `0x143394407`. The vector is at container offset `+0x198` with 0x98-byte elements.
+- In that vtable, slot `+0xA0` (`0x142698E00`) returns the vector length, and slot `+0x1B0` (`0x143575FC0`) resizes the vector to its argument without a bounds check.
+- The client `InventoryContent` handler is at `0x143F1B240`. Its window 0 branch, `0x143F1B5C3` through `0x143F1B749`, compares the container size with the packet's item count, calls the resize slot at `0x143F1B619` when they differ, then sets every slot. No upper or lower limit appears in this branch.
+- The window 124 branch of the same handler accepts exactly 57 items.
+- The client `InventorySlot` handler is at `0x143F19F10`. Its window 0 branch at `0x143F1A331` skips the packet when the slot is not below the current size.
+
+A runtime hook on `0x143575FC0` recorded calls with 36, 45, 27 and 54 as packets of those lengths arrived, each returning to `0x143F1B61F`. A second packet of the same length caused no call. The check that keeps the inventory screen closed below 9 slots was not located.

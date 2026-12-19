@@ -1,0 +1,90 @@
+---
+title: Changing the player inventory slot count from the server
+description: How InventoryContent makes the client's player inventory larger or smaller than 36 slots, with measured limits for screens, requests and quick move
+sidebar_position: 10
+sources: [bedrock-samples]
+---
+
+A server can set the number of slots in the player inventory. When `InventoryContent` arrives with window ID 0, the client resizes its inventory to the number of items in the packet. 36 is only the initial value. `{measured, code (binary)}`
+
+The usable range is 9 to 256 slots. The vanilla Classic UI draws only 36, so showing the extra slots needs a resource pack.
+
+This is for custom servers that write packets themselves. BDS and add-ons were not tested. Every value was measured on Windows 1.26.71.1 alone, with a Go server (gophertunnel). Other versions and devices are `{unverified}`.
+
+## The packet
+
+After the player joins, send the whole list, empty slots included. For 54 slots, send 54 entries.
+
+```go
+conn.WritePacket(&packet.InventoryContent{
+	WindowID: 0,
+	Content:  make([]protocol.ItemInstance, 54),
+})
+```
+
+- `InventoryContent` is the packet that changes the size. `InventorySlot` only fills slots that exist. With 36 slots, an `InventorySlot` for slot 40 was ignored. After growing to 54 it was applied.
+- The server has to keep sending the same count. Another list of 36 entries shrinks the inventory back to 36.
+- Sending the container type, size (54) and strength modifier in the player's entity metadata left the inventory at 36.
+
+## Results
+
+![On the left are grids drawn by the test pack. The upper grid has 54 slots, 0 to 53, with diamonds in the 37th to 54th. The vanilla inventory window on the right draws only 36 slots](/img/design/invui/player-inventory-54-slots.png)
+
+The grids on the left come from the test pack and the window on the right is vanilla. Each stack size is the slot number plus 1.
+
+| Slots | Result |
+|---|---|
+| 0, 5, 8 | The inventory window does not open, even when the server sends `ContainerOpen` |
+| 9, 27 | The window opens. The vanilla window still draws the missing slots as empty ones. With 27 slots, placing a held item on slot 30 sends no request |
+| 36 | Default |
+| 54, 100, 256 | Items display correctly in every slot at 54, and in the slots sampled at 100 and 256. With 54 slots, take, place, swap, drop and number key requests go out for slots 36 to 53 |
+| 300, 600 | Items display, but from slot 256 the slot number in requests is wrong |
+
+The reason 9 is the minimum for opening the window was not traced in the code.
+
+## Why 256 is the limit
+
+`ItemStackRequest` carries the slot number in one byte. Clicking slot 255 sent 255, but slot 256 sent 0 and slot 299 sent 43. The server cannot tell the two slots apart, so stay within 256 slots (0 to 255).
+
+## Open windows keep their size
+
+A window keeps the slot count it opened with. Growing from 36 to 54 while the window is open shows no new slots. Shrinking from 54 to 18 leaves the removed slots on screen, and clicking them sends no request. Closing and reopening the window applies the new count. Item changes in slots that already existed do appear in an open window.
+
+Change the count before the window opens, or close and reopen the window afterwards.
+
+## Drawing the extra slots
+
+| Screen | Extra slots |
+|---|---|
+| Classic UI inventory | Not shown. A pack has to enlarge the grid |
+| Player slots in a Classic UI chest | Not shown. The same pack change shows them |
+| Pocket UI inventory tab | All shown without a pack, with scrolling |
+| Player slots in a Pocket UI chest | Only 36 are shown |
+| HUD hotbar | Stays at 9 |
+
+Both Classic UI screens use `common.inventory_panel` in `ui/ui_common.json`. The vanilla grid is 9x3. Adding this grid to the panel's `controls` shows 45 slots, which is a 54-slot inventory without the hotbar.
+
+```json
+{
+  "extended_inventory_grid": {
+    "type": "grid",
+    "size": [162, 90],
+    "grid_dimensions": [9, 5],
+    "grid_item_template": "common.grid_item_for_inventory",
+    "collection_name": "inventory_items"
+  }
+}
+```
+
+The test pack drew this grid beside the vanilla window. Replacing the vanilla grid with it also means changing the window height and moving the controls above it, and that layout was not built.
+
+## What the server has to handle
+
+- Requests for the extra slots arrive with container ID 12 (hotbar and inventory) and the real slot number. The server has to accept slots 36 and up and answer with `ItemStackResponse` before a move is final. A server library that assumes 36 slots needs changes in its storage, validation and sending code.
+- Quick move also uses slots that are not drawn. With slots 0 to 35 full and 40 and 41 empty, a quick move from a chest sent a request to place the item in slot 40. A player whose screen lacks the extra slots may think the item is gone.
+
+## Not measured
+
+Whether the count survives death, respawn and dimension changes, crafting with ingredients in the extra slots, touch devices and Shift+click were not measured. `{unverified}` Resending the whole list after a respawn or dimension change is the safer choice. `{inferred}`
+
+The client code locations are in `native-notes/client-1-26-71-findings.md` in the repository.

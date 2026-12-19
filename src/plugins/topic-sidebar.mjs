@@ -53,6 +53,7 @@ const topics = [
     'design/invui/inventory-buttons',
     'design/invui/block-buttons',
     'design/invui/container-button-scope',
+    'design/invui/player-inventory-slot-count',
     'design/invui/entity-inventory-ui',
     'design/invui/input-interception',
     'design/invui/menu-press-probes',
