@@ -297,8 +297,33 @@ The runtime ID changes the angle. `minecraft:spider` turns up to 180 degrees and
 
 **Removal after death.** The server removes the entity once its death ticks exceed 20. `entityRemove` came exactly 21 ticks after `entityDie`. No field that changes this number was found. Loot appeared 1 tick after death and experience orbs on the removal tick. Use one of these for a death longer than 1 second.
 
+Death ticks only advance while health is 0. If a script refills health before the removal, the ticks stop and the entity stays in its death state. Setting health back to 0 continues the remaining ticks. This example stops at tick 15 and continues 100 ticks later. `entityRemove` came 121 ticks after the death.
+
+```js
+import { world, system } from "@minecraft/server";
+
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
+  if (deadEntity.typeId !== "ns:boss") return;
+  const health = deadEntity.getComponent("minecraft:health");
+  system.runTimeout(() => {
+    if (!deadEntity.isValid) return;
+    health.resetToMaxValue();
+    system.runTimeout(() => {
+      if (deadEntity.isValid) health.setCurrentValue(0);
+    }, 100);
+  }, 15);
+});
+```
+
+- While stopped, `q.death_ticks` keeps its value and the red tint stays. `q.is_alive` returns to 1, so write the conditions of death animations and `is_hurt_color` with `q.death_ticks > 0`.
+- Tick 15 is a good point to stop. The tilt is fixed at 90 degrees from tick 13.5, so the angle does not shake while stopped. Refilling directly inside `entityDie` sometimes left the death ticks at 0 and the entity looked alive, and refilling at tick 20 sometimes removed it on the client only.
+- `applyDamage` had no effect while stopped. The AI moves again and walked 10 blocks in 100 ticks. Adding a component group with `minecraft:movement` 0 through the `minecraft:on_death` event kept it in place.
+- Leaving and re-entering the world while stopped turns it into a living entity with full health. To avoid leftovers, mark it with a dynamic property and remove it when it loads again (this handling was not tested).
+- `entity.remove()` in place of `setCurrentValue(0)` removes it at once, without experience or smoke.
+
 | Method | Measured result | What is kept |
 | --- | --- | --- |
+| Stopping the death (code above) | The same entity stays as long as needed | Loot (1 tick after death), experience (on the removal tick), `entityDie` |
 | Script corpse: `spawnEntity(corpse, location, { initialRotation: yaw })` in `entityDie`, and hide the original with the render controller geometry `q.is_alive ? Geometry.default : Geometry.empty` | The corpse spawns on the death tick and faces the right way from the start. At most 1 tick was empty between hiding the original and seeing the corpse | Loot, experience, `entityDie` |
 | `minecraft:spawn_on_death` | The corpse spawns on the **removal tick (21 ticks later)**, not at death. It inherits position and yaw, and `"ns:corpse<ns:event>"` runs a spawn event. It fits a sequence that continues after the original's 1 second | Loot, experience, `entityDie` |
 | Fake death: `damage_sensor` with `has_damage fatal` and `deals_damage: "no"`, an event that sets a `client_sync` property and adds a `minecraft:timer` group, then `loot spawn ~ ~ ~ kill @s` and `minecraft:instant_despawn` | With a 3 second timer it was removed after 62 ticks and dropped loot. No tilt, red tint or smoke | No `entityDie` and no experience. `/kill` and `entity.kill()` are not stopped and give the vanilla death |
@@ -313,7 +338,14 @@ Calling `setRotation` on a script corpse right after spawning turns the body slo
 | `minecraft:minecart`, `minecraft:chest_minecart`, `minecraft:boat` | counts down from about 9 when hit | Not mobs, so there is no red tint, and vehicle behavior comes along |
 | none, zombie, villager, pig, spider, cave spider, iron golem, creaking, shulker, player | 0 | |
 
-No component that fills the value was found, including `minecraft:health`. The other side effects of the warden runtime ID were not measured.
+Making an entity behave like a vehicle with components still gives 0. The code that writes the value is inside the damage functions of the minecart and boat classes, and `runtime_identifier` decides the class. `minecraft:rideable`, `minecraft:input_ground_controlled`, `minecraft:buoyant`, `minecraft:rail_movement`, `minecraft:rail_sensor` and the `minecart` and `boat` families were added one by one and all together, and the value stayed 0 when hit. `eject_on_activate` on a powered activator rail also writes the value, but only when the runtime ID is `minecraft:minecart`.
+
+If native `query.hurt_time` is required, the warden runtime ID has the fewest side effects. Compared with a plain custom entity:
+
+- Damage from 36 causes, whether 24 effects apply, and the removal tick after death were the same.
+- It is removed when the difficulty becomes peaceful. An entity without a runtime ID stayed.
+- Its melee attack disables shields like an axe, and the natural spawn check differs (code only).
+- Anger and the sonic attack work only with the warden components (code only).
 
 **Other hurt signals.** A resource pack alone can watch for a health drop. No property or script is needed.
 
