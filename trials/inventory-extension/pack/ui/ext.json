@@ -1,0 +1,1187 @@
+{
+ "namespace": "ext",
+ "root": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "mk": {
+     "type": "collection_panel",
+     "size": [
+      0,
+      0
+     ],
+     "collection_name": "combined_hotbar_and_inventory_items",
+     "controls": [
+      {
+       "ext_marker": {
+        "type": "panel",
+        "size": [
+         0,
+         0
+        ],
+        "collection_index": 36,
+        "property_bag": {
+         "#hover_text": "",
+         "#inventory_stack_count": "0"
+        },
+        "bindings": [
+         {
+          "binding_name": "#hover_text",
+          "binding_type": "collection",
+          "binding_collection_name": "combined_hotbar_and_inventory_items",
+          "binding_condition": "always"
+         },
+         {
+          "binding_name": "#inventory_stack_count",
+          "binding_type": "collection",
+          "binding_collection_name": "combined_hotbar_and_inventory_items",
+          "binding_condition": "always"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "gear": {
+     "type": "image",
+     "texture": "textures/ui/dialog_background_opaque",
+     "size": [
+      52,
+      "100%c + 12px"
+     ],
+     "anchor_from": "bottom_middle",
+     "anchor_to": "bottom_left",
+     "offset": [
+      90,
+      0
+     ],
+     "layer": 3,
+     "visible": false,
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "ext_marker",
+       "source_property_name": "(((#inventory_stack_count - 0) > 9) and ((#inventory_stack_count - 0) < 20))",
+       "target_property_name": "#visible",
+       "binding_condition": "always"
+      }
+     ],
+     "controls": [
+      {
+       "body": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+         "100% - 12px",
+         "100%c"
+        ],
+        "layer": 1,
+        "controls": [
+         {
+          "title": {
+           "type": "label",
+           "size": [
+            "100%",
+            12
+           ],
+           "color": "$title_text_color",
+           "text": "#title",
+           "font_scale_factor": 1,
+           "text_alignment": "center",
+           "layer": 3,
+           "property_bag": {
+            "#title": ""
+           },
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "('' + #hover_text)",
+             "target_property_name": "#title"
+            }
+           ]
+          }
+         },
+         {
+          "g0": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            36,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "c37@ext.cell": {
+              "collection_index": 37,
+              "$cell_overlay_ref": "ext.ghost_ring"
+             }
+            },
+            {
+             "c38@ext.cell": {
+              "collection_index": 38,
+              "$cell_overlay_ref": "ext.ghost_necklace"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "g1": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            36,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "c39@ext.cell": {
+              "collection_index": 39,
+              "$cell_overlay_ref": "ext.ghost_belt"
+             }
+            },
+            {
+             "c40@ext.cell": {
+              "collection_index": 40,
+              "$cell_overlay_ref": "ext.ghost_glove"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "g2": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            36,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "c41@ext.cell": {
+              "collection_index": 41,
+              "$cell_overlay_ref": "ext.ghost_cape"
+             }
+            },
+            {
+             "c42@ext.cell": {
+              "collection_index": 42,
+              "$cell_overlay_ref": "ext.ghost_charm"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "grid": {
+     "type": "image",
+     "texture": "textures/ui/dialog_background_opaque",
+     "size": [
+      68,
+      "100%c + 12px"
+     ],
+     "anchor_from": "bottom_middle",
+     "anchor_to": "bottom_left",
+     "offset": [
+      90,
+      0
+     ],
+     "layer": 3,
+     "visible": false,
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "ext_marker",
+       "source_property_name": "(((#inventory_stack_count - 0) > 19) and ((#inventory_stack_count - 0) < 30))",
+       "target_property_name": "#visible",
+       "binding_condition": "always"
+      }
+     ],
+     "controls": [
+      {
+       "body": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+         "100% - 12px",
+         "100%c"
+        ],
+        "layer": 1,
+        "controls": [
+         {
+          "title": {
+           "type": "label",
+           "size": [
+            "100%",
+            12
+           ],
+           "color": "$title_text_color",
+           "text": "#title",
+           "font_scale_factor": 1,
+           "text_alignment": "center",
+           "layer": 3,
+           "property_bag": {
+            "#title": ""
+           },
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "('' + #hover_text)",
+             "target_property_name": "#title"
+            }
+           ]
+          }
+         },
+         {
+          "row1": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 20) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c37@ext.cell": {
+              "collection_index": 37
+             }
+            },
+            {
+             "c38@ext.cell": {
+              "collection_index": 38
+             }
+            },
+            {
+             "c39@ext.cell": {
+              "collection_index": 39
+             }
+            }
+           ]
+          }
+         },
+         {
+          "row2": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 21) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c40@ext.cell": {
+              "collection_index": 40
+             }
+            },
+            {
+             "c41@ext.cell": {
+              "collection_index": 41
+             }
+            },
+            {
+             "c42@ext.cell": {
+              "collection_index": 42
+             }
+            }
+           ]
+          }
+         },
+         {
+          "row3": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 22) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c43@ext.cell": {
+              "collection_index": 43
+             }
+            },
+            {
+             "c44@ext.cell": {
+              "collection_index": 44
+             }
+            },
+            {
+             "c45@ext.cell": {
+              "collection_index": 45
+             }
+            }
+           ]
+          }
+         },
+         {
+          "row4": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 23) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c46@ext.cell": {
+              "collection_index": 46
+             }
+            },
+            {
+             "c47@ext.cell": {
+              "collection_index": 47
+             }
+            },
+            {
+             "c48@ext.cell": {
+              "collection_index": 48
+             }
+            }
+           ]
+          }
+         },
+         {
+          "row5": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 24) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c49@ext.cell": {
+              "collection_index": 49
+             }
+            },
+            {
+             "c50@ext.cell": {
+              "collection_index": 50
+             }
+            },
+            {
+             "c51@ext.cell": {
+              "collection_index": 51
+             }
+            }
+           ]
+          }
+         },
+         {
+          "row6": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 25) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c52@ext.cell": {
+              "collection_index": 52
+             }
+            },
+            {
+             "c53@ext.cell": {
+              "collection_index": 53
+             }
+            },
+            {
+             "c54@ext.cell": {
+              "collection_index": 54
+             }
+            }
+           ]
+          }
+         },
+         {
+          "row7": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 26) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c55@ext.cell": {
+              "collection_index": 55
+             }
+            },
+            {
+             "c56@ext.cell": {
+              "collection_index": 56
+             }
+            },
+            {
+             "c57@ext.cell": {
+              "collection_index": 57
+             }
+            }
+           ]
+          }
+         },
+         {
+          "row8": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 27) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c58@ext.cell": {
+              "collection_index": 58
+             }
+            },
+            {
+             "c59@ext.cell": {
+              "collection_index": 59
+             }
+            },
+            {
+             "c60@ext.cell": {
+              "collection_index": 60
+             }
+            }
+           ]
+          }
+         },
+         {
+          "row9": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "visible": false,
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "(((#inventory_stack_count - 0) > 28) and ((#inventory_stack_count - 0) < 30))",
+             "target_property_name": "#visible",
+             "binding_condition": "always"
+            }
+           ],
+           "controls": [
+            {
+             "c61@ext.cell": {
+              "collection_index": 61
+             }
+            },
+            {
+             "c62@ext.cell": {
+              "collection_index": 62
+             }
+            },
+            {
+             "c63@ext.cell": {
+              "collection_index": 63
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "menu": {
+     "type": "image",
+     "texture": "textures/ui/dialog_background_opaque",
+     "size": [
+      74,
+      "100%c + 12px"
+     ],
+     "anchor_from": "bottom_middle",
+     "anchor_to": "bottom_left",
+     "offset": [
+      90,
+      0
+     ],
+     "layer": 3,
+     "visible": false,
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "ext_marker",
+       "source_property_name": "(((#inventory_stack_count - 0) > 29) and ((#inventory_stack_count - 0) < 40))",
+       "target_property_name": "#visible",
+       "binding_condition": "always"
+      }
+     ],
+     "controls": [
+      {
+       "body": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+         "100% - 12px",
+         "100%c"
+        ],
+        "layer": 1,
+        "controls": [
+         {
+          "title": {
+           "type": "label",
+           "size": [
+            "100%",
+            12
+           ],
+           "color": "$title_text_color",
+           "text": "#title",
+           "font_scale_factor": 1,
+           "text_alignment": "center",
+           "layer": 3,
+           "property_bag": {
+            "#title": ""
+           },
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "('' + #hover_text)",
+             "target_property_name": "#title"
+            }
+           ]
+          }
+         },
+         {
+          "b0": {
+           "type": "collection_panel",
+           "size": [
+            60,
+            20
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "w0@ext.wide": {
+              "collection_index": 37
+             }
+            }
+           ]
+          }
+         },
+         {
+          "b1": {
+           "type": "collection_panel",
+           "size": [
+            60,
+            20
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "w1@ext.wide": {
+              "collection_index": 38
+             }
+            }
+           ]
+          }
+         },
+         {
+          "b2": {
+           "type": "collection_panel",
+           "size": [
+            60,
+            20
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "w2@ext.wide": {
+              "collection_index": 39
+             }
+            }
+           ]
+          }
+         },
+         {
+          "b3": {
+           "type": "collection_panel",
+           "size": [
+            60,
+            20
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "w3@ext.wide": {
+              "collection_index": 40
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "type": "image",
+     "texture": "textures/ui/dialog_background_opaque",
+     "size": [
+      74,
+      "100%c + 12px"
+     ],
+     "anchor_from": "bottom_middle",
+     "anchor_to": "bottom_left",
+     "offset": [
+      90,
+      0
+     ],
+     "layer": 3,
+     "visible": false,
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "ext_marker",
+       "source_property_name": "(((#inventory_stack_count - 0) > 39) and ((#inventory_stack_count - 0) < 50))",
+       "target_property_name": "#visible",
+       "binding_condition": "always"
+      }
+     ],
+     "controls": [
+      {
+       "body": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+         "100% - 12px",
+         "100%c"
+        ],
+        "layer": 1,
+        "controls": [
+         {
+          "title": {
+           "type": "label",
+           "size": [
+            "100%",
+            12
+           ],
+           "color": "$title_text_color",
+           "text": "#title",
+           "font_scale_factor": 1,
+           "text_alignment": "center",
+           "layer": 3,
+           "property_bag": {
+            "#title": ""
+           },
+           "bindings": [
+            {
+             "binding_type": "view",
+             "source_control_name": "ext_marker",
+             "source_property_name": "('' + #hover_text)",
+             "target_property_name": "#title"
+            }
+           ]
+          }
+         },
+         {
+          "stats": {
+           "type": "collection_panel",
+           "size": [
+            "100%",
+            "100%c"
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "t": {
+              "type": "label",
+              "collection_index": 37,
+              "size": [
+               "100%",
+               "default"
+              ],
+              "text": "#s",
+              "color": [
+               0.25,
+               0.25,
+               0.25
+              ],
+              "layer": 3,
+              "property_bag": {
+               "#s": ""
+              },
+              "bindings": [
+               {
+                "binding_name": "#hover_text",
+                "binding_type": "collection",
+                "binding_collection_name": "combined_hotbar_and_inventory_items",
+                "binding_condition": "always",
+                "binding_name_override": "#s"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "gap": {
+           "type": "panel",
+           "size": [
+            1,
+            3
+           ]
+          }
+         },
+         {
+          "icons": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            54,
+            18
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "c38@ext.icon": {
+              "collection_index": 38
+             }
+            },
+            {
+             "c39@ext.icon": {
+              "collection_index": 39
+             }
+            },
+            {
+             "c40@ext.icon": {
+              "collection_index": 40
+             }
+            }
+           ]
+          }
+         },
+         {
+          "gap2": {
+           "type": "panel",
+           "size": [
+            1,
+            3
+           ]
+          }
+         },
+         {
+          "gauge": {
+           "type": "collection_panel",
+           "size": [
+            60,
+            6
+           ],
+           "collection_name": "combined_hotbar_and_inventory_items",
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/ui/Black",
+              "size": [
+               60,
+               6
+              ],
+              "layer": 2
+             }
+            },
+            {
+             "f": {
+              "type": "image",
+              "texture": "textures/ui/ext/fill",
+              "color": [
+               0.25,
+               0.8,
+               0.3
+              ],
+              "size": [
+               60,
+               6
+              ],
+              "layer": 3,
+              "collection_index": 41,
+              "clip_direction": "left",
+              "clip_pixelperfect": false,
+              "property_bag": {
+               "#hover_text": "",
+               "#clip_ratio": 0.5
+              },
+              "bindings": [
+               {
+                "binding_name": "#hover_text",
+                "binding_type": "collection",
+                "binding_collection_name": "combined_hotbar_and_inventory_items",
+                "binding_condition": "always"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(1 - ((((((#hover_text - '\u00a7r') - '\u00a7f') - '\u00a7o') - 'g') - 0) * .01))",
+                "target_property_name": "#clip_ratio"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "cell@common.container_item": {
+  "$item_collection_name": "combined_hotbar_and_inventory_items"
+ },
+ "icon": {
+  "$stack_count_required": true,
+  "type": "panel",
+  "size": [
+   18,
+   18
+  ],
+  "controls": [
+   {
+    "r@common.item_renderer": {
+     "size": [
+      16,
+      16
+     ],
+     "layer": 7,
+     "$item_collection_name": "combined_hotbar_and_inventory_items"
+    }
+   },
+   {
+    "n@common.stack_count_label": {
+     "layer": 27,
+     "$item_collection_name": "combined_hotbar_and_inventory_items",
+     "$stack_count_required": true
+    }
+   }
+  ]
+ },
+ "wide": {
+  "type": "panel",
+  "size": [
+   60,
+   18
+  ],
+  "controls": [
+   {
+    "cell@common.container_item": {
+     "size": [
+      60,
+      18
+     ],
+     "$item_collection_name": "combined_hotbar_and_inventory_items",
+     "$cell_image_size": [
+      60,
+      18
+     ],
+     "$item_renderer_offset": [
+      -20,
+      0
+     ],
+     "$background_images": "ext.wide_bg",
+     "$stack_count_required": false
+    }
+   },
+   {
+    "label": {
+     "type": "label",
+     "anchor_from": "left_middle",
+     "anchor_to": "left_middle",
+     "offset": [
+      22,
+      0
+     ],
+     "text": "#s",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "shadow": true,
+     "layer": 30,
+     "property_bag": {
+      "#s": ""
+     },
+     "bindings": [
+      {
+       "binding_name": "#hover_text",
+       "binding_type": "collection",
+       "binding_collection_name": "combined_hotbar_and_inventory_items",
+       "binding_condition": "always",
+       "binding_name_override": "#s"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "wide_bg": {
+  "type": "image",
+  "texture": "textures/ui/ext/button",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "layer": 1
+ },
+ "ghost_ring": {
+  "type": "image",
+  "texture": "textures/ui/ext/ring",
+  "size": [
+   16,
+   16
+  ],
+  "layer": 2,
+  "visible": true,
+  "bindings": [
+   {
+    "binding_name": "#hover_text",
+    "binding_type": "collection",
+    "binding_collection_name": "combined_hotbar_and_inventory_items",
+    "binding_condition": "always"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(#hover_text = '')",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "ghost_necklace": {
+  "type": "image",
+  "texture": "textures/ui/ext/necklace",
+  "size": [
+   16,
+   16
+  ],
+  "layer": 2,
+  "visible": true,
+  "bindings": [
+   {
+    "binding_name": "#hover_text",
+    "binding_type": "collection",
+    "binding_collection_name": "combined_hotbar_and_inventory_items",
+    "binding_condition": "always"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(#hover_text = '')",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "ghost_belt": {
+  "type": "image",
+  "texture": "textures/ui/ext/belt",
+  "size": [
+   16,
+   16
+  ],
+  "layer": 2,
+  "visible": true,
+  "bindings": [
+   {
+    "binding_name": "#hover_text",
+    "binding_type": "collection",
+    "binding_collection_name": "combined_hotbar_and_inventory_items",
+    "binding_condition": "always"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(#hover_text = '')",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "ghost_glove": {
+  "type": "image",
+  "texture": "textures/ui/ext/glove",
+  "size": [
+   16,
+   16
+  ],
+  "layer": 2,
+  "visible": true,
+  "bindings": [
+   {
+    "binding_name": "#hover_text",
+    "binding_type": "collection",
+    "binding_collection_name": "combined_hotbar_and_inventory_items",
+    "binding_condition": "always"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(#hover_text = '')",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "ghost_cape": {
+  "type": "image",
+  "texture": "textures/ui/ext/cape",
+  "size": [
+   16,
+   16
+  ],
+  "layer": 2,
+  "visible": true,
+  "bindings": [
+   {
+    "binding_name": "#hover_text",
+    "binding_type": "collection",
+    "binding_collection_name": "combined_hotbar_and_inventory_items",
+    "binding_condition": "always"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(#hover_text = '')",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "ghost_charm": {
+  "type": "image",
+  "texture": "textures/ui/ext/charm",
+  "size": [
+   16,
+   16
+  ],
+  "layer": 2,
+  "visible": true,
+  "bindings": [
+   {
+    "binding_name": "#hover_text",
+    "binding_type": "collection",
+    "binding_collection_name": "combined_hotbar_and_inventory_items",
+    "binding_condition": "always"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(#hover_text = '')",
+    "target_property_name": "#visible"
+   }
+  ]
+ }
+}

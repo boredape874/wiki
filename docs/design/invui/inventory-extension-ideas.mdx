@@ -1,0 +1,227 @@
+---
+title: 늘린 인벤토리 칸 활용 기획
+description: 플레이어 인벤토리의 37번째 칸부터를 장신구, 옆 상자 연동 제작, 메뉴, 정보 표시, 배낭, 파티 보관함, 재료 가방으로 쓰는 일곱 가지 안을 만들어 게임에서 잰 기록
+sidebar_position: 11
+sources: [bedrock-samples]
+---
+
+서버는 `InventoryContent`로 [플레이어 인벤토리 칸 수](./player-inventory-slot-count.mdx)를 늘릴 수 있다. 이 문서는 늘어난 칸의 쓰임새 일곱 가지를 시험 서버와 리소스 팩으로 만들어 게임에서 잰 기획 문서다.
+
+일곱 가지 모두 기본 동작이 된다. `{실측}` 먼저 만들 것으로는 옆 상자 연동 제작을 권한다. 바닐라 제작법 책과 제작 요청이 늘어난 칸의 재료를 그대로 쓰므로, 서버가 할 일이 재료 연동과 검사로 좁혀진다.
+
+측정 환경은 Windows 1.26.71.1, Classic UI, 마우스와 키보드, Go 시험 서버(gophertunnel), 접속자 한 명이다. 모바일과 터치, 실제 두 명 동시 접속은 재지 않았다. `{미검증}`
+
+## 한눈에 보기
+
+| 안 | 늘어난 칸의 쓰임 | 잰 결과 | 판단 |
+| --- | --- | --- | --- |
+| [장비·장신구 칸](#장비장신구-칸) | 칸마다 정한 아이템만 받는 6칸 | 착용, 효과, 잘못된 아이템 거절이 된다 | 권장 |
+| [옆 상자 연동 제작](#옆-상자-연동-제작) | 제작대를 열 때 상자 칸을 붙인다 | 제작법 책 인식, 제작, 실시간 변경이 된다. 216칸까지 쟀다 | 가장 먼저 권장 |
+| [메뉴 버튼](#메뉴-버튼) | 칸을 누르면 서버 기능을 실행한다 | 버튼 번호가 항상 맞았다. 서버가 창을 닫지는 못했다 | 조건부 |
+| [정보 표시](#정보-표시) | 아이템 이름과 개수를 화면 데이터로 쓴다 | 글, 아이콘, 게이지가 열린 창에서 바로 바뀐다 | 조건부 |
+| [착용형 배낭](#착용형-배낭) | 배낭 등급에 따라 칸 수를 바꾼다 | 18칸에서 27칸으로 늘리고 내용이 유지됐다 | 권장 |
+| [파티 공유 보관함](#파티-공유-보관함) | 여러 명이 같은 칸을 본다 | 서버가 바꾼 내용이 열린 창에 바로 보인다 | 두 명 시험 뒤 결정 |
+| [재료 전용 가방](#재료-전용-가방) | 주운 재료를 가방 칸에 먼저 넣는다 | 자동 분류와 거절, 제작 재료 인식이 된다 | 권장 |
+
+## 공통 구조
+
+### 칸 배치
+
+| 칸 번호 | 쓰임 |
+| --- | --- |
+| 0~35 | 바닐라 핫바와 인벤토리 |
+| 36 | 표식 아이템. 개수가 창의 종류와 줄 수, 이름이 창 제목이다 |
+| 37~ | 기능별 칸 |
+
+표식 때문에 한 칸을 쓰므로 기능에는 최대 219칸을 쓸 수 있다(전체 256칸 한계).
+
+### 서버
+
+1. 기능을 켤 때 0번부터 마지막 칸까지 모두 든 `InventoryContent`(창 번호 0)를 보낸다. 창이 열려 있으면 칸 수가 바뀌지 않으므로 여는 패킷보다 먼저 보낸다.
+2. `ItemStackRequest`에서 컨테이너 12의 37번 이상 칸을 기능별 저장소에 잇는다.
+3. 놓을 수 없는 아이템이면 `ItemStackResponse`를 오류로 답한다. 클라이언트가 옮기기 전 상태로 되돌린다.
+4. 창이 열린 동안 내용이 바뀌면 `InventorySlot`으로 그 칸만 보낸다.
+
+### 리소스 팩
+
+`common.inventory_panel`에 창을 하나 더 붙인다. 인벤토리, 상자, 제작대 화면이 이 패널을 함께 쓰므로 한 번 고쳐 세 화면에 나온다. `{실측}` 시험 팩 전체는 저장소의 `trials/inventory-extension/pack`에 있다.
+
+표식 칸은 크기 0인 컨트롤이 읽는다.
+
+```json
+{
+  "mk": {
+    "type": "collection_panel",
+    "size": [0, 0],
+    "collection_name": "combined_hotbar_and_inventory_items",
+    "controls": [
+      {
+        "ext_marker": {
+          "type": "panel",
+          "size": [0, 0],
+          "collection_index": 36,
+          "property_bag": { "#hover_text": "", "#inventory_stack_count": "0" },
+          "bindings": [
+            {
+              "binding_name": "#hover_text",
+              "binding_type": "collection",
+              "binding_collection_name": "combined_hotbar_and_inventory_items",
+              "binding_condition": "always"
+            },
+            {
+              "binding_name": "#inventory_stack_count",
+              "binding_type": "collection",
+              "binding_collection_name": "combined_hotbar_and_inventory_items",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+각 창은 표식의 개수로 보이기를 정한다. 아래는 개수 20~29일 때 보이는 격자 창의 바인딩이다.
+
+```json
+{
+  "binding_type": "view",
+  "source_control_name": "ext_marker",
+  "source_property_name": "(((#inventory_stack_count - 0) > 19) and ((#inventory_stack_count - 0) < 30))",
+  "target_property_name": "#visible",
+  "binding_condition": "always"
+}
+```
+
+**보이기 조건에 `#hover_text`를 쓰지 않는다.** 이름에 넣은 표식으로 창을 켰을 때는 메뉴 버튼을 연달아 누르는 도중(4~60번째) 창이 통째로 사라졌고, 마우스를 옮겨야 돌아왔다. 개수로 바꾼 뒤에는 300번을 누르는 동안 사라지지 않았다. `{실측}` 왜 사라지는지는 확인하지 않았다.
+
+## 장비·장신구 칸
+
+반지, 목걸이, 벨트, 장갑, 망토, 부적 6칸이다. 빈 칸에는 팩이 윤곽 그림을 그린다. 시험에서는 바닐라 아이템을 장신구로 썼다(반지는 금 조각, 부적은 깃털).
+
+![인벤토리 창 오른쪽에 장신구 창이 붙어 있다. 반지 칸에 금 조각, 부적 칸에 깃털이 있고, 목걸이 칸에는 거절되기 직전의 사과가 마우스에 들려 있다](/img/design/invui/inventory-extension/gear.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/gear.jpg').default} src={require('@site/static/video/invui/inventory-extension/gear.mp4').default} />
+
+- 부적 칸에 깃털을 놓자 서버가 점프 강화 효과를 켰고 HUD에 아이콘이 나왔다.
+- 목걸이 칸에 사과를 놓으면 서버가 거절했고 사과는 마우스에 그대로 남았다.
+- 0~35번이 가득 찬 상태로 상자에서 빠른 이동을 하면 장신구 칸이 목적지가 된다. 금 조각은 반지 칸에 들어갔고, 사과는 같은 칸에 놓으려다 거절됐다.
+- 부적 칸에 깃털이 있을 때 깃털을 빠른 이동하면 같은 칸에 쌓인다. 서버가 칸당 한 개 검사를 해야 한다. 이 검사는 넣어 두었지만 빠른 이동으로 다시 재지는 않았다. `{미검증}`
+
+사망할 때 떨어뜨릴지, 다른 플레이어에게 모습을 보일지는 서버와 어태처블로 따로 정해야 한다.
+
+## 옆 상자 연동 제작
+
+제작대를 누르면 서버가 옆 상자의 27칸을 37번부터 붙인 뒤 제작대 화면을 연다. 닫으면 36칸으로 되돌리고 상자에 저장한다.
+
+![제작대 화면 오른쪽에 옆 상자 창이 붙어 있다. 상자의 참나무 판자 16개, 막대기 10개, 철괴 9개가 보이고 제작법 책의 참나무 울타리에 만들 수 있는 개수 12가 나온다](/img/design/invui/inventory-extension/linked-open.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/linked-craft.jpg').default} src={require('@site/static/video/invui/inventory-extension/linked.mp4').default} />
+
+- 제작법 책이 늘어난 칸의 재료를 센다. 같은 재료가 상자에만 있고 칸을 늘리지 않으면 만들 수 없는 제작법으로 나왔다.
+- 제작법을 누르면 37번 이상 칸에서 제작 칸으로 옮기는 `Place` 요청이 나간다. 결과를 누르면 바닐라와 같은 제작 요청이 나간다. 상자 재료만으로 울타리를 만들었고 상자의 수량이 맞게 줄었다.
+- 화면을 연 동안 서버가 상자의 판자를 없애자 칸에서 바로 사라졌다. 다른 사람이 꺼내 간 상황을 명령으로 흉내 낸 것이다.
+- 서버가 재료 이동을 모두 거절하자 제작 칸은 비었고 아이템은 원래 칸에 남았다.
+- 216칸(큰 상자 4개 분량)을 붙이고 마지막 칸인 252번에 둔 판자로도 제작됐다. 팩의 창은 27칸까지만 그린다.
+
+![상자를 다시 연 화면. 상자에는 막대기 8개와 철괴 9개, 플레이어 인벤토리에는 울타리 3개와 남은 판자 12개가 있다](/img/design/invui/inventory-extension/linked-after.jpg)
+
+**남은 재료가 늘 상자로 돌아가지는 않는다.** 창을 닫을 때 클라이언트는 제작 칸에 남은 재료를 같은 아이템이 있는 칸에 먼저 쌓고, 없으면 빈 칸에 둔다. 판자 16개를 모두 제작 칸에 올린 시험에서는 남은 12개가 플레이어의 0번 칸으로 갔다. 상자로 돌려놓으려면 서버가 제작 칸에 올린 아이템의 출처를 기억했다가 닫을 때 옮겨야 한다.
+
+그 밖에 정할 것:
+
+- 실제 제작대 블록이 있는 위치로 열어야 한다. 제작대가 없는 위치를 보내면 클라이언트가 화면을 바로 닫는다.
+- 상자를 쓸 권한(보호 구역, 잠금)을 열 때와 요청을 처리할 때 모두 검사한다.
+- 여러 명이 같은 상자를 쓰면 요청마다 실제 상자의 수량을 다시 확인한다.
+
+## 메뉴 버튼
+
+칸의 아이템이 버튼의 아이콘과 글이 된다. 칸을 누르면 오는 요청을 서버가 거절하고 대신 기능을 실행한다.
+
+![인벤토리 오른쪽에 정렬, 귀환, 낮/밤, 비 버튼이 있는 메뉴 창이 있고 인벤토리는 정렬된 상태다](/img/design/invui/inventory-extension/menu.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/menu.jpg').default} src={require('@site/static/video/invui/inventory-extension/menu.mp4').default} />
+
+- 정렬, 낮/밤, 비 버튼은 창을 연 채로 실행됐다. 서버에 온 누름은 모두 누른 버튼의 번호와 맞았다.
+- 자동 클릭 300번 중 287번이 서버에 왔다. 같은 도구로 바닐라 칸을 눌렀을 때도 300번 중 4번이 빠졌으므로 도구 탓일 수 있지만, 비율이 달라 버튼 쪽 원인을 배제하지 못했다. `{미검증}`
+- 입력마다 요청이 다르다. 왼쪽 클릭은 `Take`, 아이템을 든 채 누르면 `Swap`, 숫자 키는 핫바로 가는 `Place`다. 시험 서버는 `Take`만 누름으로 세고 나머지는 거절만 했다.
+- 서버가 `ContainerClose`를 보내도 인벤토리 창은 닫히지 않았다. 창 번호와 종류 다섯 조합(0과 255, 0과 247, 0과 0, 255와 255, 255와 247)을 시험했다. 창을 닫고 폼을 여는 메뉴에는 다른 방법을 찾아야 한다.
+
+애드온에서도 쓸 방법은 [개인 인벤토리 버튼](./inventory-buttons.mdx)에 있다.
+
+## 정보 표시
+
+37번 칸 아이템의 이름을 글로, 38~40번 칸을 아이콘과 개수로, 41번 칸의 이름(`g40`)을 게이지로 그린다.
+
+![인벤토리 오른쪽 내 정보 창에 레벨 28, 골드 990, 퀘스트 4/8과 아이콘 세 개, 85% 찬 초록 게이지가 있다](/img/design/invui/inventory-extension/data.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/data.jpg').default} src={require('@site/static/video/invui/inventory-extension/data.mp4').default} />
+
+- 창을 연 채 `InventorySlot`을 보내면 글, 아이콘, 게이지가 바로 바뀐다. 상자 화면에도 같은 창이 나온다.
+- `#hover_text`에는 색 코드가 섞여 온다. 게이지 식은 `(1 - ((((((#hover_text - '§r') - '§f') - '§o') - 'g') - 0) * .01))` 꼴로 코드를 지우고 `- 0`으로 숫자로 바꾼다. 문자열에 바로 `.01`을 곱하면 게이지가 그려지지 않았다.
+- `textures/ui/White`에 `#clip_ratio`를 걸면 막대가 보이지 않았다. 그리는 크기와 같은 60x6 텍스처를 팩에 넣자 보였다.
+
+HUD에 늘 보여야 하는 값에는 맞지 않는다. 이 창은 인벤토리 패널을 쓰는 화면에서만 나온다. HUD는 [HUD에 서버 데이터 표시하기](../../guides/hud-server-data.mdx)를 따른다.
+
+## 착용형 배낭
+
+배낭을 얻거나 등급이 오르면 칸 수를 바꾼다. 표식의 개수에 줄 수가 들어 있어 팩의 창 높이도 함께 바뀐다.
+
+![배낭 18칸. 빵 12개와 횃불 32개가 있다](/img/design/invui/inventory-extension/pack-18.jpg)
+
+![같은 배낭을 27칸으로 늘린 화면. 빵과 횃불이 그대로 있고 옮겨 넣은 조약돌 20개가 보인다](/img/design/invui/inventory-extension/pack-27.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/pack-27.jpg').default} src={require('@site/static/video/invui/inventory-extension/pack.mp4').default} />
+
+- 9, 18, 27칸에서 창 높이가 맞게 바뀌었고, 18칸에서 27칸으로 늘려도 내용이 유지됐다. 열린 창은 다시 열어야 바뀐다.
+- 인벤토리의 조약돌을 배낭 칸으로 옮겼다. 상자를 연 화면에도 배낭이 함께 나온다.
+- 배낭 안의 재료도 제작법 책에 잡힌다.
+
+칸을 줄일 때 잘려 나갈 칸에 아이템이 있으면 서버가 축소를 막거나 아이템을 먼저 옮겨야 한다. 클라이언트는 대신 처리하지 않는다. `{추론}`
+
+## 파티 공유 보관함
+
+파티원의 37번부터 63번까지를 서버의 같은 저장소에 잇는다.
+
+![파티 보관함 창에 다른 사람이 넣은 다이아몬드 2개와 빵 8개가 보인다](/img/design/invui/inventory-extension/party.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/party.jpg').default} src={require('@site/static/video/invui/inventory-extension/party.mp4').default} />
+
+- 창을 연 동안 다른 파티원이 다이아몬드를 넣고 철괴를 꺼낸 상황을 서버 명령으로 만들었다. 두 변화가 열린 창에 바로 보였고, 새로 나타난 다이아몬드를 꺼낼 수 있었다.
+- 실제 클라이언트 두 대로 같은 칸을 동시에 누르는 경합은 재지 않았다. `{미검증}`
+
+서버는 요청을 한 줄로 세워 처리하고, 요청의 아이템 스택 번호가 현재 값과 다르면 거절해야 복제를 막을 수 있다. `{추론}`
+
+## 재료 전용 가방
+
+아이템을 주우면 서버가 재료는 가방 칸에, 나머지는 바닐라 칸에 넣는다.
+
+![재료 가방에 조약돌 64개와 6개, 참나무 판자 10개가 있고, 빈 칸에 놓으려는 사과 3개가 마우스에 들려 있다](/img/design/invui/inventory-extension/material-refused.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/material-refused.jpg').default} src={require('@site/static/video/invui/inventory-extension/material.mp4').default} />
+
+- 조약돌 70개를 주운 것으로 처리하자 가방에 64개와 6개로 나뉘어 들어갔다. 사과는 핫바에 들어갔다. 줍기는 서버 명령으로 흉내 냈다.
+- 사과를 가방에 놓으면 거절된다.
+- 가방에만 있는 판자로 만들 수 있는 제작법이 인벤토리의 제작법 책에 나온다.
+
+![제작 가능한 제작법만 켠 화면. 재료 가방의 참나무 판자 10개로 막대기와 제작대 등이 만들 수 있는 제작법으로 나온다](/img/design/invui/inventory-extension/material-craftable.jpg)
+
+바닐라 칸이 가득 차면 빠른 이동이 가방 칸을 고르므로, 재료가 아닌 아이템은 거절되어 움직이지 않는 것으로 보인다. `{추론}`
+
+## 진행 순서 제안
+
+1. 공통 구조를 만든다. 칸 배치, 요청 처리, 거절, 저장, 표식과 창.
+2. 옆 상자 연동 제작을 올린다. 남은 재료를 상자로 돌려놓는 처리와 권한 검사를 함께 넣는다.
+3. 같은 격자 창을 쓰는 배낭과 재료 가방을 올린다.
+4. 칸별 규칙이 필요한 장신구를 올린다.
+5. 파티 보관함은 클라이언트 두 대로 경합을 잰 뒤 올린다.
+
+여러 기능을 동시에 켜려면 칸 구간을 나누고 구간마다 표식을 둬야 한다. 시험에서는 한 번에 하나만 켰다. `{미검증}`
+
+## 출시 전에 잴 것
+
+- Pocket UI와 터치 기기. 시험 팩의 창은 Classic UI 패널에만 붙는다. Pocket UI 인벤토리 탭은 늘어난 칸을 팩 없이 모두 그리므로 표식과 버튼 아이템이 일반 칸으로 보일 수 있다. `{추론}`
+- 사망과 부활, 차원 이동, 재접속 뒤의 칸 수와 내용.
+- 화면 비율과 GUI 크기. 시험한 1920x1080, GUI 480x270에서는 메뉴 창이 화면 오른쪽 끝에 거의 닿는다.
+- 실제 두 명의 동시 조작과 지연이 큰 연결.

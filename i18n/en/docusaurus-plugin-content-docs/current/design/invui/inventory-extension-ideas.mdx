@@ -1,0 +1,227 @@
+---
+title: Ideas for extended inventory slots
+description: Seven uses for the player inventory slots from the 37th onward (accessories, crafting from a nearby chest, menu, data display, backpack, party storage, material bag), each built and measured in game
+sidebar_position: 11
+sources: [bedrock-samples]
+---
+
+A server can extend the [player inventory slot count](./player-inventory-slot-count.mdx) with `InventoryContent`. This planning document covers seven uses for the extra slots, each built with a test server and a resource pack and measured in game.
+
+The basic behavior works for all seven. `{measured}` Crafting from a nearby chest is the recommended first feature. The vanilla recipe book and crafting requests use ingredients in the extra slots as they are, so the server work is limited to linking the chest and checking requests.
+
+Test conditions: Windows 1.26.71.1, Classic UI, mouse and keyboard, a Go test server (gophertunnel), one connected player. Mobile, touch and two real players at once were not measured. `{unverified}`
+
+## Summary
+
+| Idea | Use of the extra slots | Result | Verdict |
+| --- | --- | --- | --- |
+| [Equipment and accessory slots](#equipment-and-accessory-slots) | Six slots that each accept one item type | Equipping, effects and refusing wrong items work | Recommended |
+| [Crafting from a nearby chest](#crafting-from-a-nearby-chest) | Chest slots are attached when the crafting table opens | Recipe book, crafting and live changes work, measured up to 216 slots | Recommended first |
+| [Menu buttons](#menu-buttons) | Pressing a slot runs a server action | The button index was always right. The server could not close the window | Conditional |
+| [Data display](#data-display) | Item names and counts become screen data | Text, icons and a gauge update in the open window | Conditional |
+| [Wearable backpack](#wearable-backpack) | The slot count follows the backpack tier | Growing from 18 to 27 slots kept the contents | Recommended |
+| [Shared party storage](#shared-party-storage) | Several players see the same slots | Changes made by the server appear in the open window | Decide after a two-player test |
+| [Material bag](#material-bag) | Picked-up materials go to the bag first | Sorting, refusal and recipe book counting work | Recommended |
+
+## Shared structure
+
+### Slot layout
+
+| Slot number | Use |
+| --- | --- |
+| 0 to 35 | Vanilla hotbar and inventory |
+| 36 | Marker item. Its count holds the window type and row count, its name is the window title |
+| 37 and up | Feature slots |
+
+The marker takes one slot, so a feature can use at most 219 slots (the total limit is 256).
+
+### Server
+
+1. To turn a feature on, send `InventoryContent` (window ID 0) with every slot from 0 to the last one. An open window keeps its slot count, so send it before the packet that opens the window.
+2. Map slots 37 and up of container 12 in `ItemStackRequest` to the storage of the feature.
+3. When an item is not allowed, answer with an error in `ItemStackResponse`. The client restores the state from before the move.
+4. When contents change while the window is open, send `InventorySlot` for that slot only.
+
+### Resource pack
+
+The pack adds one more window to `common.inventory_panel`. The inventory, chest and crafting table screens share this panel, so one change appears in all three. `{measured}` The whole test pack is in `trials/inventory-extension/pack` in the repository.
+
+A control of size 0 reads the marker slot.
+
+```json
+{
+  "mk": {
+    "type": "collection_panel",
+    "size": [0, 0],
+    "collection_name": "combined_hotbar_and_inventory_items",
+    "controls": [
+      {
+        "ext_marker": {
+          "type": "panel",
+          "size": [0, 0],
+          "collection_index": 36,
+          "property_bag": { "#hover_text": "", "#inventory_stack_count": "0" },
+          "bindings": [
+            {
+              "binding_name": "#hover_text",
+              "binding_type": "collection",
+              "binding_collection_name": "combined_hotbar_and_inventory_items",
+              "binding_condition": "always"
+            },
+            {
+              "binding_name": "#inventory_stack_count",
+              "binding_type": "collection",
+              "binding_collection_name": "combined_hotbar_and_inventory_items",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+Each window decides its visibility from the marker count. This binding belongs to the grid window, shown for counts 20 to 29.
+
+```json
+{
+  "binding_type": "view",
+  "source_control_name": "ext_marker",
+  "source_property_name": "(((#inventory_stack_count - 0) > 19) and ((#inventory_stack_count - 0) < 30))",
+  "target_property_name": "#visible",
+  "binding_condition": "always"
+}
+```
+
+**Do not use `#hover_text` in the visibility condition.** With a marker stored in the item name, the whole window disappeared while a menu button was being pressed repeatedly (between the 4th and 60th press) and came back only after the mouse moved. After switching to the count, it did not disappear during 300 presses. `{measured}` The cause was not identified.
+
+## Equipment and accessory slots
+
+Six slots: ring, necklace, belt, glove, cape and charm. The pack draws an outline in empty slots. The test used vanilla items as accessories (a gold nugget as the ring, a feather as the charm).
+
+![An accessory window to the right of the inventory. A gold nugget is in the ring slot, a feather is in the charm slot, and an apple about to be refused is held over the necklace slot](/img/design/invui/inventory-extension/gear.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/gear.jpg').default} src={require('@site/static/video/invui/inventory-extension/gear.mp4').default} />
+
+- Placing the feather in the charm slot made the server turn on jump boost, and the icon appeared on the HUD.
+- Placing an apple in the necklace slot was refused, and the apple stayed on the cursor.
+- With slots 0 to 35 full, quick move from a chest targets the accessory slots. The gold nugget went to the ring slot. The apple was sent to the same slot and refused.
+- Quick moving a feather while the charm slot holds one stacks them. The server has to check for one item per slot. The test server has this check, but quick move was not measured again with it. `{unverified}`
+
+Dropping the items on death and showing them to other players need separate work on the server and with attachables.
+
+## Crafting from a nearby chest
+
+When the player uses a crafting table, the server attaches the 27 slots of the chest next to it from slot 37 and then opens the crafting screen. On close it returns to 36 slots and saves the chest.
+
+![A nearby chest window to the right of the crafting screen. It shows 16 oak planks, 10 sticks and 9 iron ingots, and the recipe book shows that 12 oak fences can be made](/img/design/invui/inventory-extension/linked-open.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/linked-craft.jpg').default} src={require('@site/static/video/invui/inventory-extension/linked.mp4').default} />
+
+- The recipe book counts ingredients in the extra slots. With the same ingredients only in the chest and no extension, the recipes showed as not craftable.
+- Clicking a recipe sends `Place` requests from slots 37 and up to the crafting grid. Clicking the result sends the same crafting request as vanilla. Fences were made from chest ingredients only, and the chest counts went down by the right amounts.
+- When the server removed the planks while the screen was open, they disappeared from the slot at once. This was a command that stood in for another player taking them.
+- When the server refused every ingredient move, the crafting grid stayed empty and the items stayed in their slots.
+- With 216 slots attached (four large chests), planks in the last slot, 252, could be crafted with. The pack window draws only 27 slots.
+
+![The chest opened again. It holds 8 sticks and 9 iron ingots, and the player inventory holds 3 fences and the 12 remaining planks](/img/design/invui/inventory-extension/linked-after.jpg)
+
+**Leftover ingredients do not always return to the chest.** On close, the client stacks what remains in the grid onto slots with the same item, and otherwise uses an empty slot. In the test that put all 16 planks in the grid, the remaining 12 went to player slot 0. To return them to the chest, the server has to remember where the grid items came from and move them on close.
+
+Other points to settle:
+
+- Open the screen at the position of a real crafting table block. With a position that has no crafting table, the client closes the screen at once.
+- Check permission for the chest (protected areas, locks) both when opening and when handling requests.
+- When several players use one chest, check the real chest count again for every request.
+
+## Menu buttons
+
+The item in a slot supplies the icon and text of a button. The server refuses the request sent by a press and runs an action.
+
+![A menu window with sort, home, day/night and rain buttons to the right of the inventory, which has been sorted](/img/design/invui/inventory-extension/menu.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/menu.jpg').default} src={require('@site/static/video/invui/inventory-extension/menu.mp4').default} />
+
+- The sort, day/night and rain buttons ran with the window still open. Every press that reached the server had the index of the pressed button.
+- Of 300 automated clicks, 287 reached the server. The same tool also lost 4 of 300 clicks on vanilla slots, so the tool may be the cause, but the rates differ and a cause in the buttons is not ruled out. `{unverified}`
+- The request depends on the input. A left click sends `Take`, pressing with an item on the cursor sends `Swap`, and a number key sends `Place` to the hotbar. The test server counted only `Take` as a press and refused the others.
+- `ContainerClose` from the server did not close the inventory window. Five combinations of window ID and type were tried (0 and 255, 0 and 247, 0 and 0, 255 and 255, 255 and 247). A menu that closes the window and opens a form needs another method.
+
+[Independent inventory buttons](./inventory-buttons.mdx) describes a method that add-ons can use.
+
+## Data display
+
+The name of the item in slot 37 is drawn as text, slots 38 to 40 as icons with counts, and the name of slot 41 (`g40`) as a gauge.
+
+![An info window to the right of the inventory with level 28, gold 990, quest 4/8, three icons and a green gauge filled to 85%](/img/design/invui/inventory-extension/data.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/data.jpg').default} src={require('@site/static/video/invui/inventory-extension/data.mp4').default} />
+
+- `InventorySlot` sent while the window is open updates the text, icons and gauge at once. The same window also appears on the chest screen.
+- `#hover_text` arrives with color codes. The gauge expression removes them and converts the rest to a number with `- 0`: `(1 - ((((((#hover_text - '§r') - '§f') - '§o') - 'g') - 0) * .01))`. Multiplying the string by `.01` directly drew no gauge.
+- A bar with `#clip_ratio` on `textures/ui/White` was not visible. It appeared after the pack supplied a 60x6 texture, the same size as drawn.
+
+This does not suit values that must always be visible on the HUD, because the window appears only on screens that use the inventory panel. For the HUD, follow [Showing server data on the HUD](../../guides/hud-server-data.mdx).
+
+## Wearable backpack
+
+The slot count changes when the player gets or upgrades a backpack. The marker count includes the row count, so the window height in the pack changes too.
+
+![A backpack with 18 slots holding 12 bread and 32 torches](/img/design/invui/inventory-extension/pack-18.jpg)
+
+![The same backpack extended to 27 slots. The bread and torches are still there, along with 20 cobblestone moved in](/img/design/invui/inventory-extension/pack-27.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/pack-27.jpg').default} src={require('@site/static/video/invui/inventory-extension/pack.mp4').default} />
+
+- The window height was right for 9, 18 and 27 slots, and the contents stayed when growing from 18 to 27. An open window has to be reopened to change.
+- Cobblestone was moved from the inventory to a backpack slot. The backpack also appears on the chest screen.
+- The recipe book also counts ingredients in the backpack.
+
+When shrinking, the server has to block the change or move the items first if the slots to be cut hold items. The client does not do this. `{inferred}`
+
+## Shared party storage
+
+Slots 37 to 63 of every party member map to one storage on the server.
+
+![The party storage window shows 2 diamonds added by another player and 8 bread](/img/design/invui/inventory-extension/party.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/party.jpg').default} src={require('@site/static/video/invui/inventory-extension/party.mp4').default} />
+
+- Server commands stood in for another member who added diamonds and took iron ingots while the window was open. Both changes appeared at once, and the new diamonds could be taken out.
+- Two real clients pressing the same slot at the same time were not measured. `{unverified}`
+
+To prevent duplication, the server should handle requests one at a time and refuse a request whose item stack ID differs from the current one. `{inferred}`
+
+## Material bag
+
+When an item is picked up, the server puts materials in the bag and everything else in vanilla slots.
+
+![The material bag holds 64 and 6 cobblestone and 10 oak planks, with 3 apples on the cursor over an empty slot](/img/design/invui/inventory-extension/material-refused.jpg)
+
+<video controls preload="none" width="100%" poster={require('@site/static/img/design/invui/inventory-extension/material-refused.jpg').default} src={require('@site/static/video/invui/inventory-extension/material.mp4').default} />
+
+- A pickup of 70 cobblestone went into the bag as 64 and 6. Apples went to the hotbar. The pickups were simulated with server commands.
+- Placing apples in the bag is refused.
+- The recipe book on the inventory screen lists recipes that can be made from planks found only in the bag.
+
+![Only craftable recipes are shown. 10 oak planks in the material bag make sticks, a crafting table and others craftable](/img/design/invui/inventory-extension/material-craftable.jpg)
+
+When the vanilla slots are full, quick move picks a bag slot, so an item that is not a material is refused and appears not to move. `{inferred}`
+
+## Suggested order
+
+1. Build the shared structure: slot layout, request handling, refusal, saving, marker and windows.
+2. Add crafting from a nearby chest, together with returning leftovers to the chest and permission checks.
+3. Add the backpack and the material bag, which use the same grid window.
+4. Add accessories, which need a rule for each slot.
+5. Add party storage after measuring contention with two clients.
+
+Running several features at once requires dividing the slots into ranges with a marker for each. The test turned on one feature at a time. `{unverified}`
+
+## To measure before release
+
+- Pocket UI and touch devices. The test pack window attaches only to the Classic UI panel. The Pocket UI inventory tab draws every extra slot without a pack, so the marker and button items may appear as ordinary slots. `{inferred}`
+- Slot count and contents after death and respawn, dimension changes and reconnecting.
+- Aspect ratios and GUI sizes. At the tested 1920x1080 with a 480x270 GUI, the menu window nearly touches the right edge of the screen.
+- Two real players acting at once, and connections with high latency.

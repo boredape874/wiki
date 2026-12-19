@@ -83,8 +83,10 @@ The test pack drew this grid beside the vanilla window. Replacing the vanilla gr
 - Requests for the extra slots arrive with container ID 12 (hotbar and inventory) and the real slot number. The server has to accept slots 36 and up and answer with `ItemStackResponse` before a move is final. A server library that assumes 36 slots needs changes in its storage, validation and sending code.
 - Quick move also uses slots that are not drawn. With slots 0 to 35 full and 40 and 41 empty, a quick move from a chest sent a request to place the item in slot 40. A player whose screen lacks the extra slots may think the item is gone.
 
+[Ideas for extended inventory slots](./inventory-extension-ideas.mdx) covers crafting with ingredients in the extra slots and other uses, built and measured.
+
 ## Not measured
 
-Whether the count survives death, respawn and dimension changes, crafting with ingredients in the extra slots, touch devices and Shift+click were not measured. `{unverified}` Resending the whole list after a respawn or dimension change is the safer choice. `{inferred}`
+Whether the count survives death, respawn and dimension changes, touch devices and Shift+click were not measured. `{unverified}` Resending the whole list after a respawn or dimension change is the safer choice. `{inferred}`
 
 The client code locations are in `native-notes/client-1-26-71-findings.md` in the repository.
