@@ -577,11 +577,11 @@
       ],
       "ko": {
         "text": "모달 폼 `content`에 `{\"type\":\"multiselect\",\"text\":…,\"options\":[문자열…],\"default\":[번호…]}`를 넣으면 1.26.52 클라이언트가 바닐라 UI로 그린다(`text`가 머리 버튼 글, 누르면 체크박스 목록). 응답 배열의 그 자리에는 고른 번호의 배열(`[0,2]`)이 오고, 하나도 고르지 않으면 `null`이 온다. 기본 체크는 단수형 `default`에 번호 배열로 주며, 바이너리 스키마에 적힌 `defaults`는 무시된다. 옵션 25개도 모두 그려졌고, 여러 개를 넣거나 다른 행과 섞어도 응답 자리는 `content` 순서를 따른다. Script API로는 보낼 수 없으므로 원시 `ModalFormRequest`를 보내는 서버(Dragonfly는 `form.Custom`에 못 넣어 원시 패킷으로)만 쓸 수 있다.",
-        "sources": "MS, NB-16, NB-845 (Windows 1.26.70.3), NB-846 (Windows 1.26.70.3)"
+        "sources": "MS, NB-16, NB-845 (Windows 1.26.70.3), NB-846 (Windows 1.26.70.3), 실측: MS 6장 MS0, MS1, MS2, MS3, MS4, MS6 (Windows 1.26.52, 2026-10-23)"
       },
       "en": {
         "text": "If you put `{\"type\":\"multiselect\",\"text\":…,\"options\":[strings…],\"default\":[numbers…]}` in the modal form `content`, the 1.26.52 client draws it with vanilla UI (`text` is the head button text, and pressing it shows a checkbox list). At that position in the response array comes an array of chosen numbers (`[0,2]`), and `null` if none is chosen. The default checks are given as an array of numbers in the singular `default`, and `defaults` written in the binary schema is ignored. Even 25 options were all drawn, and even if you put several or mix with other rows, the response positions follow the `content` order. It cannot be sent with the Script API, so only servers that send a raw `ModalFormRequest` (Dragonfly cannot put it in `form.Custom`, so as a raw packet) can use it.",
-        "sources": "MS, NB-16, NB-845 (Windows 1.26.70.3), NB-846 (Windows 1.26.70.3)"
+        "sources": "MS, NB-16, NB-845 (Windows 1.26.70.3), NB-846 (Windows 1.26.70.3), measured: MS section 6 MS0, MS1, MS2, MS3, MS4, MS6 (Windows 1.26.52, 2026-10-23)"
       }
     },
     {
