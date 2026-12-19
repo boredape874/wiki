@@ -1,0 +1,327 @@
+---
+title: Entity death and hurt presentation
+description: How to change the death tilt, the removal after 1 second, the red tint and the hurt signal of custom entities, with a comparison of the ways to make a death last longer.
+sidebar_position: 3.2
+sources:
+  - private-research
+---
+
+# Entity death and hurt presentation
+
+When an entity dies, the engine lays the model on its side, tints it red and removes it about 1 second later. This page covers how to turn that off or make it longer, and how to play your own animation when the entity is hit.
+
+Unless noted otherwise, the values were measured on Windows 1.26.71.1 with `@minecraft/server` 2.12.0 `{measured}`. Facts confirmed only in the client code are marked `{code}`. Multiplayer and dedicated servers were not tested.
+
+## What can be changed
+
+| To change | Method |
+| --- | --- |
+| The 90 degree tilt on death | No field turns it off. Cancel it with a [counter-rotation](#death-tilt) |
+| The red tint on hurt and death | Turn it off or change it with [`is_hurt_color`](#red-tint) in the render controller |
+| The removal 1 second after death | No field changes the time. [Stop the death, block the fatal hit, or switch to a corpse entity](#making-a-death-last-longer) |
+| The hurt animation | `query.hurt_time` is 0 on custom entities. [Watch for a health drop](#hurt-signal) |
+
+## How the engine handles a death
+
+| Ticks after death | What happens |
+| --- | --- |
+| 0 | `entityDie` arrives. The tilt and the red tint start |
+| 1 | Loot appears |
+| About 13.5 | The tilt reaches 90 degrees and stays there |
+| 21 | Experience orbs and smoke appear and the entity is removed (`entityRemove`) |
+
+The server removes the entity once its death ticks exceed 20. Death ticks only advance while health is 0.
+
+## Death tilt
+
+While an entity dies, the engine rotates the whole model around Z by `min(sqrt((death_ticks + frame_alpha - 1) / 20 * 1.6), 1) * 90` degrees `{code}`. The same formula with the opposite sign keeps the model upright for the whole death. Put it on a top bone with the pivot `[0, 0, 0]` and list it in `animate` without a condition. Bones below it can then run any death animation without the tilt.
+
+```json
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ns.no_death_tilt": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [0, 0, "math.min(math.sqrt(math.max(0, q.death_ticks + q.frame_alpha - 1) / 20 * 1.6), 1) * -90"]
+        }
+      }
+    }
+  }
+}
+```
+
+The runtime ID changes the angle. `minecraft:spider` turns up to 180 degrees and lands upside down, and `minecraft:ender_dragon` and `minecraft:wither` do not tilt. An entity with the ender dragon runtime ID was still there 324 ticks after dying and brings the dragon's attacks and smoke, so it is not a usable way to remove the tilt.
+
+## Red tint
+
+The engine uses `is_hurt_color` of the render controller while the hurt timer runs or the entity is dying. The hurt color lasts about 10 ticks and the death color until removal. These lengths cannot be changed, but the four channels are Molang evaluated every frame, so color, alpha and fade are free within them. `this` is the default value, and the default color matched red with alpha 0.25 pixel for pixel.
+
+| Goal | `a` of `is_hurt_color` |
+| --- | --- |
+| Off on both hurt and death | `"0.0"` |
+| Off on death only | `"q.is_alive ? this : 0"` |
+| Off on hurt only | `"q.is_alive ? 0 : this"` |
+| Off during the `on_dying` sequence below | `"q.property('ns:on_dying') ? 0 : this"` |
+
+```json
+"is_hurt_color": { "r": "this", "g": "this", "b": "this", "a": "q.is_alive ? this : 0" }
+```
+
+- For a flash longer than the engine's 10 ticks, put the same expression in both `is_hurt_color` and `overlay_color` and drive it with the [health drop signal](#hurt-signal). The two colors are not mixed ([how the color is picked](../rendering/render-controllers.mdx#color-and-tint)).
+- The default red appeared with the `entity`, `entity_alphatest`, `entity_alphablend`, `entity_emissive`, `entity_emissive_alpha`, `entity_nocull`, `entity_change_color`, `creeper`, `blaze_head` and `slime_outer` materials.
+- The wither runtime ID does not use `is_hurt_color` while dying `{code}`.
+
+## Making a death last longer
+
+### Choosing a method
+
+| Method | Fits when | Watch out for |
+| --- | --- | --- |
+| [Stopping the death](#stopping-the-death) | Kill credit matters and every death needs the same sequence | Needs a script. The loot drops before the sequence |
+| [Blocking the fatal hit](#blocking-the-fatal-hit) | The loot has to drop at the end of the sequence. Possible without scripts | Deaths it cannot detect end without the sequence |
+| [Corpse entity](#switching-to-a-corpse-entity) | A different model or behavior stays behind | The entity changes, so you have to pass its state yourself |
+
+The engine death comes before the sequence when you stop the death and after it when you block the fatal hit. These differences were measured with an 80 tick sequence.
+
+| Item | Stopping the death | Blocking the hit: `damage_sensor` | Blocking the hit: `beforeEvents.entityHurt` |
+| --- | --- | --- | --- |
+| Script | Required | Not required | Required |
+| Deaths that start the sequence | All 41 tested | 37. `selfDestruct` damage, `/kill`, `entity.kill()` and `setCurrentValue(0)` give the vanilla death at once | 40. Only `setCurrentValue(0)` gives the vanilla death at once |
+| When a hit counts as fatal | When the engine really kills the entity | Judged by damage before the resistance effect. At 20 health, a hit of 30 that resistance lowers to 12 still counted as fatal | Judged by health after resistance. The same hit left the entity alive with 8 health |
+| `entityDie` and loot | At the start of the sequence | At the end of the sequence | At the end of the sequence |
+| Attacker in `entityDie` | Kept | None (cause `selfDestruct`) | Kept if the stored attacker is passed to `applyDamage` |
+| Loot and experience limited to player kills | Dropped | Not dropped when a player kills it in one hit. Dropped when a player had hit it before (tested with a hit 109 ticks before `kill @s`) | Dropped when the attacker is passed |
+| Tilt and red tint | From the start of the sequence | Only in the last 21 ticks | Only in the last 21 ticks |
+| Fatal hit to removal | 80 ticks | 101 ticks (80 + 21) | 101 ticks (80 + 21) |
+| Re-entering the world | Needs `entityLoad` handling | The timer continues and ends on time without handling | Needs `entityLoad` handling. The attacker is lost |
+
+Stopping the death and blocking the fatal hit have this in common.
+
+- The [counter-rotation](#death-tilt) hides the tilt and [`is_hurt_color`](#red-tint) hides the red tint. The smoke on removal stays.
+- Other mobs keep targeting and hitting the entity during the sequence. Its health does not drop.
+
+### Shared setup: the on_dying property
+
+Health is not 0 during the sequence, so `q.is_alive` is 1 and the AI keeps running. Store the fact that the entity is dying in a `client_sync` property, and block actions and hits while it is true. The BP entity below is the part shared by stopping the death and blocking the fatal hit.
+
+```json
+{
+  "format_version": "1.26.20",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ns:boss",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "properties": {
+        "ns:on_dying": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "component_groups": {
+      "ns:active": {
+        "minecraft:movement": { "value": 0.3 },
+        "minecraft:movement.basic": {},
+        "minecraft:navigation.walk": {},
+        "minecraft:jump.static": {},
+        "minecraft:attack": { "damage": 3 },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "entity_types": [
+            { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 24 }
+          ]
+        },
+        "minecraft:behavior.melee_attack": { "priority": 2, "track_target": true },
+        "minecraft:behavior.random_stroll": { "priority": 3 }
+      },
+      "ns:dying": {
+        "minecraft:movement": { "value": 0 }
+      }
+    },
+    "components": {
+      "minecraft:health": { "value": 20, "max": 20 },
+      "minecraft:collision_box": { "width": 0.5, "height": 0.9 },
+      "minecraft:physics": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["ns:active"] }
+      },
+      "ns:start_dying": {
+        "set_property": { "ns:on_dying": true },
+        "remove": { "component_groups": ["ns:active"] },
+        "add": { "component_groups": ["ns:dying"] }
+      }
+    }
+  }
+}
+```
+
+- Keep every AI component in the `ns:active` group. An entity that only set the property and kept the group hit the target next to it every 20 ticks during the sequence. An entity without the group neither attacked nor moved.
+- Write the condition of the client death animation with `q.property('ns:on_dying')`.
+- The property and the component groups are kept when you leave and re-enter the world. Script timers are lost.
+
+### Stopping the death
+
+If a script refills health before the removal, the death ticks stop and the entity stays in its death state. Setting health back to 0 continues the remaining ticks. Add the first component to `components` of the shared entity and the second to the `ns:dying` group.
+
+```json
+"minecraft:on_death": { "event": "ns:start_dying", "target": "self" }
+```
+
+```json
+"minecraft:damage_sensor": { "triggers": [{ "cause": "all", "deals_damage": "no" }] }
+```
+
+The code below stops at tick 15 and continues 100 ticks later. `entityRemove` came 121 ticks after the death.
+
+```js
+import { world, system } from "@minecraft/server";
+
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
+  if (deadEntity.typeId !== "ns:boss") return;
+  const health = deadEntity.getComponent("minecraft:health");
+  system.runTimeout(() => {
+    if (!deadEntity.isValid) return;
+    health.resetToMaxValue();
+    system.runTimeout(() => {
+      if (deadEntity.isValid) health.setCurrentValue(0);
+    }, 100);
+  }, 15);
+});
+
+world.afterEvents.entityLoad.subscribe(({ entity }) => {
+  if (entity.typeId !== "ns:boss" || !entity.getProperty("ns:on_dying")) return;
+  entity.getComponent("minecraft:health").setCurrentValue(0);
+});
+```
+
+- Stop at tick 15. The tilt is fixed at 90 degrees from tick 13.5, so the angle does not shake while stopped. Refilling directly inside `entityDie` sometimes left the death ticks at 0 and the entity looked alive, and refilling at tick 20 sometimes removed it on the client only.
+- Refill health with `resetToMaxValue()`. `setCurrentValue(1)` on an entity that is already dead returned `false`, left health at 0, and the entity was removed at tick 21.
+- While stopped, `q.death_ticks` keeps the value at which it stopped and the red tint stays.
+- While stopped, `applyDamage` (player attack, fire, lava, fall, void and others), `/damage` and an explosion did not lower health. An entity without `damage_sensor` behaved the same, so the `damage_sensor` above is a safeguard. `entity.kill()` still works on a stopped entity and continues the remaining ticks.
+- The `entityLoad` handler finishes an entity that was stopped when you left the world. It dropped experience and was removed 6 ticks after loading, and neither `entityDie` nor the loot came a second time. Without this handler the entity stays forever, and the client shows it as alive without the red tint because `q.death_ticks` becomes 0.
+- `getProperty("ns:on_dying")` is still `false` when `entityDie` runs. Do not use it to detect the first death.
+- `entity.remove()` in place of `setCurrentValue(0)` removes it at once, without experience or smoke.
+
+### Blocking the fatal hit
+
+Block the fatal hit, play the animation first, and kill the entity near its end. The real death takes another 21 ticks, so kill the entity that much earlier to include them in the sequence.
+
+**Without scripts.** Add a `damage_sensor` that blocks the fatal hit to `components` of the shared entity.
+
+```json
+"minecraft:damage_sensor": {
+  "triggers": [
+    {
+      "on_damage": { "filters": { "test": "has_damage", "value": "fatal" }, "event": "ns:start_dying" },
+      "deals_damage": "no"
+    }
+  ]
+}
+```
+
+Add a `damage_sensor` that blocks all damage and a timer to the `ns:dying` group. This timer fired its event 80 ticks after the fatal hit.
+
+```json
+"minecraft:damage_sensor": { "triggers": [{ "cause": "all", "deals_damage": "no" }] },
+"minecraft:timer": { "time": 3.95, "time_down_event": { "event": "ns:finish" } }
+```
+
+Add the event that kills the entity to `events`.
+
+```json
+"ns:finish": { "queue_command": { "command": ["kill @s"] } }
+```
+
+Ending with `loot spawn ~ ~ ~ kill @s` and `minecraft:instant_despawn` in place of `kill @s` skips the engine death. There is no tilt, red tint or smoke and the loot still drops, but there is no `entityDie` and no experience either.
+
+**With a script.** Use the shared entity as it is. Do not add a `damage_sensor` that blocks all damage, because it also blocks the final `applyDamage`.
+
+```js
+import { world, system } from "@minecraft/server";
+
+const finishing = new Set();
+
+function finish(entity, attacker) {
+  finishing.add(entity.id);
+  entity.applyDamage(
+    1000,
+    attacker?.isValid ? { cause: "entityAttack", damagingEntity: attacker } : { cause: "override" },
+  );
+}
+
+world.beforeEvents.entityHurt.subscribe((event) => {
+  const entity = event.hurtEntity;
+  if (entity.typeId !== "ns:boss" || finishing.has(entity.id)) return;
+  const dying = entity.getProperty("ns:on_dying");
+  if (!dying && entity.getComponent("minecraft:health").currentValue > 0) return;
+  event.cancel = true;
+  if (dying) return;
+  const attacker = event.damageSource.damagingEntity;
+  system.run(() => {
+    if (!entity.isValid) return;
+    entity.triggerEvent("ns:start_dying");
+    system.runTimeout(() => {
+      if (entity.isValid) finish(entity, attacker);
+    }, 79);
+  });
+});
+
+world.afterEvents.entityLoad.subscribe(({ entity }) => {
+  if (entity.typeId === "ns:boss" && entity.getProperty("ns:on_dying")) finish(entity);
+});
+```
+
+`currentValue` read inside this event already has the damage subtracted. At 20 health, damage 19 gave 1 and damage 20 gave 0. The code therefore only checks for 0 or less and does not compare with `event.damage`. Cancelling restores the health from before the hit.
+
+### Switching to a corpse entity
+
+The original dies the vanilla way and a corpse entity plays the sequence. Both ways keep the loot, experience and `entityDie` of the original.
+
+- **Script:** create it with `spawnEntity(corpse, location, { initialRotation: yaw })` in `entityDie`, and hide the original with the render controller geometry `q.is_alive ? Geometry.default : Geometry.empty`. The corpse spawns on the death tick and faces the right way from the start. At most 1 tick was empty between hiding the original and seeing the corpse. Calling `setRotation` right after spawning turns the body slowly over more than 15 ticks, so use `initialRotation`.
+- **`minecraft:spawn_on_death`:** the corpse spawns on the removal tick (21 ticks later), not at death. It inherits position and yaw, and `"ns:corpse<ns:event>"` runs a spawn event. It fits a sequence that continues after the original's 1 second.
+
+## Hurt signal
+
+### Watching for a health drop
+
+A resource pack alone is enough. No property or script is needed.
+
+```json
+"pre_animation": [
+  "v.hit = (v.hp ?? q.health) > q.health;",
+  "v.hp = q.health;",
+  "v.hit_time = v.hit ? q.life_time : (v.hit_time ?? -9);"
+]
+```
+
+Turn the animation on with a condition like `q.life_time - v.hit_time < 0.5`. It reacted on the same tick as the red tint or 1 tick earlier.
+
+Other methods also started within 1 tick of the red tint.
+
+- To send the damage or direction as well, set variables through `stopExpression` of `entity.playAnimation` (`"v.hurt_at = q.life_time; return 0;"`).
+- To send it from the server without scripts, run `playanimation @s ...` with `queue_command` in the `on_damage` event of `damage_sensor`.
+
+`deals_damage: "no_but_side_effects_apply"` did not lower health and gave no red tint.
+
+### Why `query.hurt_time` is 0
+
+This query does not read the mob's hurt timer. It reads entity data 11 (`hurt_time`) sent by the server `{code}`. Ordinary mobs keep the hurt timer elsewhere and never copy it there, so it is always 0 on custom entities.
+
+| `runtime_identifier` | `query.hurt_time` | Notes |
+| --- | --- | --- |
+| `minecraft:warden` | counts down from 10 when hit | Only the warden class copies its hurt timer there every tick |
+| `minecraft:minecart`, `minecraft:chest_minecart`, `minecraft:boat` | counts down from about 9 when hit | Not mobs, so there is no red tint, and vehicle behavior comes along |
+| none, zombie, villager, pig, spider, cave spider, iron golem, creaking, shulker, player | 0 | |
+
+Making an entity behave like a vehicle with components still gives 0. The code that writes the value is inside the damage functions of the minecart and boat classes, and `runtime_identifier` decides the class `{code}`. `minecraft:rideable`, `minecraft:input_ground_controlled`, `minecraft:buoyant`, `minecraft:rail_movement`, `minecraft:rail_sensor` and the `minecart` and `boat` families were added one by one and all together, and the value stayed 0 when hit. `eject_on_activate` on a powered activator rail also writes the value, but only when the runtime ID is `minecraft:minecart`.
+
+### Side effects of the warden runtime ID
+
+If native `query.hurt_time` is required, the warden runtime ID has the fewest side effects. Compared with a plain custom entity:
+
+- Damage from 36 causes, whether 24 effects apply, and the removal tick after death were the same.
+- It is removed when the difficulty becomes peaceful. An entity without a runtime ID stayed.
+- Its melee attack disables shields like an axe, and the natural spawn check differs `{code}`.
+- Anger and the sonic attack work only with the warden components `{code}`.

@@ -536,6 +536,7 @@ For `explosion_resistance` of `minecraft:destructible_by_explosion` use the blas
 ```
 
 - producer bugs: the output direction does not update when the permutation changes (MCPE-242205), and it does not face adjacent dust correctly (MCPE-242204).
+- One report says redstone components placed only in the main `components` do not update or switch correctly and belong inside permutations. Another says `minecraft:redstone_conductivity` does not update between permutations `{single report}`([block community reports](./blocks-reports-rendering.mdx#redstone)).
 - `minecraft:redstone_consumer` has `min_power` and `propagates_power`, is used together with format 1.26.0 or higher and the `onRedstoneUpdate` (`e.powerLevel`) custom component, and is cheaper than a per-tick check. Without turning on `propagates_power` it does not conduct even with full geometry. For side dust to connect, `redstone_conductivity.redstone_conductor` is needed. A consumer has no direction so a repeater cannot be made. A block that is also a consumer cannot give comparator output.
 - `onRedstoneUpdate` also fires on first placement and chunk load, so toggle blocks such as doors/trapdoors need a separate power state to detect a change. The beta `firstUpdate` boolean filters the initial load event. Do not use onTick for redstone behavior.
 - Lit/unlit ore changes light_emission and texture with a `pro:lit` state and a `query.block_state('pro:lit') == true` permutation, and reverts with random tick or tick.

@@ -121,7 +121,7 @@ The 29 languages vanilla supports: id_ID, da_DK, de_DE, en_GB, en_US, es_ES, es_
 - **Calling functions from scripts**: `player.runCommand('function name')`. Polling with tick.json is slower than event-based scripts. A function containing a command that scripts do not allow (`/place`) does not run even when started from a script. `/op` and `/connect` fail in the script engine.
 - **Command strings in NPC/dialogue JSON** escape inner quotes: `"on_open_commands": ["/tellraw @a {\"rawtext\":[{\"text\":\"hi\"}]}"]`. In 2026-01 there was a report that `{"selector":"@initiator"}`/`score` rawtext in NPC dialogue text does not work.
 - **The cause of an item-use trigger function failing silently** was wrong `execute` syntax.
-- **Selecting entities by a range on one axis**: move to each entity's own position and give only that axis's volume arguments. To remove non-player entities at z 1000 to 1500, use `execute as @e[type=!player] positioned as @s if entity @s[z=1000, dz=500] run kill @s`, leaving out x and y `{unverified}`.
+- **Selecting entities by a range on one axis**: move to each entity's own position and give only that axis's volume arguments. To remove non-player entities at z 1000 to 1500, use `execute as @e[type=!player] positioned as @s if entity @s[z=1000, dz=500] run kill @s`, leaving out x and y `{unverified}`. `kill @e[z=1000,dz=500]` alone does not select the whole z range: the missing x and y become the executing position and the missing dx and dy become 0, so the volume is 1 block thick on those two axes. Without moving to each entity's position, give all of x, y, z and dx, dy, dz `{single report}`.
 
 ## Where texture and sound definition files live
 

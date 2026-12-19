@@ -536,6 +536,7 @@ blocks.json의 `sound`는 여전히 유효하다. `default`는 음높이만 다�
 ```
 
 - producer 버그: 퍼뮤테이션이 바뀌어도 출력 방향이 갱신되지 않고(MCPE-242205) 인접 가루를 제대로 향하지 않는다(MCPE-242204).
+- 레드스톤 컴포넌트를 main `components`에만 두면 갱신이나 전환이 제대로 되지 않아 퍼뮤테이션 안에 두라는 보고가 있다. `minecraft:redstone_conductivity`는 퍼뮤테이션 사이에서 갱신되지 않는다는 보고도 있다 `{단일 보고}`([블록 커뮤니티 보고](./blocks-reports-rendering.mdx#레드스톤)).
 - `minecraft:redstone_consumer`는 `min_power`, `propagates_power`를 가지며 format 1.26.0 이상과 `onRedstoneUpdate`(`e.powerLevel`) 커스텀 컴포넌트를 함께 쓰고 매 틱 검사보다 싸다. `propagates_power`를 켜지 않으면 꽉 찬 지오메트리여도 전도하지 않는다. 측면 가루가 연결되려면 `redstone_conductivity.redstone_conductor`가 필요하다. consumer는 방향성이 없어 리피터를 만들 수 없다. consumer이기도 한 블록은 비교기 출력을 낼 수 없다.
 - `onRedstoneUpdate`는 첫 설치와 청크 로드에도 발생하므로 문/뚜껑문 같은 토글 블록은 변화를 감지할 별도의 전원 상태가 필요하다. 베타의 `firstUpdate` boolean이 초기 로드 이벤트를 거른다. 레드스톤 동작에 onTick을 쓰지 않는다.
 - 켜짐/꺼짐 광석은 `pro:lit` 상태와 `query.block_state('pro:lit') == true` 퍼뮤테이션으로 light_emission과 텍스처를 바꾸고 random tick이나 tick으로 되돌린다.
