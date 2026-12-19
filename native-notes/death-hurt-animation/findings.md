@@ -99,6 +99,13 @@ vtable `0x1502a3710`의 175칸을 가장 비슷한 몹 vtable `0x150489320`과 �
 | `on_dying` 속성과 그룹 교체 | 사망 7970틱, 멈춤 7985틱, 재개 8085틱, 제거 8091틱. 죽은 뒤 공격 0회, 이동 0. 그룹을 바꾸지 않은 대조는 멈춘 동안 20틱 간격으로 공격 |
 | `on_dying`인 채 재입장, `entityLoad`에서 체력 0 | 로드 8648틱, 경험치와 제거 8654틱. `entityDie`와 전리품은 다시 나오지 않음 |
 | `on_dying`인 채 재입장, `entityLoad`에서 `remove()` | 로드한 틱에 제거, 경험치 없음 |
+| 사망 뒤 `setCurrentValue(1)` | `false`를 돌려주고 체력 0. 21틱에 제거 |
+| `damage_sensor` 치명타 차단, 사망 방법 41가지 | 37가지 차단. `selfDestruct`, `/kill`, `kill()`, `setCurrentValue(0)`은 통과 |
+| `beforeEvents.entityHurt` 치명타 차단, 같은 41가지 | 40가지 차단. `setCurrentValue(0)`만 통과 |
+| 저항 III, 체력 20에 피해 30 | `damage_sensor`의 `has_damage fatal`은 치명타로 판정. `beforeEvents.entityHurt`는 `damage` 12, 체력 8 |
+| 치명타 차단 뒤 80틱에 `kill @s`(플레이어가 한 번에 처치) | `entityDie` 원인 `selfDestruct`, 공격자 없음, 플레이어 처치 전리품과 경험치 없음. 109틱 전에 플레이어에게 맞았으면 나옴 |
+| 치명타 차단 뒤 80틱에 공격자를 넘긴 `applyDamage` | 치명타 9123틱, `entityDie`(공격자 플레이어) 9203틱, 전리품 9204틱, 경험치와 제거 9224틱 |
+| 치명타 차단 중 재입장 | `minecraft:timer`는 이어져 치명타 80틱 뒤 `kill @s` 실행. 스크립트 타이머만 쓴 것은 체력 20으로 남음 |
 | `minecraft:on_death`에서 `effect @s instant_health` | 효과 없음. 21틱에 제거 |
 | 불사의 토템을 손에 든 커스텀 엔티티 | 첫 치명타를 견디고 다음 치명타에 죽음 |
 | 평화로움 난이도 | 워든과 좀비 런타임 ID는 제거, 런타임 ID가 없는 것은 남음 |

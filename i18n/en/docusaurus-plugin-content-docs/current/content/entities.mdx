@@ -394,6 +394,65 @@ world.afterEvents.entityLoad.subscribe(({ entity }) => {
 
 Calling `setRotation` on a script corpse right after spawning turns the body slowly over more than 15 ticks, so use `initialRotation`.
 
+**Stopping the death compared with blocking the fatal hit.** Instead of stopping the death, you can block the fatal hit, play the animation first and kill the entity near its end. The engine death comes before the sequence in the first method and after it in the second. These results were measured with an 80 tick sequence (Windows 1.26.71.1, `@minecraft/server` 2.12.0).
+
+| Item | Stopping the death (example above) | Blocking the hit: `damage_sensor` and `minecraft:timer` | Blocking the hit: `beforeEvents.entityHurt` |
+| --- | --- | --- | --- |
+| Script | Required | Not required. The timer event runs `kill @s` | Required |
+| Deaths that start the sequence | All 41 tested | 37. `selfDestruct` damage, `/kill`, `entity.kill()` and `setCurrentValue(0)` give the vanilla death at once | 40. Only `setCurrentValue(0)` gives the vanilla death at once |
+| When a hit counts as fatal | When the engine really kills the entity | Judged by damage before the resistance effect. At 20 health, a hit of 30 that resistance lowers to 12 still counted as fatal | Judged by health after resistance. The same hit left the entity alive with 8 health |
+| `entityDie` and loot | At the start of the sequence | At the end of the sequence | At the end of the sequence |
+| Attacker in `entityDie` | Kept | None (cause `selfDestruct`) | Kept if the stored attacker is passed to `applyDamage` |
+| Loot and experience limited to player kills | Dropped | Not dropped when a player kills it in one hit. Dropped when a player had hit it before (tested with a hit 109 ticks before `kill @s`) | Dropped when the attacker is passed |
+| Tilt and red tint | From the start of the sequence | Only in the last 21 ticks | Only in the last 21 ticks |
+| Fatal hit to removal | 80 ticks | 101 ticks (80 + 21) | 101 ticks (80 + 21) |
+| Re-entering the world | Needs `entityLoad` handling | The timer continues and ends on time without handling | Needs `entityLoad` handling. The attacker is lost |
+
+- Stop the death when kill credit and loot matter and every death needs the same sequence. The attacker does not have to be stored and `/kill` starts the sequence too. The loot drops before the sequence, and the stop has to happen at tick 15.
+- Block the fatal hit when the loot has to drop at the end of the sequence. Use `damage_sensor` to avoid scripts, or `beforeEvents.entityHurt` when player kill conditions matter. Deaths it cannot detect end without the sequence.
+- In both methods the counter-rotation above hid the tilt, and writing each `is_hurt_color` value as `"q.property('ns:on_dying') ? 0 : this"` hid the red tint. The smoke on removal stays. To include the last 21 ticks in the sequence when blocking the hit, kill the entity that much earlier.
+- In both methods other mobs keep targeting and hitting the entity during the sequence. Its health does not drop.
+- Use `resetToMaxValue()` to stop a death. `setCurrentValue(1)` on an entity that is already dead returned `false`, left health at 0, and the entity was removed at tick 21.
+
+This code blocks the fatal hit with `beforeEvents.entityHurt`. The entity is the example above without `minecraft:on_death` and without the `damage_sensor` in the `ns:dying` group. Keeping that `damage_sensor` also blocks the final `applyDamage`.
+
+```js
+import { world, system } from "@minecraft/server";
+
+const finishing = new Set();
+
+function finish(entity, attacker) {
+  finishing.add(entity.id);
+  entity.applyDamage(
+    1000,
+    attacker?.isValid ? { cause: "entityAttack", damagingEntity: attacker } : { cause: "override" },
+  );
+}
+
+world.beforeEvents.entityHurt.subscribe((event) => {
+  const entity = event.hurtEntity;
+  if (entity.typeId !== "ns:boss" || finishing.has(entity.id)) return;
+  const dying = entity.getProperty("ns:on_dying");
+  if (!dying && entity.getComponent("minecraft:health").currentValue > 0) return;
+  event.cancel = true;
+  if (dying) return;
+  const attacker = event.damageSource.damagingEntity;
+  system.run(() => {
+    if (!entity.isValid) return;
+    entity.triggerEvent("ns:start_dying");
+    system.runTimeout(() => {
+      if (entity.isValid) finish(entity, attacker);
+    }, 79);
+  });
+});
+
+world.afterEvents.entityLoad.subscribe(({ entity }) => {
+  if (entity.typeId === "ns:boss" && entity.getProperty("ns:on_dying")) finish(entity);
+});
+```
+
+`currentValue` read inside this event already has the damage subtracted. At 20 health, damage 19 gave 1 and damage 20 gave 0. The code therefore only checks for 0 or less and does not compare with `event.damage`. Cancelling restores the health from before the hit.
+
 **`query.hurt_time`.** This query does not read the mob's hurt timer. It reads entity data 11 (`hurt_time`) sent by the server. Ordinary mobs keep the hurt timer elsewhere and never copy it there, so it is always 0 on custom entities. These runtime IDs gave a value.
 
 | `runtime_identifier` | `query.hurt_time` | Notes |
