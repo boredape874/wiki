@@ -297,7 +297,64 @@ The runtime ID changes the angle. `minecraft:spider` turns up to 180 degrees and
 
 **Removal after death.** The server removes the entity once its death ticks exceed 20. `entityRemove` came exactly 21 ticks after `entityDie`. No field that changes this number was found. Loot appeared 1 tick after death and experience orbs on the removal tick. Use one of these for a death longer than 1 second.
 
-Death ticks only advance while health is 0. If a script refills health before the removal, the ticks stop and the entity stays in its death state. Setting health back to 0 continues the remaining ticks. This example stops at tick 15 and continues 100 ticks later. `entityRemove` came 121 ticks after the death.
+Death ticks only advance while health is 0. If a script refills health before the removal, the ticks stop and the entity stays in its death state. Setting health back to 0 continues the remaining ticks. The example below stops at tick 15 and continues 100 ticks later. `entityRemove` came 121 ticks after the death.
+
+The AI moves again once health is refilled, so store the death in an `on_dying` property and block all hits and actions while it is true. Keep every AI component in the `ns:active` group and remove that group in the `minecraft:on_death` event. The BP entity below contains only the relevant parts.
+
+```json
+{
+  "format_version": "1.26.20",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ns:boss",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "properties": {
+        "ns:on_dying": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "component_groups": {
+      "ns:active": {
+        "minecraft:movement": { "value": 0.3 },
+        "minecraft:movement.basic": {},
+        "minecraft:navigation.walk": {},
+        "minecraft:jump.static": {},
+        "minecraft:attack": { "damage": 3 },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "entity_types": [
+            { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 24 }
+          ]
+        },
+        "minecraft:behavior.melee_attack": { "priority": 2, "track_target": true },
+        "minecraft:behavior.random_stroll": { "priority": 3 }
+      },
+      "ns:dying": {
+        "minecraft:movement": { "value": 0 },
+        "minecraft:damage_sensor": {
+          "triggers": [{ "cause": "all", "deals_damage": "no" }]
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": { "value": 20, "max": 20 },
+      "minecraft:collision_box": { "width": 0.5, "height": 0.9 },
+      "minecraft:physics": {},
+      "minecraft:on_death": { "event": "ns:start_dying", "target": "self" }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["ns:active"] }
+      },
+      "ns:start_dying": {
+        "set_property": { "ns:on_dying": true },
+        "remove": { "component_groups": ["ns:active"] },
+        "add": { "component_groups": ["ns:dying"] }
+      }
+    }
+  }
+}
+```
 
 ```js
 import { world, system } from "@minecraft/server";
@@ -313,17 +370,24 @@ world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
     }, 100);
   }, 15);
 });
+
+world.afterEvents.entityLoad.subscribe(({ entity }) => {
+  if (entity.typeId !== "ns:boss" || !entity.getProperty("ns:on_dying")) return;
+  entity.getComponent("minecraft:health").setCurrentValue(0);
+});
 ```
 
-- While stopped, `q.death_ticks` keeps its value and the red tint stays. `q.is_alive` returns to 1, so write the conditions of death animations and `is_hurt_color` with `q.death_ticks > 0`.
+- Write the condition of death animations with `q.property('ns:on_dying')`. `q.is_alive` returns to 1 while stopped. `q.death_ticks` keeps the value at which it stopped and the red tint stays.
 - Tick 15 is a good point to stop. The tilt is fixed at 90 degrees from tick 13.5, so the angle does not shake while stopped. Refilling directly inside `entityDie` sometimes left the death ticks at 0 and the entity looked alive, and refilling at tick 20 sometimes removed it on the client only.
-- `applyDamage` had no effect while stopped. The AI moves again and walked 10 blocks in 100 ticks. Adding a component group with `minecraft:movement` 0 through the `minecraft:on_death` event kept it in place.
-- Leaving and re-entering the world while stopped turns it into a living entity with full health. To avoid leftovers, mark it with a dynamic property and remove it when it loads again (this handling was not tested).
+- Blocking actions: an entity with the group swap above neither attacked nor moved after death. An entity that only set the property and kept its groups hit the target next to it every 20 ticks while stopped.
+- Blocking hits: while stopped, `applyDamage` (player attack, fire, lava, fall, void and others), `/damage` and an explosion did not lower health. An entity without `damage_sensor` behaved the same, so the `damage_sensor` in `ns:dying` is a safeguard. `entity.kill()` still works on a stopped entity and continues the remaining ticks.
+- Re-entering the world: `on_dying` stays true and the groups are kept when you leave and come back while stopped. Script timers are lost, so finish the death by setting health to 0 in `entityLoad`. The entity dropped experience and was removed 6 ticks after loading, and neither `entityDie` nor the loot came a second time. Without this handling the entity stays forever, and the client shows it as alive without the red tint because `q.death_ticks` becomes 0.
+- `getProperty` is still `false` when `entityDie` runs. Do not use it to detect the first death.
 - `entity.remove()` in place of `setCurrentValue(0)` removes it at once, without experience or smoke.
 
 | Method | Measured result | What is kept |
 | --- | --- | --- |
-| Stopping the death (code above) | The same entity stays as long as needed | Loot (1 tick after death), experience (on the removal tick), `entityDie` |
+| Stopping the death (example above) | The same entity stays as long as needed | Loot (1 tick after death), experience (on the removal tick), `entityDie` |
 | Script corpse: `spawnEntity(corpse, location, { initialRotation: yaw })` in `entityDie`, and hide the original with the render controller geometry `q.is_alive ? Geometry.default : Geometry.empty` | The corpse spawns on the death tick and faces the right way from the start. At most 1 tick was empty between hiding the original and seeing the corpse | Loot, experience, `entityDie` |
 | `minecraft:spawn_on_death` | The corpse spawns on the **removal tick (21 ticks later)**, not at death. It inherits position and yaw, and `"ns:corpse<ns:event>"` runs a spawn event. It fits a sequence that continues after the original's 1 second | Loot, experience, `entityDie` |
 | Fake death: `damage_sensor` with `has_damage fatal` and `deals_damage: "no"`, an event that sets a `client_sync` property and adds a `minecraft:timer` group, then `loot spawn ~ ~ ~ kill @s` and `minecraft:instant_despawn` | With a 3 second timer it was removed after 62 ticks and dropped loot. No tilt, red tint or smoke | No `entityDie` and no experience. `/kill` and `entity.kill()` are not stopped and give the vanilla death |
