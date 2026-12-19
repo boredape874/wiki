@@ -238,6 +238,7 @@ Mojang식 아웃라인 예:
 ### 아웃라인 템플릿 세부
 
 - 어태처블용 아웃라인 모델은 Blockbench에서 아이템 모델을 부풀려 만든다. 아웃라인이 아이템 회전·애니메이션을 무시하면 아웃라인 큐브를 같은 루트 본 안의 하위 본(`root > outline_bone > cubes`)에 둔다. 다른 이름의 별도 본으로 두면 안 되고, 부풀린 큐브만 있는 모델은 본 이름 때문에 애니메이션이 두 번 재생된다.
+- 움직이는 엔티티에서 아웃라인을 별도 geometry로 둘 때는 본 이름을 원본 geometry와 똑같이 맞춘다. 이름이 같으면 원본의 애니메이션을 그대로 따라간다. Blockbench에서 모델을 복제하면 본 이름 뒤에 `2`가 붙어 아웃라인이 따라오지 않으므로, 복제한 본 이름을 되돌린다 `{커뮤니티 확인}`.
 - 모든 큐브를 0.5씩 부풀리면 안쪽 면과 큐브가 비친다. 바깥 큐브만 부풀리거나 가려진 면의 텍스처를 지운다.
 - 조건부 아웃라인(인챈트됐을 때만): 아웃라인 렌더 컨트롤러에 `"part_visibility": [{ "*": "variable.is_enchanted" }]`를 넣고, 갑옷 슬롯 아이템은 어태처블 `render_controllers` 배열에서 `query.is_item_name_any('slot.armor.chest', 0, 'diamond_chestplate') && query.is_enchanted`를 조건으로 쓴다.
 - 아웃라인과 인챈트 광택 유지: 스텐실 머티리얼의 광택 변형(`outline_based:entity_alphatest_glint`, stencilRef 2)과 `"materials": [{ "*": "variable.is_enchanted ? Material.enchanted : Material.default" }]`, `"textures": ["variable.has_trim ? variable.trim_path : Texture.default", "Texture.enchanted"]`(텍스처 `textures/misc/enchanted_item_glint`) 렌더 컨트롤러를 둔다. 광택 컨트롤러는 어태처블 `render_controllers`의 **첫 번째**여야 하며, 아니면 엉뚱한 위치에 그려지거나 3인칭에서 안 보인다.
