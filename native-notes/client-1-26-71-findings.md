@@ -69,3 +69,13 @@ Runtime hooks on these functions recorded the following. The inventory was opene
 | Crafting table | 8 | -1 | `length_error`, screen stayed closed |
 
 After a chest or crafting table failure, later `ContainerOpen` packets for either block entered and left the handler without reaching `0x147E72580`, also with 36 slots, until the client reconnected. A server `ContainerClose` for the chest's window did not clear this. The state that blocks them was not located. The inventory screen is not affected.
+
+### HUD slot limit
+
+The HUD reads its own container manager, not the inventory container.
+
+- The HUD manager's vtable is at `0x1505F6960`. Its initializer, slot `+0xB0`, is `0x147E7D2B0`. It reads the player inventory size through slot `+0xA0` (called at `0x147E7D35C`) and builds one model with container ID 28 and that size at `0x147E7D38B`.
+- The initializer runs from the player function at `0x1433BC280` (vtable slot `+0x698`), called at `0x142B43DF7` while the client handles the join. A hook during a join recorded one call, with size 36.
+- A scan for other calls through slot `+0x698` found none that could be tied to the player object. The one at `0x146778501` uses the return value as a boolean for a UI variable, so it belongs to a different class.
+- With the hook active, `InventoryContent` with 54 items, a dimension change, a death and a respawn caused no second call.
+- The container's item getter (slot `+0x38`, `0x143C598C0`) is bounded by the current container size. With 54 slots, drawing the HUD caused no calls to it for slots 9 and up.

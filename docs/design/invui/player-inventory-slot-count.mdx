@@ -76,6 +76,7 @@ conn.WritePacket(&packet.InventoryContent{
 | Pocket UI 인벤토리 탭 | 팩 없이 모두 보이고 스크롤된다 |
 | Pocket UI 상자의 플레이어 칸 | 36칸만 보인다 |
 | HUD 핫바 | 9칸 그대로다 |
+| 팩이 HUD에 `hotbar_items`로 그린 칸 | 기본 36칸(0~35번)까지만 그려진다 `{실측, 코드(바이너리)}` |
 
 Classic UI의 두 화면은 `ui/ui_common.json`의 `common.inventory_panel`을 함께 쓴다. 바닐라 격자는 9x3이다. 아래 격자를 이 패널의 `controls`에 넣으면 54칸 인벤토리에서 핫바를 뺀 45칸이 나온다.
 
