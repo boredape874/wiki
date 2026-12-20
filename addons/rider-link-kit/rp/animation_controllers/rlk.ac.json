@@ -1,0 +1,55 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.rlk.kart.hop": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "hop": "q.property('rlk:hop') != v.rlk_hop_seen"
+            }
+          ]
+        },
+        "hop": {
+          "animations": [
+            "hop"
+          ],
+          "on_entry": [
+            "v.rlk_hop_seen = q.property('rlk:hop');"
+          ],
+          "transitions": [
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.rlk.rider.hop": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "hop": "q.property('rlk:hop') != v.rlk_hop_seen"
+            }
+          ]
+        },
+        "hop": {
+          "animations": [
+            "rlk.hop"
+          ],
+          "on_entry": [
+            "v.rlk_hop_seen = q.property('rlk:hop');"
+          ],
+          "transitions": [
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

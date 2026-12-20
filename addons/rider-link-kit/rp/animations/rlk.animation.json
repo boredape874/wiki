@@ -1,0 +1,107 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.rlk.kart.drive": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "q.property('rlk:amp') * math.sin((q.time_stamp / 20 / q.property('rlk:per') + q.property('rlk:off')) * 360)",
+            0
+          ],
+          "rotation": [
+            "q.property('rlk:pit') * math.cos((q.time_stamp / 20 / q.property('rlk:per') + q.property('rlk:off')) * 360)",
+            0,
+            "q.property('rlk:rol') * math.sin((q.time_stamp / 20 / q.property('rlk:per') + q.property('rlk:off')) * 720)"
+          ]
+        }
+      }
+    },
+    "animation.rlk.kart.hop": {
+      "animation_length": 0.6,
+      "bones": {
+        "hop": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.15": [
+              0,
+              10,
+              0
+            ],
+            "0.3": [
+              0,
+              12,
+              0
+            ],
+            "0.45": [
+              0,
+              10,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.rlk.rider.follow": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            "v.rlk_p",
+            0,
+            "v.rlk_r"
+          ],
+          "position": [
+            "v.rlk_tx",
+            "v.rlk_ty",
+            "v.rlk_tz"
+          ]
+        }
+      }
+    },
+    "animation.rlk.rider.hop": {
+      "animation_length": 0.6,
+      "bones": {
+        "root": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.15": [
+              0,
+              10.666666666666666,
+              0
+            ],
+            "0.3": [
+              0,
+              12.8,
+              0
+            ],
+            "0.45": [
+              0,
+              10.666666666666666,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
