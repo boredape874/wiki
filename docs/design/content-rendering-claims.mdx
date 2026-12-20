@@ -460,6 +460,10 @@ sources:
 | 핫바 읽기 | `q.is_item_name_any('slot.hotbar', n, ...)` | 아이템이 든 칸의 상자만 보임. `c.owning_entity->q.`를 붙이면 `unhandled request for unknown variable` 오류 | attachables-and-items |
 | 올라탄 엔티티 2마리 | `parrot_tame` 가족, 큐브 없는 본, `addRider` | 둘 다 `true`이고 세 번째는 `false`. 플레이어 7개에 더해 14개가 보임. 걷기, 점프, 웅크리기에서 위치가 따라옴 | attachables-and-items |
 | 올라탄 엔티티의 방향 | 플레이어를 약 90도씩 돌림 | 서버 값은 0도에 머물고 화면에서도 어긋남. 매 틱 `setRotation`을 부르면 일치함 | attachables-and-items |
+| 팔다리 장식과 바인딩 | 가슴 칸 아이템을 입고 걷기. `'rightArm'` 바인딩, `'rightarm'` 바인딩(본 피벗 0), 바인딩 없이 플레이어와 같은 이름과 피벗 | 대문자는 본이 없다는 오류가 나고 팔다리를 따라가지 않음. 소문자는 움직이지만 위치가 어긋남. 같은 이름의 본은 팔다리와 함께 움직임 | attachables-and-items |
+| 올라탄 엔티티와 걷기 | 같은 아이템을 올라탄 엔티티에 입힘 | 플레이어가 걸어도 팔다리 장식이 멈춰 있음 | attachables-and-items |
+| 올라탄 엔티티의 자체 애니메이션 | 본마다 `q.modified_distance_moved`, `q.modified_move_speed`, `q.life_time`, `q.ground_speed`로 회전 | 앞의 둘은 움직이지 않고 뒤의 둘은 움직임. `q.ground_speed`를 쌓은 위상으로 팔다리가 흔들리지만 플레이어와 박자가 다름 | attachables-and-items |
+| 올라탄 엔티티의 방향을 Molang으로 맞추기 | 몸 본에 `q.ride_body_y_rotation`과 `q.body_y_rotation`의 차이를 두 부호로 적용 | 둘 다 플레이어의 방향과 맞지 않음 | attachables-and-items |
 | 올라탄 엔티티와 1인칭 | 정면과 위를 봄 | 상자가 보이지 않음 | attachables-and-items |
 | 갑옷 칸의 `filled_map` | `/replaceitem`으로 넣은 지도 ID 없는 지도. 플레이어와 커스텀 엔티티의 5칸 | 아무것도 그려지지 않음. 3인칭의 손에서는 지도 아이콘이 보임 | attachables-and-items |
 | `map/<ID>_0` 텍스처 | 머리 칸 어태처블과 엔티티의 128x128 판 | 둘 다 지도 그림이 나옴 | attachables-and-items |

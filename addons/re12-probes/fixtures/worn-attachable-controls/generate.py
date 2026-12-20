@@ -24,6 +24,9 @@ ACCESSORIES = {"crown": ("red", [("head", [-5, 32, -5], [10, 3, 10])]),
                "belt": ("yellow", [("body", [-5, 11, -3], [10, 2, 6])]),
                "cuffs": ("magenta", [("rightLeg", [-5, 2, -3], [5, 3, 6]), ("leftLeg", [0, 2, -3], [5, 3, 6])])}
 
+PIVOTS = {"body": [0, 24, 0], "head": [0, 24, 0], "rightArm": [-5, 22, 0], "leftArm": [5, 22, 0],
+          "rightLeg": [-1.9, 12, 0], "leftLeg": [1.9, 12, 0]}
+
 
 def dump(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -91,17 +94,27 @@ def markers():
         attachable(f"wa:{name}", name, {"default": f"textures/wa/{name}"}, [controller(name)])
 
 
+def worn_bones(parts):
+    return [{"name": bone, "pivot": pivot, "cubes": cubes} for bone, pivot in PIVOTS.items()
+            if (cubes := [cube(origin, size) for part, origin, size in parts if part == bone])]
+
+
 def accessories():
     item("outfit", "slot.armor.chest", **{"minecraft:dyeable": {"default_color": "#000000"}})
     models, shapes, controllers, textures = {}, {}, [], {}
     for index, (name, (color, parts)) in enumerate(ACCESSORIES.items()):
-        models[f"outfit_{name}"] = [{"name": f"{name}{part}", "pivot": [0, 0, 0], "binding": f"'{bone}'",
-                                     "cubes": [cube(origin, size)]} for part, (bone, origin, size) in enumerate(parts)]
+        models[f"outfit_{name}"] = worn_bones(parts)
         bit = f"math.mod(math.floor(math.round(q.armor_color_slot(1, 2) * 255) / {2 ** index}), 2)"
         shapes[name], textures[color] = f"geometry.wa.outfit_{name}", f"textures/wa/{color}"
         controllers.append(controller(f"outfit_{name}", color, [{"*": bit}], name))
     geometries("outfit", models)
     attachable("wa:outfit", "outfit", textures, controllers, {"default": shapes["crown"], **shapes})
+
+
+def limbs():
+    item("limbs", "slot.armor.chest")
+    geometry("limbs", worn_bones([part for color, parts in ACCESSORIES.values() for part in parts]))
+    attachable("wa:limbs", "limbs", {"default": "textures/wa/white"}, [controller("limbs")])
 
 
 def holster():
@@ -130,7 +143,7 @@ def maps():
     entity("panel", "panel", {"default": f"map/{MAP_ID}_0"}, [controller("panel")])
 
 
-def entity(name, shape, textures, controllers, **components):
+def entity(name, shape, textures, controllers, client=None, **components):
     dump(BP / "entities" / f"{name}.json", {"format_version": "1.21.60", "minecraft:entity": {
         "description": {"identifier": f"wa:{name}", "is_spawnable": False, "is_summonable": True},
         "components": {"minecraft:type_family": {"family": ["parrot_tame"]},
@@ -139,22 +152,30 @@ def entity(name, shape, textures, controllers, **components):
                        "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": "no"}]}, **components}}})
     dump(RP / "entity" / f"{name}.entity.json", {"format_version": "1.10.0", "minecraft:client_entity": {"description": {
         "identifier": f"wa:{name}", "materials": {"default": "entity_alphatest"}, "textures": textures,
-        "geometry": {"default": f"geometry.wa.{shape}"}, "enable_attachables": True, "render_controllers": controllers}}})
+        "geometry": {"default": f"geometry.wa.{shape}"}, "enable_attachables": True, "render_controllers": controllers,
+        **(client or {})}}})
 
 
 def entities():
-    joints = {"body": ([0, 24, 0], None), "head": ([0, 24, 0], "body"), "rightArm": ([-5, 22, 0], "body"),
-              "leftArm": ([5, 22, 0], "body"), "rightLeg": ([-1.9, 12, 0], "body"), "leftLeg": ([1.9, 12, 0], "body"),
+    joints = {**{bone: (pivot, None if bone == "body" else "body") for bone, pivot in PIVOTS.items()},
               "rightItem": ([-6, 15, 1], "rightArm"), "leftItem": ([6, 15, 1], "leftArm")}
     cubes = {"body": [cube([-4, 12, -2], [8, 12, 4])], "head": [cube([-4, 24, -4], [8, 8, 8])],
              "rightArm": [cube([-8, 12, -2], [4, 12, 4])], "leftArm": [cube([4, 12, -2], [4, 12, 4])],
              "rightLeg": [cube([-3.9, 0, -2], [4, 12, 4])], "leftLeg": [cube([-0.1, 0, -2], [4, 12, 4])]}
-    for name in ("mannequin", "carrier"):
+    swing = "math.cos(v.phase) * math.min(q.ground_speed / 4.3, 1) * 45"
+    dump(RP / "animations" / "mirror.animation.json", {"format_version": "1.8.0", "animations": {"animation.wa.mirror": {
+        "loop": True, "bones": {"rightArm": {"rotation": [f"-{swing}", 0, 0]}, "leftArm": {"rotation": [swing, 0, 0]},
+                                "rightLeg": {"rotation": [swing, 0, 0]}, "leftLeg": {"rotation": [f"-{swing}", 0, 0]}}}}})
+    mirror = {"animations": {"mirror": "animation.wa.mirror"}, "scripts": {
+        "initialize": ["v.phase = 0;"],
+        "pre_animation": ["v.phase = math.mod(v.phase + q.ground_speed * q.delta_time * 150, 360);"],
+        "animate": ["mirror"]}}
+    for name in ("mannequin", "carrier", "mirror"):
         bones = [{"name": bone, "pivot": pivot, **({"parent": parent} if parent else {}),
                   **({"cubes": cubes[bone]} if name == "mannequin" and bone in cubes else {})}
                  for bone, (pivot, parent) in joints.items()]
         geometry(name, bones)
-        entity(name, name, {"default": "textures/wa/gray"}, [controller(name)], **{
+        entity(name, name, {"default": "textures/wa/gray"}, [controller(name)], mirror if name == "mirror" else None, **{
             "minecraft:equippable": {"slots": [
                 {"slot": 0, "item": "saddle", "accepted_items": ["saddle", "wa:white"]},
                 {"slot": 1, "item": "wa:white", "accepted_items": ["wa:white"]}]}})
@@ -175,6 +196,7 @@ def packs():
 
 markers()
 accessories()
+limbs()
 holster()
 maps()
 entities()

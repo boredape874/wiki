@@ -16,13 +16,12 @@
       },
       "bones": [
         {
-          "name": "crown0",
+          "name": "head",
           "pivot": [
             0,
-            0,
+            24,
             0
           ],
-          "binding": "'head'",
           "cubes": [
             {
               "origin": [
@@ -117,13 +116,12 @@
       },
       "bones": [
         {
-          "name": "pack0",
+          "name": "body",
           "pivot": [
             0,
-            0,
+            24,
             0
           ],
-          "binding": "'body'",
           "cubes": [
             {
               "origin": [
@@ -218,13 +216,12 @@
       },
       "bones": [
         {
-          "name": "pads0",
+          "name": "rightArm",
           "pivot": [
-            0,
-            0,
+            -5,
+            22,
             0
           ],
-          "binding": "'rightArm'",
           "cubes": [
             {
               "origin": [
@@ -303,13 +300,12 @@
           ]
         },
         {
-          "name": "pads1",
+          "name": "leftArm",
           "pivot": [
-            0,
-            0,
+            5,
+            22,
             0
           ],
-          "binding": "'leftArm'",
           "cubes": [
             {
               "origin": [
@@ -404,13 +400,12 @@
       },
       "bones": [
         {
-          "name": "belt0",
+          "name": "body",
           "pivot": [
             0,
-            0,
+            24,
             0
           ],
-          "binding": "'body'",
           "cubes": [
             {
               "origin": [
@@ -505,13 +500,12 @@
       },
       "bones": [
         {
-          "name": "cuffs0",
+          "name": "rightLeg",
           "pivot": [
-            0,
-            0,
+            -1.9,
+            12,
             0
           ],
-          "binding": "'rightLeg'",
           "cubes": [
             {
               "origin": [
@@ -590,13 +584,12 @@
           ]
         },
         {
-          "name": "cuffs1",
+          "name": "leftLeg",
           "pivot": [
-            0,
-            0,
+            1.9,
+            12,
             0
           ],
-          "binding": "'leftLeg'",
           "cubes": [
             {
               "origin": [

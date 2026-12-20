@@ -32,7 +32,7 @@ To turn a vanilla item into a 3D model, use the vanilla attachable identifier (f
 - In Blockbench, right-click the root folder, Edit binding, item slot, in that order.
 - If the binding looks off, add a root bone that wraps the item bones. The attachable bone structure must follow the player's hand bones. You can also bind to a bone name in the player geometry (`humanoid.geo.json`) as in `q.item_slot_to_bone_name('leftArm')`.
 - If the item renders at the player's feet or center, the hand binding is missing (see the vanilla bow sample). An animation file is also needed.
-- Bones to bind per piece of equipment: helmet `'head'`, chestplate `'body'` (arm parts `'rightArm'` and `'leftArm'`), leggings `'belt'` and the legs, boots `'rightLeg'` and `'leftLeg'`, items `'rightItem'` and `'leftItem'`. The value is Molang, so wrap it in quotes. `c.item_slot` has no values for the leg and feet armour slots, so for armour write the bone name directly instead of `q.item_slot_to_bone_name(c.item_slot)` (source: bedrock-notebook) `{docs}`.
+- Bones to bind per piece of equipment: helmet `'head'`, chestplate `'body'` (arm parts `'rightArm'` and `'leftArm'`), leggings `'belt'` and the legs, boots `'rightLeg'` and `'leftLeg'`, items `'rightItem'` and `'leftItem'`. The value is Molang, so wrap it in quotes. `c.item_slot` has no values for the leg and feet armour slots, so for armour write the bone name directly instead of `q.item_slot_to_bone_name(c.item_slot)` (source: bedrock-notebook) `{docs}`. On 1.26.71.1, an uppercase letter in an armor slot binding, such as `'rightArm'` or `'leftLeg'`, logs `binding expression returned a bone name that doesn't exist` and the piece does not follow the limb. Pieces for limbs move with them when their cubes are in unbound bones with the player's names and pivots (`rightArm` `[-5, 22, 0]`, `leftLeg` `[1.9, 12, 0]`) `{measured}`.
 - The auto-attachables the game makes for items and blocks without an attachable file look only at the entity geometry's bones. Hand slots need `rightItem` to render at all, the main hand needs `rightArm` and `rightItem`, and the off hand needs `leftArm`, `leftItem` and also `rightItem` (parenting does not matter). If something is worn in the head slot and there is no `head` bone, hand items do not render either. The only blocks that render as head-slot auto-attachables are `minecraft:pumpkin` and `minecraft:carved_pumpkin`. The client entity's `enable_attachables` and `hide_armor` affect only data-driven attachables, and `held_item_ignores_lighting` affects only auto-attachables in the hands (source: bedrock-notebook) `{docs}`. The last point matches the observation in the section on turning off lighting below `{docs}`.
 
 ## Positioning
@@ -357,7 +357,7 @@ These methods draw more decorations than there are slots.
 | An item that reads the hotbar | a leg item showed a marker for each hotbar slot holding a given item | measured only on the player's own screen |
 | Invisible entities riding the player | two riders added 14 slots, 21 items in total | not visible in the player's own first person. The server has to align the rotation |
 
-**Several decorations in one item.** Give each decoration its own geometry and render controller, and list all of them in the attachable's `render_controllers`. Each can use a different texture, and its bones are bound to `'head'`, `'rightArm'`, `'body'`, or `'leftLeg'` as needed. The on and off values were sent in the dye color of `minecraft:dyeable`. This condition draws a decoration only when the second bit of the blue value is set.
+**Several decorations in one item.** Give each decoration its own geometry and render controller, and list all of them in the attachable's `render_controllers`. Each can use a different texture, and its cubes go into bones with the player's bone names and pivots (`head`, `body`, `rightArm`, `leftLeg`, and so on) without a binding. Limb decorations then move with the player's limbs while walking. The on and off values were sent in the dye color of `minecraft:dyeable`. This condition draws a decoration only when the second bit of the blue value is set.
 
 ```json
 "part_visibility": [
@@ -373,7 +373,9 @@ The first argument is chest slot number 1 and the second is the blue component. 
 
 - The position follows the player while walking, jumping, and sneaking.
 - The rotation does not follow by itself. Calling `entity.setRotation(player.getRotation())` every tick aligns it. That is the view direction, so it differs from the body when only the head turns.
-- The player's limb animations are not passed on, so this suits decorations on the back, above the shoulders, or above the head.
+- The player's limb movement is not passed on. Limb decorations worn by the rider stay still while the player walks. Equipment follows the rider's own bones, so only the rider's animations move it.
+- On the rider, rotations built from `q.modified_distance_moved` and `q.modified_move_speed` did not move during walking, while `q.ground_speed` responded. Accumulating `v.phase = math.mod(v.phase + q.ground_speed * q.delta_time * 150, 360);` in `pre_animation` and swinging the limbs with it imitates walking, but out of step with the player.
+- Keep limb decorations in the player's seven slots and use riders for the back, above the shoulders, or above the head.
 - The seats are shared with parrots.
 
 [Measurement record](../design/content-rendering-claims.mdx#24-equipment-slots-and-maps)

@@ -9,7 +9,7 @@ const scenes = {
     world.setTimeOfDay(6000);
     player.dimension.setWeather("Clear");
     player.camera.clear();
-    for (const type of ["carrier", "mannequin", "panel"]) near(player, type).forEach((entity) => entity.remove());
+    for (const type of ["carrier", "mirror", "mannequin", "panel"]) near(player, type).forEach((entity) => entity.remove());
     player.runCommand("clear @s");
     player.runCommand("replaceitem entity @s slot.armor.body 0 air");
   },
@@ -19,6 +19,9 @@ const scenes = {
       location: { x: location.x + Number(x), y: location.y + Number(y), z: location.z + Number(z) },
       facingLocation: { x: location.x, y: location.y + Number(height), z: location.z },
     });
+  },
+  follow(player, x, y, z) {
+    system.runInterval(() => scenes.view(player, x, y, z));
   },
   put(player, target, slot, item, index = 0) {
     const [type, order = 0] = target.split("#");
