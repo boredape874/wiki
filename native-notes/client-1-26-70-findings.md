@@ -106,3 +106,18 @@ format 1.21.40, 1.21.50, 1.26.30, 1.26.70 엔티티에 값을 하나씩 주고 `
 | `false`, `true` | `unknown child schema option type. Allowed types: 'string'` | 피해를 받음 | 15 |
 | `"no"`, 배열이 아닌 객체 안의 `"no"` | 없음 | false | 20 |
 | `"no_but_side_effects_apply"` | 없음 | true, `entityHurt` 없음 | 20 |
+
+## 어태처블을 그리는 장비 칸과 지도 렌더러
+
+짝: `docs/rendering/attachables-and-items.mdx` "몸에 보이는 장비 늘리기", "장비 칸의 지도". 게임 확인은 `docs/design/content-rendering-claims.mdx` 24절에 있다.
+
+| 주소 | 내용 |
+| --- | --- |
+| `0x142fbf730` | 액터 렌더 갱신. 호출하는 곳은 `0x145ed1f90` 하나다. `0x142fc22e0`을 정확히 7번 부른다. 갑옷 컨테이너(`0x1433a7c60`)의 0부터 4까지, 이어서 손 컨테이너(`0x1433a7b80`)의 주손과 보조손이다 |
+| `0x142fc22e0` | 칸 하나의 갱신. 칸 번호가 6보다 크면 바로 돌아간다. `enable_attachables`와 갑옷 숨김 플래그를 확인한다 |
+| `0x142fc2a50` | 칸의 어태처블 설정 |
+| 액터별 칸 벡터 | 크기 `0x230`, 칸 하나가 `0x50`이므로 7칸이다 |
+| `0x1503cef40` | `c.item_slot` 값 표. 0 `head`, 1 `torso`, 2와 3은 빈 문자열(다리, 발), 4 `body`, 5 `main_hand`, 6 `off_hand` |
+| `0x145ee3e80` | 지도 그림 렌더러. 호출하는 함수는 `0x145caccb0`과 `0x145ee0b00` 둘뿐이다 |
+| `0x145caccb0` | 1인칭 손의 지도. 호출하는 곳은 1인칭 손 렌더러 `0x145cb4260` 하나이고, 그 함수는 `0x140e68bc0`에서 한 번 불린다 |
+| `0x145ee0b00` | 아이템 액자 |
