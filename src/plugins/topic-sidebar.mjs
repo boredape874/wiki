@@ -14,6 +14,7 @@ const topics = [
     'json-ui/screen-hosts-and-data',
     'json-ui/input-buttons-toggles',
     'design/pack-ui-traces',
+    'design/pack-ui-patterns',
     'design/ui-framework',
   ]],
   ['json-ui/lists', '목록과 그리기 비용', 6, [
@@ -124,6 +125,7 @@ const topics = [
     'rendering/models-and-geometry',
     'rendering/animations-and-controllers',
     'rendering/render-controllers',
+    'design/pack-art',
     'rendering/attachables-and-items',
     'rendering/block-rendering',
     'design/content-rendering-claims',
