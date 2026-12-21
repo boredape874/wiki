@@ -8,7 +8,7 @@ function setIfChanged(entity, key, value) {
 
 function kartOf(rider) {
   const vehicle = rider.getComponent('minecraft:riding')?.entityRidingOn;
-  return vehicle?.matches({ families: ['rlk_kart'] }) ? vehicle : undefined;
+  return vehicle?.isValid && vehicle.matches({ families: ['rlk_kart'] }) ? vehicle : undefined;
 }
 
 function syncRider(rider) {
@@ -28,7 +28,7 @@ system.runInterval(() => {
 }, 1);
 
 world.afterEvents.entitySpawn.subscribe(({ entity }) => {
-  if (entity.matches({ families: ['rlk_kart'] })) entity.setProperty('rlk:off', Math.random());
+  if (entity.isValid && entity.matches({ families: ['rlk_kart'] })) entity.setProperty('rlk:off', Math.random());
 });
 
 function hop(kart) {
