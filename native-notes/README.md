@@ -25,4 +25,5 @@ Docusaurus는 `docs/`만 빌드하므로 이 폴더는 사이트에 나오지 �
 | [verification-gaps-code/](./verification-gaps-code/README.md) | 사이트 페이지가 아니라 main 4d188a18 검증 공백 중 코드 근거와 원자료 대조가 비어 있던 규칙과 시험 항목의 판독 |
 | [runtime-trials-1-26-71/](./runtime-trials-1-26-71/README.md) | 사이트 페이지가 아니라 `trials/r101-160`, `trials/r161-190` 키트의 Windows 1.26.71.1 PC 실측 결과와 기록표 사본 |
 | [death-hurt-animation/findings.md](./death-hurt-animation/findings.md) | `docs/content/entities.mdx` "사망 기울기, 사망 후 제거, 피격 신호", `docs/rendering/render-controllers.mdx` "색과 틴트" |
+| [rider-link/findings.md](./rider-link/findings.md) | `docs/content/entities.mdx` "탑승자를 탈것 애니메이션에 맞추기", 시험 팩 `addons/rider-link-kit/` |
 | [netease-guide/](./netease-guide/tasks-reverse.md) | 넷이즈 중국판 개발 가이드 대조: 과제, 식별자 목록, BDS 1.26.70.3 실측 원자료. |

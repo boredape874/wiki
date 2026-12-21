@@ -404,6 +404,52 @@ No JSON field turns off the tilt on death or the removal 1 second later, and `qu
 - The default rider capacity equals the seat count. With `seat_count` 2 and 2 seats `addRider` returned true, true, false, and with 3 seats (`seat_count` 3) up to 3 riders boarded `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13). The rider limits are set by the per-seat `min_rider_count`/`max_rider_count`.
 - Seat activation depends on the rider count N. Only seats with `N >= min_rider_count` and `N <= max_rider_count` are used, and existing riders are reassigned. With seats s0 (min 0, max 1), s1 (min 2, max 2) and s2 (min 2, max 2), r1 first sat in s0 `(0,1,0)`, moved to s1 `(0,1,1)` when r2 joined, and r2 took s2 `(0,1,-1)`. The third `addRider` returned false `{measured}`(BDS 1.26.70.3 Linux, 2026-12-13).
 
+### Making riders follow a vehicle animation
+
+Conclusion: a seat is not linked to any bone. To make a rider follow a kart animation, the kart and the rider must compute **the same expression on the same clock**. The raw notes (addresses, screenshots) are in the repository's `native-notes/rider-link/findings.md`, and a minimal reproduction pack is in `addons/rider-link-kit/`. Checked on the Windows 1.26.71.1 client and BDS 1.26.71.1.
+
+**How the seat position is computed** `{code, measured}`
+
+- The seat position is a fixed coordinate computed by the server. The offset is `x = pos.x × s`, `y = pos.y × s + H`, `z = pos.z × s`, rotated around the vehicle position (its feet) by the vehicle's body yaw only. Seat +Z is the vehicle's front and +X its left.
+- s is the vehicle's size scale. On a vehicle with `minecraft:scale` 2, a rider in seat `[1, 1, 0]` sat at `(2, 2, 0)`.
+- H is a rider-side height correction that JSON cannot change (hardcoded mob factories attach it). Measured with script `location`: 0 for custom entities, pigs and villagers, -0.5 for zombies and skeletons, -0.4 for players. This correction is not scaled by the vehicle size.
+- The vehicle's pitch, roll, bones, locators and animations are not read. Tilting or bobbing the root bone with a vehicle animation leaves the rider upright where it was. The client only re-rotates the synced seat offset with the vehicle's interpolated render position and render yaw.
+- The only exception is the camel. The entity type and bone names (`root_standing`/`root_sitting`, `driver_seat`/`back_seat`) are hardcoded, and the Y difference of the two bones is added to the rider's render height. Custom entities cannot use it.
+- In the tick a vehicle is `teleport`ed, the rider is still at the old place, and it follows in the next tick.
+
+**Seat keys** `{code, measured}`
+
+- `seats[].position` accepts only three numbers. A Molang string fails the entity load with `seats[0] -> position: Expected [x, y, z].`
+- `rotate_rider_by` is Molang and is evaluated every server tick. The value the client uses for the rider's body yaw is the one evaluated in the **rider's context** (on a kart with `q.has_rider ? 90 : 0` the rider's body was at 0 degrees; a constant 90 gave 90). This is why the vanilla boat checks the rider's kind with `q.has_any_family(...)`. It changes only the body yaw, not the position, pitch or roll. With `q.life_time * 90` the rider's body keeps spinning.
+- The `lock_rider_rotation` default of 181 means "no limit". These two keys only affect the rendered body rotation and did not change `getRotation()` in BDS scripts.
+- Swapping the seat list with a component group moves the rider to the new seat within 3 ticks, but as a jump with no interpolation. It does not suit continuous animation.
+
+**Can the rider read vehicle values?** `{code}`
+
+- No Molang query returns the vehicle or a rider as an entity reference (there is no name like `get_ride`). So a rider animation cannot use `->` to read the kart's `v.` variables, `q.anim_time` or `q.property`.
+- The vehicle information a rider can read is only `q.ride_body_x_rotation`, `q.ride_body_y_rotation`, `q.ride_head_x_rotation`, `q.ride_head_y_rotation` and `q.is_riding_any_entity_of_type`.
+
+**Verdict per method** `{measured}`
+
+| Method | Verdict |
+| --- | --- |
+| Move the rider with the vehicle animation alone | Impossible. The rider does not follow |
+| Play the rider animation on its own clock (`q.life_time`, `q.anim_time`) | Plays, but out of phase with the kart. Karts start at different times, so it cannot be aligned |
+| Shared clock `q.time_stamp` + kart values in properties copied to the rider by script | **Works.** Bob, pitch, roll and the seat pivot correction all matched while driving and turning. Events such as a jump arrive through an int counter property in the same tick or one tick later |
+| `rotate_rider_by` Molang | Only the body yaw changes. No full rotation |
+| Swap seats with a component group | Works, but jumps |
+| Hide the rider and draw a driver model inside the kart geometry | Works. Player skins and equipment cannot be used, so only a fixed look |
+
+**Recommended setup**
+
+1. Write the kart animation using only `q.time_stamp` and kart properties (`client_sync: true`). Example bob: `math.sin(((q.time_stamp / 20) / q.property('ns:per') + q.property('ns:off')) * 360) * q.property('ns:amp')`. If it uses `v.` variables or controller state time that only the kart knows, move those values to properties too.
+2. Give the player (`player.json`) properties with the same names plus seat position properties, and have a script copy the kart properties and `getComponent('rideable').getSeats()[i].position` to each riding player every tick (calling `setProperty` only when a value changes).
+3. The rider's `pre_animation` computes the kart root rotation `[pitch, 0, roll]` with the same expression, and the root bone gets the same rotation plus a seat pivot correction position. If d is the difference after rotating the seat vector s by pitch (X) and then roll (Z), the position is `[d.x, d.y, -d.z] × 16 / 0.9375` (correcting the player render scale), with roll rotated in the opposite sign. The bob height is added as is.
+4. Give the seat a `lock_rider_rotation` so the rider's body yaw is tied to the kart yaw. If the body faces another way than the kart, the correction axes are off.
+5. With this, adding a kart needs no change on the rider side. Only the property defaults and the seat position in the kart JSON.
+
+Limits: the first-person camera does not follow root bone animation and only the hands shake, so enable it only when `!variable.is_first_person`. Overriding `player.json`/`player.entity.json` conflicts with other add-ons that override the same files. Checked with classic skins; persona skins and other players' views were not tested. Float property `default` and `range` must be written with a decimal point such as `0.0` (with `0` the whole property is dropped for a type mismatch). If only looping animation is needed, a scriptless alternative is for the rider animation to pick the kart kind with `q.is_riding_any_entity_of_type` and use the same constants with `q.time_stamp`, but the player animation must be edited for every kart and events cannot be passed.
+
 ## 8. Projectiles
 
 ### Components and runtime_identifier
@@ -659,7 +705,7 @@ proj.shoot({ x: v.x * 1.5, y: v.y * 1.5, z: v.z * 1.5 });
 - To hide a player on maps, scale the player model to 0.01 with an animation instead of using invisibility. `{single report}`
 - The first-person hit red effect is turned off with [`is_hurt_color`](./entity-death-and-hurt.mdx#red-tint). View bobbing cannot be changed by a resource pack and the attack raycast origin is fixed too.
 - Skins: 3D creator skins cannot be detected and they break custom models. Only 2D 64x/128x skins work, and classic skins do not use custom geometry. Tell slim/classic apart with `v.short_arm_offset_left == 0.5` (the value is set only after going through first person once). There is a report that they cannot be told apart when the model is forced.
-- Unresolved: Elytra forward-lean correction, ride position/camera movement (the camera cannot be changed in the RP), making a camel-style seat follow the back, and syncing mount/rider rotation. The camel seat moving as the camel sits and stands appears to be hardcoded, and no component group for it was found. `{single report}`
+- Unresolved: Elytra forward-lean correction, ride position/camera movement (the camera cannot be changed in the RP), and making a camel-style seat follow the back. The camel seat moving as the camel sits and stands is hardcoded (entity type and bone names). For syncing vehicle and rider animation, see [Making riders follow a vehicle animation](#making-riders-follow-a-vehicle-animation).
 
 ## 15. Scripts and entity integration
 

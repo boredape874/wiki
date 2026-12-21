@@ -1,8 +1,8 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Rider follow kit RP",
-    "description": "Riders follow the kart animation",
+    "name": "[mcbe-dev-wiki]rider-link-kit-rp_v1.0.0",
+    "description": "v1.0.0 - Rider follows kart animation: kart models, rider follow animation and player overrides.",
     "uuid": "05ea93fc-8f63-4361-8c7d-ed46b03e9c2a",
     "version": [
       1,

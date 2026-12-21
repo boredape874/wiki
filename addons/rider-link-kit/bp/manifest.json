@@ -1,8 +1,8 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Rider follow kit BP",
-    "description": "Riders follow the kart animation",
+    "name": "[mcbe-dev-wiki]rider-link-kit-bp_v1.0.0",
+    "description": "v1.0.0 - Riders follow the kart animation. Ride rlk:kart_red or rlk:kart_blue; /scriptevent rlk:hop makes karts and riders hop.",
     "uuid": "9b5196b6-7b90-443e-8027-35f7e5426b17",
     "version": [
       1,
