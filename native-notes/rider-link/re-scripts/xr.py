@@ -1,8 +1,9 @@
-import sys,re,struct
-sys.path.insert(0,'D:/project/minecraft-bedrock/bedrock-json-ui-research/native-binary/tools')
+import sys,re,struct,os
+sys.path.insert(0,os.environ['RE_TOOLS'])
 from pe import PE
-import numpy as np, pickle, os
-P={'71':'C:/Users/debe3/re-inputs/mcbe-win-1.26.71.1/Minecraft.Windows.exe','70':'C:/Users/debe3/re-inputs/mcbe-win-1.26.70/Minecraft.Windows.exe'}
+import numpy as np, pickle
+R=os.environ['RE_INPUTS']
+P={'71':R+'/mcbe-win-1.26.71.1/Minecraft.Windows.exe','70':R+'/mcbe-win-1.26.70/Minecraft.Windows.exe'}
 p=PE(P[os.environ.get('V','71')])
 def off2va(o):
     for n,va,vs,raw,rs in p.sections:

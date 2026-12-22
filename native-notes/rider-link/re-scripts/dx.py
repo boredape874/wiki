@@ -1,8 +1,9 @@
 import sys,os
-sys.path.insert(0,'D:/project/minecraft-bedrock/bedrock-json-ui-research/native-binary/tools')
+sys.path.insert(0,os.environ['RE_TOOLS'])
 from pe import PE
 import capstone,struct
-P={'71':'C:/Users/debe3/re-inputs/mcbe-win-1.26.71.1/Minecraft.Windows.exe','70':'C:/Users/debe3/re-inputs/mcbe-win-1.26.70/Minecraft.Windows.exe'}
+R=os.environ['RE_INPUTS']
+P={'71':R+'/mcbe-win-1.26.71.1/Minecraft.Windows.exe','70':R+'/mcbe-win-1.26.70/Minecraft.Windows.exe'}
 p=PE(P[os.environ.get('V','71')])
 md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_64);md.detail=True
 def note(i):

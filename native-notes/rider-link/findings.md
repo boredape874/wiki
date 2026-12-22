@@ -10,7 +10,7 @@
 
 ## 대상과 방법
 
-- 클라이언트: Windows 1.26.71.1 (`C:\Users\debe3\re-inputs\mcbe-win-1.26.71.1\Minecraft.Windows.exe`). 주소는 이미지 기준 주소 `0x140000000`의 가상 주소다. RTTI와 심볼이 없어 컴포넌트는 엔트 `[Type = X]` 문자열의 FNV-1a 32 해시로 이름을 붙였다(`re-tools/hn.py`).
+- 클라이언트: Windows 1.26.71.1 (`Minecraft.Windows.exe`). 주소는 이미지 기준 주소 `0x140000000`의 가상 주소다. RTTI와 심볼이 없어 컴포넌트는 엔트 `[Type = X]` 문자열의 FNV-1a 32 해시로 이름을 붙였다(`re-tools/hn.py`).
 - 실측: 같은 클라이언트(실행 중인 설치본 v26.71), 로컬 월드, BedrockMCP(127.0.0.1:18080)로 명령, 스크린샷, 패킷을 읽었다. 시험 월드는 `worlds/RL-1`부터 `RL-6`, `RL-KIT`이고 게임 월드 목록에도 같은 이름으로 들어 있다.
 - 서버 쪽 수치 일부는 클라우드 세션의 BDS 1.26.71.1 측정 결과를 받아 함께 적었다(표에 "BDS"로 표시).
 
@@ -168,6 +168,6 @@
 ## 파일
 
 - `addons/rider-link-kit/bp`, `addons/rider-link-kit/rp`: 6절의 최소 재현 팩(`kit/RLK_BP`, `kit/RLK_RP`).
-- `native-notes/rider-link/re-scripts/`: 판독에 쓴 스크립트(이 문서의 `re-tools/`).
+- `native-notes/rider-link/re-scripts/`: 판독에 쓴 스크립트(이 문서의 `re-tools/`). 환경 변수로 위치를 받는다. `RE_TOOLS`는 `pe.py`, `env.bat`, `DecompileTargets.java`가 있는 폴더, `RE_INPUTS`는 `mcbe-win-<버전>/Minecraft.Windows.exe`가 있는 폴더, `GHIDRA_PROJECTS`는 Ghidra 프로젝트 폴더다.
 - `native-notes/rider-link/shots/`: 판정표의 스크린샷.
 - 시험 월드 생성기(`build.mjs`, `rl:*` 엔티티)와 `.mcworld`는 저장소에 넣지 않았다.
