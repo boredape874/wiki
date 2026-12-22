@@ -1,0 +1,113 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "rlk:kart_red",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "rlk:hop": {
+          "type": "int",
+          "range": [
+            0,
+            1000
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "rlk:per": {
+          "type": "float",
+          "range": [
+            0.05,
+            1000.0
+          ],
+          "default": 0.8,
+          "client_sync": true
+        },
+        "rlk:amp": {
+          "type": "float",
+          "range": [
+            -32.0,
+            32.0
+          ],
+          "default": 3.0,
+          "client_sync": true
+        },
+        "rlk:pit": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 6.0,
+          "client_sync": true
+        },
+        "rlk:rol": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 4.0,
+          "client_sync": true
+        },
+        "rlk:off": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "rlk_kart",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.2,
+        "height": 0.6
+      },
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:movement": {
+        "value": 0.3
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "family_types": [
+          "player"
+        ],
+        "interact_text": "action.interact.ride.horse",
+        "seats": [
+          {
+            "position": [
+              0,
+              0.4,
+              0
+            ],
+            "lock_rider_rotation": 120
+          }
+        ]
+      }
+    }
+  }
+}

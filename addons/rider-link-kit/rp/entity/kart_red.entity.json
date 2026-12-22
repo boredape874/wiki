@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rlk:kart_red",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rlk_pal"
+      },
+      "geometry": {
+        "default": "geometry.rlk.kart_red"
+      },
+      "scripts": {
+        "initialize": [
+          "v.rlk_hop_seen = 0;"
+        ],
+        "animate": [
+          "drive",
+          "hop_ctrl"
+        ]
+      },
+      "animations": {
+        "drive": "animation.rlk.kart.drive",
+        "hop": "animation.rlk.kart.hop",
+        "hop_ctrl": "controller.animation.rlk.kart.hop"
+      },
+      "render_controllers": [
+        "controller.render.rlk.kart"
+      ],
+      "spawn_egg": {
+        "base_color": "#dc2828",
+        "overlay_color": "#f5d214"
+      }
+    }
+  }
+}
