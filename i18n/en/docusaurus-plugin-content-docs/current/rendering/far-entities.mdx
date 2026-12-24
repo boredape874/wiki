@@ -1,0 +1,133 @@
+---
+title: Drawing entities at long distance
+description: Why entities vanish past 72 blocks, and how to draw models 1,000 to 29,000 blocks away with the ender dragon identifier, particles on a global custom entity, and a proxy scaled about the camera
+sidebar_position: 5.7
+sources: [private-research]
+---
+
+# Drawing entities at long distance
+
+An ordinary entity is not drawn once it is about 72 blocks from the camera. Three methods get past that with packs alone.
+
+| Method | Distance seen | Cost |
+| --- | --- | --- |
+| [Scaled proxy](#scaled-proxy) | 29,000 blocks | Needs an entity that follows the player, and a script |
+| [Redefining `minecraft:ender_dragon`](#many-models-from-the-ender-dragon-identifier) | 1,000 blocks | Changes the vanilla dragon. Cannot pass the render distance setting |
+| [Particles on a global custom entity](#custom-identifiers-and-particles) | 1,000 blocks | Only the particles are visible, not the model |
+
+Measured on Windows 1.26.71.1 in a local world with one player and a render distance of 80 chunks (2026-12-25). Values taken with other settings say so. Code addresses are for Windows 1.26.70.3.
+
+## Why entities vanish
+
+Three separate steps limit the distance.
+
+1. **The server removes the entity.** When the player moved 90 blocks away, ordinary entities got a `RemoveActor` packet. The ender dragon and a custom entity with `runtime_identifier` set to `minecraft:ender_dragon` did not `{measured}`.
+2. **The client leaves it out of the draw list.** The render list function `0x145d16ab0` collects actors in a box of at most 72 blocks per axis around the camera. It then adds global actors regardless of the box. The global flag (`0x1433a7e40`) is set by the ender dragon, lightning bolt and firework rocket classes, and the render part of the flag is added only when the namespace of the identifier is `minecraft` `{code}`. A custom identifier with the dragon runtime therefore stays on the client without a visible model.
+3. **It blends into the background at the edge of the render distance.** At 80 chunks a model 1,500 blocks away was a faint outline, and at 3,000 blocks it was gone. At 16 chunks it faded at 200 blocks and was gone at 300. A fixed fog pushed with `/fog` that starts at 90,000 blocks did not change this `{measured}`.
+
+Because of step 3, a model that passes the 72-block limit still disappears when the player lowers the render distance.
+
+## Scaled proxy
+
+A proxy is an entity kept near the player whose animation moves the model to the target position. Moving it the full distance runs into step 3. Scaling its position and size about the camera by the same factor gives the same picture on screen while the model stays within `R` blocks of the camera.
+
+![Render distance 80 chunks. From the left: 1,000, 1,500, 3,000, 10,000 and 29,000 blocks, with models enlarged in proportion to distance so they look equal. Top: moved the full distance. Bottom: scaled with R = 1,000](/img/rendering/far-entities/scaled-proxy.png)
+
+The camera position comes from `query.distance_from_camera` and `query.rotation_to_camera` on the client every frame. No server value is involved, so it does not lag when the player moves.
+
+These expressions go in the client entity of the proxy. `my:tx`, `my:ty` and `my:tz` are float properties with `client_sync` on, holding the world position of the target.
+
+```json
+"scripts": {
+  "initialize": ["v.r = 100.0;"],
+  "pre_animation": [
+    "v.d = q.distance_from_camera; v.p = q.rotation_to_camera(0); v.y = q.rotation_to_camera(1);",
+    "v.cx = -v.d * math.sin(v.y) * math.cos(v.p); v.cy = -v.d * math.sin(v.p); v.cz = v.d * math.cos(v.y) * math.cos(v.p);",
+    "v.ex = q.property('my:tx') - q.position(0) - v.cx; v.ey = q.property('my:ty') - q.position(1) - v.cy; v.ez = q.property('my:tz') - q.position(2) - v.cz;",
+    "v.s = math.min(1.0, v.r / math.max(math.sqrt(v.ex * v.ex + v.ey * v.ey + v.ez * v.ez), 1.0));"
+  ],
+  "animate": ["place"]
+}
+```
+
+The `place` animation moves `root`, the parent of every bone, with pivot `[0, 0, 0]`.
+
+```json
+"root": {
+  "position": ["16 * (v.cx + v.s * v.ex)", "16 * (v.cy + v.s * v.ey)", "-16 * (v.cz + v.s * v.ez)"],
+  "scale": "v.s"
+}
+```
+
+- The body yaw of the proxy must be 0. With `minecraft:scale`, replace `16` with `16 / scale`.
+- The proxy itself is subject to the 72-block limit, so teleport it along with the player. Each player needs one, shown only to its owner with `setPropertyOverrideForEntity`.
+
+### Accuracy
+
+A real entity and a proxy model (`R = 25`) were placed at the same position. The real entity covered 9,068 pixels, and 0 of them remained visible with the proxy on top. Frames taken while the player strafed and while `/camera` was moving also had 0 `{measured}`.
+
+### Choosing R
+
+`R` trades occlusion against render distance.
+
+- When the target is farther than `R`, the depth of the model is `R` blocks, so terrain farther than `R` cannot hide it. With `R = 20` the model was drawn over a wall 38 blocks away. With `R = 1000` the wall hid it and it showed through glass `{measured}`.
+- When `R` is larger than the render distance of the player, step 3 applies. At 16 chunks, `R = 600` lost everything from 300 blocks on, while `R = 200` showed every target up to 5,000 blocks, faded `{measured}`.
+- At 8 chunks a model at 100 blocks was already faded, and at 200 blocks it was gone `{measured}`.
+
+`R = 100` is clear at 16 chunks and above. Use a smaller `R` for lower settings. `query.client_max_render_distance` cannot pick it automatically: with the setting at 80, 16 and 8 chunks it returned 96, the maximum of the device `{measured}`. Targets in the sky have almost no occlusion problem.
+
+### Fast movement
+
+A `client_sync` property changes in steps, once per tick. When a new value arrives, interpolate from the position drawn now to the new one over 0.05 seconds. For a target moving 200 blocks per tick, the model without interpolation was only ever at multiples of 200 blocks, and the interpolated model was also between them `{measured}`. The interpolated model is at most one tick late.
+
+```text
+(v.bx != q.property('my:tx')) ? { v.ax = v.x; v.bx = q.property('my:tx'); v.t = q.life_time; };
+v.x = math.lerp(v.ax, v.bx, math.clamp((q.life_time - v.t) / 0.05, 0, 1));
+```
+
+Use one condition when the three axes change on the same tick. Snap to the first value without interpolating.
+
+## Many models from the ender dragon identifier
+
+`minecraft:ender_dragon` redefined in the BP and RP is not subject to the 72-block limit. A property that picks from the geometry and texture arrays of the render controller lets one identifier show different models at the same time. Four models were visible at 1,000 blocks `{measured}`.
+
+![Left: 100 blocks. Right: 500 blocks, enlarged. The first four models are all minecraft:ender_dragon, and the pink plate is a particle on a custom identifier](/img/rendering/far-entities/dragon-models.png)
+
+```json
+"arrays": {
+  "geometries": { "Array.g": ["Geometry.a", "Geometry.b", "Geometry.c"] }
+},
+"geometry": "Array.g[q.property('my:model')]"
+```
+
+Unlike a proxy, the entity really is at that place, so no script is needed. The dragon in the End changes too.
+
+Other identifiers did not work `{measured}`.
+
+- Vanilla identifiers (`bat`, `endermite`, `silverfish`, `armadillo`, `camel`, `happy_ghast` and others) given a dragon, firework or lightning `runtime_identifier` were all gone at 90 blocks.
+- `/summon` rejected new `minecraft:` identifiers and identifiers without a namespace as unknown names, down to `format_version` 1.8.0.
+- `minecraft:fireworks_rocket` and `minecraft:lightning_bolt` are global actors but are removed after about 1.5 and 0.7 seconds.
+
+## Custom identifiers and particles
+
+A custom entity with `runtime_identifier` set to `minecraft:ender_dragon` stays on the client at long distance. Its model is left out, but particles attached by an animation controller keep being drawn. They were visible at 1,000 blocks. An ordinary entity with the same particle lost the particle too at 100 blocks `{measured}`.
+
+```json
+"runtime_identifier": "minecraft:ender_dragon"
+```
+
+```json
+"scripts": {
+  "animate": ["fx"],
+  "should_update_bones_and_effects_offscreen": "1.0",
+  "should_update_effects_offscreen": "1.0"
+}
+```
+
+The vanilla dragon is untouched, so this suits distant light beams, smoke, markers and billboard pictures. Whether both `should_update_*` values are needed was not measured.
+
+## Open items
+
+- Mobile, Vibrant Visuals and worlds with several players were not measured.
+- At 80 chunks, a model moved the full 1,000 blocks faded further when the view turned 30 degrees. The reason is unknown.
+- There is code that adds distant players and their riding stacks up to 216 blocks (`0x1475008d0`), a second path besides global actors `{code}`. It was not checked in game.
