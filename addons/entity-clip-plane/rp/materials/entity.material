@@ -1,0 +1,13 @@
+{
+ "materials": {
+  "version": "1.0.0",
+  "creature_clip_mask:entity_emissive_alpha": {
+   "+states": [
+    "DisableColorWrite"
+   ]
+  },
+  "creature_clip_body:entity_emissive_alpha": {
+   "depthFunc": "Equal"
+  }
+ }
+}

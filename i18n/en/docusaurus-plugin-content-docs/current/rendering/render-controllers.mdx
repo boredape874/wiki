@@ -163,6 +163,7 @@ The definition, limits and setting methods of properties are in the property sec
 
 ## Several render controllers
 
+- When entities overlap, layers with a lower controller index are drawn first. A higher index is drawn after the lower index of any other entity ([Draw order](./render-masks.mdx#draw-order)) `{measured}` (Windows 1.26.71.1).
 - Both entities and attachables can list several in `render_controllers`, and one entity can draw two geometries at once. Render controllers can be stacked many times. Render controllers behave like layers, and the top of the list is drawn first. Using 2 controllers on one geometry also works, but there is a counterargument that shared bones exist twice and it is slightly slower.
 - To hide the vanilla geometry, put a copy of the render controller with a part_visibility that hides all bones in front.
 - In `materials`, a later entry wins. With `[{"*": a}, {"head": b}]` the head uses b, and with the order reversed, `[{"head": b}, {"*": a}]`, it uses a `{measured}` (Windows 1.26.70.3, 2026-12-13).

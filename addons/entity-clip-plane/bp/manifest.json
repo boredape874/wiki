@@ -1,0 +1,39 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "[mcbe-dev-wiki]entity-clip-plane-bp_v1.0.0",
+  "description": "v1.0.0 - A clip plane for one entity: depth mask pass plus depthFunc Equal",
+  "uuid": "4da1519b-32dc-51ab-bdbc-549778f34491",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   60
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "696af1a4-0617-5992-a32f-482c405267aa",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "72a1a15e-5c6d-5481-a136-0acc67f8f67c",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}

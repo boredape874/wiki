@@ -1,0 +1,55 @@
+{
+ "format_version": "1.21.60",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "clip:creature",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "clip:sinking": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:type_family": {
+    "family": [
+     "clip"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.3,
+    "height": 0.3
+   }
+  },
+  "component_groups": {
+   "rdm:gone": {
+    "minecraft:instant_despawn": {}
+   }
+  },
+  "events": {
+   "rdm:gone": {
+    "add": {
+     "component_groups": [
+      "rdm:gone"
+     ]
+    }
+   },
+   "clip:sink": {
+    "set_property": {
+     "clip:sinking": true
+    }
+   }
+  }
+ }
+}

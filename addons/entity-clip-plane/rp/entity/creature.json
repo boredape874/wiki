@@ -1,0 +1,136 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "clip:creature",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "clip_mask": "creature_clip_mask",
+    "clip_body": "creature_clip_body"
+   },
+   "geometry": {
+    "default": "geometry.clip.creature",
+    "clip_mask": "geometry.clip.creature_mask"
+   },
+   "textures": {
+    "default": "textures/entity/creature",
+    "rise_mask_0": "textures/entity/creature_mask/rise_0",
+    "rise_mask_1": "textures/entity/creature_mask/rise_1",
+    "rise_mask_2": "textures/entity/creature_mask/rise_2",
+    "rise_mask_3": "textures/entity/creature_mask/rise_3",
+    "rise_mask_4": "textures/entity/creature_mask/rise_4",
+    "rise_mask_5": "textures/entity/creature_mask/rise_5",
+    "rise_mask_6": "textures/entity/creature_mask/rise_6",
+    "rise_mask_7": "textures/entity/creature_mask/rise_7",
+    "rise_mask_8": "textures/entity/creature_mask/rise_8",
+    "rise_mask_9": "textures/entity/creature_mask/rise_9",
+    "rise_mask_10": "textures/entity/creature_mask/rise_10",
+    "rise_mask_11": "textures/entity/creature_mask/rise_11",
+    "rise_mask_12": "textures/entity/creature_mask/rise_12",
+    "rise_mask_13": "textures/entity/creature_mask/rise_13",
+    "rise_mask_14": "textures/entity/creature_mask/rise_14",
+    "rise_mask_15": "textures/entity/creature_mask/rise_15",
+    "rise_mask_16": "textures/entity/creature_mask/rise_16",
+    "rise_mask_17": "textures/entity/creature_mask/rise_17",
+    "rise_mask_18": "textures/entity/creature_mask/rise_18",
+    "rise_mask_19": "textures/entity/creature_mask/rise_19",
+    "rise_mask_20": "textures/entity/creature_mask/rise_20",
+    "rise_mask_21": "textures/entity/creature_mask/rise_21",
+    "rise_mask_22": "textures/entity/creature_mask/rise_22",
+    "rise_mask_23": "textures/entity/creature_mask/rise_23",
+    "rise_mask_24": "textures/entity/creature_mask/rise_24",
+    "rise_mask_25": "textures/entity/creature_mask/rise_25",
+    "rise_mask_26": "textures/entity/creature_mask/rise_26",
+    "rise_mask_27": "textures/entity/creature_mask/rise_27",
+    "rise_mask_28": "textures/entity/creature_mask/rise_28",
+    "rise_mask_29": "textures/entity/creature_mask/rise_29",
+    "rise_mask_30": "textures/entity/creature_mask/rise_30",
+    "rise_mask_31": "textures/entity/creature_mask/rise_31",
+    "rise_mask_32": "textures/entity/creature_mask/rise_32",
+    "rise_mask_33": "textures/entity/creature_mask/rise_33",
+    "rise_mask_34": "textures/entity/creature_mask/rise_34",
+    "rise_mask_35": "textures/entity/creature_mask/rise_35",
+    "rise_mask_36": "textures/entity/creature_mask/rise_36",
+    "rise_mask_37": "textures/entity/creature_mask/rise_37",
+    "rise_mask_38": "textures/entity/creature_mask/rise_38",
+    "rise_mask_39": "textures/entity/creature_mask/rise_39",
+    "sink_mask_0": "textures/entity/creature_mask/sink_0",
+    "sink_mask_1": "textures/entity/creature_mask/sink_1",
+    "sink_mask_2": "textures/entity/creature_mask/sink_2",
+    "sink_mask_3": "textures/entity/creature_mask/sink_3",
+    "sink_mask_4": "textures/entity/creature_mask/sink_4",
+    "sink_mask_5": "textures/entity/creature_mask/sink_5",
+    "sink_mask_6": "textures/entity/creature_mask/sink_6",
+    "sink_mask_7": "textures/entity/creature_mask/sink_7",
+    "sink_mask_8": "textures/entity/creature_mask/sink_8",
+    "sink_mask_9": "textures/entity/creature_mask/sink_9",
+    "sink_mask_10": "textures/entity/creature_mask/sink_10",
+    "sink_mask_11": "textures/entity/creature_mask/sink_11",
+    "sink_mask_12": "textures/entity/creature_mask/sink_12",
+    "sink_mask_13": "textures/entity/creature_mask/sink_13",
+    "sink_mask_14": "textures/entity/creature_mask/sink_14",
+    "sink_mask_15": "textures/entity/creature_mask/sink_15",
+    "sink_mask_16": "textures/entity/creature_mask/sink_16",
+    "sink_mask_17": "textures/entity/creature_mask/sink_17",
+    "sink_mask_18": "textures/entity/creature_mask/sink_18",
+    "sink_mask_19": "textures/entity/creature_mask/sink_19",
+    "sink_mask_20": "textures/entity/creature_mask/sink_20",
+    "sink_mask_21": "textures/entity/creature_mask/sink_21",
+    "sink_mask_22": "textures/entity/creature_mask/sink_22",
+    "sink_mask_23": "textures/entity/creature_mask/sink_23",
+    "sink_mask_24": "textures/entity/creature_mask/sink_24",
+    "sink_mask_25": "textures/entity/creature_mask/sink_25",
+    "sink_mask_26": "textures/entity/creature_mask/sink_26",
+    "sink_mask_27": "textures/entity/creature_mask/sink_27",
+    "sink_mask_28": "textures/entity/creature_mask/sink_28",
+    "sink_mask_29": "textures/entity/creature_mask/sink_29",
+    "sink_mask_30": "textures/entity/creature_mask/sink_30",
+    "sink_mask_31": "textures/entity/creature_mask/sink_31",
+    "sink_mask_32": "textures/entity/creature_mask/sink_32",
+    "sink_mask_33": "textures/entity/creature_mask/sink_33",
+    "sink_mask_34": "textures/entity/creature_mask/sink_34",
+    "sink_mask_35": "textures/entity/creature_mask/sink_35",
+    "sink_mask_36": "textures/entity/creature_mask/sink_36",
+    "sink_mask_37": "textures/entity/creature_mask/sink_37",
+    "sink_mask_38": "textures/entity/creature_mask/sink_38",
+    "sink_mask_39": "textures/entity/creature_mask/sink_39"
+   },
+   "animations": {
+    "rise": "animation.clip.creature.rise",
+    "sink": "animation.clip.creature.sink"
+   },
+   "scripts": {
+    "initialize": [
+     "v.rise = 0.0;",
+     "v.sink = 0.0;"
+    ],
+    "pre_animation": [
+     "v.rise = math.min(9.0, v.rise + q.delta_time);",
+     "v.sink = q.property('clip:sinking') ? v.sink + q.delta_time : 0.0;"
+    ],
+    "animate": [
+     {
+      "rise": "!q.property('clip:sinking')"
+     },
+     {
+      "sink": "q.property('clip:sinking')"
+     }
+    ]
+   },
+   "render_controllers": [
+    {
+     "controller.render.clip.creature": "!(v.rise < 2.0 || v.sink > 0.0)"
+    },
+    {
+     "controller.render.clip.creature.clip_mask": "v.rise < 2.0 || v.sink > 0.0"
+    },
+    {
+     "controller.render.clip.creature.clip_body": "v.rise < 2.0 || v.sink > 0.0"
+    },
+    {
+     "controller.render.clip.creature.clip_fx": "v.rise < 2.0 || v.sink > 0.0"
+    }
+   ]
+  }
+ }
+}

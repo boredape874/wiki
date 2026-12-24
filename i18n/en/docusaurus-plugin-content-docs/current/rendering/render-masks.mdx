@@ -1,0 +1,81 @@
+---
+title: Hiding part of an entity (depth, stencil and texel masks)
+description: Ways to cut one entity at a plane compared, a depth pre-pass with depthFunc Equal, draw order and stencil write mask limits, and a sample add-on
+sidebar_position: 5.5
+sources: [private-research]
+---
+
+# Hiding part of an entity
+
+To hide only the body below a plane, as with a monster rising from a portal, discard **texels** of that entity. Depth boxes and stencil cut screen pixels, so moving the camera cuts the wrong part. The values on this page were measured on Windows 1.26.71.1.
+
+![Left: the plain entity. Right: the clipped entity. The top row is seen from above and the bottom row from below.](/img/design/render-masks-clip-plane.jpg)
+
+<AddonDownload id="entity-clip-plane" />
+
+## Methods compared
+
+One model was frozen in a summon pose and a death pose and captured from 17 cameras. The table gives the silhouette overlap (IoU) with a render cut exactly at the plane. Uncut models score 0.97 to 0.99 against their own render, so that is the ceiling `{measured}`.
+
+| Method | Level | From above | From below and inside | Other objects |
+| --- | --- | --- | --- | --- |
+| Depth box without color | 0.94~0.95 | 0.70~1.00 | 0.00~0.08 | Cuts glass, water, blended entities and a player behind it |
+| Depth plane without color | 0.38~0.44 | 0.77~1.00 | 0.28~0.65 | Same as above |
+| Stencil box | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | Entities sharing the stencil cut each other |
+| Depth and stencil volume | 0.94~0.95 | 0.93~0.99 | 0.00~0.53 | Cuts glass and blended entities |
+| `entity_dissolve_layer0` threshold | 0.84~0.94 | 0.88~0.97 | 0.91~0.94 | No effect |
+| **Mask depth pass and `Equal`** | 0.95~0.97 | 0.96~0.99 | 0.97~0.99 | No effect |
+
+Under Vibrant Visuals the helper shapes of the depth and stencil methods were visible in white or blue. Dissolve and the last method looked correct `{measured}`.
+
+![One view per method with a player standing behind. depthbox, plane and volume erase the body of the player. frames uses alpha masks per time step, raw is the uncut model.](/img/design/render-masks-methods.jpg)
+
+## Building the mask depth pass
+
+Draw one entity with two render controllers.
+
+```json
+{
+  "materials": {
+    "version": "1.0.0",
+    "creature_clip_mask:entity_emissive_alpha": { "+states": ["DisableColorWrite"] },
+    "creature_clip_body:entity_emissive_alpha": { "depthFunc": "Equal" }
+  }
+}
+```
+
+1. The first controller draws the model in the same pose with `creature_clip_mask`. Its texture has alpha 255 for texels above the plane and 0 below. It writes no color, only the depth of what remains.
+2. The second controller draws the original geometry and texture with `creature_clip_body`. Only places where the first pass wrote depth pass the test.
+3. There is one mask per animation time. The render controller picks it with the same clock, as in `Array.sink_mask[math.floor(v.sink * 20)]`, and the animation's `anim_time_update` uses that clock too.
+4. The mask geometry needs the same cube positions and bones as the original. Only the UVs are unwrapped again so that texels do not overlap, with 1 texel of padding between cells. Without padding, neighboring cells bleed and leave thin slivers `{measured}`.
+5. Bones that must not be cut, such as a ring or portal, are removed from both controllers with `part_visibility` and drawn by a third controller with the original material.
+
+The original texture, UVs, emissive alpha and animations are kept. `trials/render-masks/bake.py` in the repository does this conversion. At 20 masks per second the plane can be off by up to (vertical speed x 0.025 s), so raise `--rate` for fast motion. Texture memory grows with it: 72 masks of 256x256 take about 18 MB uncompressed.
+
+The plane is fixed in model coordinates. If the entity moves outside the animation, or its pose depends on more than the clock (head turning, walking), the mask no longer matches.
+
+## Draw order
+
+- The opaque bucket comes first, then alpha test and emissive, then blend. `DisableColorWrite` does not change the bucket `{measured}` `{code (binary)}`.
+- The first two buckets sort by **render controller index**. If entities A and B have two controllers each, the order is A0, B0, A1, B1 `{measured}`. Distance, material, texture and entity are not in the sort key `{code (binary)}`.
+- Putting "write mask, body, clear" inside one entity therefore does not isolate it from other entities `{measured}`.
+- Do not rely on the order of two entities at the same index. It was the same for each pair after changing spawn order and distance, but no rule that predicts it was found `{measured}`.
+- Glass, ice, slime and water are drawn after actors and are cut by depth shapes without color `{measured}`.
+
+## Stencil limits
+
+- `stencilWriteMask` is ignored for actors and all 8 bits are always written. Drawing `stencilRef` 128 with write mask 128 over a place holding bit 2 removes bit 2 `{measured}` `{code (binary)}`. Giving each entity its own bit does not make independent masks.
+- Set every op to `Keep` on layers that should not write. A write mask of 0 does not stop `Replace` `{measured}`.
+- Every bit from 1 to 128 can be written and read. 1 is the vanilla shadow value, so writing it over a wide area gives a dark rectangle `{measured}` `{code (binary)}`.
+- `backFace` applies to faces toward the camera and `frontFace` to faces away from it `{measured}` `{code (binary)}`.
+- Without `EnableStencilTest` nothing is written either. Writing works without `StencilWrite` `{measured}`.
+- The reference exists only in the material. To change it by situation, select another material in the render controller.
+
+## Particles and depth masks
+
+| Material | Drawn | With a colorless depth shape in front |
+| --- | --- | --- |
+| `particles_alpha`, `particles_opaque`, `particles_effects`, `particles_random_test` | Before actors | Stays visible |
+| `particles_blend`, `particles_add` | After opaque and alpha test actors | Hidden |
+
+Particles without `Blending` remain because their color was written before the mask. Particles do not use the stencil `{measured}` `{code (binary)}`. Mesh particles were not measured.

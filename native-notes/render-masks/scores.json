@@ -1,0 +1,2198 @@
+{
+ "raw": {
+  "summon": {
+   "front": {
+    "iou": 0.973,
+    "lost": 0.01,
+    "leak": 0.017,
+    "other": 248,
+    "reference": 49018
+   },
+   "side": {
+    "iou": 0.975,
+    "lost": 0.012,
+    "leak": 0.013,
+    "other": 254,
+    "reference": 44240
+   },
+   "back": {
+    "iou": 0.978,
+    "lost": 0.01,
+    "leak": 0.013,
+    "other": 278,
+    "reference": 44452
+   },
+   "diag": {
+    "iou": 0.975,
+    "lost": 0.011,
+    "leak": 0.015,
+    "other": 261,
+    "reference": 51164
+   },
+   "up30": {
+    "iou": 0.984,
+    "lost": 0.005,
+    "leak": 0.01,
+    "other": 292,
+    "reference": 55741
+   },
+   "dn30": {
+    "iou": 0.984,
+    "lost": 0.008,
+    "leak": 0.009,
+    "other": 519,
+    "reference": 67930
+   },
+   "up60": {
+    "iou": 0.99,
+    "lost": 0.002,
+    "leak": 0.008,
+    "other": 371,
+    "reference": 63545
+   },
+   "dn60": {
+    "iou": 0.991,
+    "lost": 0.005,
+    "leak": 0.005,
+    "other": 295,
+    "reference": 78619
+   },
+   "up90": {
+    "iou": 0.995,
+    "lost": 0.0,
+    "leak": 0.005,
+    "other": 552,
+    "reference": 67262
+   },
+   "dn90": {
+    "iou": 0.994,
+    "lost": 0.005,
+    "leak": 0.001,
+    "other": 563,
+    "reference": 82366
+   },
+   "diag_up30": {
+    "iou": 0.985,
+    "lost": 0.005,
+    "leak": 0.01,
+    "other": 286,
+    "reference": 65909
+   },
+   "diag_dn30": {
+    "iou": 0.98,
+    "lost": 0.01,
+    "leak": 0.01,
+    "other": 448,
+    "reference": 54902
+   },
+   "near_up": {
+    "iou": 0.981,
+    "lost": 0.007,
+    "leak": 0.012,
+    "other": 541,
+    "reference": 226027
+   },
+   "near_dn": {
+    "iou": 0.98,
+    "lost": 0.009,
+    "leak": 0.011,
+    "other": 941,
+    "reference": 243347
+   },
+   "far_up": {
+    "iou": 0.979,
+    "lost": 0.007,
+    "leak": 0.015,
+    "other": 146,
+    "reference": 17920
+   },
+   "far_dn": {
+    "iou": 0.982,
+    "lost": 0.006,
+    "leak": 0.013,
+    "other": 151,
+    "reference": 20870
+   },
+   "inside": {
+    "iou": 0.982,
+    "lost": 0.008,
+    "leak": 0.01,
+    "other": 919,
+    "reference": 330620
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.967,
+    "lost": 0.015,
+    "leak": 0.018,
+    "other": 431,
+    "reference": 50362
+   },
+   "side": {
+    "iou": 0.974,
+    "lost": 0.013,
+    "leak": 0.014,
+    "other": 277,
+    "reference": 44319
+   },
+   "back": {
+    "iou": 0.968,
+    "lost": 0.015,
+    "leak": 0.018,
+    "other": 460,
+    "reference": 47008
+   },
+   "diag": {
+    "iou": 0.97,
+    "lost": 0.014,
+    "leak": 0.016,
+    "other": 398,
+    "reference": 51917
+   },
+   "up30": {
+    "iou": 0.98,
+    "lost": 0.007,
+    "leak": 0.013,
+    "other": 412,
+    "reference": 67995
+   },
+   "dn30": {
+    "iou": 0.979,
+    "lost": 0.01,
+    "leak": 0.012,
+    "other": 652,
+    "reference": 73737
+   },
+   "up60": {
+    "iou": 0.988,
+    "lost": 0.004,
+    "leak": 0.008,
+    "other": 761,
+    "reference": 82242
+   },
+   "dn60": {
+    "iou": 0.989,
+    "lost": 0.005,
+    "leak": 0.006,
+    "other": 423,
+    "reference": 94505
+   },
+   "up90": {
+    "iou": 0.991,
+    "lost": 0.002,
+    "leak": 0.006,
+    "other": 875,
+    "reference": 85953
+   },
+   "dn90": {
+    "iou": 0.993,
+    "lost": 0.006,
+    "leak": 0.001,
+    "other": 984,
+    "reference": 103469
+   },
+   "diag_up30": {
+    "iou": 0.979,
+    "lost": 0.008,
+    "leak": 0.013,
+    "other": 501,
+    "reference": 74380
+   },
+   "diag_dn30": {
+    "iou": 0.977,
+    "lost": 0.011,
+    "leak": 0.011,
+    "other": 653,
+    "reference": 66652
+   },
+   "near_up": {
+    "iou": 0.975,
+    "lost": 0.011,
+    "leak": 0.015,
+    "other": 877,
+    "reference": 268278
+   },
+   "near_dn": {
+    "iou": 0.973,
+    "lost": 0.013,
+    "leak": 0.015,
+    "other": 1141,
+    "reference": 253154
+   },
+   "far_up": {
+    "iou": 0.974,
+    "lost": 0.011,
+    "leak": 0.016,
+    "other": 275,
+    "reference": 20759
+   },
+   "far_dn": {
+    "iou": 0.974,
+    "lost": 0.012,
+    "leak": 0.015,
+    "other": 324,
+    "reference": 22143
+   },
+   "inside": {
+    "iou": 0.976,
+    "lost": 0.011,
+    "leak": 0.013,
+    "other": 1591,
+    "reference": 352105
+   }
+  }
+ },
+ "depthbox": {
+  "summon": {
+   "front": {
+    "iou": 0.94,
+    "lost": 0.03,
+    "leak": 0.033,
+    "other": 345447,
+    "reference": 21350
+   },
+   "side": {
+    "iou": 0.945,
+    "lost": 0.029,
+    "leak": 0.028,
+    "other": 345397,
+    "reference": 18130
+   },
+   "back": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 345408,
+    "reference": 17606
+   },
+   "diag": {
+    "iou": 0.952,
+    "lost": 0.024,
+    "leak": 0.025,
+    "other": 353198,
+    "reference": 22862
+   },
+   "up30": {
+    "iou": 0.97,
+    "lost": 0.015,
+    "leak": 0.015,
+    "other": 272831,
+    "reference": 33444
+   },
+   "dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 492361,
+    "reference": 42543
+   },
+   "up60": {
+    "iou": 0.984,
+    "lost": 0.007,
+    "leak": 0.009,
+    "other": 193689,
+    "reference": 48834
+   },
+   "dn60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 641121,
+    "reference": 53643
+   },
+   "up90": {
+    "iou": 0.996,
+    "lost": 0.002,
+    "leak": 0.002,
+    "other": 174346,
+    "reference": 57452
+   },
+   "dn90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.002,
+    "other": 927536,
+    "reference": 52768
+   },
+   "diag_up30": {
+    "iou": 0.975,
+    "lost": 0.013,
+    "leak": 0.012,
+    "other": 271420,
+    "reference": 41540
+   },
+   "diag_dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 502264,
+    "reference": 30431
+   },
+   "near_up": {
+    "iou": 0.967,
+    "lost": 0.016,
+    "leak": 0.017,
+    "other": 645677,
+    "reference": 128118
+   },
+   "near_dn": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 1456279,
+    "reference": 148259
+   },
+   "far_up": {
+    "iou": 0.702,
+    "lost": 0.021,
+    "leak": 0.394,
+    "other": 105089,
+    "reference": 9587
+   },
+   "far_dn": {
+    "iou": 0.077,
+    "lost": 0.915,
+    "leak": 0.105,
+    "other": 131475,
+    "reference": 12276
+   },
+   "inside": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 1687671,
+    "reference": 205387
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.941,
+    "lost": 0.03,
+    "leak": 0.032,
+    "other": 345481,
+    "reference": 20969
+   },
+   "side": {
+    "iou": 0.944,
+    "lost": 0.03,
+    "leak": 0.028,
+    "other": 345405,
+    "reference": 18682
+   },
+   "back": {
+    "iou": 0.937,
+    "lost": 0.033,
+    "leak": 0.032,
+    "other": 345476,
+    "reference": 17882
+   },
+   "diag": {
+    "iou": 0.947,
+    "lost": 0.028,
+    "leak": 0.027,
+    "other": 353206,
+    "reference": 22020
+   },
+   "up30": {
+    "iou": 0.968,
+    "lost": 0.017,
+    "leak": 0.016,
+    "other": 269694,
+    "reference": 36639
+   },
+   "dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 492361,
+    "reference": 46743
+   },
+   "up60": {
+    "iou": 0.984,
+    "lost": 0.007,
+    "leak": 0.008,
+    "other": 187707,
+    "reference": 54868
+   },
+   "dn60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 641121,
+    "reference": 60411
+   },
+   "up90": {
+    "iou": 0.996,
+    "lost": 0.002,
+    "leak": 0.002,
+    "other": 166175,
+    "reference": 65702
+   },
+   "dn90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.002,
+    "other": 927536,
+    "reference": 61478
+   },
+   "diag_up30": {
+    "iou": 0.977,
+    "lost": 0.012,
+    "leak": 0.011,
+    "other": 266127,
+    "reference": 46028
+   },
+   "diag_dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 502264,
+    "reference": 35013
+   },
+   "near_up": {
+    "iou": 0.964,
+    "lost": 0.018,
+    "leak": 0.018,
+    "other": 636735,
+    "reference": 132285
+   },
+   "near_dn": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 1456279,
+    "reference": 157784
+   },
+   "far_up": {
+    "iou": 0.714,
+    "lost": 0.024,
+    "leak": 0.367,
+    "other": 104547,
+    "reference": 10206
+   },
+   "far_dn": {
+    "iou": 0.047,
+    "lost": 0.948,
+    "leak": 0.098,
+    "other": 131485,
+    "reference": 13205
+   },
+   "inside": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 1687671,
+    "reference": 212552
+   }
+  }
+ },
+ "plane": {
+  "summon": {
+   "front": {
+    "iou": 0.43,
+    "lost": 0.004,
+    "leak": 1.314,
+    "other": 283,
+    "reference": 21350
+   },
+   "side": {
+    "iou": 0.408,
+    "lost": 0.001,
+    "leak": 1.445,
+    "other": 262,
+    "reference": 18130
+   },
+   "back": {
+    "iou": 0.395,
+    "lost": 0.001,
+    "leak": 1.533,
+    "other": 278,
+    "reference": 17606
+   },
+   "diag": {
+    "iou": 0.442,
+    "lost": 0.007,
+    "leak": 1.246,
+    "other": 393,
+    "reference": 22862
+   },
+   "up30": {
+    "iou": 0.974,
+    "lost": 0.015,
+    "leak": 0.012,
+    "other": 95978,
+    "reference": 33444
+   },
+   "dn30": {
+    "iou": 0.409,
+    "lost": 0.351,
+    "leak": 0.586,
+    "other": 80425,
+    "reference": 42543
+   },
+   "up60": {
+    "iou": 0.986,
+    "lost": 0.007,
+    "leak": 0.007,
+    "other": 159101,
+    "reference": 48834
+   },
+   "dn60": {
+    "iou": 0.615,
+    "lost": 0.105,
+    "leak": 0.455,
+    "other": 135551,
+    "reference": 53643
+   },
+   "up90": {
+    "iou": 0.996,
+    "lost": 0.002,
+    "leak": 0.002,
+    "other": 174346,
+    "reference": 57452
+   },
+   "dn90": {
+    "iou": 0.645,
+    "lost": 0.001,
+    "leak": 0.549,
+    "other": 150723,
+    "reference": 52768
+   },
+   "diag_up30": {
+    "iou": 0.975,
+    "lost": 0.013,
+    "leak": 0.012,
+    "other": 90230,
+    "reference": 41540
+   },
+   "diag_dn30": {
+    "iou": 0.51,
+    "lost": 0.088,
+    "leak": 0.789,
+    "other": 81414,
+    "reference": 30431
+   },
+   "near_up": {
+    "iou": 0.967,
+    "lost": 0.016,
+    "leak": 0.017,
+    "other": 402040,
+    "reference": 128118
+   },
+   "near_dn": {
+    "iou": 0.319,
+    "lost": 0.48,
+    "leak": 0.631,
+    "other": 390808,
+    "reference": 148259
+   },
+   "far_up": {
+    "iou": 0.808,
+    "lost": 0.021,
+    "leak": 0.211,
+    "other": 18371,
+    "reference": 9587
+   },
+   "far_dn": {
+    "iou": 0.358,
+    "lost": 0.389,
+    "leak": 0.707,
+    "other": 17004,
+    "reference": 12276
+   },
+   "inside": {
+    "iou": 0.285,
+    "lost": 0.544,
+    "leak": 0.602,
+    "other": 509642,
+    "reference": 205387
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.413,
+    "lost": 0.003,
+    "leak": 1.412,
+    "other": 432,
+    "reference": 20969
+   },
+   "side": {
+    "iou": 0.42,
+    "lost": 0.001,
+    "leak": 1.376,
+    "other": 286,
+    "reference": 18682
+   },
+   "back": {
+    "iou": 0.379,
+    "lost": 0.0,
+    "leak": 1.638,
+    "other": 460,
+    "reference": 17882
+   },
+   "diag": {
+    "iou": 0.42,
+    "lost": 0.007,
+    "leak": 1.363,
+    "other": 536,
+    "reference": 22020
+   },
+   "up30": {
+    "iou": 0.969,
+    "lost": 0.017,
+    "leak": 0.015,
+    "other": 92848,
+    "reference": 36639
+   },
+   "dn30": {
+    "iou": 0.44,
+    "lost": 0.312,
+    "leak": 0.563,
+    "other": 75058,
+    "reference": 46743
+   },
+   "up60": {
+    "iou": 0.986,
+    "lost": 0.007,
+    "leak": 0.006,
+    "other": 153119,
+    "reference": 54868
+   },
+   "dn60": {
+    "iou": 0.585,
+    "lost": 0.093,
+    "leak": 0.551,
+    "other": 120647,
+    "reference": 60411
+   },
+   "up90": {
+    "iou": 0.996,
+    "lost": 0.002,
+    "leak": 0.002,
+    "other": 166175,
+    "reference": 65702
+   },
+   "dn90": {
+    "iou": 0.598,
+    "lost": 0.004,
+    "leak": 0.666,
+    "other": 130490,
+    "reference": 61478
+   },
+   "diag_up30": {
+    "iou": 0.962,
+    "lost": 0.012,
+    "leak": 0.027,
+    "other": 84951,
+    "reference": 46028
+   },
+   "diag_dn30": {
+    "iou": 0.504,
+    "lost": 0.049,
+    "leak": 0.887,
+    "other": 71571,
+    "reference": 35013
+   },
+   "near_up": {
+    "iou": 0.964,
+    "lost": 0.018,
+    "leak": 0.018,
+    "other": 393096,
+    "reference": 132285
+   },
+   "near_dn": {
+    "iou": 0.354,
+    "lost": 0.436,
+    "leak": 0.594,
+    "other": 380382,
+    "reference": 157784
+   },
+   "far_up": {
+    "iou": 0.774,
+    "lost": 0.024,
+    "leak": 0.26,
+    "other": 17877,
+    "reference": 10206
+   },
+   "far_dn": {
+    "iou": 0.368,
+    "lost": 0.383,
+    "leak": 0.676,
+    "other": 15645,
+    "reference": 13205
+   },
+   "inside": {
+    "iou": 0.298,
+    "lost": 0.51,
+    "leak": 0.646,
+    "other": 494081,
+    "reference": 212552
+   }
+  }
+ },
+ "stencil": {
+  "summon": {
+   "front": {
+    "iou": 0.941,
+    "lost": 0.028,
+    "leak": 0.033,
+    "other": 100,
+    "reference": 21350
+   },
+   "side": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 98,
+    "reference": 18130
+   },
+   "back": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 100,
+    "reference": 17606
+   },
+   "diag": {
+    "iou": 0.953,
+    "lost": 0.023,
+    "leak": 0.025,
+    "other": 94,
+    "reference": 22862
+   },
+   "up30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 33444
+   },
+   "dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 42543
+   },
+   "up60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 48834
+   },
+   "dn60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 53643
+   },
+   "up90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 57452
+   },
+   "dn90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 52768
+   },
+   "diag_up30": {
+    "iou": 0.05,
+    "lost": 0.95,
+    "leak": 0.006,
+    "other": 99,
+    "reference": 41540
+   },
+   "diag_dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 30431
+   },
+   "near_up": {
+    "iou": 0.129,
+    "lost": 0.869,
+    "leak": 0.014,
+    "other": 255,
+    "reference": 128118
+   },
+   "near_dn": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 148259
+   },
+   "far_up": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 9587
+   },
+   "far_dn": {
+    "iou": 0.087,
+    "lost": 0.912,
+    "leak": 0.009,
+    "other": 51,
+    "reference": 12276
+   },
+   "inside": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 205387
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.941,
+    "lost": 0.03,
+    "leak": 0.032,
+    "other": 168,
+    "reference": 20969
+   },
+   "side": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 105,
+    "reference": 18682
+   },
+   "back": {
+    "iou": 0.937,
+    "lost": 0.033,
+    "leak": 0.031,
+    "other": 168,
+    "reference": 17882
+   },
+   "diag": {
+    "iou": 0.948,
+    "lost": 0.026,
+    "leak": 0.027,
+    "other": 97,
+    "reference": 22020
+   },
+   "up30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 36639
+   },
+   "dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 46743
+   },
+   "up60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 54868
+   },
+   "dn60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 60411
+   },
+   "up90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 65702
+   },
+   "dn90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 61478
+   },
+   "diag_up30": {
+    "iou": 0.027,
+    "lost": 0.972,
+    "leak": 0.005,
+    "other": 80,
+    "reference": 46028
+   },
+   "diag_dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 35013
+   },
+   "near_up": {
+    "iou": 0.089,
+    "lost": 0.91,
+    "leak": 0.013,
+    "other": 242,
+    "reference": 132285
+   },
+   "near_dn": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 157784
+   },
+   "far_up": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 10206
+   },
+   "far_dn": {
+    "iou": 0.054,
+    "lost": 0.945,
+    "leak": 0.008,
+    "other": 54,
+    "reference": 13205
+   },
+   "inside": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 212552
+   }
+  }
+ },
+ "isolated": {
+  "summon": {
+   "front": {
+    "iou": 0.941,
+    "lost": 0.028,
+    "leak": 0.033,
+    "other": 100,
+    "reference": 21350
+   },
+   "side": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 98,
+    "reference": 18130
+   },
+   "back": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 100,
+    "reference": 17606
+   },
+   "diag": {
+    "iou": 0.953,
+    "lost": 0.023,
+    "leak": 0.025,
+    "other": 94,
+    "reference": 22862
+   },
+   "up30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 33444
+   },
+   "dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 42543
+   },
+   "up60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 48834
+   },
+   "dn60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 53643
+   },
+   "up90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 57452
+   },
+   "dn90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 52768
+   },
+   "diag_up30": {
+    "iou": 0.05,
+    "lost": 0.95,
+    "leak": 0.006,
+    "other": 99,
+    "reference": 41540
+   },
+   "diag_dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 30431
+   },
+   "near_up": {
+    "iou": 0.129,
+    "lost": 0.869,
+    "leak": 0.014,
+    "other": 255,
+    "reference": 128118
+   },
+   "near_dn": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 148259
+   },
+   "far_up": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 9587
+   },
+   "far_dn": {
+    "iou": 0.087,
+    "lost": 0.912,
+    "leak": 0.009,
+    "other": 51,
+    "reference": 12276
+   },
+   "inside": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 205387
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.941,
+    "lost": 0.03,
+    "leak": 0.032,
+    "other": 168,
+    "reference": 20969
+   },
+   "side": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 105,
+    "reference": 18682
+   },
+   "back": {
+    "iou": 0.937,
+    "lost": 0.033,
+    "leak": 0.031,
+    "other": 168,
+    "reference": 17882
+   },
+   "diag": {
+    "iou": 0.948,
+    "lost": 0.026,
+    "leak": 0.027,
+    "other": 97,
+    "reference": 22020
+   },
+   "up30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 36639
+   },
+   "dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 46743
+   },
+   "up60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 54868
+   },
+   "dn60": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 60411
+   },
+   "up90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 65702
+   },
+   "dn90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 61478
+   },
+   "diag_up30": {
+    "iou": 0.027,
+    "lost": 0.972,
+    "leak": 0.005,
+    "other": 80,
+    "reference": 46028
+   },
+   "diag_dn30": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 35013
+   },
+   "near_up": {
+    "iou": 0.089,
+    "lost": 0.91,
+    "leak": 0.013,
+    "other": 242,
+    "reference": 132285
+   },
+   "near_dn": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 157784
+   },
+   "far_up": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 10206
+   },
+   "far_dn": {
+    "iou": 0.054,
+    "lost": 0.945,
+    "leak": 0.008,
+    "other": 54,
+    "reference": 13205
+   },
+   "inside": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 0,
+    "reference": 212552
+   }
+  }
+ },
+ "volume": {
+  "summon": {
+   "front": {
+    "iou": 0.94,
+    "lost": 0.03,
+    "leak": 0.033,
+    "other": 28129,
+    "reference": 21350
+   },
+   "side": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 26451,
+    "reference": 18130
+   },
+   "back": {
+    "iou": 0.946,
+    "lost": 0.029,
+    "leak": 0.026,
+    "other": 27312,
+    "reference": 17606
+   },
+   "diag": {
+    "iou": 0.952,
+    "lost": 0.024,
+    "leak": 0.026,
+    "other": 28666,
+    "reference": 22862
+   },
+   "up30": {
+    "iou": 0.971,
+    "lost": 0.015,
+    "leak": 0.015,
+    "other": 22787,
+    "reference": 33444
+   },
+   "dn30": {
+    "iou": 0.342,
+    "lost": 0.655,
+    "leak": 0.009,
+    "other": 53296,
+    "reference": 42543
+   },
+   "up60": {
+    "iou": 0.986,
+    "lost": 0.007,
+    "leak": 0.007,
+    "other": 15361,
+    "reference": 48834
+   },
+   "dn60": {
+    "iou": 0.101,
+    "lost": 0.898,
+    "leak": 0.003,
+    "other": 73180,
+    "reference": 53643
+   },
+   "up90": {
+    "iou": 0.995,
+    "lost": 0.001,
+    "leak": 0.003,
+    "other": 10562,
+    "reference": 57452
+   },
+   "dn90": {
+    "iou": 0.0,
+    "lost": 1.0,
+    "leak": 0.0,
+    "other": 82558,
+    "reference": 52768
+   },
+   "diag_up30": {
+    "iou": 0.973,
+    "lost": 0.013,
+    "leak": 0.015,
+    "other": 24857,
+    "reference": 41540
+   },
+   "diag_dn30": {
+    "iou": 0.082,
+    "lost": 0.917,
+    "leak": 0.012,
+    "other": 52397,
+    "reference": 30431
+   },
+   "near_up": {
+    "iou": 0.967,
+    "lost": 0.016,
+    "leak": 0.018,
+    "other": 99163,
+    "reference": 128118
+   },
+   "near_dn": {
+    "iou": 0.47,
+    "lost": 0.524,
+    "leak": 0.013,
+    "other": 172104,
+    "reference": 148259
+   },
+   "far_up": {
+    "iou": 0.941,
+    "lost": 0.021,
+    "leak": 0.041,
+    "other": 8387,
+    "reference": 9587
+   },
+   "far_dn": {
+    "iou": 0.458,
+    "lost": 0.535,
+    "leak": 0.015,
+    "other": 15222,
+    "reference": 12276
+   },
+   "inside": {
+    "iou": 0.533,
+    "lost": 0.46,
+    "leak": 0.012,
+    "other": 218829,
+    "reference": 205387
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.941,
+    "lost": 0.03,
+    "leak": 0.032,
+    "other": 29872,
+    "reference": 20969
+   },
+   "side": {
+    "iou": 0.945,
+    "lost": 0.03,
+    "leak": 0.026,
+    "other": 26020,
+    "reference": 18682
+   },
+   "back": {
+    "iou": 0.937,
+    "lost": 0.033,
+    "leak": 0.031,
+    "other": 29706,
+    "reference": 17882
+   },
+   "diag": {
+    "iou": 0.946,
+    "lost": 0.028,
+    "leak": 0.027,
+    "other": 30280,
+    "reference": 22020
+   },
+   "up30": {
+    "iou": 0.969,
+    "lost": 0.017,
+    "leak": 0.015,
+    "other": 32042,
+    "reference": 36639
+   },
+   "dn30": {
+    "iou": 0.302,
+    "lost": 0.695,
+    "leak": 0.01,
+    "other": 59618,
+    "reference": 46743
+   },
+   "up60": {
+    "iou": 0.986,
+    "lost": 0.007,
+    "leak": 0.007,
+    "other": 28315,
+    "reference": 54868
+   },
+   "dn60": {
+    "iou": 0.089,
+    "lost": 0.91,
+    "leak": 0.003,
+    "other": 89220,
+    "reference": 60411
+   },
+   "up90": {
+    "iou": 0.995,
+    "lost": 0.002,
+    "leak": 0.003,
+    "other": 21199,
+    "reference": 65702
+   },
+   "dn90": {
+    "iou": 0.002,
+    "lost": 0.998,
+    "leak": 0.0,
+    "other": 103693,
+    "reference": 61478
+   },
+   "diag_up30": {
+    "iou": 0.975,
+    "lost": 0.012,
+    "leak": 0.013,
+    "other": 28965,
+    "reference": 46028
+   },
+   "diag_dn30": {
+    "iou": 0.044,
+    "lost": 0.955,
+    "leak": 0.009,
+    "other": 65269,
+    "reference": 35013
+   },
+   "near_up": {
+    "iou": 0.963,
+    "lost": 0.018,
+    "leak": 0.019,
+    "other": 137557,
+    "reference": 132285
+   },
+   "near_dn": {
+    "iou": 0.426,
+    "lost": 0.568,
+    "leak": 0.013,
+    "other": 184361,
+    "reference": 157784
+   },
+   "far_up": {
+    "iou": 0.925,
+    "lost": 0.024,
+    "leak": 0.055,
+    "other": 10539,
+    "reference": 10206
+   },
+   "far_dn": {
+    "iou": 0.417,
+    "lost": 0.576,
+    "leak": 0.018,
+    "other": 16636,
+    "reference": 13205
+   },
+   "inside": {
+    "iou": 0.498,
+    "lost": 0.495,
+    "leak": 0.014,
+    "other": 243740,
+    "reference": 212552
+   }
+  }
+ },
+ "frames": {
+  "summon": {
+   "front": {
+    "iou": 0.959,
+    "lost": 0.004,
+    "leak": 0.039,
+    "other": 166,
+    "reference": 21350
+   },
+   "side": {
+    "iou": 0.962,
+    "lost": 0.005,
+    "leak": 0.034,
+    "other": 119,
+    "reference": 18130
+   },
+   "back": {
+    "iou": 0.969,
+    "lost": 0.001,
+    "leak": 0.031,
+    "other": 120,
+    "reference": 17606
+   },
+   "diag": {
+    "iou": 0.966,
+    "lost": 0.002,
+    "leak": 0.033,
+    "other": 144,
+    "reference": 22862
+   },
+   "up30": {
+    "iou": 0.971,
+    "lost": 0.012,
+    "leak": 0.017,
+    "other": 200,
+    "reference": 33444
+   },
+   "dn30": {
+    "iou": 0.98,
+    "lost": 0.008,
+    "leak": 0.013,
+    "other": 199,
+    "reference": 42543
+   },
+   "up60": {
+    "iou": 0.986,
+    "lost": 0.004,
+    "leak": 0.01,
+    "other": 243,
+    "reference": 48834
+   },
+   "dn60": {
+    "iou": 0.988,
+    "lost": 0.004,
+    "leak": 0.008,
+    "other": 80,
+    "reference": 53643
+   },
+   "up90": {
+    "iou": 0.992,
+    "lost": 0.001,
+    "leak": 0.008,
+    "other": 467,
+    "reference": 57452
+   },
+   "dn90": {
+    "iou": 0.992,
+    "lost": 0.003,
+    "leak": 0.005,
+    "other": 150,
+    "reference": 52768
+   },
+   "diag_up30": {
+    "iou": 0.977,
+    "lost": 0.008,
+    "leak": 0.015,
+    "other": 146,
+    "reference": 41540
+   },
+   "diag_dn30": {
+    "iou": 0.97,
+    "lost": 0.013,
+    "leak": 0.017,
+    "other": 156,
+    "reference": 30431
+   },
+   "near_up": {
+    "iou": 0.965,
+    "lost": 0.015,
+    "leak": 0.021,
+    "other": 447,
+    "reference": 128118
+   },
+   "near_dn": {
+    "iou": 0.975,
+    "lost": 0.01,
+    "leak": 0.016,
+    "other": 485,
+    "reference": 148259
+   },
+   "far_up": {
+    "iou": 0.964,
+    "lost": 0.014,
+    "leak": 0.022,
+    "other": 110,
+    "reference": 9587
+   },
+   "far_dn": {
+    "iou": 0.974,
+    "lost": 0.01,
+    "leak": 0.017,
+    "other": 117,
+    "reference": 12276
+   },
+   "inside": {
+    "iou": 0.974,
+    "lost": 0.011,
+    "leak": 0.016,
+    "other": 744,
+    "reference": 205387
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.958,
+    "lost": 0.004,
+    "leak": 0.039,
+    "other": 236,
+    "reference": 20969
+   },
+   "side": {
+    "iou": 0.966,
+    "lost": 0.004,
+    "leak": 0.031,
+    "other": 147,
+    "reference": 18682
+   },
+   "back": {
+    "iou": 0.96,
+    "lost": 0.004,
+    "leak": 0.038,
+    "other": 210,
+    "reference": 17882
+   },
+   "diag": {
+    "iou": 0.965,
+    "lost": 0.003,
+    "leak": 0.033,
+    "other": 143,
+    "reference": 22020
+   },
+   "up30": {
+    "iou": 0.967,
+    "lost": 0.016,
+    "leak": 0.018,
+    "other": 230,
+    "reference": 36639
+   },
+   "dn30": {
+    "iou": 0.976,
+    "lost": 0.012,
+    "leak": 0.013,
+    "other": 248,
+    "reference": 46743
+   },
+   "up60": {
+    "iou": 0.985,
+    "lost": 0.005,
+    "leak": 0.01,
+    "other": 306,
+    "reference": 54868
+   },
+   "dn60": {
+    "iou": 0.986,
+    "lost": 0.007,
+    "leak": 0.006,
+    "other": 160,
+    "reference": 60411
+   },
+   "up90": {
+    "iou": 0.994,
+    "lost": 0.001,
+    "leak": 0.005,
+    "other": 367,
+    "reference": 65702
+   },
+   "dn90": {
+    "iou": 0.992,
+    "lost": 0.005,
+    "leak": 0.003,
+    "other": 213,
+    "reference": 61478
+   },
+   "diag_up30": {
+    "iou": 0.975,
+    "lost": 0.011,
+    "leak": 0.014,
+    "other": 144,
+    "reference": 46028
+   },
+   "diag_dn30": {
+    "iou": 0.969,
+    "lost": 0.014,
+    "leak": 0.017,
+    "other": 166,
+    "reference": 35013
+   },
+   "near_up": {
+    "iou": 0.96,
+    "lost": 0.019,
+    "leak": 0.022,
+    "other": 441,
+    "reference": 132285
+   },
+   "near_dn": {
+    "iou": 0.972,
+    "lost": 0.014,
+    "leak": 0.015,
+    "other": 505,
+    "reference": 157784
+   },
+   "far_up": {
+    "iou": 0.96,
+    "lost": 0.018,
+    "leak": 0.022,
+    "other": 98,
+    "reference": 10206
+   },
+   "far_dn": {
+    "iou": 0.967,
+    "lost": 0.016,
+    "leak": 0.017,
+    "other": 138,
+    "reference": 13205
+   },
+   "inside": {
+    "iou": 0.971,
+    "lost": 0.013,
+    "leak": 0.016,
+    "other": 1014,
+    "reference": 212552
+   }
+  }
+ },
+ "dissolve": {
+  "summon": {
+   "front": {
+    "iou": 0.908,
+    "lost": 0.03,
+    "leak": 0.069,
+    "other": 158,
+    "reference": 21350
+   },
+   "side": {
+    "iou": 0.931,
+    "lost": 0.014,
+    "leak": 0.058,
+    "other": 117,
+    "reference": 18130
+   },
+   "back": {
+    "iou": 0.876,
+    "lost": 0.027,
+    "leak": 0.111,
+    "other": 123,
+    "reference": 17606
+   },
+   "diag": {
+    "iou": 0.936,
+    "lost": 0.002,
+    "leak": 0.066,
+    "other": 146,
+    "reference": 22862
+   },
+   "up30": {
+    "iou": 0.935,
+    "lost": 0.05,
+    "leak": 0.015,
+    "other": 197,
+    "reference": 33444
+   },
+   "dn30": {
+    "iou": 0.93,
+    "lost": 0.034,
+    "leak": 0.039,
+    "other": 177,
+    "reference": 42543
+   },
+   "up60": {
+    "iou": 0.95,
+    "lost": 0.043,
+    "leak": 0.007,
+    "other": 238,
+    "reference": 48834
+   },
+   "dn60": {
+    "iou": 0.929,
+    "lost": 0.04,
+    "leak": 0.033,
+    "other": 74,
+    "reference": 53643
+   },
+   "up90": {
+    "iou": 0.944,
+    "lost": 0.031,
+    "leak": 0.027,
+    "other": 357,
+    "reference": 57452
+   },
+   "dn90": {
+    "iou": 0.925,
+    "lost": 0.047,
+    "leak": 0.03,
+    "other": 172,
+    "reference": 52768
+   },
+   "diag_up30": {
+    "iou": 0.916,
+    "lost": 0.034,
+    "leak": 0.055,
+    "other": 124,
+    "reference": 41540
+   },
+   "diag_dn30": {
+    "iou": 0.928,
+    "lost": 0.058,
+    "leak": 0.015,
+    "other": 172,
+    "reference": 30431
+   },
+   "near_up": {
+    "iou": 0.929,
+    "lost": 0.054,
+    "leak": 0.018,
+    "other": 474,
+    "reference": 128118
+   },
+   "near_dn": {
+    "iou": 0.929,
+    "lost": 0.037,
+    "leak": 0.036,
+    "other": 452,
+    "reference": 148259
+   },
+   "far_up": {
+    "iou": 0.929,
+    "lost": 0.054,
+    "leak": 0.018,
+    "other": 118,
+    "reference": 9587
+   },
+   "far_dn": {
+    "iou": 0.923,
+    "lost": 0.032,
+    "leak": 0.048,
+    "other": 108,
+    "reference": 12276
+   },
+   "inside": {
+    "iou": 0.925,
+    "lost": 0.044,
+    "leak": 0.033,
+    "other": 712,
+    "reference": 205387
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.843,
+    "lost": 0.01,
+    "leak": 0.175,
+    "other": 219,
+    "reference": 20969
+   },
+   "side": {
+    "iou": 0.85,
+    "lost": 0.008,
+    "leak": 0.167,
+    "other": 160,
+    "reference": 18682
+   },
+   "back": {
+    "iou": 0.844,
+    "lost": 0.01,
+    "leak": 0.174,
+    "other": 217,
+    "reference": 17882
+   },
+   "diag": {
+    "iou": 0.861,
+    "lost": 0.007,
+    "leak": 0.152,
+    "other": 152,
+    "reference": 22020
+   },
+   "up30": {
+    "iou": 0.9,
+    "lost": 0.044,
+    "leak": 0.062,
+    "other": 225,
+    "reference": 36639
+   },
+   "dn30": {
+    "iou": 0.93,
+    "lost": 0.061,
+    "leak": 0.01,
+    "other": 185,
+    "reference": 46743
+   },
+   "up60": {
+    "iou": 0.949,
+    "lost": 0.035,
+    "leak": 0.017,
+    "other": 222,
+    "reference": 54868
+   },
+   "dn60": {
+    "iou": 0.944,
+    "lost": 0.051,
+    "leak": 0.006,
+    "other": 120,
+    "reference": 60411
+   },
+   "up90": {
+    "iou": 0.966,
+    "lost": 0.032,
+    "leak": 0.003,
+    "other": 301,
+    "reference": 65702
+   },
+   "dn90": {
+    "iou": 0.945,
+    "lost": 0.052,
+    "leak": 0.003,
+    "other": 164,
+    "reference": 61478
+   },
+   "diag_up30": {
+    "iou": 0.924,
+    "lost": 0.066,
+    "leak": 0.011,
+    "other": 115,
+    "reference": 46028
+   },
+   "diag_dn30": {
+    "iou": 0.908,
+    "lost": 0.045,
+    "leak": 0.052,
+    "other": 156,
+    "reference": 35013
+   },
+   "near_up": {
+    "iou": 0.877,
+    "lost": 0.05,
+    "leak": 0.084,
+    "other": 403,
+    "reference": 132285
+   },
+   "near_dn": {
+    "iou": 0.932,
+    "lost": 0.056,
+    "leak": 0.013,
+    "other": 408,
+    "reference": 157784
+   },
+   "far_up": {
+    "iou": 0.878,
+    "lost": 0.049,
+    "leak": 0.083,
+    "other": 107,
+    "reference": 10206
+   },
+   "far_dn": {
+    "iou": 0.92,
+    "lost": 0.067,
+    "leak": 0.014,
+    "other": 97,
+    "reference": 13205
+   },
+   "inside": {
+    "iou": 0.931,
+    "lost": 0.056,
+    "leak": 0.014,
+    "other": 946,
+    "reference": 212552
+   }
+  }
+ },
+ "two_pass": {
+  "summon": {
+   "front": {
+    "iou": 0.963,
+    "lost": 0.002,
+    "leak": 0.036,
+    "other": 196,
+    "reference": 26352
+   },
+   "side": {
+    "iou": 0.969,
+    "lost": 0.004,
+    "leak": 0.028,
+    "other": 158,
+    "reference": 21653
+   },
+   "back": {
+    "iou": 0.971,
+    "lost": 0.002,
+    "leak": 0.028,
+    "other": 195,
+    "reference": 21280
+   },
+   "diag": {
+    "iou": 0.97,
+    "lost": 0.001,
+    "leak": 0.03,
+    "other": 115,
+    "reference": 27015
+   },
+   "up30": {
+    "iou": 0.976,
+    "lost": 0.009,
+    "leak": 0.015,
+    "other": 197,
+    "reference": 37211
+   },
+   "dn30": {
+    "iou": 0.984,
+    "lost": 0.005,
+    "leak": 0.012,
+    "other": 175,
+    "reference": 47552
+   },
+   "up60": {
+    "iou": 0.985,
+    "lost": 0.004,
+    "leak": 0.012,
+    "other": 210,
+    "reference": 52280
+   },
+   "dn60": {
+    "iou": 0.99,
+    "lost": 0.003,
+    "leak": 0.007,
+    "other": 129,
+    "reference": 57714
+   },
+   "up90": {
+    "iou": 0.99,
+    "lost": 0.0,
+    "leak": 0.009,
+    "other": 340,
+    "reference": 62196
+   },
+   "dn90": {
+    "iou": 0.993,
+    "lost": 0.002,
+    "leak": 0.005,
+    "other": 178,
+    "reference": 56404
+   },
+   "diag_up30": {
+    "iou": 0.98,
+    "lost": 0.005,
+    "leak": 0.016,
+    "other": 111,
+    "reference": 47668
+   },
+   "diag_dn30": {
+    "iou": 0.976,
+    "lost": 0.009,
+    "leak": 0.015,
+    "other": 106,
+    "reference": 33846
+   },
+   "near_up": {
+    "iou": 0.971,
+    "lost": 0.012,
+    "leak": 0.018,
+    "other": 305,
+    "reference": 146814
+   },
+   "near_dn": {
+    "iou": 0.98,
+    "lost": 0.006,
+    "leak": 0.014,
+    "other": 295,
+    "reference": 166898
+   },
+   "far_up": {
+    "iou": 0.968,
+    "lost": 0.013,
+    "leak": 0.02,
+    "other": 83,
+    "reference": 10974
+   },
+   "far_dn": {
+    "iou": 0.977,
+    "lost": 0.006,
+    "leak": 0.017,
+    "other": 95,
+    "reference": 14022
+   },
+   "inside": {
+    "iou": 0.979,
+    "lost": 0.006,
+    "leak": 0.015,
+    "other": 411,
+    "reference": 230926
+   }
+  },
+  "death": {
+   "front": {
+    "iou": 0.956,
+    "lost": 0.004,
+    "leak": 0.041,
+    "other": 181,
+    "reference": 18297
+   },
+   "side": {
+    "iou": 0.964,
+    "lost": 0.004,
+    "leak": 0.033,
+    "other": 131,
+    "reference": 16374
+   },
+   "back": {
+    "iou": 0.954,
+    "lost": 0.003,
+    "leak": 0.045,
+    "other": 163,
+    "reference": 15253
+   },
+   "diag": {
+    "iou": 0.962,
+    "lost": 0.002,
+    "leak": 0.037,
+    "other": 91,
+    "reference": 19437
+   },
+   "up30": {
+    "iou": 0.97,
+    "lost": 0.014,
+    "leak": 0.017,
+    "other": 213,
+    "reference": 33964
+   },
+   "dn30": {
+    "iou": 0.976,
+    "lost": 0.01,
+    "leak": 0.014,
+    "other": 203,
+    "reference": 43140
+   },
+   "up60": {
+    "iou": 0.985,
+    "lost": 0.005,
+    "leak": 0.011,
+    "other": 200,
+    "reference": 51354
+   },
+   "dn60": {
+    "iou": 0.987,
+    "lost": 0.005,
+    "leak": 0.008,
+    "other": 132,
+    "reference": 56748
+   },
+   "up90": {
+    "iou": 0.99,
+    "lost": 0.001,
+    "leak": 0.009,
+    "other": 270,
+    "reference": 61159
+   },
+   "dn90": {
+    "iou": 0.992,
+    "lost": 0.004,
+    "leak": 0.004,
+    "other": 173,
+    "reference": 57867
+   },
+   "diag_up30": {
+    "iou": 0.976,
+    "lost": 0.009,
+    "leak": 0.016,
+    "other": 124,
+    "reference": 41482
+   },
+   "diag_dn30": {
+    "iou": 0.971,
+    "lost": 0.013,
+    "leak": 0.017,
+    "other": 132,
+    "reference": 32292
+   },
+   "near_up": {
+    "iou": 0.959,
+    "lost": 0.019,
+    "leak": 0.022,
+    "other": 237,
+    "reference": 120147
+   },
+   "near_dn": {
+    "iou": 0.972,
+    "lost": 0.011,
+    "leak": 0.017,
+    "other": 272,
+    "reference": 145490
+   },
+   "far_up": {
+    "iou": 0.959,
+    "lost": 0.019,
+    "leak": 0.022,
+    "other": 94,
+    "reference": 9254
+   },
+   "far_dn": {
+    "iou": 0.97,
+    "lost": 0.011,
+    "leak": 0.019,
+    "other": 92,
+    "reference": 12024
+   },
+   "inside": {
+    "iou": 0.971,
+    "lost": 0.012,
+    "leak": 0.018,
+    "other": 457,
+    "reference": 196028
+   }
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.clip.creature": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.clip.creature.clip_mask": {
+   "geometry": "Geometry.clip_mask",
+   "materials": [
+    {
+     "*": "Material.clip_mask"
+    }
+   ],
+   "arrays": {
+    "textures": {
+     "Array.rise_mask": [
+      "Texture.rise_mask_0",
+      "Texture.rise_mask_1",
+      "Texture.rise_mask_2",
+      "Texture.rise_mask_3",
+      "Texture.rise_mask_4",
+      "Texture.rise_mask_5",
+      "Texture.rise_mask_6",
+      "Texture.rise_mask_7",
+      "Texture.rise_mask_8",
+      "Texture.rise_mask_9",
+      "Texture.rise_mask_10",
+      "Texture.rise_mask_11",
+      "Texture.rise_mask_12",
+      "Texture.rise_mask_13",
+      "Texture.rise_mask_14",
+      "Texture.rise_mask_15",
+      "Texture.rise_mask_16",
+      "Texture.rise_mask_17",
+      "Texture.rise_mask_18",
+      "Texture.rise_mask_19",
+      "Texture.rise_mask_20",
+      "Texture.rise_mask_21",
+      "Texture.rise_mask_22",
+      "Texture.rise_mask_23",
+      "Texture.rise_mask_24",
+      "Texture.rise_mask_25",
+      "Texture.rise_mask_26",
+      "Texture.rise_mask_27",
+      "Texture.rise_mask_28",
+      "Texture.rise_mask_29",
+      "Texture.rise_mask_30",
+      "Texture.rise_mask_31",
+      "Texture.rise_mask_32",
+      "Texture.rise_mask_33",
+      "Texture.rise_mask_34",
+      "Texture.rise_mask_35",
+      "Texture.rise_mask_36",
+      "Texture.rise_mask_37",
+      "Texture.rise_mask_38",
+      "Texture.rise_mask_39"
+     ],
+     "Array.sink_mask": [
+      "Texture.sink_mask_0",
+      "Texture.sink_mask_1",
+      "Texture.sink_mask_2",
+      "Texture.sink_mask_3",
+      "Texture.sink_mask_4",
+      "Texture.sink_mask_5",
+      "Texture.sink_mask_6",
+      "Texture.sink_mask_7",
+      "Texture.sink_mask_8",
+      "Texture.sink_mask_9",
+      "Texture.sink_mask_10",
+      "Texture.sink_mask_11",
+      "Texture.sink_mask_12",
+      "Texture.sink_mask_13",
+      "Texture.sink_mask_14",
+      "Texture.sink_mask_15",
+      "Texture.sink_mask_16",
+      "Texture.sink_mask_17",
+      "Texture.sink_mask_18",
+      "Texture.sink_mask_19",
+      "Texture.sink_mask_20",
+      "Texture.sink_mask_21",
+      "Texture.sink_mask_22",
+      "Texture.sink_mask_23",
+      "Texture.sink_mask_24",
+      "Texture.sink_mask_25",
+      "Texture.sink_mask_26",
+      "Texture.sink_mask_27",
+      "Texture.sink_mask_28",
+      "Texture.sink_mask_29",
+      "Texture.sink_mask_30",
+      "Texture.sink_mask_31",
+      "Texture.sink_mask_32",
+      "Texture.sink_mask_33",
+      "Texture.sink_mask_34",
+      "Texture.sink_mask_35",
+      "Texture.sink_mask_36",
+      "Texture.sink_mask_37",
+      "Texture.sink_mask_38",
+      "Texture.sink_mask_39"
+     ]
+    }
+   },
+   "textures": [
+    "v.sink > 0.0 ? Array.sink_mask[math.clamp(math.floor(v.sink * 20), 0, 39)] : (Array.rise_mask[math.clamp(math.floor(v.rise * 20), 0, 39)])"
+   ]
+  },
+  "controller.render.clip.creature.clip_body": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.clip_body"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "fx_*": false
+    }
+   ]
+  },
+  "controller.render.clip.creature.clip_fx": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": false
+    },
+    {
+     "fx_*": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "[mcbe-dev-wiki]entity-clip-plane-rp_v1.0.0",
+  "description": "v1.0.0 - A clip plane for one entity: depth mask pass plus depthFunc Equal",
+  "uuid": "72a1a15e-5c6d-5481-a136-0acc67f8f67c",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   60
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "76fdc621-44c2-5467-8bcc-817a9efdeed0",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}
