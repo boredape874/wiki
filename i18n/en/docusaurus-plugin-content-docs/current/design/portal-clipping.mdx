@@ -21,7 +21,7 @@ The setup was Windows 1.26.71.1, a local world and one player. All screenshots a
 | Body above the portal | Not lost | At most 0.019 lost `{measured}` |
 | Blocks, other entities, particles | Not cut | At most 457 changed pixels outside the toad (1920x1057 screen) `{measured}` |
 | Several instances | Do not cut each other when overlapping | Four instances and one source overlapped, checked by eye `{measured}` |
-| Emissive, alpha, animation | Same as the source | Same as the source frozen at the same time, compared by eye `{measured}` |
+| Emissive, alpha, animation | Same as the source | Same as the source frozen at the same time, compared by eye `{measured}` The portal closing after 2.0 s of death was not checked `{unverified}` |
 | Vibrant Visuals | No helper shapes visible | Checked by eye `{measured}` |
 
 Methods that need a modified client, a shader loader or an extra client are out of scope.
@@ -64,7 +64,7 @@ The source switches to darker textures for the glow on the back and mouth during
 ## Rollout
 
 1. Check that the entity has one file each for geometry, animation, client entity and render controller.
-2. Choose the clock variables for the summon and death clips. The summon clock starts at 0 and stays past the clip length. The death clock is 0 until it starts.
+2. Choose the clock variables for the summon and death clips. The summon clock starts at 0 and stays past the clip length. The death clock is 0 until it starts. If the cap of a clock is shorter than the clip, the clip stops there. The Void Hollow death clock stops at 2.0 s while the clips last 2.4 s or more, so `bake.py` raises the cap to the clip length.
 3. Convert with `trials/render-masks/bake.py`. Pass the name prefixes of bones that must not be cut to `--skip`.
 
    ```sh
@@ -73,7 +73,18 @@ The source switches to darker textures for the glow on the back and mouth during
 
 4. Compare it side by side with the source from above, below and level in a test world.
 5. Raise `--rate` if the cut is off during fast motion.
-6. Repeat for the other entities that use the portal. No model other than the Gloom Toad has been converted. `{unverified}`
+6. Repeat for the other entities that use the portal. Read the conversion check below first.
+
+### Void Hollow conversion check
+
+The converter was run on the 43 entities of the modelling repository. Only the Gloom Toad was checked in the game.
+
+| Result | Entities | To do |
+| --- | --- | --- |
+| Converted, 18 to 36 MB of masks | 29 | Check in the game `{unverified}` |
+| Converted, 448 to 896 MB of masks | `eclipse_seed`, `rift_wyrmling`, `rift_wyrm` | Do not use before the mask atlas is made smaller |
+| Failed | `duskmoss_mower`, `eclipse_engine`, `geode_auger`, `gyre_top`, `halo_beacon`, `lamp_unicycle`, `lens_copter` | Rotations in the summon and death clips are Molang variables, so poses cannot be computed ahead. Write them as functions of the clock in those two clips |
+| Not applicable | 4 karts | No summon or death clip |
 
 To try a small model first, use this sample.
 

@@ -8,11 +8,13 @@ python bake.py RP_IN RP_OUT NAME CLIP=CLOCK[,CLIP=CLOCK...] [--plane 0] [--rate 
 RP_IN holds one geometry, one animation file, one client entity and one render controller.
 The first CLIP is the spawn clip: its CLOCK counts from 0 at spawn and stays past the clip length afterwards.
 Every later CLIP has a CLOCK that is 0 until the clip starts and counts its seconds from there.
+A pre_animation cap written as math.min(N, CLOCK + ...) is raised to the clip length when it is shorter.
 """
 import argparse
 import copy
 import json
 from pathlib import Path
+import re
 import shutil
 import numpy as np
 from PIL import Image
@@ -23,6 +25,12 @@ def only(folder):
     files = list(Path(folder).glob("*.json"))
     assert len(files) == 1, f"{folder}: {len(files)} files"
     return files[0], json.loads(files[0].read_text("utf-8"))
+
+
+def uncap(scripts, clock, length):
+    cap = re.compile(rf"math\.min\(([\d.]+), {re.escape(clock)} \+")
+    raised = lambda m: f"math.min({max(float(m[1]), length)}, {clock} +"
+    scripts["pre_animation"] = [cap.sub(raised, line) for line in scripts.get("pre_animation", [])]
 
 
 def bake(src, out, name, clips, plane, rate, skip):
@@ -52,6 +60,7 @@ def bake(src, out, name, clips, plane, rate, skip):
     for clip, clock in clips.items():
         anim = next(a for n, a in anim_file["animations"].items() if n.endswith("." + clip))
         anim["anim_time_update"] = clock
+        uncap(desc["scripts"], clock, anim["animation_length"])
         count = round(anim["animation_length"] * rate)
         for i in range(count):
             h = M.heights(faces, M.posed(faces, M.pose(bones, anim, (i + .5) / rate)), size)
