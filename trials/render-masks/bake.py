@@ -44,7 +44,8 @@ def bake(src, out, name, clips, plane, rate, skip):
     desc = ent_file["minecraft:client_entity"]["description"]
     texture = src / (desc["textures"]["default"] + ".png")
     geo, bones, faces = M.load(geo_path, keep)
-    size = M.atlas(faces, texture).shape
+    art = M.atlas(faces, texture)
+    size = art.shape
 
     mask_geo = copy.deepcopy(geo)
     ident = f"{geo['description']['identifier']}_mask"
@@ -65,7 +66,7 @@ def bake(src, out, name, clips, plane, rate, skip):
         for i in range(count):
             h = M.heights(faces, M.posed(faces, M.pose(bones, anim, (i + .5) / rate)), size)
             mask = np.zeros(size, np.uint8)
-            mask[np.nan_to_num(h, nan=-1e9) >= plane] = 255
+            mask[(np.nan_to_num(h, nan=-1e9) >= plane) & (art[..., 3] > 0)] = 255
             Image.fromarray(mask, "RGBA").save(out / folder / f"{clip}_{i}.png", optimize=True)
             desc["textures"][f"{clip}_mask_{i}"] = f"{folder}/{clip}_{i}"
         arrays[f"Array.{clip}_mask"] = [f"Texture.{clip}_mask_{i}" for i in range(count)]

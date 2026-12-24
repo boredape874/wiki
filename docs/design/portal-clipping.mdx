@@ -11,6 +11,8 @@ sources: [private-research]
 
 ![소환과 사망 과정. 각 칸의 왼쪽이 원본, 오른쪽이 채택안이다. above는 위에서, below는 아래에서 본 화면이고 숫자는 시작한 뒤 지난 초다](/img/design/render-masks/toad-live.jpg)
 
+시각마다 마스크를 한 장씩 쓰므로 텍스처 메모리가 크다. 같은 화면을 엔티티당 텍스처 2장으로 내는 방법과 텍스처가 필요 없는 방법은 [용량을 줄인 포털 클리핑](./portal-clipping-compact.mdx)에 있다. 실제 팩에는 그쪽을 쓴다.
+
 측정 환경은 Windows 1.26.71.1, 로컬 월드, 접속자 한 명이다. 전체 스크린샷과 수치는 [엔티티 마스크 실측 기록](./render-mask-measurements.mdx), 만드는 방법은 [엔티티 일부만 숨기기](../rendering/render-masks.mdx)에 있다.
 
 ## 목표와 완료 기준
@@ -21,7 +23,7 @@ sources: [private-research]
 | 포털 위의 몸 | 사라지지 않는다 | 사라진 비율이 최대 0.019 `{실측}` |
 | 블록, 다른 엔티티, 파티클 | 잘리지 않는다 | 두꺼비 밖에서 바뀐 픽셀이 최대 457개(1920x1057 화면) `{실측}` |
 | 여러 개체 | 겹쳐도 서로 자르지 않는다 | 네 개체와 원본을 겹쳐 눈으로 확인 `{실측}` |
-| 발광, 알파, 애니메이션 | 원본과 같다 | 같은 시각으로 멈춘 원본과 눈으로 비교해 같다 `{실측}` 사망 2.0초 뒤의 포털 닫힘은 보지 않았다 `{미검증}` |
+| 발광, 알파, 애니메이션 | 원본과 같다 | 같은 시각으로 멈춘 원본과 눈으로 비교해 같다 `{실측}` 사망 2.4초에 포털이 닫혀 사라지는 것은 상한을 올린 텍스처 2장 방식으로 확인했다 `{실측}` |
 | Vibrant Visuals | 보조 도형이 보이지 않는다 | 눈으로 확인 `{실측}` |
 
 수정한 클라이언트, 셰이더 로더, 추가 클라이언트가 필요한 방법은 범위 밖이다.
@@ -77,13 +79,13 @@ IoU는 평면에서 정확히 자른 렌더와 실루엣이 겹치는 비율이�
 
 ### Void Hollow 변환 점검
 
-모델링 저장소의 엔티티 43개에 변환기를 돌린 결과다. 게임에서 본 모델은 Gloom Toad뿐이다.
+모델링 저장소의 엔티티 43개에 변환기를 돌린 결과다. 이 방식으로 게임에서 본 모델은 Gloom Toad뿐이다. 텍스처 2장 방식은 기계와 보스도 변환한다.
 
 | 결과 | 엔티티 | 할 일 |
 | --- | --- | --- |
 | 변환됨, 마스크 18~36MB | 29개 | 게임 확인 `{미검증}` |
-| 변환됨, 마스크 448~896MB | `eclipse_seed`, `rift_wyrmling`, `rift_wyrm` | 마스크 아틀라스를 줄이기 전에는 쓰지 않는다 |
-| 변환 실패 | `duskmoss_mower`, `eclipse_engine`, `geode_auger`, `gyre_top`, `halo_beacon`, `lamp_unicycle`, `lens_copter` | 소환과 사망 클립의 회전이 Molang 변수라 자세를 미리 계산할 수 없다. 두 클립에서는 회전을 시계의 식으로 바꾼다 |
+| 변환됨, 마스크 448~896MB | `eclipse_seed`, `rift_wyrmling`, `rift_wyrm` | [텍스처 2장 방식](./portal-clipping-compact.mdx)을 쓴다 |
+| 변환 실패 | `duskmoss_mower`, `eclipse_engine`, `geode_auger`, `gyre_top`, `halo_beacon`, `lamp_unicycle`, `lens_copter` | 소환과 사망 클립의 회전이 Molang 변수라 `bake.py`가 자세를 미리 계산할 수 없다. [텍스처 2장 방식](./portal-clipping-compact.mdx)을 쓴다 |
 | 대상 아님 | 카트 4개 | 소환과 사망 클립이 없다 |
 
 작은 모델로 먼저 보려면 아래 예제를 쓴다.

@@ -11,6 +11,8 @@ The chosen method writes only depth with a texel mask, then draws the original m
 
 ![Summon and death. In each cell the source is on the left and the chosen method on the right. above is seen from above, below from below, and the number is seconds since the start](/img/design/render-masks/toad-live.jpg)
 
+This version uses one mask per moment, so it needs a lot of texture memory. [Compact portal clipping](./portal-clipping-compact.mdx) gives the same picture with two textures per entity and lists methods that need no texture. Use that page for a real pack.
+
 The setup was Windows 1.26.71.1, a local world and one player. All screenshots and numbers are in [Entity mask measurements](./render-mask-measurements.mdx), and the build steps are in [Hiding part of an entity](../rendering/render-masks.mdx).
 
 ## Goals and done criteria
@@ -21,7 +23,7 @@ The setup was Windows 1.26.71.1, a local world and one player. All screenshots a
 | Body above the portal | Not lost | At most 0.019 lost `{measured}` |
 | Blocks, other entities, particles | Not cut | At most 457 changed pixels outside the toad (1920x1057 screen) `{measured}` |
 | Several instances | Do not cut each other when overlapping | Four instances and one source overlapped, checked by eye `{measured}` |
-| Emissive, alpha, animation | Same as the source | Same as the source frozen at the same time, compared by eye `{measured}` The portal closing after 2.0 s of death was not checked `{unverified}` |
+| Emissive, alpha, animation | Same as the source | Same as the source frozen at the same time, compared by eye `{measured}` The portal closing and disappearing by 2.4 s of death was confirmed with the two-texture version, which has the raised cap `{measured}` |
 | Vibrant Visuals | No helper shapes visible | Checked by eye `{measured}` |
 
 Methods that need a modified client, a shader loader or an extra client are out of scope.
@@ -82,8 +84,8 @@ The converter was run on the 43 entities of the modelling repository. Only the G
 | Result | Entities | To do |
 | --- | --- | --- |
 | Converted, 18 to 36 MB of masks | 29 | Check in the game `{unverified}` |
-| Converted, 448 to 896 MB of masks | `eclipse_seed`, `rift_wyrmling`, `rift_wyrm` | Do not use before the mask atlas is made smaller |
-| Failed | `duskmoss_mower`, `eclipse_engine`, `geode_auger`, `gyre_top`, `halo_beacon`, `lamp_unicycle`, `lens_copter` | Rotations in the summon and death clips are Molang variables, so poses cannot be computed ahead. Write them as functions of the clock in those two clips |
+| Converted, 448 to 896 MB of masks | `eclipse_seed`, `rift_wyrmling`, `rift_wyrm` | Use the [two-texture version](./portal-clipping-compact.mdx) |
+| Failed | `duskmoss_mower`, `eclipse_engine`, `geode_auger`, `gyre_top`, `halo_beacon`, `lamp_unicycle`, `lens_copter` | Rotations in the summon and death clips are Molang variables, so `bake.py` cannot compute poses ahead. Use the [two-texture version](./portal-clipping-compact.mdx) |
 | Not applicable | 4 karts | No summon or death clip |
 
 To try a small model first, use this sample.

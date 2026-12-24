@@ -50,7 +50,7 @@ Draw one entity with two render controllers.
 4. The mask geometry needs the same cube positions and bones as the original. Only the UVs are unwrapped again so that texels do not overlap, with 1 texel of padding between cells. Without padding, neighboring cells bleed and leave thin slivers `{measured}`.
 5. Bones that must not be cut, such as a ring or portal, are removed from both controllers with `part_visibility` and drawn by a third controller with the original material.
 
-The original texture, UVs, emissive alpha and animations are kept. `trials/render-masks/bake.py` in the repository does this conversion. At 20 masks per second the plane can be off by up to (vertical speed x 0.025 s), so raise `--rate` for fast motion. Texture memory grows with it: 72 masks of 256x256 take about 18 MB uncompressed.
+The original texture, UVs, emissive alpha and animations are kept. `trials/render-masks/bake.py` in the repository does this conversion. At 20 masks per second the plane can be off by up to (vertical speed x 0.025 s), so raise `--rate` for fast motion. Texture memory grows with it: 72 masks of 256x256 take about 18 MB uncompressed. [Compact portal clipping](../design/portal-clipping-compact.mdx) gives the same picture with two textures that store crossing times `{measured}`.
 
 The plane is fixed in model coordinates. If the entity moves outside the animation, or its pose depends on more than the clock (head turning, walking), the mask no longer matches.
 

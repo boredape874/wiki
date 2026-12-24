@@ -1,0 +1,138 @@
+---
+title: Compact portal clipping plan
+description: Replacing 72 per-moment masks with two crossing-time textures, compared on the same model with three methods that need no texture - cube shortening, cube shrinking with particles, and whole-body squash
+sidebar_position: 22
+sources: [private-research]
+---
+
+The [portal entrance and exit clipping plan](./portal-clipping.mdx) makes one mask per moment. One toad needs 72 of them, 18 MB uncompressed. This page compares four ways to solve the same problem in less space.
+
+The chosen method stores the **time** each texel crosses the portal in two textures. The toad, frozen in two poses and captured from 17 cameras, gave 34 images that matched the 72-mask version (channel difference of 8 or less). `{measured}`
+
+The setup was Windows 1.26.71.1, a local world and one player.
+
+## At a glance
+
+The source resource pack of the toad is 462 KB, or 225 KB compressed. Sizes below are what each method adds.
+
+| Method | Folder / compressed | Added textures | Texture memory | IoU | Decision |
+| --- | --- | --- | --- | --- | --- |
+| 72 per-moment masks | +659 KB / +98 KB | 72 | 18 MB | 0.95~0.99 | Baseline |
+| **Crossing-time textures** | +36 KB / +19 KB | 2 | 0.5 MB | 0.95~0.99 | **Chosen** |
+| Cube shortening | +57 KB / +7 KB | None | 0 | 0.79~0.97 | When no texture or material can be added |
+| Cube shrinking with particles | +43 KB / +6 KB | None | 0 | 0.62~0.87 | When a shattering look is wanted |
+| Whole-body squash | +4 KB / +0.4 KB | None | 0 | Not measured | When a flattened body is acceptable |
+
+IoU is how much the silhouette overlaps a render cut exactly at the plane. The uncut model measures 0.97~0.99, so that is the ceiling. `{measured}` Texture memory is width x height x 4 bytes. The memory used by the game was not measured. `{inferred}`
+
+![Each cell shows, from the left, the source, crossing-time textures, cube shortening, cube shrinking with particles, and squash. up is seen from above, dn from below, and the number is seconds since the start. The source keeps its body in the +2.4 cell because the test holds its clock at 2.0 s](/img/design/render-masks/small-live.jpg)
+
+## Chosen method: crossing-time textures
+
+During the summon each texel rises above the portal once, and during the death it sinks below once. Storing that time in alpha takes one texture per clip.
+
+| Alpha | Meaning |
+| --- | --- |
+| 0 | Always hidden |
+| 128~254 | Time of crossing the portal |
+| 255 | Always visible |
+
+The three render controllers per entity stay the same. Only the material and texture of the mask pass change.
+
+```json
+{
+  "materials": {
+    "version": "1.0.0",
+    "creature_clip_mask:entity_dissolve_layer0": { "+states": ["DisableCulling"] },
+    "creature_clip_body:entity_emissive_alpha": { "depthFunc": "Equal" }
+  }
+}
+```
+
+1. The mask pass uses `entity_dissolve_layer0`. This material picks the texels to discard from the alpha of `overlay_color` in the render controller. With `a` set to `0.5 / T`, texels whose alpha is below `T` are discarded. `{measured}`
+2. `T` is the clock mapped to 0.502~0.998. It falls over time in the summon and rises in the death.
+3. Give `is_hurt_color` and `on_fire_color` the same value so that hurt and fire do not replace `overlay_color`. Damage during the summon was not checked in the game. `{unverified}`
+4. The body pass draws the original texture with `depthFunc: Equal`. Emissive and texture switching keep their original expressions.
+
+Transparent texels of the original texture must also have alpha 0 in the mask. Otherwise parts such as transparent eyelids write depth and leave holes in the body behind them. `{measured}`
+
+### Conversion
+
+```sh
+python trials/render-masks/compact.py timemap RP_IN RP_OUT gloom_toad "summon=v.void_wake,death=v.void_fade" --skip fx_,portal
+```
+
+With `--density 1` the toad textures go from 256x256 to 256x128 and the added size becomes +29 KB / +13 KB. Under the same conditions the lowest IoU went from 0.868 to 0.842. `{measured}` The cut edge gets coarser steps, so use it only for bosses with large textures.
+
+### Other models
+
+Converting 39 Void Hollow entities adds 904 KB of PNG files and 37 MB of texture memory in total. Per-moment masks took about 2.4 GB for only 32 entities. The largest, `rift_wyrm`, went from 896 MB to 4 MB. Four karts have no summon or death clip, so they are not targets. Bosses have many cubes and convert slowly: `eclipse_engine` took about 9 minutes.
+
+The table shows IoU for each model in two frozen poses from four cameras. Effect particles are in these pictures, so the values are lower than in the table above. `{measured}`
+
+| Model | Source | Crossing-time textures | Cube shortening |
+| --- | --- | --- | --- |
+| `basalt_crab` | 0.95~0.99 | 0.90~0.98 | 0.76~0.97 |
+| `void_mole` | 0.95~0.99 | 0.86~0.97 | 0.76~0.92 |
+| `quill_hedgehog` | 0.91~0.99 | 0.84~0.98 | 0.86~0.97 |
+| `star_jelly` | 0.95~0.99 | 0.93~0.99 | 0.92~0.99 |
+| `geode_auger` | 0.97~0.99 | 0.84~0.96 | 0.87~0.95 |
+| `duskmoss_mower` | 0.97~0.99 | 0.85~0.93 | 0.83~0.95 |
+| `gyre_top` | 0.97~0.99 | 0.78~0.94 | 0.79~0.94 |
+| `eclipse_seed` | 0.99 | 0.96~0.98 | 0.90~0.98 |
+| `rift_wyrm` | 0.98~0.99 | 0.94~0.98 | 0.91~0.98 |
+
+![Summon poses seen from below. From the left: source, crossing-time textures, cube shortening](/img/design/render-masks/small-models.jpg)
+
+The other 29 were converted but not viewed in the game. `{unverified}`
+
+### Limits
+
+- Each texel stores one crossing. A part that passes the portal several times is cut at the single time with the least error. Over the 32 models without rotation variables the wrong texels averaged 0.4% or less, and the worst single moment was 13.1% in the `void_mole` summon. This is an offline calculation. `{inferred}`
+- Parts that keep spinning from a Molang variable, such as wheels and drills, can cross at any angle, so they are cut at the average of eight angles. This is why `geode_auger`, `gyre_top` and `duskmoss_mower` score lower.
+- Motion that does not come from the clock, such as head turning or walking, breaks the match. Turn it off during summon and death.
+- The mask geometry is drawn one extra time, as in the 72-mask version. Frame time was not measured. `{unverified}`
+
+In Vibrant Visuals no helper shape was visible, and four overlapping instances did not cut each other. Both were checked by eye. `{measured}`
+
+![Four overlapping instances in the frozen death pose. The top row is fancy graphics and the bottom row Vibrant Visuals. The left is seen from above and the right from below](/img/design/render-masks/small-overlap.jpg)
+
+## Methods without textures
+
+These three use only geometry and keyframes. They need no custom material either.
+
+### Cube shortening
+
+Every cube gets its own bone. While a cube straddles the portal it is shortened along its most vertical axis so that only the part above remains, and it reaches size 0 once it is fully below. In motion, with the portal ring drawn, it looked close to the chosen method. `{measured}`
+
+- The texture is squeezed along with the cube.
+- Tilted cubes do not get a flat cut. On the toad up to 0.224 extra showed below the plane. `{measured}`
+- Parts that spin from a Molang variable leave cube fragments scattered below the portal. `{measured}`
+- The bone count grows by the number of cubes. The cost for `rift_wyrm`, with about 3,000 cubes, was not measured. `{unverified}`
+
+### Cube shrinking with particles
+
+As the centre of a cube crosses the portal, the whole cube shrinks to 0 and the portal throws shard particles. The body looks as if it shatters on contact. This is not an exact cut: up to 0.350 of the body above the portal was lost and 0.363 extra showed. `{measured}` It should look more natural on models with many small cubes. `{inferred}`
+
+### Whole-body squash
+
+The whole body flattens onto the portal plane. It is the smallest, but a black plate remains at the end of the death. `{measured}` To use it, also scale the width to 0 at the end. That result was not viewed. `{unverified}`
+
+### Drawing the portal with particles
+
+Replacing only the portal with particles does not hide the body, because from the side and from below the portal is not in front of it. Even a plane that writes depth reached only 0.38~0.44 IoU from level cameras. `{measured}` A particle portal can be combined with any method above, which would let you drop the portal bones and their texture. It was not built. `{inferred}`
+
+## How to choose
+
+1. Use crossing-time textures by default.
+2. If custom materials are not possible, use cube shortening. For models with spinning parts, stop the rotation in the two clips.
+3. Use cube shrinking with particles for monsters that suit a shattering look.
+
+The first argument of `compact.py` picks the method (`timemap`, `clamp`, `vanish`, `squash`). `alternatives.py` in the same folder makes the test entities.
+
+## To measure before release
+
+- The 29 models not viewed in the game
+- Damage, fire and knockback during the summon
+- Mobile, consoles and ray tracing
+- Frame time when many entities are summoned at once
