@@ -1,81 +1,135 @@
 ---
-title: Hiding part of an entity (depth, stencil and texel masks)
-description: Ways to cut one entity at a plane compared, a depth pre-pass with depthFunc Equal, draw order and stencil write mask limits, and a sample add-on
+title: Cutting an entity at a plane
+description: How to hide only the body below a portal or floor. Crossing-time textures with depthFunc Equal, render controller setup, the converter, alternatives without textures, and limits
 sidebar_position: 5.5
 sources: [private-research]
 ---
 
-# Hiding part of an entity
+# Cutting an entity at a plane
 
-To hide only the body below a plane, as with a monster rising from a portal, discard **texels** of that entity. Depth boxes and stencil cut screen pixels, so moving the camera cuts the wrong part. The values on this page were measured on Windows 1.26.71.1. The plan that uses it is [Portal entrance and exit clipping plan](../design/portal-clipping.mdx), and all screenshots are in [Entity mask measurements](../design/render-mask-measurements.mdx).
+To hide only the body below a plane, as with a monster rising from a portal, discard **texels** of that entity. It works in an ordinary resource pack and keeps the model and animations as they are. The values on this page were measured on Windows 1.26.71.1. The research steps and comparisons are in [Portal clipping research and plan](../design/portal-clipping.mdx).
 
-![Left: the plain entity. Right: the clipped entity. The top row is seen from above and the bottom row from below.](/img/design/render-masks/clip-plane.jpg)
+![Left: the plain entity. Right: the cut entity. The top row is seen from above and the bottom row from below.](/img/design/render-masks/clip-plane.jpg)
 
-<AddonDownload id="entity-clip-plane" />
+## How it works
 
-## Methods compared
+During a summon each texel rises above the plane at one moment, and during a death it sinks below at one moment. That time is stored in the alpha of a texture and compared with the current time.
 
-One model was frozen in a summon pose and a death pose and captured from 17 cameras. The table gives the silhouette overlap (IoU) with a render cut exactly at the plane. Uncut models score 0.97 to 0.99 against their own render, so that is the ceiling `{measured}`.
+1. The **mask pass** writes only the depth of texels that are already out.
+2. The **body pass** draws the original model only where its depth is equal.
 
-| Method | Level | From above | From below and inside | Other objects |
-| --- | --- | --- | --- | --- |
-| Depth box without color | 0.94~0.95 | 0.70~1.00 | 0.00~0.08 | Cuts glass, water, blended entities and a player behind it |
-| Depth plane without color | 0.38~0.44 | 0.77~1.00 | 0.28~0.65 | Same as above |
-| Stencil box | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | Entities sharing the stencil cut each other |
-| Depth and stencil volume | 0.94~0.95 | 0.93~0.99 | 0.00~0.53 | Cuts glass and blended entities |
-| `entity_dissolve_layer0` threshold | 0.84~0.94 | 0.88~0.97 | 0.91~0.94 | No effect |
-| **Mask depth pass and `Equal`** | 0.95~0.97 | 0.96~0.99 | 0.97~0.99 | No effect |
+Do not hide the body with a colorless box or the stencil. They cut screen pixels, so moving the camera cuts the wrong part ([why](./depth-and-stencil.mdx#why-screen-masks-fail)).
 
-Under Vibrant Visuals the helper shapes of the depth and stencil methods were visible in white or blue. Dissolve and the last method looked correct `{measured}`.
+## Setup
 
-![One view per method with a player standing behind. depthbox, plane and volume erase the body of the player. frames uses textures cut per time step, raw is the uncut model.](/img/design/render-masks/player.jpg)
-
-## Building the mask depth pass
-
-Draw one entity with two render controllers.
+### Materials
 
 ```json
 {
   "materials": {
     "version": "1.0.0",
-    "creature_clip_mask:entity_emissive_alpha": { "+states": ["DisableColorWrite"] },
+    "creature_clip_mask:entity_dissolve_layer0": { "+states": ["DisableCulling"] },
     "creature_clip_body:entity_emissive_alpha": { "depthFunc": "Equal" }
   }
 }
 ```
 
-1. The first controller draws the model in the same pose with `creature_clip_mask`. Its texture has alpha 255 for texels above the plane and 0 below. It writes no color, only the depth of what remains.
-2. The second controller draws the original geometry and texture with `creature_clip_body`. Only places where the first pass wrote depth pass the test.
-3. There is one mask per animation time. The render controller picks it with the same clock, as in `Array.sink_mask[math.floor(v.sink * 20)]`, and the animation's `anim_time_update` uses that clock too.
-4. The mask geometry needs the same cube positions and bones as the original. Only the UVs are unwrapped again so that texels do not overlap, with 1 texel of padding between cells. Without padding, neighboring cells bleed and leave thin slivers `{measured}`.
-5. Bones that must not be cut, such as a ring or portal, are removed from both controllers with `part_visibility` and drawn by a third controller with the original material.
+Replace the parent of the body material with the material the entity already uses.
 
-The original texture, UVs, emissive alpha and animations are kept. `trials/render-masks/bake.py` in the repository does this conversion. At 20 masks per second the plane can be off by up to (vertical speed x 0.025 s), so raise `--rate` for fast motion. Texture memory grows with it: 72 masks of 256x256 take about 18 MB uncompressed. [Compact portal clipping](../design/portal-clipping-compact.mdx) gives the same picture with two textures that store crossing times `{measured}`.
+### Render controllers
 
-The plane is fixed in model coordinates. If the entity moves outside the animation, or its pose depends on more than the clock (head turning, walking), the mask no longer matches.
+Turn these three on only during the summon and death, and use the original controller the rest of the time. The order matters.
 
-## Draw order
+| Order | Draws | Geometry | Texture | Material |
+| --- | --- | --- | --- | --- |
+| 1 | Mask | A copy with unwrapped UVs | Crossing times | `creature_clip_mask` |
+| 2 | Body | Original | Original | `creature_clip_body` |
+| 3 | Portal and effect bones | Original | Original | Original |
 
-- The opaque bucket comes first, then alpha test and emissive, then blend. `DisableColorWrite` does not change the bucket `{measured}` `{code (binary)}`.
-- The first two buckets sort by **render controller index**. If entities A and B have two controllers each, the order is A0, B0, A1, B1 `{measured}`. Distance, material, texture and entity are not in the sort key `{code (binary)}`.
-- Putting "write mask, body, clear" inside one entity therefore does not isolate it from other entities `{measured}`.
-- Do not rely on the order of two entities at the same index. It was the same for each pair after changing spawn order and distance, but no rule that predicts it was found `{measured}`.
-- Glass, ice, slime and water are drawn after actors and are cut by depth shapes without color `{measured}`.
+Remove bones that must not be cut from 1 and 2 with `part_visibility` and draw them only in 3. The mask controller looks like this.
 
-## Stencil limits
+```json
+"controller.render.creature.clip_mask": {
+  "geometry": "Geometry.clip_event",
+  "materials": [{ "*": "Material.clip_mask" }],
+  "textures": ["v.death_clock > 0.0 ? Texture.death_time : Texture.summon_time"],
+  "overlay_color": {
+    "r": "0.0", "g": "0.0", "b": "0.0",
+    "a": "0.5 / (v.death_clock > 0.0 ? math.clamp(0.502 + 0.494 * (v.death_clock - 0.30) / 1.48, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (1.17 - v.spawn_clock) / 0.82, 0.502, 0.998))"
+  }
+}
+```
 
-- `stencilWriteMask` is ignored for actors and all 8 bits are always written. Drawing `stencilRef` 128 with write mask 128 over a place holding bit 2 removes bit 2 `{measured}` `{code (binary)}`. Giving each entity its own bit does not make independent masks.
-- Set every op to `Keep` on layers that should not write. A write mask of 0 does not stop `Replace` `{measured}`.
-- Every bit from 1 to 128 can be written and read. 1 is the vanilla shadow value, so writing it over a wide area gives a dark rectangle `{measured}` `{code (binary)}`.
-- `backFace` applies to faces toward the camera and `frontFace` to faces away from it `{measured}` `{code (binary)}`.
-- Without `EnableStencilTest` nothing is written either. Writing works without `StencilWrite` `{measured}`.
-- The reference exists only in the material. To change it by situation, select another material in the render controller.
+- `entity_dissolve_layer0` picks the texels to discard from the alpha of `overlay_color`. With `a` set to `0.5 / T`, texels whose texture alpha (0 to 1) is below `T` are discarded. `{measured}`
+- `T` is the clock mapped to 0.502~0.998. It goes down over a summon and up over a death.
+- Give `is_hurt_color` and `on_fire_color` the same values, so that damage or fire does not replace `overlay_color`. Damage during a summon was not viewed in the game. `{unverified}`
 
-## Particles and depth masks
+### Crossing-time texture
 
-| Material | Drawn | With a colorless depth shape in front |
+| Alpha | Meaning |
+| --- | --- |
+| 0 | Always hidden |
+| 128~254 | Time of crossing the plane |
+| 255 | Always visible |
+
+Transparent texels of the original texture must be 0 here too. Otherwise a transparent part such as an eyelid writes depth and leaves a hole in the body behind it. `{measured}`
+
+### Clocks
+
+The `anim_time_update` of the summon and death animations and `overlay_color` must read the same variable. The summon clock starts at 0 and stays at a value past the end of the animation. The death clock is 0 until the death starts. If a clock is capped below the length of its animation, the animation stops early and the portal does not close. `{measured}`
+
+## Converter
+
+`trials/render-masks/compact.py` in the repository writes all of these files. It needs Python 3.10 or later, NumPy and Pillow. It takes a resource pack with one file each for geometry, animation, client entity and render controller.
+
+```sh
+python trials/render-masks/compact.py timemap RP_IN RP_OUT creature "summon=v.spawn_clock,death=v.death_clock" --skip fx_,portal
+```
+
+| Argument | Meaning | Default |
 | --- | --- | --- |
-| `particles_alpha`, `particles_opaque`, `particles_effects`, `particles_random_test` | Before actors | Stays visible |
-| `particles_blend`, `particles_add` | After opaque and alpha test actors | Hidden |
+| `summon=...,death=...` | Animation names and clock variables, summon first and death second | Required |
+| `--skip` | Name prefixes of bones that must not be cut | `fx_,portal` |
+| `--plane` | Height of the plane in model pixels | 0 |
+| `--density` | Texels per model pixel. Use 1 for large bosses | 2 |
+| `--slack` | Distance allowed when folding, in model pixels | 0.25 |
 
-Particles without `Blending` remain because their color was written before the mask. Particles do not use the stencil `{measured}` `{code (binary)}`. Mesh particles were not measured.
+It also raises the clock caps to the length of the animations. Large models take a while. The boss `eclipse_engine` took about 4 minutes.
+
+### How textures are folded
+
+A face of a cube crosses the plane along straight lines, so the same time repeats along one direction. The converter folds this repetition.
+
+1. For each texel, find the range of times at which it is within `--slack` of the plane.
+2. Merge neighbouring texels whose ranges overlap. An upright face needs a single column.
+3. Equal cells, and cells that are equal when mirrored, share a place. A mirrored face has a negative `uv_size`.
+4. Along a direction folded to one texel, the UV covers the inner half of the texel.
+
+The allowed range must not be set as a time. Allowing 1/60 s made the cut stick out in steps at fast moments. `{measured}`
+
+Running a tool that rearranges atlases or UVs after the conversion can break the fractional and negative UVs.
+
+## Limits
+
+- Only one crossing is stored per texel. A part that crosses the plane several times is cut at the single time with the least error.
+- Parts that keep turning by a Molang variable, such as wheels and drills, are cut at the average of eight angles, so the cut is less accurate. `{measured}`
+- Motion that the clock does not decide, such as head turning or walking, no longer matches the texture. Turn it off during the summon and death.
+- The plane is fixed to the entity. If the entity is pushed during the scene, the plane moves with it. `{inferred}`
+- The cut is not closed. From below, the inside of the body is visible. `{measured}` Cover it with the portal art.
+- The body is drawn once more during the summon and death. Frame time was not measured. `{unverified}`
+
+## Other methods
+
+| Method | When | Limit | How to build |
+| --- | --- | --- | --- |
+| Cube shortening | Custom materials cannot be used | Textures are squeezed, and the cut of tilted cubes is not flat | `compact.py clamp` |
+| Cube shrinking with particles | The body should break apart at the portal | Does not cut exactly | `compact.py vanish` |
+| Whole-body squash | The body may be flattened | A black plate remains at the end of the death. The width has to shrink to 0 as well | `compact.py squash` |
+| Dissolve threshold | Bones barely rotate | The cut tilts when bones rotate | Store the height in the rest pose in alpha |
+| Per-moment masks | A small sample to learn the structure | One texture per moment | `bake.py` |
+
+The first three use only geometry and keyframes. `part_visibility` and geometry swaps work per bone, so they cannot cut through the middle of a cube.
+
+The sample below is the smallest pack, built with per-moment masks. Its mask pass picks a different alpha texture for each moment. The `depthFunc: Equal` of the body pass is the same.
+
+<AddonDownload id="entity-clip-plane" />

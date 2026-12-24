@@ -1,6 +1,6 @@
 # 엔티티 마스크와 깊이, 스텐실: 정적 판독과 실측
 
-사이트 결론은 `docs/rendering/render-masks.mdx`, 기획은 `docs/design/portal-clipping.mdx`, 스크린샷은 `docs/design/render-mask-measurements.mdx`에 있다. 이 파일은 근거, 한쪽 근거만 있는 결과, 풀지 못한 항목을 모은다.
+사이트 결론은 `docs/rendering/render-masks.mdx`와 `docs/rendering/depth-and-stencil.mdx`, 연구 과정과 기획은 `docs/design/portal-clipping.mdx`에 있다. 이 파일은 근거, 한쪽 근거만 있는 결과, 풀지 못한 항목을 모은다.
 
 결론:
 

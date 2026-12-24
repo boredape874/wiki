@@ -1,0 +1,116 @@
+---
+title: Actor depth and stencil
+description: What the depth and stencil properties of entity materials do, draw order of entities, particles and terrain, stencil write mask and shadow conflicts, and when particles are hidden
+sidebar_position: 5.6
+sources: [private-research]
+---
+
+# Actor depth and stencil
+
+Some depth and stencil properties of entity materials are ignored even when they are in the JSON. This page lists what was confirmed in the game and in the executable on Windows 1.26.71.1. To cut one entity at a plane, see [Cutting an entity at a plane](./render-masks.mdx).
+
+## What each property does
+
+| Property | Engine `{code (binary)}` | On screen `{measured}` |
+| --- | --- | --- |
+| `DisableColorWrite` | Turns off color only | Depth and stencil are still written |
+| `DisableDepthWrite` | Turns off depth writes | Tests only |
+| `DisableDepthTest` | Turns off both the depth test and depth writes | Drawn in front, writes no depth |
+| `depthFunc` | Used as is | All 7 values work as named |
+| `depthBias`, `slopeScaledDepthBias` | **Ignored** | No effect |
+| `EnableStencilTest` | Used as is | Nothing is written without it |
+| `StencilWrite` | Not a condition for writing | Writes without it |
+| `stencilRef`, `stencilReadMask` | The low 8 bits are used | Work from 1 to 128 |
+| `stencilWriteMask` | **Ignored**, always `0xFF` | Bits outside the mask change too |
+| `stencilRefOverride` | **Ignored** | Not measured |
+| `frontFace`, `backFace` | Used separately | Faces toward the camera use `backFace`, faces away use `frontFace` |
+| Stencil ops | Only `Keep` and `Replace` are known | `Replace` works in all three slots |
+| `DisableCulling`, `InvertCulling` | Used as is | Work |
+| `alphaSrc`, `alphaDst` | **Ignored** | Not measured |
+
+![depthFunc, depth write and bias tests. The yellow panel is under test and the gray panel is the reference. front and behind are relative to the reference](/img/design/render-masks/depth-func.png)
+
+## Draw order
+
+Terrain, entities and particles share one buffer with 24-bit depth and 8-bit stencil. `{code (binary)}`
+
+```text
+clear color, depth and stencil (once per scene)
+opaque and alpha test terrain
+particles without blending
+opaque entities                  sorted by render controller index
+alpha test, emissive entities    sorted by render controller index
+entity shadows                   write 1 and 0 to the stencil
+blended entities, blended particles
+translucent terrain
+```
+
+- Opaque and alpha test entities sort by **render controller index**. If entities A and B have two controllers each, the order is A0, B0, A1, B1. `{measured}` Distance, material, texture and entity are not part of the sort. `{code (binary)}`
+- A blended entity is finished before the next one starts. `{measured}`
+- `DisableColorWrite` does not change when something is drawn. `{measured}` `{code (binary)}`
+- Do not rely on the order of two entities at the same index. It was constant for each pair, but no rule that predicts it was found. `{measured}`
+- The code sorts blended entities from the farthest, but the order did not change for four pairs placed 4, 5 and 9 blocks apart in depth. The reason is unknown. `{conflict}`
+
+![Two overlapping entities, A (red, blue) and B (yellow, cyan). Rows from the top: opaque, alpha test, blend and mixed](/img/design/render-masks/order-entities.png)
+
+## Why screen masks fail
+
+Writing depth first with a colorless box, or marking an area with the stencil, looks like a way to hide part of an entity. Both cut screen pixels, so the wrong place is cut when the camera moves. They also affect other objects.
+
+- Colorless depth shapes cut glass, stained glass, ice, slime, water, blended entities and a player standing behind them. Stone and leaves are not cut. `{measured}`
+- Putting the stencil write, the body and the clear in one entity does not isolate it, because the writes of all entities finish first. `{measured}`
+- In Vibrant Visuals the helper shapes are visible in white or blue. `{measured}`
+
+![A panel in front of blocks. Top left has no panel, top right an opaque panel, bottom left a blended panel, bottom right a depth panel without color](/img/design/render-masks/blocks.jpg)
+
+![A player behind each method. depthbox, plane and volume erase the body of the player. frames and dissolve discard texels, and raw is the uncut model](/img/design/render-masks/player.jpg)
+
+![Yellow boxes behind the toads. From the left: raw, depthbox, plane, stencil, isolated, volume, frames, dissolve. Rows from the top: opaque, alpha test, emissive and blended boxes](/img/design/render-masks/other-entities.jpg)
+
+![The same eight methods in front, with another row of toads behind. The row behind uses stencil, isolated and dissolve from the top. When stencil methods overlap, the front toad disappears too](/img/design/render-masks/overlap-stencil.jpg)
+
+![The same eight methods in Vibrant Visuals. Depth and stencil shapes show up as boxes or planes](/img/design/render-masks/vibrant-visuals.jpg)
+
+## Stencil limits
+
+- The write mask is ignored, so giving each entity its own bit leaves only the last value where they overlap. Separate masks per instance are not possible. `{measured}` `{code (binary)}`
+- Set every op to `Keep` on layers that should not write. A write mask of 0 does not stop `Replace`. `{measured}`
+- There is no increment or decrement, so overlapping volumes cannot be counted. `{code (binary)}`
+- The reference exists only in the material. To change it by situation, select another material in the render controller. `{code (binary)}`
+
+![Writing and reading bit 2. On the left it is read back as is. In the middle and on the right it was overwritten with bit 128 or with a write mask of 0, and the green panel is gone](/img/design/render-masks/write-mask.jpg)
+
+![Tests for bits 1 to 128. eq draws the green panel only where the bit was written, ne only where it was not, and wo only writes](/img/design/render-masks/stencil-bits.png)
+
+![Op and state tests. sfail_set is Replace on stencil fail, no_stencilwrite has no StencilWrite, and no_enabletest has no EnableStencilTest. The two zfail cells are not used as results because the reference wall is drawn later in this setup](/img/design/render-masks/stencil-ops.png)
+
+### Value 1 and shadows
+
+The vanilla shadow darkens pixels whose stencil is 1. Writing 1 over a wide area gives a dark rectangle, so use 2 or higher. `{measured}` `{code (binary)}`
+
+![Writing and reading the stencil. From the left: write 1 read 1, write 2 read 2, write 1 read 2, clear 1 read 1. Places that hold 1 are dark](/img/design/render-masks/stencil-shadow.jpg)
+
+When an entity that reads the stencil is on screen, vanilla shadows disappear inside areas written with 2 to 128. The cause was not found. `{unverified}`
+
+### Front and back faces
+
+Default culling writes the stencil only through `backFace`, and `InvertCulling` only through `frontFace`. `{measured}`
+
+![The left four cells show which face setting writes on a closed box. The right four show Replace on depth fail and depth pass. fb is default culling and fi is InvertCulling](/img/design/render-masks/stencil-faces.png)
+
+## Particles and depth masks
+
+| Material | Drawn | With a colorless depth shape in front |
+| --- | --- | --- |
+| `particles_alpha`, `particles_opaque`, `particles_effects`, `particles_random_test`, `particles_base` | Before entities | Stays visible |
+| `particles_blend`, `particles_add` | After opaque and alpha test entities | Hidden |
+
+Particles without `Blending` remain because their color was written before the shape. Attaching the emitter to an entity gives the same result. `{measured}` Particles do not use the stencil. `{code (binary)}`
+
+![Seven materials spawned with /particle. Yellow panels are entities that always draw, empty rows have colorless depth shapes, and gray panels are ordinary entities](/img/design/render-masks/particles-command.png)
+
+## Not measured
+
+Mesh particles, the first-person hand, name tags, ray tracing, platforms other than Windows, the visible effect of `EnableAlphaToCoverage`, and the order of blended particles and translucent terrain.
+
+Addresses and evidence per function are in `native-notes/render-masks/findings.md` in the repository.

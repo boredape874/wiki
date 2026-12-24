@@ -1,0 +1,116 @@
+---
+title: 액터의 깊이와 스텐실
+description: 엔티티 머티리얼의 깊이와 스텐실 속성이 실제로 하는 일, 엔티티와 파티클과 지형의 그리기 순서, 스텐실 쓰기 마스크와 그림자 충돌, 파티클을 가리는 조건
+sidebar_position: 5.6
+sources: [private-research]
+---
+
+# 액터의 깊이와 스텐실
+
+엔티티 머티리얼의 깊이와 스텐실 속성 가운데 일부는 JSON에 적어도 무시된다. 이 페이지는 Windows 1.26.71.1에서 게임 화면과 실행 파일로 확인한 결과다. 엔티티 하나를 평면에서 자르는 방법은 [엔티티를 평면에서 자르기](./render-masks.mdx)에 있다.
+
+## 속성별 동작
+
+| 속성 | 엔진이 하는 일 `{코드(바이너리)}` | 화면 `{실측}` |
+| --- | --- | --- |
+| `DisableColorWrite` | 색만 끈다 | 깊이와 스텐실은 계속 쓴다 |
+| `DisableDepthWrite` | 깊이 쓰기를 끈다 | 검사만 한다 |
+| `DisableDepthTest` | 깊이 검사와 쓰기를 모두 끈다 | 앞에 그려지고 깊이를 쓰지 않는다 |
+| `depthFunc` | 그대로 쓴다 | 7개 값이 이름대로 동작한다 |
+| `depthBias`, `slopeScaledDepthBias` | **무시** | 효과가 없다 |
+| `EnableStencilTest` | 그대로 쓴다 | 없으면 쓰기도 안 된다 |
+| `StencilWrite` | 쓰기 조건이 아니다 | 없어도 쓴다 |
+| `stencilRef`, `stencilReadMask` | 하위 8비트를 쓴다 | 1부터 128까지 동작한다 |
+| `stencilWriteMask` | **무시**하고 항상 `0xFF` | 마스크 밖의 비트도 바뀐다 |
+| `stencilRefOverride` | **무시** | 재지 않았다 |
+| `frontFace`, `backFace` | 따로 쓴다 | 카메라를 향한 면은 `backFace`, 등진 면은 `frontFace`다 |
+| 스텐실 op | `Keep`, `Replace`만 안다 | `Replace`는 세 자리에서 모두 동작한다 |
+| `DisableCulling`, `InvertCulling` | 그대로 쓴다 | 동작한다 |
+| `alphaSrc`, `alphaDst` | **무시** | 재지 않았다 |
+
+![depthFunc와 깊이 쓰기, 바이어스 시험. 노란 판은 시험 판, 회색 판은 기준이다. front와 behind는 기준 앞과 뒤다](/img/design/render-masks/depth-func.png)
+
+## 그리기 순서
+
+깊이 24비트와 스텐실 8비트 버퍼 하나를 지형, 엔티티, 파티클이 함께 쓴다. `{코드(바이너리)}`
+
+```text
+색, 깊이, 스텐실 비우기 (장면마다 한 번)
+불투명, 알파 테스트 지형
+블렌드 없는 파티클
+불투명 엔티티                렌더 컨트롤러 순번으로 정렬
+알파 테스트, 발광 엔티티     렌더 컨트롤러 순번으로 정렬
+엔티티 그림자                스텐실에 1과 0을 쓴다
+블렌드 엔티티, 블렌드 파티클
+반투명 지형
+```
+
+- 불투명과 알파 테스트 엔티티는 **렌더 컨트롤러 순번**으로 정렬한다. 엔티티 A와 B가 컨트롤러를 두 개씩 가지면 A0, B0, A1, B1 순서다. `{실측}` 거리, 머티리얼, 텍스처, 엔티티는 정렬에 들어가지 않는다. `{코드(바이너리)}`
+- 블렌드 엔티티는 하나를 다 그린 뒤 다음 엔티티로 간다. `{실측}`
+- `DisableColorWrite`는 그리는 차례를 바꾸지 않는다. `{실측}` `{코드(바이너리)}`
+- 순번이 같은 두 엔티티의 순서에 기대지 않는다. 짝마다 일정했지만 예측하는 규칙은 찾지 못했다. `{실측}`
+- 블렌드 엔티티는 코드에서 먼 것부터 정렬하지만, 앞뒤로 4, 5, 9블록 차이를 둔 네 짝에서 순서가 바뀌지 않았다. 이유는 모른다. `{충돌}`
+
+![두 엔티티 A(빨강, 파랑)와 B(노랑, 청록)를 겹친 화면. 줄은 위부터 불투명, 알파 테스트, 블렌드, 섞은 경우다](/img/design/render-masks/order-entities.png)
+
+## 화면을 가리는 마스크가 실패하는 이유
+
+색을 끈 상자로 깊이를 먼저 쓰거나 스텐실로 구역을 표시하면 엔티티 일부를 가릴 수 있을 것처럼 보인다. 두 방법은 화면의 픽셀을 자르므로 카메라가 바뀌면 틀린 곳이 잘린다. 다른 물체에도 영향을 준다.
+
+- 색을 끈 깊이 도형은 유리, 색유리, 얼음, 슬라임, 물, 블렌드 엔티티, 뒤에 선 플레이어를 자른다. 돌과 나뭇잎은 잘리지 않는다. `{실측}`
+- 스텐실 쓰기와 본체와 지우기를 한 엔티티에 넣어도 격리되지 않는다. 모든 엔티티의 쓰기가 먼저 끝나기 때문이다. `{실측}`
+- Vibrant Visuals에서는 보조 도형이 흰색이나 파란색으로 보인다. `{실측}`
+
+![블록 앞에 판을 둔 화면. 왼쪽 위는 판 없음, 오른쪽 위는 불투명 판, 왼쪽 아래는 블렌드 판, 오른쪽 아래는 색을 끈 깊이 판이다](/img/design/render-masks/blocks.jpg)
+
+![방법별로 플레이어를 뒤에 세운 화면. depthbox, plane, volume은 플레이어의 몸을 지운다. frames와 dissolve는 텍셀을 버리는 방법, raw는 자르지 않은 모델이다](/img/design/render-masks/player.jpg)
+
+![노란 상자를 두꺼비 뒤에 둔 화면. 왼쪽부터 raw, depthbox, plane, stencil, isolated, volume, frames, dissolve다. 줄은 위부터 불투명, 알파 테스트, 발광, 블렌드 상자다](/img/design/render-masks/other-entities.jpg)
+
+![앞줄은 같은 여덟 방법이고 뒤에 두꺼비를 한 줄 더 둔 화면. 뒷줄은 위에서부터 stencil, isolated, dissolve다. 스텐실 방법끼리 겹치면 앞의 두꺼비까지 사라진다](/img/design/render-masks/overlap-stencil.jpg)
+
+![같은 여덟 방법을 Vibrant Visuals로 본 화면. 깊이와 스텐실 도형이 상자나 판으로 드러난다](/img/design/render-masks/vibrant-visuals.jpg)
+
+## 스텐실의 한계
+
+- 쓰기 마스크가 무시되므로 엔티티마다 다른 비트를 주어도 겹친 곳에는 마지막 값만 남는다. 개체마다 독립된 마스크를 만들 수 없다. `{실측}` `{코드(바이너리)}`
+- 쓰지 않을 레이어는 op를 모두 `Keep`으로 둔다. 쓰기 마스크 0은 `Replace`를 막지 못한다. `{실측}`
+- 증가와 감소가 없어 겹친 볼륨을 셀 수 없다. `{코드(바이너리)}`
+- 기준값은 머티리얼에만 있다. 상황에 따라 바꾸려면 렌더 컨트롤러에서 다른 머티리얼을 고른다. `{코드(바이너리)}`
+
+![비트 2를 쓰고 읽은 결과. 왼쪽은 그대로 읽은 경우이고, 가운데와 오른쪽은 비트 128 또는 쓰기 마스크 0으로 덮어 초록 판이 사라진 자리다](/img/design/render-masks/write-mask.jpg)
+
+![1부터 128까지 비트별 시험. eq는 쓴 곳에만, ne는 쓰지 않은 곳에만 초록 판을 그린다. wo는 쓰기만 한 경우다](/img/design/render-masks/stencil-bits.png)
+
+![op와 상태 시험. sfail_set은 스텐실 실패의 Replace, no_stencilwrite는 StencilWrite 없음, no_enabletest는 EnableStencilTest 없음이다. zfail 두 칸은 기준 벽이 나중에 그려지는 구성이라 결과로 쓰지 않는다](/img/design/render-masks/stencil-ops.png)
+
+### 값 1과 그림자
+
+바닐라 그림자는 스텐실이 1인 픽셀을 어둡게 한다. 넓은 영역에 1을 쓰면 어두운 사각형이 생기므로 2 이상을 쓴다. `{실측}` `{코드(바이너리)}`
+
+![스텐실을 쓰고 읽은 화면. 왼쪽부터 1을 쓰고 1을 읽음, 2를 쓰고 2를 읽음, 1을 쓰고 2를 읽음, 1을 지우고 1을 읽음. 1을 쓴 자리는 어둡다](/img/design/render-masks/stencil-shadow.jpg)
+
+스텐실을 읽는 엔티티가 화면에 있으면 2에서 128을 쓴 영역 안의 바닐라 그림자가 사라지는 현상이 있다. 원인을 찾지 못했다. `{미검증}`
+
+### 앞뒤 면
+
+기본 컬링에서는 `backFace`만, `InvertCulling`에서는 `frontFace`만 스텐실을 쓴다. `{실측}`
+
+![왼쪽 네 칸은 닫힌 상자에서 어느 면 설정이 스텐실을 쓰는지, 오른쪽 네 칸은 깊이 실패와 통과의 Replace다. fb는 기본 컬링, fi는 InvertCulling이다](/img/design/render-masks/stencil-faces.png)
+
+## 파티클과 깊이 마스크
+
+| 머티리얼 | 그리는 때 | 앞에 색을 끈 깊이 도형이 있으면 |
+| --- | --- | --- |
+| `particles_alpha`, `particles_opaque`, `particles_effects`, `particles_random_test`, `particles_base` | 엔티티보다 먼저 | 그대로 보인다 |
+| `particles_blend`, `particles_add` | 불투명, 알파 테스트 엔티티보다 나중 | 가려진다 |
+
+`Blending`이 없는 파티클은 도형보다 먼저 색을 써서 남는다. 이미터를 엔티티에 붙여도 같다. `{실측}` 파티클은 스텐실을 쓰지 않는다. `{코드(바이너리)}`
+
+![머티리얼 7개를 /particle로 띄운 화면. 노란 판은 항상 그리는 엔티티, 빈 줄은 색을 끈 깊이 도형, 회색은 보통 엔티티다](/img/design/render-masks/particles-command.png)
+
+## 재지 않은 것
+
+메시 파티클, 1인칭 손, 이름표, 레이 트레이싱, Windows 외 플랫폼, `EnableAlphaToCoverage`의 화면 효과, 블렌드 파티클과 반투명 지형의 앞뒤.
+
+주소와 함수별 근거는 저장소의 `native-notes/render-masks/findings.md`에 있다.

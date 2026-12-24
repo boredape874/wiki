@@ -1,144 +1,178 @@
 ---
-title: Portal entrance and exit clipping plan
-description: A plan for hiding only the body below a portal from every camera while a monster rises or sinks. Eight options compared by measurement, the chosen structure, rollout steps, done criteria and a viewer behavior spec
+title: Portal clipping research and plan
+description: Research on hiding only the body below a portal while a monster enters or leaves. Methods tried and why they were dropped, accuracy and size of the chosen method, rollout steps and open checks
 sidebar_position: 20
 sources: [private-research]
 ---
 
-When a monster rises from a portal or sinks into it, seeing the body below the portal breaks the effect. This planning document hides that body with an ordinary resource pack and behavior pack. The test model is the Gloom Toad from Void Hollow.
+When a monster rises from a portal or sinks into it, the scene breaks if the body shows below the portal. This research found a way to hide the body below the portal from every camera with ordinary resource and behavior packs. The test models are the Gloom Toad from Void Hollow and nine others.
 
-The chosen method writes only depth with a texel mask, then draws the original model with `depthFunc: Equal`. From 17 cameras its silhouette overlapped the ideal one by 0.95~0.99, and it did not cut other objects. `{measured}`
+![Summon and death. In each cell the source is on the left and the cut model on the right. above is seen from above, below from below, and the number is seconds since the start](/img/design/render-masks/toad-live.jpg)
 
-![Summon and death. In each cell the source is on the left and the chosen method on the right. above is seen from above, below from below, and the number is seconds since the start](/img/design/render-masks/toad-live.jpg)
+## Conclusion
 
-This version uses one mask per moment, so it needs a lot of texture memory. [Compact portal clipping](./portal-clipping-compact.mdx) gives the same picture with two textures per entity and lists methods that need no texture. Use that page for a real pack.
+- Store the **time** at which each part of the model crosses the portal in a texture, and do not draw parts that have not come out yet.
+- The model and its animations are not edited. A converter reads the resource pack and writes the files it needs.
+- The 39 Void Hollow models grow by 609 KB in compressed packs, about 7% of the original 8.4 MB.
+- Ten models were viewed in the game. Frame time and mobile have not been measured.
 
-The setup was Windows 1.26.71.1, a local world and one player. All screenshots and numbers are in [Entity mask measurements](./render-mask-measurements.mdx), and the build steps are in [Hiding part of an entity](../rendering/render-masks.mdx).
+For the technique alone, use the wiki pages.
 
-## Goals and done criteria
-
-| Item | Criterion | Result |
-| --- | --- | --- |
-| Body below the portal | Hidden from every camera | At most 0.045 extra over 17 cameras `{measured}` |
-| Body above the portal | Not lost | At most 0.019 lost `{measured}` |
-| Blocks, other entities, particles | Not cut | At most 457 changed pixels outside the toad (1920x1057 screen) `{measured}` |
-| Several instances | Do not cut each other when overlapping | Four instances and one source overlapped, checked by eye `{measured}` |
-| Emissive, alpha, animation | Same as the source | Same as the source frozen at the same time, compared by eye `{measured}` The portal closing and disappearing by 2.4 s of death was confirmed with the two-texture version, which has the raised cap `{measured}` |
-| Vibrant Visuals | No helper shapes visible | Checked by eye `{measured}` |
-
-Methods that need a modified client, a shader loader or an extra client are out of scope.
-
-## At a glance
-
-IoU is the silhouette overlap with a render cut exactly at the plane, and 1 is a full match. An uncut model scores 0.97~0.99, so that is the ceiling. `{measured}`
-
-| Option | Level | Above | Below and inside | Problem | Decision |
-| --- | --- | --- | --- | --- | --- |
-| Depth box without color | 0.94~0.95 | 0.70~1.00 | 0.00~0.08 | Cuts glass, water and the player, and the box is visible in VV | Rejected |
-| Depth plane without color | 0.38~0.44 | 0.77~1.00 | 0.28~0.65 | Cannot hide anything at level view | Rejected |
-| Stencil box | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | The whole body disappears from above | Rejected |
-| Stencil write, body, clear | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | Instances are not isolated | Rejected |
-| Depth and stencil volume | 0.94~0.95 | 0.93~0.99 | 0.00~0.53 | Wrong from below and cuts glass | Rejected |
-| Textures cut per time step | 0.96~0.97 | 0.96~0.99 | 0.97~0.99 | The source texture must be baked again for every frame | Fallback |
-| Dissolve threshold | 0.84~0.94 | 0.88~0.97 | 0.91~0.94 | The cut tilts when bones rotate | When less accuracy is enough |
-| Mask depth pass and `Equal` | 0.95~0.97 | 0.96~0.99 | 0.97~0.99 | Mask texture memory | **Chosen** |
-
-![Columns are methods and rows are cameras. Bright green is where the red glass grid was cut and the wall behind it shows. final is the chosen method](/img/design/render-masks/methods-cameras.jpg)
-
-Depth boxes and stencil cut screen pixels, so the result changes with the camera. The three methods that discard texels cut on the model surface and do not depend on the camera.
-
-## Structure of the chosen method
-
-One entity has three render controllers. They are on only during summon and death. Otherwise the entity uses its original controller.
-
-| Index | Controller | Draws | Material |
-| --- | --- | --- | --- |
-| 0 | `clip_mask` | The body in the same pose. Only texels above the portal have alpha 255 | `DisableColorWrite` |
-| 1 | `clip_body` | The original geometry and texture | `depthFunc: Equal` |
-| 2 | `clip_fx` | Portal and effect bones | Original material |
-
-1. The mask pass writes only the depth of the body above the portal.
-2. The body pass draws only where the depth is equal. Emissive alpha and texture switching keep their original expressions.
-3. The mask number and the animation time come from the same Molang clock. The Gloom Toad uses `v.void_wake` and `v.void_fade`.
-
-The source switches to darker textures for the glow on the back and mouth during summon and death, so the chosen method darkens there too. `{measured}`
-
-## Rollout
-
-1. Check that the entity has one file each for geometry, animation, client entity and render controller.
-2. Choose the clock variables for the summon and death clips. The summon clock starts at 0 and stays past the clip length. The death clock is 0 until it starts. If the cap of a clock is shorter than the clip, the clip stops there. The Void Hollow death clock stops at 2.0 s while the clips last 2.4 s or more, so `bake.py` raises the cap to the clip length.
-3. Convert with `trials/render-masks/bake.py`. Pass the name prefixes of bones that must not be cut to `--skip`.
-
-   ```sh
-   python trials/render-masks/bake.py RP_IN RP_OUT gloom_toad "summon=v.void_wake,death=v.void_fade" --skip fx_,portal
-   ```
-
-4. Compare it side by side with the source from above, below and level in a test world.
-5. Raise `--rate` if the cut is off during fast motion.
-6. Repeat for the other entities that use the portal. Read the conversion check below first.
-
-### Void Hollow conversion check
-
-The converter was run on the 43 entities of the modelling repository. Only the Gloom Toad was checked in the game.
-
-| Result | Entities | To do |
-| --- | --- | --- |
-| Converted, 18 to 36 MB of masks | 29 | Check in the game `{unverified}` |
-| Converted, 448 to 896 MB of masks | `eclipse_seed`, `rift_wyrmling`, `rift_wyrm` | Use the [two-texture version](./portal-clipping-compact.mdx) |
-| Failed | `duskmoss_mower`, `eclipse_engine`, `geode_auger`, `gyre_top`, `halo_beacon`, `lamp_unicycle`, `lens_copter` | Rotations in the summon and death clips are Molang variables, so `bake.py` cannot compute poses ahead. Use the [two-texture version](./portal-clipping-compact.mdx) |
-| Not applicable | 4 karts | No summon or death clip |
-
-To try a small model first, use this sample.
-
-<AddonDownload id="entity-clip-plane" />
-
-## Cost and limits
-
-- The toad uses 72 masks of 256x256 at 20 per second, about 18 MB uncompressed. Frame time was not measured. `{unverified}`
-- The cut can be off by up to (vertical speed x 0.025 s), about 1.4 model pixels at the toad's fastest point. `{inferred}`
-- Motion that does not depend only on the clock, such as head turning or walking, breaks the match. Turn it off during summon and death.
-- The cut is not capped. From below, the inside faces of the body are visible. `{measured}` The portal image covers this area.
-- The plane is fixed in entity coordinates. If the entity is pushed or moved during the effect, the portal moves with it. `{inferred}`
-
-![Four overlapping instances with one source behind. The top row is ordinary graphics and the bottom row Vibrant Visuals. Left is from above and right from below](/img/design/render-masks/overlap.jpg)
-
-## Particle plan
-
-Whether portal particles appear in front of or behind the body depends on the material. Emitters attached to an entity gave the same result. `{measured}`
-
-- Particles without `Blending`, such as `particles_alpha` and `particles_opaque`, are drawn before entities. Depth shapes without color cannot hide them.
-- `particles_blend` and `particles_add` are drawn after opaque entities. Depth shapes hide them.
-- The chosen method keeps only the depth of the body above the portal, so it does not hide particles below it. `{inferred}`
-
-## Behavior spec for the Model Lab viewer
-
-The web viewer needs these rules to match the game. WebGL output is not used as evidence of game behavior.
-
-| Item | Viewer behavior |
+| Page | Contents |
 | --- | --- |
-| Buffer | Terrain, entities and particles share one 24-bit depth and 8-bit stencil buffer, cleared once per frame |
-| Order | Opaque terrain, unblended particles, actor opaque, actor alphatest and emissive, shadows, blended actors and particles, translucent terrain |
-| Order across entities | Opaque and alphatest sort by render controller index. Order at the same index is not guaranteed |
-| `DisableColorWrite` | Turns off color only. Depth and stencil are written. The bucket does not change |
-| `DisableDepthTest` | Turns off both the depth test and depth writes |
-| `depthBias`, `slopeScaledDepthBias` | Ignored |
-| `stencilRef`, `stencilReadMask` | Use the low 8 bits |
-| `stencilWriteMask`, `StencilWrite` | Ignored. Writes always use `0xFF` |
-| Stencil ops | Accept only `Keep` and `Replace` |
-| Faces | `backFace` applies to faces toward the camera and `frontFace` to faces away from it |
+| [Cutting an entity at a plane](../rendering/render-masks.mdx) | How the chosen technique works, materials and render controllers, the converter, limits |
+| [Actor depth and stencil](../rendering/depth-and-stencil.mdx) | What the material properties do, draw order, stencil, particles |
 
-Check scenes are in `native-notes/render-masks/webgl-behavior.md` in the repository.
+## Goals and conditions
 
-## Proposed order of work
+| Item | Criterion |
+| --- | --- |
+| Body below the portal | Hidden from every camera |
+| Body above the portal | Not lost |
+| Blocks, other entities, particles | Not cut |
+| Overlapping monsters of the same kind | Do not cut each other |
+| Emissive, texture changes, animation | Same as the source |
+| Size | The resource pack does not grow noticeably |
 
-1. Apply the converted Gloom Toad and watch summon and death in a real fight.
-2. Move the converter into the build step of the modelling repository.
-3. Convert the remaining Void Hollow entities.
-4. Put the spec above into the Model Lab viewer and run the check scenes.
+Methods that need a modified client, replaced shaders or an extra program were left out. The setup was Windows 1.26.71.1, a local world and one player.
 
-## To measure before release
+Accuracy is given as IoU, the silhouette overlap with a render cut exactly at the plane. 1 is a full match. An uncut model scores 0.97~0.99, so that is the ceiling. `{measured}`
 
-- Mobile, consoles and ray tracing
-- Texture memory and frame time when several entities are summoned at once
-- Hits, knockback and overlap with a player during summon
-- Mesh particles and the first-person hand
+## Research steps
+
+### Step 1: covering the screen
+
+The first idea was to place an invisible shape below the portal to cover the body. All five methods failed. Such shapes cut screen pixels, so the wrong part is cut when the camera moves.
+
+| Method | Level | Above | Below and inside | Why it was dropped |
+| --- | --- | --- | --- | --- |
+| Depth box without color | 0.94~0.95 | 0.70~1.00 | 0.00~0.08 | Cuts glass, water and the player, and the box is visible in Vibrant Visuals |
+| Depth plane without color | 0.38~0.44 | 0.77~1.00 | 0.28~0.65 | Cannot hide anything at level view |
+| Stencil box | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | The whole body disappears from above |
+| Stencil write, body, clear | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | Overlapping instances cut each other |
+| Depth and stencil volume | 0.94~0.95 | 0.93~0.99 | 0.00~0.53 | Wrong from below and cuts glass |
+
+![Columns are methods and rows are cameras. Bright green is where the red glass grid was cut and the wall behind it shows. raw is the uncut model, frames and dissolve are methods from step 2, and final is the per-moment mask](/img/design/render-masks/methods-cameras.jpg)
+
+The cause is in the engine. Actors ignore the stencil write mask, and the same layer of every entity is drawn before the next layer. Instances therefore cannot be masked separately. The published actor shader source has no way to discard pixels by a plane or by model position either. Alpha is the only condition that discards texels.
+
+### Step 2: discarding texels of the model
+
+Cutting on the model surface does not depend on the camera. All three methods worked, and per-moment masks were picked.
+
+| Method | IoU | Remaining problem |
+| --- | --- | --- |
+| Dissolve threshold | 0.84~0.97 | Needs one texture, but the cut tilts when bones rotate |
+| Textures cut per moment | 0.96~0.99 | Emissive textures have to be baked again for every moment too |
+| Per-moment masks | 0.95~0.99 | 72 masks and 18 MB of texture memory for one toad |
+
+![The summon pose at 0.625 s from 17 cameras. In each cell the source is on the left and the per-moment mask on the right](/img/design/render-masks/cameras-summon.jpg)
+
+![The death pose at 1.525 s from the same 17 cameras](/img/design/render-masks/cameras-death.jpg)
+
+The accuracy was good enough, but the largest boss, `rift_wyrm`, needed 896 MB of memory, and seven machines with turning wheels or drills could not be converted.
+
+### Step 3: fewer textures
+
+Four ways to save space were compared on the toad. Sizes are what is added to the source.
+
+| Method | Compressed pack | Texture memory | IoU | Decision |
+| --- | --- | --- | --- | --- |
+| 72 per-moment masks | +98 KB | 18 MB | 0.95~0.99 | Baseline |
+| **2 crossing-time textures** | +19 KB | 0.5 MB | 0.95~0.99 | Taken to step 4 |
+| Cube shortening | +7 KB | 0 | 0.79~0.97 | When custom materials cannot be used |
+| Cube shrinking with particles | +6 KB | 0 | 0.62~0.87 | When the body should break apart |
+| Whole-body squash | +0.4 KB | 0 | Not measured | When the body may be flattened |
+
+A crossing-time texture stores "when does this cross the portal" where a mask stores "is this visible now". One texture for the summon and one for the death are enough. In 34 images of the frozen toad it matched the per-moment masks (channel difference of 8 or less). `{measured}`
+
+Replacing only the portal with particles does not hide the body, because the portal does not cover the body below it from the side or from below.
+
+![In each cell, from the left: source, crossing-time textures, cube shortening, cube shrinking with particles, squash. up is seen from above and dn from below. The source keeps its clock at 2.0 s for the test, so its body remains in the +2.4 cells](/img/design/render-masks/small-live.jpg)
+
+### Step 4: the same picture in less space
+
+A face of a cube crosses the portal along straight lines, so the same time repeats over long runs. Folding this repetition made the textures smaller. Two rules for the allowed error were tested.
+
+| Total of 39 models | PNG | Texture memory | Compressed pack | Decision |
+| --- | --- | --- | --- | --- |
+| Unfolded | 904 KB | 37 MB | +1,077 KB | Baseline |
+| Allow 1/60 s | 326 KB | 8 MB | +498 KB | Dropped because the cut stuck out in steps `{measured}` |
+| **Allow 0.25 model pixels** | 432 KB | 13 MB | +609 KB | **Chosen** |
+
+![Frozen poses. From the left: unfolded textures, 1/60 s allowed, and 0.25 model pixels allowed (chosen)](/img/design/render-masks/small-folded.jpg)
+
+The chosen version differs from the unfolded textures only in a thin band near the cut. `{measured}` The difference is largest from a level camera at a fast moment. In the death pose of the toad seen from the front, the differing pixels equal 17.5% of the body area, and the IoU against an exact cut was 0.862 before folding and 0.861 after. `{measured}`
+
+## Results
+
+### Size
+
+These amounts are added to the 32 models that per-moment masks can convert. Their sources total 14.5 MB, or 7.3 MB compressed.
+
+| Added | Per-moment masks | Chosen method |
+| --- | --- | --- |
+| Folder | +24.4 MB | +1.3 MB |
+| Compressed pack | +3.1 MB (about 42%) | +0.46 MB (about 6%) |
+| Texture memory | About 2.4 GB | 9.5 MB |
+
+Texture memory is calculated as width x height x 4 bytes. The game's usage was not measured. `{inferred}` One toad adds 8 KB to the compressed pack and 0.13 MB of memory.
+
+### Accuracy
+
+Each model was measured in two frozen poses, the toad from 17 cameras and the others from 4. Effect particles are in the images, so the values are lower than in the tables above. `{measured}`
+
+| Model | Before folding | Chosen method |
+| --- | --- | --- |
+| `gloom_toad` | 0.86~0.99 | 0.86~0.99 |
+| `basalt_crab` | 0.89~0.98 | 0.85~0.98 |
+| `void_mole` | 0.84~0.97 | 0.82~0.97 |
+| `quill_hedgehog` | 0.83~0.98 | 0.90~0.98 |
+| `star_jelly` | 0.94~0.99 | 0.92~0.99 |
+| `geode_auger` | 0.84~0.96 | 0.83~0.94 |
+| `duskmoss_mower` | 0.85~0.93 | 0.84~0.93 |
+| `gyre_top` | 0.78~0.94 | 0.78~0.94 |
+| `eclipse_seed` | 0.96~0.98 | 0.96~0.99 |
+| `rift_wyrm` | 0.94~0.98 | 0.94~0.98 |
+
+`geode_auger`, `duskmoss_mower` and `gyre_top` score low because they have parts that keep turning.
+
+![Summon poses seen from below. From the left: source, unfolded crossing-time textures, cube shortening](/img/design/render-masks/small-models.jpg)
+
+With unfolded textures, four overlapping instances did not cut each other and no helper shape was visible in Vibrant Visuals. This was checked by eye. `{measured}` Neither was checked again after folding. `{unverified}`
+
+![Four overlapping instances frozen in the death pose with unfolded textures. Top row: ordinary graphics. Bottom row: Vibrant Visuals. Left is seen from above and right from below](/img/design/render-masks/small-overlap.jpg)
+
+## Rollout plan
+
+1. Convert the Gloom Toad and watch its summon and death in a real fight.
+2. Add the conversion to the build of the modelling repository.
+3. Extend it to the ordinary monsters, then the seven machines, then the four bosses. The four carts have no summon or death motion and are not included.
+4. Make the Model Lab viewer draw the same picture. Its behavior spec is in `native-notes/render-masks/webgl-behavior.md` in the repository.
+
+A model is done when these hold.
+
+- The body below the portal is hidden from a level camera, from 30 and 60 degrees above, and from 30 and 60 degrees below.
+- Nothing flickers when the summon changes to idle or idle changes to death.
+- The portal closes at the end of the death and no body remains.
+
+## Open checks
+
+- The 29 models not viewed in the game `{unverified}`
+- The lower-resolution versions of the four bosses. `eclipse_seed` and `rift_wyrm` were viewed only at the higher resolution `{unverified}`
+- Damage, fire and knockback during the summon `{unverified}`
+- Frame time when several monsters are summoned at once `{unverified}`
+- Mobile, consoles and ray tracing `{unverified}`
+
+## Room for more savings
+
+Only ideas that leave the model and animations alone are listed.
+
+- Texture sizes are rounded up to powers of two, which leaves empty space. Memory drops further if the game reads other sizes without trouble. `{unverified}`
+- Saving only grayscale and alpha cut the unfolded PNG files from 904 KB to 796 KB. Whether the game reads this format was not checked. `{unverified}`
+- Leaving faces that are always hidden out of the mask geometry would save a little drawing and file size. `{inferred}`
+
+## Material
+
+- Evidence and numbers: `native-notes/render-masks/findings.md`, `scores.json` and `scores-compact.json` in the repository
+- Converter and test pack generators: `trials/render-masks`
