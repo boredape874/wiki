@@ -1,0 +1,142 @@
+---
+title: Entity mask measurements (depth, stencil, draw order)
+description: Clipping compared from 17 cameras on Windows 1.26.71.1, material property verdicts, depth and stencil buffer flow, shadows and stencil 1, and particle order, with screenshots
+sidebar_position: 21
+sources: [private-research]
+---
+
+This is the evidence for the [Portal entrance and exit clipping plan](./portal-clipping.mdx). Results seen in the game and results read from the executable are listed separately. For the rules alone, see [Hiding part of an entity](../rendering/render-masks.mdx).
+
+## Test conditions
+
+- Windows 1.26.71.1 client, local creative world, noon, 1920x1057 screen. Ordinary graphics (`graphics_mode` 1) unless stated.
+- Entities were still and animation times were fixed. Most conditions were captured once.
+- The executable's SHA-256 is `8D9BE19A58716CE402234CB84FEAFCC87FF34BA4264506EF08E80F699DF8CDAD`. Addresses and evidence per function are in `native-notes/render-masks/findings.md` in the repository.
+- The test pack generators are in `trials/render-masks`.
+
+## 17 cameras compared
+
+In each cell the left side is the source frozen at the same time and the right side is the chosen method. `up` is the angle looking down, `dn` the angle looking up, `near` and `far` are distances, and `inside` is close to the body below the plane.
+
+![The summon pose at 0.625 s from 17 cameras](/img/design/render-masks/cameras-summon.jpg)
+
+![The death pose at 1.525 s from 17 cameras](/img/design/render-masks/cameras-death.jpg)
+
+| Pose | IoU | Most lost | Most extra |
+| --- | --- | --- | --- |
+| Summon | 0.963~0.993 | 0.013 | 0.036 |
+| Death | 0.954~0.992 | 0.019 | 0.045 |
+
+IoU is measured against a render cut at the plane. `{measured}` Data per camera is in `native-notes/render-masks/scores.json`.
+
+![Methods compared. Bright green is where the red glass grid was cut and the wall behind it shows](/img/design/render-masks/methods-cameras.jpg)
+
+`raw` is the uncut model, `depthbox` and `plane` are depth shapes without color, `stencil` is a stencil box, `isolated` is stencil write, body and clear, `volume` is a depth and stencil volume, `frames` uses textures cut per time step, `dissolve` uses a dissolve threshold, and `final` is the chosen method.
+
+## Effect on other objects
+
+![Yellow boxes behind the toads. From left: raw, depthbox, plane, stencil, isolated, volume, frames, dissolve. Rows from the top: opaque, alpha test, emissive and blended boxes](/img/design/render-masks/other-entities.jpg)
+
+The three methods that write depth cut the blended box. Opaque, alpha test and emissive boxes were not cut in this setup. `{measured}`
+
+![The same eight methods in front, with another row of toads behind. The row behind uses stencil, isolated and dissolve from the top](/img/design/render-masks/overlap-stencil.jpg)
+
+When the two stencil methods overlapped each other, the front toad disappeared too. `isolated`, which writes and clears inside one entity, also broke its neighbor. Dissolve toads did not affect each other. `{measured}`
+
+![A player behind each method. depthbox leaves only the sword](/img/design/render-masks/player.jpg)
+
+![The same setup in Vibrant Visuals. Depth and stencil shapes show up as boxes or planes](/img/design/render-masks/vibrant-visuals.jpg)
+
+![A panel in front of blocks. Top left has no panel, top right an opaque panel, bottom left a blended panel, bottom right a depth panel without color](/img/design/render-masks/blocks.jpg)
+
+Glass, stained glass, ice, slime and water were also cut by depth shapes without color. Stone and leaves were not. `{measured}`
+
+## Material property verdicts
+
+| Property | JSON parser | Actor render state `{code (binary)}` | On screen `{measured}` |
+| --- | --- | --- | --- |
+| `DisableColorWrite` | Read | Passed | Only color is off |
+| `DisableDepthWrite` | Read | Passed | Tests only |
+| `DisableDepthTest` | Read | Passed, also stops depth writes | Drawn in front, writes no depth |
+| `depthFunc` | Read | Passed | All 7 values work as named |
+| `depthBias`, `slopeScaledDepthBias` | Read | Ignored, 0 | No effect |
+| `EnableStencilTest` | Read | Passed | Nothing is written without it |
+| `StencilWrite` | Read | Not a condition for writing | Writes without it |
+| `stencilRef`, `stencilReadMask` | Read | Low 8 bits passed | Work from 1 to 128 |
+| `stencilWriteMask` | Read | Ignored, `0xFF` | Bits outside the mask change too |
+| `stencilRefOverride` | Read | Ignored | Not measured this time |
+| `frontFace`, `backFace` | Read | Passed separately | Faces toward the camera use `backFace` |
+| `Keep`, `Replace` | Read | Passed | `Replace` works in all three op slots |
+| Increment, decrement, invert, zero | Unknown value | None | Nothing is written |
+| `DisableCulling`, `InvertCulling` | Read | Passed | Work |
+| `alphaSrc`, `alphaDst` | Read | Ignored | Not measured |
+| `EnableAlphaToCoverage` | Adds a define | Not checked | Not measured |
+
+![depthFunc, depth write and bias tests. The yellow panel is under test and the gray panel is the reference. front and behind are relative to the reference](/img/design/render-masks/depth-func.png)
+
+Panel positions differ between cells because of camera parallax.
+
+## Draw order
+
+This order comes from the scene builder in the executable and from the game screen.
+
+```text
+clear color, depth and stencil (once per scene)
+opaque and alpha test terrain
+particles without blending
+actor opaque                 sorted by render controller index
+actor alphatest, emissive    sorted by render controller index
+entity shadow volumes        write 1 and 0 to the stencil
+shadow overlay               darkens pixels whose stencil is 1
+blended actors, blended particles
+translucent terrain
+```
+
+Translucent terrain comes after blended actors according to the block screenshot above: ice and stained glass tinted a blended panel that always draws. `{measured}` The order of blended particles and translucent terrain was not measured. `{unverified}`
+
+![Two overlapping entities, A (red, blue) and B (yellow, cyan). Rows from the top: opaque, alpha test, blend and mixed](/img/design/render-masks/order-entities.png)
+
+- In opaque and alpha test, layer 1 of both entities (blue, cyan) is over every layer 0 (red, yellow). In blend, one entity is finished before the next. `{measured}`
+- The opaque and alpha test sort key is a single 16-bit layer number. `{code (binary)}`
+- The code sorts blended draws from the farthest, but the order did not change for four pairs placed 4, 5 and 9 blocks apart in depth. The reason is unknown. `{conflict}`
+
+## Stencil
+
+### Bits and the write mask
+
+![Tests for bits 1 to 128. eq draws the green panel only where the bit was written, ne only where it was not, and wo only writes](/img/design/render-masks/stencil-bits.png)
+
+![Writing and reading bit 2. On the left it is read back as is. In the middle and on the right it was overwritten with bit 128 or with a write mask of 0, and the green panel is gone](/img/design/render-masks/write-mask.jpg)
+
+The write mask is ignored, so giving each entity its own bit still leaves only the last value where they overlap. `{measured}` `{code (binary)}` The buffer has 24-bit depth and 8-bit stencil. `{code (binary)}`
+
+### Stencil 1 and shadows
+
+![Writing and reading the stencil. From left: write 1 read 1, write 2 read 2, write 1 read 2, clear 1 read 1. Places that hold 1 are dark](/img/design/render-masks/stencil-shadow.jpg)
+
+The vanilla shadow darkens pixels whose stencil is 1. Writing 1 over a wide area therefore gives a dark rectangle, and writing 2 does not. `{measured}` `{code (binary)}`
+
+When an entity that reads the stencil is on screen, vanilla shadows disappear inside areas written with 2 to 128. The cause was not found. `{unverified}`
+
+### Faces and ops
+
+![The left four cells show which face setting writes on a closed box. The right four show Replace on depth fail and depth pass](/img/design/render-masks/stencil-faces.png)
+
+`fb` uses default culling and `fi` uses `InvertCulling`. Default culling wrote only through `backFace`, and `InvertCulling` only through `frontFace`. `{measured}`
+
+![Op and state tests. sfail_set is Replace on stencil fail, no_stencilwrite has no StencilWrite, and no_enabletest has no EnableStencilTest](/img/design/render-masks/stencil-ops.png)
+
+The two `zfail` cells here are not used as results because the reference wall is drawn later in that setup. Depth fail was confirmed in the previous image.
+
+## Particles
+
+![Seven materials spawned with /particle. Yellow panels are entities that always draw, empty rows have depth shapes without color, and gray panels are ordinary entities](/img/design/render-masks/particles-command.png)
+
+![The same test with emitters attached to an entity](/img/design/render-masks/particles-attached.png)
+
+`alpha`, `effects`, `random_test`, `opaque` and `base` are covered by the yellow panels and are not hidden by depth shapes. `blend` and `add` are drawn over the opaque and alpha test yellow panels and are hidden by depth shapes. `{measured}`
+
+## Not measured
+
+- A mask panel that turns toward the camera. It also cuts screen pixels, so glass and blended entities would probably still be cut. `{inferred}`
+- Mesh particles, the first-person hand, name tags, ray tracing and platforms other than Windows

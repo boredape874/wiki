@@ -40,6 +40,11 @@ def build(rp):
         still = dict(pre_animation=[f"{clock} = {t}; {other} = {9.0 if other == 'v.void_wake' else 0.0};"], animate=[clip])
         add("still_" + clip, scripts=still, particle_effects=dict(purple_dust="minecraft:none"),
             render_controllers=[base + ".clip_mask", base + ".clip_body"])
+        add("source_" + clip, scripts=still, particle_effects=dict(purple_dust="minecraft:none"), render_controllers=[base + ".source"])
+    path = "rp/" + next((rp / "render_controllers").glob("*.json")).relative_to(rp).as_posix()
+    rcs = json.loads(k.files[path])
+    rcs["render_controllers"][base + ".source"] = {**rcs["render_controllers"][base + ".clip_body"], "materials": [{"*": "Material.default"}]}
+    k.put(path, rcs)
     k.function("clear", ["event entity @e[family=rdm] rdm:gone"])
     return k
 

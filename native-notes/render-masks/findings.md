@@ -1,6 +1,6 @@
 # 엔티티 마스크와 깊이, 스텐실: 정적 판독과 실측
 
-사이트 결론은 `docs/rendering/render-masks.mdx`에 있다. 이 파일은 근거, 한쪽 근거만 있는 결과, 풀지 못한 항목을 모은다.
+사이트 결론은 `docs/rendering/render-masks.mdx`, 기획은 `docs/design/portal-clipping.mdx`, 스크린샷은 `docs/design/render-mask-measurements.mdx`에 있다. 이 파일은 근거, 한쪽 근거만 있는 결과, 풀지 못한 항목을 모은다.
 
 결론:
 
@@ -44,7 +44,7 @@
 | `stencilReadMask` | +0x194 | 3, 5 | 둘 다 | 하위 8비트 |
 | `stencilWriteMask` | +0x198 | 2, 4 | 둘 다 | 무시. D3D12 `StencilWriteMask`는 0xFF 상수(`0x14cb969bb`) |
 | `frontFace`, `backFace` | +0x18b..18e, +0x18f..192 | 3, 5 | 둘 다 | 따로 전달된다. 카메라를 향한 면에는 `backFace`가 적용된다 |
-| `stencilFailOp`, `stencilDepthFailOp`, `stencilPassOp` | 위와 같음 | 3, 5 | 둘 다 | `Keep`, `Replace`만 있다. 증가, 감소, 반전은 파서에 없다. 화면에서는 `stencilPassOp`와 `stencilDepthFailOp`의 `Replace`를 확인했다 |
+| `stencilFailOp`, `stencilDepthFailOp`, `stencilPassOp` | 위와 같음 | 3, 5 | 둘 다 | `Keep`, `Replace`만 있다. 증가, 감소, 반전은 파서에 없다. 화면에서 세 자리의 `Replace`를 모두 확인했다 |
 
 받는 블렌드 쌍(src/dst) [코드]: One/Zero, SourceAlpha/OneMinusSrcAlpha, One/OneMinusSrcAlpha, OneMinusDestColor/OneMinusSrcColor, One/One, SourceAlpha/One, DestColor/Zero, DestColor/SourceColor.
 
@@ -70,12 +70,14 @@
 그림자 오버레이                 스텐실 == 1인 픽셀을 어둡게
   |
   v
-반투명 지형, 블렌드 액터, 블렌드 파티클   앞에서 쓴 깊이에 가려짐
+블렌드 액터, 블렌드 파티클      앞에서 쓴 깊이에 가려짐
+반투명 지형                     앞에서 쓴 깊이에 가려짐
 ```
 
 - 버퍼 형식은 D24_UNORM_S8_UINT, 스텐실 8비트다 [코드, `0x144a8cae0`의 형식 값 0x2d]. 표본 수 1과 `depthFunc Less`가 뒤집히지 않은 깊이라는 것은 추론이다.
 - "[ClearColorDepth][Scene]"(`0x144a8fb99`, `0x144ab2340`)은 장면 뷰마다 한 번 추가된다 [코드]. 스텐실이 함께 비워진다는 것은 플래그 7에서 온 추론이고, 게임에서 앞 프레임의 스텐실을 읽지 못한 것과 맞는다(`life2`, `life128`).
 - 액터, 지형, 파티클은 같은 깊이 버퍼를 쓴다 [게임]. 색을 끈 액터 깊이 상자가 유리, 얼음, 슬라임, 물, 블렌드 액터, 블렌드 파티클을 잘랐다.
+- 반투명 지형은 블렌드 액터보다 나중이다 [게임]. `Always` 블렌드 판 위에 얼음과 색유리의 색이 겹쳤다. 블렌드 파티클과의 순서는 재지 않았다.
 - 지형 레이어가 어느 목록에 들어가는지, 1인칭 손과 이름표의 순서, 지연 렌더러와 레이 트레이싱의 액터 순서는 모른다.
 
 ## 3. 그리기 순서
@@ -142,7 +144,7 @@
 | 스텐실 상자 | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | 255 |
 | 스텐실 쓰기, 본체, 지우기 | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | 255 |
 | 깊이 + 스텐실 볼륨 | 0.94~0.95 | 0.93~0.99 | 0.00~0.53 | 243,740 |
-| 프레임별 알파 마스크 | 0.96~0.97 | 0.96~0.99 | 0.97~0.99 | 1,014 |
+| 시각별로 잘라 둔 텍스처 | 0.96~0.97 | 0.96~0.99 | 0.97~0.99 | 1,014 |
 | 디졸브 임계값 | 0.84~0.94 | 0.88~0.97 | 0.91~0.94 | 946 |
 | **마스크 깊이 패스 + `Equal` (채택)** | 0.95~0.97 | 0.96~0.99 | 0.97~0.99 | 457 |
 

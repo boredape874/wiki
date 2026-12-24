@@ -14,7 +14,8 @@
 3. 액터 opaque
 4. 액터 alphatest와 emissive
 5. 그림자 볼륨과 오버레이
-6. 반투명 지형, 블렌드 액터, 블렌드 파티클(`blend`, `add`). 이 셋 사이의 순서는 모름
+6. 블렌드 액터와 블렌드 파티클(`blend`, `add`). 둘 사이의 순서는 모름
+7. 반투명 지형. 블렌드 액터보다 나중이고, 블렌드 파티클과의 순서는 모름
 
 버킷은 `TINTED_ALPHA_TEST`이거나 `Blending` 없는 `ALPHA_TEST`면 4, 아니고 `Blending`이면 6, 나머지는 3이다. `DisableColorWrite`는 버킷을 바꾸지 않는다.
 

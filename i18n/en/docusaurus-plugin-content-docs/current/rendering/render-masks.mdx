@@ -7,9 +7,9 @@ sources: [private-research]
 
 # Hiding part of an entity
 
-To hide only the body below a plane, as with a monster rising from a portal, discard **texels** of that entity. Depth boxes and stencil cut screen pixels, so moving the camera cuts the wrong part. The values on this page were measured on Windows 1.26.71.1.
+To hide only the body below a plane, as with a monster rising from a portal, discard **texels** of that entity. Depth boxes and stencil cut screen pixels, so moving the camera cuts the wrong part. The values on this page were measured on Windows 1.26.71.1. The plan that uses it is [Portal entrance and exit clipping plan](../design/portal-clipping.mdx), and all screenshots are in [Entity mask measurements](../design/render-mask-measurements.mdx).
 
-![Left: the plain entity. Right: the clipped entity. The top row is seen from above and the bottom row from below.](/img/design/render-masks-clip-plane.jpg)
+![Left: the plain entity. Right: the clipped entity. The top row is seen from above and the bottom row from below.](/img/design/render-masks/clip-plane.jpg)
 
 <AddonDownload id="entity-clip-plane" />
 
@@ -28,7 +28,7 @@ One model was frozen in a summon pose and a death pose and captured from 17 came
 
 Under Vibrant Visuals the helper shapes of the depth and stencil methods were visible in white or blue. Dissolve and the last method looked correct `{measured}`.
 
-![One view per method with a player standing behind. depthbox, plane and volume erase the body of the player. frames uses alpha masks per time step, raw is the uncut model.](/img/design/render-masks-methods.jpg)
+![One view per method with a player standing behind. depthbox, plane and volume erase the body of the player. frames uses textures cut per time step, raw is the uncut model.](/img/design/render-masks/player.jpg)
 
 ## Building the mask depth pass
 

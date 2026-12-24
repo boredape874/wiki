@@ -7,9 +7,9 @@ sources: [private-research]
 
 # 엔티티 일부만 숨기기
 
-포털에서 올라오는 몬스터처럼 평면 아래의 몸만 숨기려면 그 엔티티의 **텍셀**을 버린다. 깊이 상자와 스텐실은 화면의 픽셀을 자르므로 카메라를 옮기면 엉뚱한 부분이 잘린다. 이 페이지의 값은 Windows 1.26.71.1에서 쟀다.
+포털에서 올라오는 몬스터처럼 평면 아래의 몸만 숨기려면 그 엔티티의 **텍셀**을 버린다. 깊이 상자와 스텐실은 화면의 픽셀을 자르므로 카메라를 옮기면 엉뚱한 부분이 잘린다. 이 페이지의 값은 Windows 1.26.71.1에서 쟀다. 적용 기획은 [포털 등장과 퇴장 클리핑 기획](../design/portal-clipping.mdx), 전체 스크린샷은 [엔티티 마스크 실측 기록](../design/render-mask-measurements.mdx)에 있다.
 
-![왼쪽은 자르지 않은 개체, 오른쪽은 자른 개체. 윗줄은 위에서, 아랫줄은 아래에서 본 모습이다.](/img/design/render-masks-clip-plane.jpg)
+![왼쪽은 자르지 않은 개체, 오른쪽은 자른 개체. 윗줄은 위에서, 아랫줄은 아래에서 본 모습이다.](/img/design/render-masks/clip-plane.jpg)
 
 <AddonDownload id="entity-clip-plane" />
 
@@ -28,7 +28,7 @@ sources: [private-research]
 
 Vibrant Visuals에서는 깊이와 스텐실 방법의 보조 도형이 흰색이나 파란색으로 보였다. 디졸브와 마지막 방법은 정상이었다 `{실측}`.
 
-![방법별로 플레이어를 뒤에 세운 화면. depthbox, plane, volume은 플레이어의 몸을 지운다. frames는 시각별 알파 마스크, raw는 자르지 않은 모델이다.](/img/design/render-masks-methods.jpg)
+![방법별로 플레이어를 뒤에 세운 화면. depthbox, plane, volume은 플레이어의 몸을 지운다. frames는 시각별로 잘라 둔 텍스처, raw는 자르지 않은 모델이다.](/img/design/render-masks/player.jpg)
 
 ## 마스크 깊이 패스 만들기
 

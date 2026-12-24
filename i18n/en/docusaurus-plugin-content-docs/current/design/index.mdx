@@ -46,6 +46,8 @@ These reports span multiple tasks. Check the game version and distinguish a pack
 | [Pixel art and model animation](./pack-art.mdx) | Emissive alpha, mirrored UV, distance and lighting tests |
 | [Particle contact and expiration](./particle-contact.mdx) | Speed thresholds, duplicate effects and floor heights |
 | [Particle space, bone weights and pass costs](./render-layers.mdx) | Locator motion, animation order and GPU time |
+| [Portal entrance and exit clipping plan](./portal-clipping.mdx) | Eight ways to hide the body below a portal compared, the chosen method, viewer spec |
+| [Entity mask measurements](./render-mask-measurements.mdx) | Screenshots from 17 cameras, depth and stencil, draw order |
 | [Clockwork bird starter](./clockwork-bird.mdx) | Wing tempo, delayed tips and independent blinking |
 | [Techniques tested on Windows 1.26.65](./discovered-techniques.mdx) | Camera paths, animated icons, particle scale and state-dependent glass culling |
 
@@ -77,4 +79,5 @@ Each add-on is downloaded from the download box inside its doc. Test items are i
 | `motion-lab`, `motion-reset`, `shared-grid`, `catalog-lab`, `hud-queue`, `hud-sampling`, `radar-lab` | Tests of screen transitions, shared grids, long lists, HUD messages and a minimap | [JSON UI optimization](./json-ui-performance/index.mdx) |
 | `hud-bus`, `virtual-list`, `radar-plus`, `polish-lab`, `window-lab`, `slot-signal`, `actor-portrait` | A shared HUD bus, a virtual scroll of 10,000 rows, an extended minimap, animations, windows, input signals and 3D portraits | [Field test add-ons](./json-ui-performance/field-suite.mdx) |
 | `ui-cost-lab` | The same screen drawn in different ways to compare frame times | [JSON UI optimization](./json-ui-performance/index.mdx) |
+| `entity-clip-plane` | A mask depth pass that cuts one entity at a plane | [Portal clipping plan](./portal-clipping.mdx) |
 | `map-hud` | A vanilla map picture on the HUD with the current position marked | [Attachables and items](../rendering/attachables-and-items.mdx) |

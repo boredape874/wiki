@@ -1,0 +1,131 @@
+---
+title: Portal entrance and exit clipping plan
+description: A plan for hiding only the body below a portal from every camera while a monster rises or sinks. Eight options compared by measurement, the chosen structure, rollout steps, done criteria and a viewer behavior spec
+sidebar_position: 20
+sources: [private-research]
+---
+
+When a monster rises from a portal or sinks into it, seeing the body below the portal breaks the effect. This planning document hides that body with an ordinary resource pack and behavior pack. The test model is the Gloom Toad from Void Hollow.
+
+The chosen method writes only depth with a texel mask, then draws the original model with `depthFunc: Equal`. From 17 cameras its silhouette overlapped the ideal one by 0.95~0.99, and it did not cut other objects. `{measured}`
+
+![Summon and death. In each cell the source is on the left and the chosen method on the right. above is seen from above, below from below, and the number is seconds since the start](/img/design/render-masks/toad-live.jpg)
+
+The setup was Windows 1.26.71.1, a local world and one player. All screenshots and numbers are in [Entity mask measurements](./render-mask-measurements.mdx), and the build steps are in [Hiding part of an entity](../rendering/render-masks.mdx).
+
+## Goals and done criteria
+
+| Item | Criterion | Result |
+| --- | --- | --- |
+| Body below the portal | Hidden from every camera | At most 0.045 extra over 17 cameras `{measured}` |
+| Body above the portal | Not lost | At most 0.019 lost `{measured}` |
+| Blocks, other entities, particles | Not cut | At most 457 changed pixels outside the toad (1920x1057 screen) `{measured}` |
+| Several instances | Do not cut each other when overlapping | Four instances and one source overlapped, checked by eye `{measured}` |
+| Emissive, alpha, animation | Same as the source | Same as the source frozen at the same time, compared by eye `{measured}` |
+| Vibrant Visuals | No helper shapes visible | Checked by eye `{measured}` |
+
+Methods that need a modified client, a shader loader or an extra client are out of scope.
+
+## At a glance
+
+IoU is the silhouette overlap with a render cut exactly at the plane, and 1 is a full match. An uncut model scores 0.97~0.99, so that is the ceiling. `{measured}`
+
+| Option | Level | Above | Below and inside | Problem | Decision |
+| --- | --- | --- | --- | --- | --- |
+| Depth box without color | 0.94~0.95 | 0.70~1.00 | 0.00~0.08 | Cuts glass, water and the player, and the box is visible in VV | Rejected |
+| Depth plane without color | 0.38~0.44 | 0.77~1.00 | 0.28~0.65 | Cannot hide anything at level view | Rejected |
+| Stencil box | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | The whole body disappears from above | Rejected |
+| Stencil write, body, clear | 0.94~0.95 | 0.00~0.13 | 0.00~0.09 | Instances are not isolated | Rejected |
+| Depth and stencil volume | 0.94~0.95 | 0.93~0.99 | 0.00~0.53 | Wrong from below and cuts glass | Rejected |
+| Textures cut per time step | 0.96~0.97 | 0.96~0.99 | 0.97~0.99 | The source texture must be baked again for every frame | Fallback |
+| Dissolve threshold | 0.84~0.94 | 0.88~0.97 | 0.91~0.94 | The cut tilts when bones rotate | When less accuracy is enough |
+| Mask depth pass and `Equal` | 0.95~0.97 | 0.96~0.99 | 0.97~0.99 | Mask texture memory | **Chosen** |
+
+![Columns are methods and rows are cameras. Bright green is where the red glass grid was cut and the wall behind it shows. final is the chosen method](/img/design/render-masks/methods-cameras.jpg)
+
+Depth boxes and stencil cut screen pixels, so the result changes with the camera. The three methods that discard texels cut on the model surface and do not depend on the camera.
+
+## Structure of the chosen method
+
+One entity has three render controllers. They are on only during summon and death. Otherwise the entity uses its original controller.
+
+| Index | Controller | Draws | Material |
+| --- | --- | --- | --- |
+| 0 | `clip_mask` | The body in the same pose. Only texels above the portal have alpha 255 | `DisableColorWrite` |
+| 1 | `clip_body` | The original geometry and texture | `depthFunc: Equal` |
+| 2 | `clip_fx` | Portal and effect bones | Original material |
+
+1. The mask pass writes only the depth of the body above the portal.
+2. The body pass draws only where the depth is equal. Emissive alpha and texture switching keep their original expressions.
+3. The mask number and the animation time come from the same Molang clock. The Gloom Toad uses `v.void_wake` and `v.void_fade`.
+
+The source switches to darker textures for the glow on the back and mouth during summon and death, so the chosen method darkens there too. `{measured}`
+
+## Rollout
+
+1. Check that the entity has one file each for geometry, animation, client entity and render controller.
+2. Choose the clock variables for the summon and death clips. The summon clock starts at 0 and stays past the clip length. The death clock is 0 until it starts.
+3. Convert with `trials/render-masks/bake.py`. Pass the name prefixes of bones that must not be cut to `--skip`.
+
+   ```sh
+   python trials/render-masks/bake.py RP_IN RP_OUT gloom_toad "summon=v.void_wake,death=v.void_fade" --skip fx_,portal
+   ```
+
+4. Compare it side by side with the source from above, below and level in a test world.
+5. Raise `--rate` if the cut is off during fast motion.
+6. Repeat for the other entities that use the portal. No model other than the Gloom Toad has been converted. `{unverified}`
+
+To try a small model first, use this sample.
+
+<AddonDownload id="entity-clip-plane" />
+
+## Cost and limits
+
+- The toad uses 72 masks of 256x256 at 20 per second, about 18 MB uncompressed. Frame time was not measured. `{unverified}`
+- The cut can be off by up to (vertical speed x 0.025 s), about 1.4 model pixels at the toad's fastest point. `{inferred}`
+- Motion that does not depend only on the clock, such as head turning or walking, breaks the match. Turn it off during summon and death.
+- The cut is not capped. From below, the inside faces of the body are visible. `{measured}` The portal image covers this area.
+- The plane is fixed in entity coordinates. If the entity is pushed or moved during the effect, the portal moves with it. `{inferred}`
+
+![Four overlapping instances with one source behind. The top row is ordinary graphics and the bottom row Vibrant Visuals. Left is from above and right from below](/img/design/render-masks/overlap.jpg)
+
+## Particle plan
+
+Whether portal particles appear in front of or behind the body depends on the material. Emitters attached to an entity gave the same result. `{measured}`
+
+- Particles without `Blending`, such as `particles_alpha` and `particles_opaque`, are drawn before entities. Depth shapes without color cannot hide them.
+- `particles_blend` and `particles_add` are drawn after opaque entities. Depth shapes hide them.
+- The chosen method keeps only the depth of the body above the portal, so it does not hide particles below it. `{inferred}`
+
+## Behavior spec for the Model Lab viewer
+
+The web viewer needs these rules to match the game. WebGL output is not used as evidence of game behavior.
+
+| Item | Viewer behavior |
+| --- | --- |
+| Buffer | Terrain, entities and particles share one 24-bit depth and 8-bit stencil buffer, cleared once per frame |
+| Order | Opaque terrain, unblended particles, actor opaque, actor alphatest and emissive, shadows, blended actors and particles, translucent terrain |
+| Order across entities | Opaque and alphatest sort by render controller index. Order at the same index is not guaranteed |
+| `DisableColorWrite` | Turns off color only. Depth and stencil are written. The bucket does not change |
+| `DisableDepthTest` | Turns off both the depth test and depth writes |
+| `depthBias`, `slopeScaledDepthBias` | Ignored |
+| `stencilRef`, `stencilReadMask` | Use the low 8 bits |
+| `stencilWriteMask`, `StencilWrite` | Ignored. Writes always use `0xFF` |
+| Stencil ops | Accept only `Keep` and `Replace` |
+| Faces | `backFace` applies to faces toward the camera and `frontFace` to faces away from it |
+
+Check scenes are in `native-notes/render-masks/webgl-behavior.md` in the repository.
+
+## Proposed order of work
+
+1. Apply the converted Gloom Toad and watch summon and death in a real fight.
+2. Move the converter into the build step of the modelling repository.
+3. Convert the remaining Void Hollow entities.
+4. Put the spec above into the Model Lab viewer and run the check scenes.
+
+## To measure before release
+
+- Mobile, consoles and ray tracing
+- Texture memory and frame time when several entities are summoned at once
+- Hits, knockback and overlap with a player during summon
+- Mesh particles and the first-person hand
