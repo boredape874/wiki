@@ -1,0 +1,113 @@
+---
+title: Portal clipping attempts
+description: Results and limits of twelve methods tried for hiding the body below a portal, dead ends in the engine, room left to shrink the textures, and traps met while measuring
+sidebar_position: 23
+sources: [private-research]
+---
+
+This page collects the methods tried for hiding only the body below a portal and why each was dropped, so that the next person can avoid the dead ends. The chosen method and how to apply it are in [Compact portal clipping](./portal-clipping-compact.mdx).
+
+The setup was Windows 1.26.71.1, a local world and one player. Other platforms may differ.
+
+## Conclusions
+
+- Every method that cuts screen pixels (depth box, stencil) failed. When the camera moves, it cuts the wrong place.
+- Every method that discards texels of the model worked from any camera. What differs is accuracy and size.
+- Two crossing-time textures keep the accuracy at the smallest size.
+- The pack files can get smaller still. That was not checked in the game.
+
+## Methods tried
+
+IoU is how much the silhouette overlaps a render cut exactly at the plane. It was measured on the toad from 17 cameras. The uncut model measures 0.97~0.99, so that is the ceiling. `{measured}`
+
+### Failed methods
+
+| Method | IoU | Why it was dropped |
+| --- | --- | --- |
+| Depth box with color off | 0.00~1.00 | From below, the body above the portal disappears too. It cuts glass, water and players, and the box is visible in Vibrant Visuals |
+| Depth plane with color off | 0.28~1.00 | It has no sides, so it hides nothing from a level camera |
+| Stencil box | 0.00~0.95 | From above, the whole body disappears |
+| Stencil write, body, erase | 0.00~0.95 | The same layer number of all entities is drawn first, so entities are not isolated |
+| Depth and stencil volume | 0.00~0.99 | Wrong from below, and it cuts glass |
+
+A wide range means the method is right from some cameras and completely wrong from others. The values per camera are in the [comparison table of the plan](./portal-clipping.mdx#at-a-glance).
+
+### Working methods with limits
+
+| Method | IoU | Limit | Where it fits |
+| --- | --- | --- | --- |
+| Dissolve threshold | 0.84~0.97 | The texture holds rest-pose heights, so the cut tilts when bones rotate | Models whose bones barely rotate. One texture is enough |
+| Textures cut per moment | 0.96~0.99 | The original and emissive textures must be baked again for every moment | When `depthFunc` cannot be used |
+| 72 per-moment masks | 0.95~0.99 | Texture memory is 18 MB for the toad and 896 MB for `rift_wyrm` | Baseline |
+| Two crossing-time textures | 0.95~0.99 | Each texel stores one crossing. Parts that keep spinning are cut at an average angle | **Chosen** |
+| Cube shortening | 0.79~0.97 | The texture is squeezed and tilted cubes do not get a flat cut. One bone is added per cube | When no texture or material can be added |
+| Cube shrinking with particles | 0.62~0.87 | It is not an exact cut. Up to 0.350 of the body above the portal disappears | A shattering look |
+| Whole-body squash | Not measured | The body flattens and a black sheet stays at the end of the death | When a flattened body is acceptable |
+
+### Drawing the portal with particles
+
+Replacing only the portal with particles cannot hide the body, because the portal does not cover the body below it from the side or from below. Shrinking cubes while spraying shards was built and is the cube shrinking row above. A particle portal combined with crossing-time textures was not built. `{unverified}`
+
+## Dead ends in the engine
+
+An ordinary resource pack cannot get past these.
+
+- Actors ignore `stencilWriteMask` and always write all 8 bits. Even with a different bit per entity, only the last value stays where they overlap. `{measured}`
+- The only stencil ops are `Keep` and `Replace`. Without increment and decrement, overlapping volumes cannot be counted.
+- Writing `stencilRef` 1 over a wide area collides with vanilla shadows and leaves a dark rectangle. `{measured}`
+- Actors ignore `depthBias` and `slopeScaledDepthBias`. `{measured}`
+- `part_visibility` and geometry switching work per bone, so they cannot cut through a cube.
+- The published actor shader source has no clip plane and no comparison of model coordinates. Alpha is the only condition that discards a texel.
+- Particles without `Blending` are drawn before entities, so a depth shape cannot hide them. `particles_blend` and `particles_add` are hidden. `{measured}`
+
+Details on stencil and draw order are in [Hiding part of an entity](../rendering/render-masks.mdx).
+
+## How the size came down
+
+These are totals for the 32 Void Hollow models that both methods converted. The source is 14.5 MB, or 7.3 MB compressed. Texture memory is width x height x 4 bytes. `{inferred}`
+
+| Added | Per-moment masks | Crossing-time textures |
+| --- | --- | --- |
+| Folder | +24.4 MB | +1.6 MB |
+| Compressed pack | +3.1 MB (about 42%) | +0.8 MB (about 11%) |
+| Texture memory | About 2.4 GB | 37 MB (39 models) |
+
+Pack files and memory are separate costs. A mask is a simple picture, so it is small as a PNG, but it is expanded in memory. The 112 per-moment masks of `rift_wyrm` add 450 KB to the compressed pack and take 896 MB of memory.
+
+### Shrinking it further
+
+Converting 39 models with crossing-time textures adds about 1.1 MB to the compressed pack. About 83% of that is PNG files and about 17% is the mask geometry. The table shows the PNG total.
+
+| Attempt | PNG total | Memory | Result |
+| --- | --- | --- | --- |
+| Current format (RGBA) | 904 KB | 37 MB | Baseline |
+| Grayscale with alpha | 796 KB (-12%) | Depends on the format the game expands it to | Alpha is identical. Whether the game reads this format was not checked `{unverified}` |
+| The same with 32 time steps | 554 KB (-39%) | As above | The cut moves in visible steps. Not viewed in the game `{unverified}` |
+| The same with 16 time steps | 397 KB (-56%) | As above | As above, and coarser `{unverified}` |
+
+The last three rows come from saving the finished textures again and reading the file sizes. The whole pack is already about 9.8 MB, so even 16 steps saves only about 0.5 MB. That is little in return for rougher motion, so the current format stays.
+
+Halving the texel density with `--density 1` was measured in the game. For the toad the added size goes from 19 KB to 13 KB compressed and the memory halves, while the lowest IoU goes from 0.868 to 0.842. `{measured}` Only the four bosses with large textures use it.
+
+### Ideas not tried
+
+- **One texture for both the summon and the death:** if the death is the summon played backwards, texels cross the portal in reverse order, so one texture should do. Textures and memory would halve, but both animations have to be made that way. `{inferred}`
+- **No separate mask geometry:** if every face of a model has its own area in the original texture, the time could be stored with the original UV and no second geometry would be needed. Models whose faces share texture areas cannot use this. `{inferred}`
+- **Spinning parts driven by the clock:** if wheels and drills turn by a formula of the clock during the summon and death only, their angle is known in advance and no average is needed. This is for accuracy, not size. `{inferred}`
+
+## Traps met on the way
+
+- Transparent texels of the original texture that stay in the mask write depth and leave holes in the body behind them. This appeared around the eye of `eclipse_seed` and went away once they had alpha 0 in the mask too. `{measured}`
+- When the cap of a clock variable is shorter than its clip, the clip stops early. The Void Hollow death clock stopped at 2.0 s and the portal never closed. The converter raises the cap to the clip length. `{measured}`
+- The per-moment converter failed on seven machines whose summon and death clips rotate by Molang variables. The crossing-time converter averages eight angles.
+- The source and the converted model must use the same emissive step when compared. Against the default texture the glow seems to be missing.
+- Packs inside a world are read when the game starts or the world is imported. After changing a pack, import it as a world with a new name.
+
+## Not solved
+
+- The order between blended entities did not match the distance sort read from the code.
+- When an entity that reads stencil is on screen, vanilla shadows sometimes disappear inside the area where stencil is written.
+
+The chosen method uses neither stencil nor blending, so neither affects it.
+
+What is still unmeasured is listed in [Compact portal clipping](./portal-clipping-compact.mdx#to-measure-before-release).
