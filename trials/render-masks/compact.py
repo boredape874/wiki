@@ -5,7 +5,7 @@ clamp    every cube gets its own bone that shortens it to the part above the pla
 vanish   every cube gets its own bone that shrinks it to nothing as its centre crosses the plane
 squash   the whole body flattens onto the plane instead of passing through it
 
-python compact.py METHOD RP_IN RP_OUT NAME SPAWN=CLOCK,DEATH=CLOCK [--plane 0] [--skip fx_,portal] [--density 2]
+python compact.py METHOD RP_IN RP_OUT NAME SPAWN=CLOCK,DEATH=CLOCK [--plane 0] [--skip fx_,portal] [--density 2] [--slack 0.25]
 
 The clip and clock rules are those of bake.py. Rotation keys that hold Molang are sampled at TURNS angles by timemap
 and at 0 by the other methods, so a part that spins freely is cut at its average outline.
@@ -43,19 +43,100 @@ def numeric(anim, angle=0):
     return fixed if found or not angle else None
 
 
-def crossing(faces, bones, anim, shape, plane, rising):
-    """Alpha per texel and the clock window it covers. Alpha 128 to 254 is a time, 0 is never and 255 always visible."""
+def crossing(faces, bones, anim, plane, rising, slack):
+    """Per face the range of frames in which each texel may switch, and the clock window it covers.
+
+    Frame 0 is never visible and the last frame always visible. Inside a range the texel is within slack of the plane.
+    """
     count = round(anim["animation_length"] * STEP)
     times = (np.arange(count) + .5) / STEP
     turns = [a for a in (numeric(anim, 360 * i / TURNS) for i in range(TURNS)) if a]
-    cost = np.zeros(shape[:2], np.int32)
-    best, last = cost.copy(), cost.copy()
-    for i, t in enumerate(times[::-1] if rising else times):
-        for a in turns:
-            height = M.heights(faces, M.posed(faces, M.pose(bones, a, t)), shape)
-            cost += np.where(np.nan_to_num(height, nan=-1e9) >= plane, -1, 1).astype(np.int32)
-        better = cost < best
-        best[better], last[better] = cost[better], i + 1
+    quads = np.array([[[q[:, 1] for q in M.posed(faces, M.pose(bones, a, t))] for t in (times[::-1] if rising else times)]
+                      for a in turns]) - plane
+    frames = np.arange(count + 1)[:, None, None]
+    ranges = []
+    for f, quad in zip(faces, np.moveaxis(quads, 2, 0)):
+        w, h = f["cell"][2:]
+        u, v = (np.arange(w) + .5) / w, ((np.arange(h) + .5) / h)[:, None]
+        a, b, c, d = (quad[..., k, None, None] for k in range(4))
+        height = (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v
+        cost = np.where(height >= 0, -1, 1).sum(0).cumsum(0)
+        best = np.concatenate([np.zeros((1, h, w), int), cost]).argmin(0)
+        far = np.abs(height.mean(0)) > slack
+        early = np.where(np.concatenate([np.ones((1, h, w), bool), far]) & (frames <= best), frames, 0).max(0)
+        late = np.where(np.concatenate([far, np.ones((1, h, w), bool)]) & (frames >= best), frames, count).min(0)
+        ranges.append(np.stack([early, best, late]).astype(float))
+    return ranges, count
+
+
+def fit(cell, axis):
+    """Fewest texels along an axis whose ranges still overlap. cell is early, best, late x height x width x clip."""
+    n = cell.shape[axis]
+    fine = np.repeat(np.moveaxis(cell, axis, 1), 4, 1)
+    for k in range(1, n):
+        start = np.searchsorted(((np.arange(4 * n) + .5) * k / (4 * n)).astype(int), np.arange(k))
+        early, late = np.maximum.reduceat(fine[0], start), np.minimum.reduceat(fine[2], start)
+        if (early <= late).all():
+            size = np.diff(np.append(start, 4 * n)).reshape(-1, *[1] * (fine.ndim - 2))
+            return np.moveaxis(np.stack([early, np.add.reduceat(fine[1], start) / size, late]), 1, axis)
+    return cell
+
+
+def shrink(cells):
+    """Return a signed UV rectangle per cell and a sheet of height x width x clip.
+
+    A face of a cube crosses the plane along straight lines, so most cells need few texels along one axis.
+    Equal and mirrored cells share texels.
+    """
+    unique, uses = {}, []
+    for cell in cells:
+        early, best, late = fit(fit(cell, 1), 2)
+        small = np.rint(best).clip(early, late).astype(int)
+        for fy, fx in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+            turned = small[::fy, ::fx]
+            key = turned.shape, turned.tobytes()
+            if key in unique:
+                break
+        else:
+            fy = fx = 1
+            key = small.shape, small.tobytes()
+            unique[key] = small
+        uses.append((key, fy, fx))
+    grow = lambda n: n + 2 * (n > 1)
+    order = sorted(unique, key=lambda k: (-k[0][0], -k[0][1]))
+    best = None
+    for width in (2 ** i for i in range(4, 11)):
+        if width < max(grow(k[0][1]) for k in order):
+            continue
+        x = y = row = 0
+        spots = {}
+        for key in order:
+            h, w = grow(key[0][0]), grow(key[0][1])
+            if x + w > width:
+                x, y, row = 0, y + row, 0
+            spots[key] = x, y
+            x, row = x + w, max(row, h)
+        height = 2 ** int(np.ceil(np.log2(y + row)))
+        if best is None or (width * height, abs(width - height)) < (best[0] * best[1], abs(best[0] - best[1])):
+            best = width, height, spots
+    width, height, spots = best
+    sheet = np.zeros((height, width, cells[0].shape[3]), int)
+    for key, (x, y) in spots.items():
+        c = unique[key]
+        c = np.pad(c, [(int(n > 1),) * 2 for n in c.shape[:2]] + [(0, 0)], "edge")
+        sheet[y:y + c.shape[0], x:x + c.shape[1]] = c
+    rects = []
+    for key, fy, fx in uses:
+        rect = []
+        for at, n, sign in zip(spots[key], key[0][1::-1], (fx, fy)):
+            a, size = (at + 1, n) if n > 1 else (at + .25, .5)
+            rect.append((a, size) if sign > 0 else (a + size, -size))
+        rects.append((rect[0][0], rect[1][0], rect[0][1], rect[1][1]))
+    return rects, sheet
+
+
+def encode(last, count, rising):
+    """Alpha per texel and the clock window it covers. Alpha 128 to 254 is a time, 0 is never and 255 always visible."""
     inside = last[(last > 0) & (last < count)]
     first, final = (inside.min() - 1, inside.max() + 1) if inside.size else (0, count)
     alpha = np.rint(128 + 126 * (last - first) / (final - first)).clip(128, 254)
@@ -159,7 +240,7 @@ def spray(out, name, desc, anims, clips, leaves):
             effects[key] = (old if isinstance(old, list) else [old]) + [dict(effect="clip_shard")]
 
 
-def convert(method, src, out, name, clips, plane, skip, density):
+def convert(method, src, out, name, clips, plane, skip, density, slack=.25):
     src, out = Path(src), Path(out)
     shutil.copytree(src, out, dirs_exist_ok=True)
     keep = lambda bone: not bone.startswith(skip)
@@ -186,14 +267,20 @@ def convert(method, src, out, name, clips, plane, skip, density):
     if method == "timemap":
         texture = src / (desc["textures"]["default"] + ".png")
         art = M.atlas(faces, texture, density)
-        shape = art.shape
-        event["description"].update(texture_width=shape[1], texture_height=shape[0])
+        ranges, counts = zip(*(crossing(faces, bones, source[clip], plane, clip == spawn, slack) for clip in clips))
+        cells = [np.stack(r, -1) for r in zip(*ranges)]
+        for f, cell in zip(faces, cells):
+            x, y, w, h = f["cell"]
+            cell[:, art[y:y + h, x:x + w, 3] == 0] = 0
+        rects, sheet = shrink(cells)
+        for f, rect in zip(faces, rects):
+            f["cell"] = rect
+        event["description"].update(texture_width=sheet.shape[1], texture_height=sheet.shape[0])
         event["bones"] = M.geometry_bones(bones, faces, keep)
         tests = {}
-        for clip, clock in clips.items():
-            alpha, window = crossing(faces, bones, source[clip], shape, plane, clip == spawn)
-            alpha[art[..., 3] == 0] = 0
-            image = np.full(shape, 255, np.uint8)
+        for i, (clip, clock) in enumerate(clips.items()):
+            alpha, window = encode(sheet[..., i], counts[i], clip == spawn)
+            image = np.full((*alpha.shape, 4), 255, np.uint8)
             image[..., 3] = alpha
             image[alpha == 0] = 0
             file = f"textures/entity/{name}_{clip}_time"
@@ -250,5 +337,6 @@ if __name__ == "__main__":
     a.add_argument("--plane", type=float, default=0)
     a.add_argument("--skip", default="fx_,portal")
     a.add_argument("--density", type=float, default=2)
+    a.add_argument("--slack", type=float, default=.25)
     o = a.parse_args()
-    convert(o.method, o.src, o.out, o.name, dict(c.split("=") for c in o.clips.split(",")), o.plane, tuple(o.skip.split(",")), o.density)
+    convert(o.method, o.src, o.out, o.name, dict(c.split("=") for c in o.clips.split(",")), o.plane, tuple(o.skip.split(",")), o.density, o.slack)
