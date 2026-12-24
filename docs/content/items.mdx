@@ -278,12 +278,12 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
 - 트림 가능하게 하려면 태그 `minecraft:trimmable_armors`(그리고 `minecraft:is_armor`)를 붙인다. 커스텀 트림 패턴/재료는 만들 수 없다. `minecraft:trim_templates`나 `trim_materials` 태그는 Trim Pattern Registry 오류를 내고 materials 태그는 트림을 깨뜨린다는 보고가 있다. 바닐라 트림을 쓰는 커스텀 흉갑 예는 MS Learn의 addcustomitems 문서에 있다(출처: ms-learn).
 - 트림과 염색을 같이 쓸 수 있으나 염색 + 트림 레이어에서 트림이 염료 아래에 그려진다. 트림마다 방어구 어태처블 코드에 항목이 필요하다(예: `"bolt_trim": "textures/trims/custom"`). 커스텀 geometry에 `wild_trim`, `diamond_palette` 같은 트림 팔레트를 쓰는 것은 올바른 레이어가 없으면 실패한다.
 - 트림은 방어구 모델을 따라 그려지므로 커스텀 모델 방어구는 모든 부위가 같은 모델을 공유해야 한다. 투구 하나만 모델을 바꾸면 트림이 깨진다. `{단일 보고}`
-- 트림은 방어구 모델을 같이 쓰므로 트림 종류에 따라 모델을 바꾸는 조건부 교체는 없다. 커스텀 방어구 모델이나 오버레이를 쓴다. 방어구 텍스처를 비우면 그 방어구는 트림과 상관없이 어디서나 보이지 않는다. `{단일 보고}`
+- 트림은 방어구 모델을 같이 쓰므로 트림 종류에 따라 모델을 바꾸는 조건부 교체는 없다. 커스텀 방어구 모델이나 오버레이를 쓴다. 방어구 텍스처를 비우면 그 방어구는 트림과 상관없이 어디서나 보이지 않는다. `{단일 보고}` 트림은 별도 레이어라 방어구 텍스처의 빈 부분에 맞춰 잘리지 않고 그 위에도 그려진다는 답이 있다. `{단일 보고}`
 - 바닐라 트림 텍스처는 바닐라 방어구의 지오메트리와 텍스처 배치를 전제로 한다. 커스텀 방어구의 배치가 바닐라와 다르면 트림이 어긋나 보이므로, 그 방어구에서만 쓰는 트림 텍스처를 트림마다 따로 만든다. `{단일 보고}`
 
 ### 염색
 
-- `minecraft:dyeable`은 텍스처 alpha 1 부분이 염색되지 않는다(알파 기반, 개 갑옷 참고). 플레이어가 염색하는 것을 막을 수 없다. 염색 방어구 텍스처는 회색조로 그린다. 알파 채널이 있는 .tga가 필요하고 .png로는 안 됐다는 보고가 있다. `{단일 보고}`
+- `minecraft:dyeable`은 텍스처 alpha 1 부분이 염색되지 않는다(알파 기반, 개 갑옷 참고). 플레이어가 염색하는 것을 막을 수 없다. 염색 방어구 텍스처는 회색조로 그린다. 알파 채널이 있는 .tga가 필요하고 .png로는 안 됐다는 보고가 있다. `{단일 보고}` Content Log 오류 없이 염색 색이 보이지 않으면 어태처블의 `materials`를 `"default": "entity_alphatest_change_color"`, `"enchanted": "entity_alphatest_change_color_glint"`로 두고 텍스처를 알파 마스크가 있는 TGA로 만든다. 이때 `textures`에 `dyed` 항목은 따로 필요 없다고 한다. 조언을 받은 사람이 나중에 염색이 된다고 알렸다. `{단일 보고}`
 - 블록 아이템 무기의 dyeable은 손에 든 모습만 물들고 인벤토리 아이콘은 물들지 않는다(버그). 제작대 염색은 Java 기능이고, Bedrock의 `minecraft:dyeable` 아이템은 가마솥으로 염색한다는 답이 있었다. 번들처럼 색 변형이 고정된 아이템을 색마다 만들려면 색마다 레시피가 필요하다(약 32개).
 - 가죽 갑옷 색을 정하는 전리품 함수는 없고 `random_dye`가 최선이다(`set_data`로 검은색이 나오지 않음). 늑대 갑옷은 `random_dye`를 받지 않는다(버그로 여겨짐). 몹 스포너는 NBT에 장비 전리품 표를 담지 못하니 염색 갑옷을 입은 좀비를 구조물로 불러온다. 2026-03 시점에는 ItemStack + ItemDyeableComponent로 염색된 가죽 갑옷을 만들 수 없었다.
 - 2026년 dyeable 버그: `default_color`를 설정하고 `default`/`dyed` 텍스처가 다르면 손에 든 모습이 아이콘과 다르다(MCPE-237529). `ItemDyeableComponent#color`는 가마솥에서 염색하기 전에는 `default_color`가 있어도 `undefined`다(MCPE-237576). `#defaultColor`는 항상 `undefined`다(MCPE-237575). 바닐라 염색 아이템은 스크립트에 dyeable을 노출하지 않는다(MCPE-237577). 복제한 ItemStack 접근 크래시(MCPE-237909)는 2026-04-30에 고쳐졌다고 하나 2026-05-15에도 오류가 났다. 프리뷰 27.0.22에서는 복제한 ItemStack의 `ItemDurabilityComponent`에서 `damage`를 읽거나 쓸 때도 값 조회가 실패했다(쓸 때 크래시는 없음) `{단일 보고}`. 블록 아이템 오버라이드의 dyeable은 설치하면 색이 유지되지 않는다.

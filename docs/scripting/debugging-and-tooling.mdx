@@ -44,6 +44,7 @@ Windows 1.26.65에서 확인했다. [시험 기록](../design/discovered-techniq
 - `fileName`은 경로 없이 `scripts/` 안의 파일 이름만 준다. 줄 번호는 1부터 센다. `columnNumber`는 없다.
 - `Object.__getClass(world)`는 `"World"`, `player`는 `"Player"`, `system`은 `"System"`을 돌려준다. 숫자 같은 원시값은 빈 문자열이다.
 - `'a"b\n'.__quote()`는 따옴표와 이스케이프를 붙인 문자열을 돌려준다.
+- `Object.__getClass`와 `String.prototype.__quote`는 26.70까지만 있다. 26.71.1의 전역 덤프에서는 둘 다 없어졌다 `{단일 보고}`.
 
 **최소 재현** `{실측}`:
 

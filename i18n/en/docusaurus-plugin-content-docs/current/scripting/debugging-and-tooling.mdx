@@ -44,6 +44,7 @@ Tested on Windows 1.26.65. [Trial record](../design/discovered-techniques.mdx#10
 - `fileName` is just the file name inside `scripts/`, with no path. Lines count from 1. There is no `columnNumber`.
 - `Object.__getClass(world)` returns `"World"`, `player` `"Player"` and `system` `"System"`. Primitives such as numbers give an empty string.
 - `'a"b\n'.__quote()` returns the string with quotes and escapes added.
+- `Object.__getClass` and `String.prototype.__quote` exist only up to 26.70. A dump of the 26.71.1 globals no longer has either `{single report}`.
 
 **Minimal repro** `{measured}`:
 
